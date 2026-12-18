@@ -2,6 +2,9 @@
 
     round 1: code searches the question as written and its keyword query (search.code_queries),
              picks pages, reads them and selects passages
+    later rounds: each follow-up the same way, but choosing its passages from the pages earlier
+             rounds read as well as its own (`rerank_earlier_pages`), and reading again a page that
+             failed before if its search returns it (`retry_failed_pages`, fetch.forget_failures)
     each round: ONE model call gets the question, the new passages (P ids), and the answer so far
              with the facts it cites (C ids). In one reply it copies the quotes it relies on
              (facts: passage id and quote), writes or extends the answer citing them, states what
@@ -28,7 +31,8 @@ import logging
 from dataclasses import dataclass, field
 
 from .context import BudgetExceeded, RunContext
-from .evidence import passage_body, passage_key, select_passages, source_label
+from .evidence import passage_body, passage_key, select_passages, shown_text, source_label, warm_soon
+from .fetch import forget_failures
 from .grounding import quote_found, statements
 from .models import AnswerDraft, Document, Finding, Passage, RoundFact, RoundReply, VerifiedClaim
 from .pages import mark_used, read_pages
@@ -49,6 +53,15 @@ class Shown:
     passages: dict[str, Passage] = field(default_factory=dict)  # P id -> passage
     docs: dict[str, Document] = field(default_factory=dict)  # url -> page
     unit: dict[str, str] = field(default_factory=dict)  # P id -> research step (R1, R2.1, ...)
+    # every page or file read, by kind ("pages", "files"): `read` holds earlier rounds', `reading`
+    # this round's until the round ends (end_round), so parallel follow-ups see the same earlier set
+    read: dict[str, dict[str, Document]] = field(default_factory=dict)
+    reading: dict[str, dict[str, Document]] = field(default_factory=dict)
+
+    def end_round(self) -> None:
+        for what, docs in self.reading.items():
+            self.read.setdefault(what, {}).update(docs)
+        self.reading = {}
 
     def keys(self) -> set[tuple[str, int]]:
         return {passage_key(p) for p in self.passages.values()}
@@ -80,7 +93,7 @@ async def discover(ctx: RunContext, tools, unit: str, question: str, shown: Show
     ctx.checklist.update(unit, state="searching", searches=list(queries))
     files: list[Passage] = []
     if local is not None:
-        files = await _passages(ctx, local, unit, question, queries, shown, finding, "files")
+        files = await _passages(ctx, local, unit, question, queries, shown, finding, "files", follow_up)
         if (files and not follow_up) or ctx.settings.sources == "local":
             return finding, files
         queries = ctx.web_queries(queries)
@@ -89,33 +102,43 @@ async def discover(ctx: RunContext, tools, unit: str, question: str, shown: Show
                 finding.note = "not in your files; a web search would have carried words from them"
             return finding, files
         status, note = finding.status, finding.note
-        web = await _passages(ctx, tools, unit, question, queries, shown, finding, "pages")
+        web = await _passages(ctx, tools, unit, question, queries, shown, finding, "pages", follow_up)
         if files and not web:  # the files answered with passages; the web adding none is no failure
             finding.status, finding.note = status, note
         return finding, files + web
-    return finding, await _passages(ctx, tools, unit, question, queries, shown, finding, "pages")
+    return finding, await _passages(ctx, tools, unit, question, queries, shown, finding, "pages", follow_up)
 
 
 async def _passages(ctx, tools, unit: str, question: str, queries: list[str], shown: Shown, finding: Finding,
-                    what: str) -> list[Passage]:
+                    what: str, follow_up: bool = False) -> list[Passage]:
+    """Search, read and select. A follow-up also chooses from the pages earlier rounds read
+    (`rerank_earlier_pages`), ranked against the follow-up question: round 1 often reads the page that
+    answers a follow-up (a multi-hop question's second hop, a comparison's other side) without
+    choosing the passage, which the first question's wording ranks low."""
     s = ctx.settings
+    warm_soon(s)  # models and extraction processes get ready while the search runs
     hit_lists = await asyncio.gather(*(tools.search(ctx, q) for q in queries))
     focus = " ".join([question, *queries])
     model_query = question if s.rerank_query == "question" else focus
     hits = await choose_pages(ctx, model_query, list(hit_lists))
-    if not hits:
+    earlier = dict(shown.read.get(what, {})) if follow_up and s.rerank_earlier_pages else {}
+    if not hits and not earlier:
         finding.status, finding.note = "no_pages", "search returned nothing" if what == "pages" else "no matching files"
         return []
-    reading = await read_pages(ctx, tools, hits, grid=unit, title=question)
-    docs = {d.url: d for d in reading.docs}
-    finding.pages_read += [u for u in docs if u not in finding.pages_read]
-    ctx.emit("read", f"{unit}: read {len(docs)} of {len(hits)} {what}")
-    if not docs:
+    docs: dict[str, Document] = {}
+    if hits:
+        reading = await read_pages(ctx, tools, hits, grid=unit, title=question)
+        docs = {d.url: d for d in reading.docs}
+        finding.pages_read += [u for u in docs if u not in finding.pages_read]
+        shown.reading.setdefault(what, {}).update(docs)
+        ctx.emit("read", f"{unit}: read {len(docs)} of {len(hits)} {what}")
+    pool = {**earlier, **docs}  # this round's copy of a page read again wins
+    if not pool:
         finding.status, finding.note = "no_pages", f"no {what[:-1]} could be read"
         return []
     ctx.checklist.update(unit, state="reading")
-    with ctx.timed("passages", pages=len(docs)) as t:
-        passages = await select_passages(focus, list(docs.values()), s, exclude=shown.keys(), rerank_query=model_query)
+    with ctx.timed("passages", pages=len(pool), earlier_pages=len(pool) - len(docs)) as t:
+        passages = await select_passages(focus, list(pool.values()), s, exclude=shown.keys(), rerank_query=model_query)
         t["passages"] = len(passages)
     if not passages:
         finding.status, finding.note = "no_evidence", f"{what} had no new relevant passages"
@@ -125,7 +148,7 @@ async def _passages(ctx, tools, unit: str, question: str, queries: list[str], sh
         p.id = f"P{len(shown.passages) + 1}"
         shown.passages[p.id] = p
         shown.unit[p.id] = unit
-        shown.docs.setdefault(p.url, docs[p.url])
+        shown.docs.setdefault(p.url, pool[p.url])
     return passages
 
 
@@ -214,7 +237,7 @@ def facts_text(ctx: RunContext) -> str:
 
 
 def passages_text(passages: list[Passage]) -> str:
-    return "\n\n".join(f"[{p.id}] {source_label(p)}\n{p.text}" for p in passages)
+    return "\n\n".join(f"[{p.id}] {source_label(p)}\n{shown_text(p)}" for p in passages)
 
 
 async def run_rounds(ctx: RunContext, llm, tools, local=None) -> RoundsResult:
@@ -225,8 +248,11 @@ async def run_rounds(ctx: RunContext, llm, tools, local=None) -> RoundsResult:
     for n in range(1, s.max_rounds + 1):
         for unit, question in steps:
             ctx.checklist.add(unit, question, "planned" if n == 1 else "follow-up")
+        if n > 1:
+            forget_failures(ctx)  # a page that failed before is read again if this round's search returns it
         found = await asyncio.gather(*(discover(ctx, tools, unit, q, shown, local, follow_up=n > 1)
                                        for unit, q in steps))
+        shown.end_round()
         findings = {f.subquestion_id: f for f, _ in found}
         new = [p for _, passages in found for p in passages]
         if not new:  # nothing new to read: another round could only repeat the last
@@ -274,6 +300,20 @@ async def run_rounds(ctx: RunContext, llm, tools, local=None) -> RoundsResult:
     return result
 
 
+async def search_only(ctx: RunContext, tools, local=None) -> list[Passage]:
+    """Search only (`mock_llm`): round 1's discovery and extraction (code's queries, search, pages
+    read, passages selected), and no model call; returns the passages, best first."""
+    ctx.checklist.add("R1", ctx.question, "planned")
+    finding, passages = await discover(ctx, tools, "R1", ctx.question, Shown(), local)
+    if passages:
+        finding.note = f"{len(passages)} passage{'s' * (len(passages) != 1)} found, no model called"
+    ctx.findings["R1"] = finding
+    state = "done" if passages else ("error" if finding.status == "error" else "nothing")
+    ctx.checklist.update("R1", state=state, searches=list(finding.queries), pages=len(finding.pages_read),
+                         note=finding.note)
+    return passages
+
+
 def _finish(ctx: RunContext, findings: dict[str, Finding]) -> None:
     for unit, finding in findings.items():
         if finding.status == "answered" and not finding.claim_ids:
@@ -293,4 +333,5 @@ def passage_claims(shown: Shown) -> list[VerifiedClaim]:
     return out
 
 
-__all__ = ["RoundsResult", "Shown", "cite_verified", "discover", "keep_facts", "passage_claims", "run_rounds"]
+__all__ = ["RoundsResult", "Shown", "cite_verified", "discover", "keep_facts", "passage_claims", "run_rounds",
+           "search_only"]

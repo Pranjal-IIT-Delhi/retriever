@@ -1,0 +1,691 @@
+{
+ "id": "gen-102",
+ "question": "In what year was the Tata Iron and Steel Company (now Tata Steel) established?",
+ "category": "long_tail",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "In what year was the Tata Iron and Steel Company (now Tata Steel) established?",
+  "Tata Iron Steel Company now Tata Steel established"
+ ],
+ "search_calls": [
+  {
+   "provider": "ddgs",
+   "query": "In what year was the Tata Iron and Steel Company (now Tata Steel) established?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.124,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "Tata Iron Steel Company now Tata Steel established",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.231,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Tata Iron Steel Company now Tata Steel established",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 42.711,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "In what year was the Tata Iron and Steel Company (now Tata Steel) established?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 48.736,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "ddgs": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 7,
+ "wikimedia_wait_seconds": 48.0,
+ "search_results": {
+  "Tata Iron Steel Company now Tata Steel established": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Tata_Group",
+    "title": "Tata Group",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.knowledgeboat.com/question/tata-iron-steel-company-tata-steel-established-dorabji-tata--1137853060648323000",
+    "title": "Tata Iron and Steel Company (now Tata Steel) was established",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Tata_Steel",
+    "title": "Tata Steel",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://brainly.in/question/62263237",
+    "title": "SOCIAL SCIENCE Prepare a detailed report on the origin... - Brainly.in",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Jamsetji_Tata",
+    "title": "Jamsetji Tata",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.bhaskarenglish.in/business/news/tata-group-history-1868-trading-unit-conglomerate-evolution-139075974.html",
+    "title": "Tata Group History: 1868 Trading Unit to ₹31 Lakh Crore Conglomerate",
+    "provider": "ddgs"
+   }
+  ],
+  "In what year was the Tata Iron and Steel Company (now Tata Steel) established?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Tata_Group",
+    "title": "Tata Group",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.britannica.com/money/Jamsetji-Nusserwanji-Tata",
+    "title": "Jamsetji Tata | Life, Founder of Tata Group... | Britannica Money",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Jamsetji_Tata",
+    "title": "Jamsetji Tata",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.knowledgeboat.com/question/tata-iron-steel-company-tata-steel-established-dorabji-tata--1137853060648323000",
+    "title": "Tata Iron and Steel Company (now Tata Steel) was established",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Tata_Steel",
+    "title": "Tata Steel",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.bhaskarenglish.in/business/news/tata-group-history-1868-trading-unit-conglomerate-evolution-139075974.html",
+    "title": "Tata Group History: 1868 Trading Unit to ₹31 Lakh Crore Conglomerate",
+    "provider": "ddgs"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.bhaskarenglish.in/business/news/tata-group-history-1868-trading-unit-conglomerate-evolution-139075974.html",
+   "site": "bhaskarenglish.in",
+   "title": "Tata Group History: 1868 Trading Unit to ₹31 Lakh Crore Conglomerate",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 2,
+   "url": "https://en.wikipedia.org/wiki/Tata_Group",
+   "site": "en.wikipedia.org",
+   "title": "Tata Group",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 33072
+  },
+  {
+   "rank": 3,
+   "url": "https://www.knowledgeboat.com/question/tata-iron-steel-company-tata-steel-established-dorabji-tata--1137853060648323000",
+   "site": "knowledgeboat.com",
+   "title": "Tata Iron and Steel Company (now Tata Steel) was established",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 4,
+   "url": "https://brainly.in/question/62263237",
+   "site": "brainly.in",
+   "title": "SOCIAL SCIENCE Prepare a detailed report on the origin... - Brainly.in",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 5,
+   "url": "https://www.britannica.com/money/Jamsetji-Nusserwanji-Tata",
+   "site": "britannica.com",
+   "title": "Jamsetji Tata | Life, Founder of Tata Group... | Britannica Money",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 6,
+   "url": "https://en.wikipedia.org/wiki/Tata_Steel",
+   "site": "en.wikipedia.org",
+   "title": "Tata Steel",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 35196
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/Jamsetji_Tata",
+   "site": "en.wikipedia.org",
+   "title": "Jamsetji Tata",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 15172
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Tata_Steel",
+   "title": "Tata Steel - Wikipedia",
+   "start": 1073,
+   "context": "",
+   "header": "",
+   "words": 172,
+   "text": "Tata Steel Limited is an Indian multinational steel company headquartered in Mumbai and is part of the Tata Group. Formerly known as Tata Iron and Steel Company Limited (TISCO), the company was established on 26 August 1907 in Jamshedpur.[4]\nTata Steel ranked 8th globally in crude steel production in 2024,[5] having an estimated annual capacity of 35 million tonnes and an output of 31.02 million tonnes. With domestic crude steel production of 21.6 million tonnes, it is one of India's largest steel producers.[6]\nAs of 2024, Tata Steel employed approximately 78,300 people worldwide and operated in 26 countries, including key operations in India, the Netherlands, and the United Kingdom.[7]\nHistory\n[edit]\n\nTata Iron and Steel Company (TISCO) was founded by Jamsetji Nusserwanji Tata and established by Sir Dorabji Tata on 26 August 1907. TISCO started pig iron production in 1911 and began producing steel in 1912 as a branch of Jamsetji's Tata Group.[8][9][10] During the First World War (1914–1918), the company maintained operations by supplying steel for the war effort in India.[11]"
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Tata_Group",
+   "title": "Tata Group - Wikipedia",
+   "start": 1905,
+   "context": "",
+   "header": "",
+   "words": 159,
+   "text": "1868–1939\n[edit]\nIn 1870, with ₹21,000 of capital, he founded a trading company.[6] Further, he bought a bankrupt oil mill at Chinchpokli and converted it into a cotton mill,[7] under the name Empress Mill, which he sold for a profit after two years. In 1874, he set up another cotton mill at Nagpur named Empress Mill. During his lifetime, in 1903, the company opened the Taj Mahal Hotel at Colaba waterfront as the first hotel with electricity in British India.\nAfter Jamsetji's 1904 death, his older son Dorabji Tata became chairman.[6] Sir Dorabji established the Tata Iron and Steel Company (TISCO), now known as Tata Steel in 1907. Marking the group's global ambitions, Tata Limited opened its first overseas office in London. Following the founder's goals, Western India's first hydro plant was brought to life, giving birth to Tata Power. Fulfilling yet another dream, the Indian Institute of Science was established, admitting its first group of students in 1911."
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Tata_Group",
+   "title": "Tata Group - Wikipedia",
+   "start": 817,
+   "context": "",
+   "header": "",
+   "words": 151,
+   "text": "The Tata Group (/ˈtɑːtɑː/) is an Indian multinational conglomerate headquartered in Mumbai.[2][3] Established in 1868, it is India's largest conglomerate.[4]\nTata Group comprises numerous affiliate companies, with Tata Sons as the holding company and promoter. As of October 2025, there are more than 20 publicly listed Tata Group affiliate companies, with a combined market capitalisation of ₹31.17 trillion (US$330 billion).[5]\nHistory\n[edit]\n\n\nDuring the cotton boom in Bombay triggered by the American Civil War, Jamsetji Nusserwanji Tata and his father became involved with the Asiatic Banking Corporation. However, when the market declined, the firm faced significant financial difficulties. In 1868, the family’s fortunes improved substantially after securing a share in a profitable contract to supply the commissariat for Napier's expedition to Abyssinia. Throughout his career, Tata remained focused on four major aspirations: establishing an iron and steel company, building a landmark hotel, founding a world-class educational institution, and developing hydroelectric power."
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Tata_Steel",
+   "title": "Tata Steel - Wikipedia",
+   "start": 11,
+   "context": "Tata Steel",
+   "header": "",
+   "words": 187,
+   "text": "| Tata Steel Limited |  | \n|---|---|\n|  |  | \n| Formerly | Tata Iron and Steel Company Limited | \n| Type | Public | \n| ISIN | INE081A01020 | \n| Industry | Steel Iron | \n| Founded | 26 August 1907 at Jamshedpur, Bihar (now in Jharkhand), India | \n| Founders | Jamsetji Tata Dorabji Tata | \n| Headquarters | Mumbai, Maharashtra, India[1] 18°55′54″N 72°49′58″E / 18.9316°N 72.8327°E | \n| Area served | Worldwide | \n| Key people | T. V. Narendran (MD & CEO) | \n| Products | Steel Long steel products Structural steel Wire products Steel casing pipes Household goods | \n| Revenue |  ₹232,140 crore (US$25 billion)[2] (2026) | \n|  |  ₹34,848 crore (US$3.7 billion)[2] (2026) | \n|  |  ₹10,886 crore (US$1.2 billion)[2] (2026) | \n| Total assets |  ₹272,747 crore (US$29 billion)[2] (2026) | \n| Total equity |  ₹93,420 crore (US$10 billion)[2] (2026) | \n| Number of employees | 75,260[3] (2026) | \n| Parent | Tata Group | \n| Subsidiaries | Tata Steel UK Tata Steel Netherlands Tata Steel Thailand Jamshedpur FC Tata Robins Fraser Ltd. | \n| Website | www.tatasteel.com |"
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Tata_Steel",
+   "title": "Tata Steel - Wikipedia",
+   "start": 12450,
+   "context": "",
+   "header": "",
+   "words": 143,
+   "text": "In 2021, Tata Steel decided against divesting the Southeast Asian businesses, citing improvement in financials, including a reduction in total debt and an increase in the cash flow. This was confirmed through its regulatory filing, where Tata Steel reclassified its S.E. Asian assets from 'held for sale' to 'continuing operations'.[72]\nIn October 2021, Tata Steel announced the sale of its subsidiary, Natsteel Holdings Pte. Ltd to Top Tip Holding Pte, a Singapore-based steel and iron ore trading company. The deal was valued at $172 million (₹1,275 crore) and included two Singapore facilities and one Malaysian facility excluding the wire business in Thailand.[73]\nShareholders\n[edit]\nAs of 29 September 2023, the Tata Group held 33.90% shares in Tata Steel. 9.44% of its shares are held by private shareholders. Life Insurance Corporation of India is the largest non-promoter shareholder in the company with 10.89% shareholding.[7][74]"
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Tata_Group",
+   "title": "Tata Group - Wikipedia",
+   "start": 3753,
+   "context": "",
+   "header": "",
+   "words": 116,
+   "text": "In 1945, Tata Motors was founded, first focused on locomotives. In 1954, it entered the commercial vehicle market after forming a joint venture with Daimler-Benz. In 1968, Tata Consultancy Services (TCS) was founded.\n1991–2017\n[edit]\n\nIn 1991, Ratan Tata became chairman of Tata Group.[10] This was also the year of economic liberalization in India, opening up the market to foreign competitors.[11] During this time, Tata Group began to acquire several companies. Tata Group bought Tetley in February 2000. After that, it acquired Corus Group in 2007. The next year, the company's subsidiary Tata Motors launched the Tata Nano, presenting it as \"the world’s most affordable car,\" and acquired Jaguar and Land Rover from Ford Motor Company.[12]"
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Jamsetji_Tata",
+   "title": "Jamsetji Tata - Wikipedia",
+   "start": 1115,
+   "context": "",
+   "header": "",
+   "words": 126,
+   "text": "After working in his father's export-trading firm and recognizing opportunities in the cotton industry during a business trip to China, Tata, at 29, founded a trading company in 1868. He later ventured into the textile industry and established Empress Mill, Nagpur,[3] afterwards purchasing a bankrupt oil mill in Mumbai and converting it into a cotton mill. Tata's innovative strategies and commitment to industrial development in India led him to establish key institutions and companies, including the Taj Mahal Hotel in Mumbai, which was India's first hotel with electricity, and made significant contributions towards the establishment of the Indian Institute of Science, Tata Steel, and Tata Power.[4] He was so influential in the world of industry that Jawaharlal Nehru referred to Tata as a One-Man Planning Commission.[5]"
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Jamsetji_Tata",
+   "title": "Jamsetji Tata - Wikipedia",
+   "start": 4026,
+   "context": "",
+   "header": "",
+   "words": 135,
+   "text": "Business\n[edit]\n\nTata worked in his father's company until he was 29. He founded a trading company in 1868 with ₹21,000 capital (worth US$52 million in 2015 prices). He bought a bankrupt oil mill at Chinchpokli in 1869 and converted it to a cotton mill, which he renamed as Alexandra Mill. He sold the mill 2 years later for a profit. Later, in 1874, Jamsetji floated the Central India Spinning, Weaving, and Manufacturing Company in Nagpur because it seemed like a suitable place for him to establish another business venture. Due to this unconventional location, the people of Bombay scorned Tata for not making the smart move by taking the cotton business up in Bombay, known as the \"Cottonopolis\" of India. They did not understand why he went to Nagpur to start a new business.[5]"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nIn what year was the Tata Iron and Steel Company (now Tata Steel) established?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Tata Steel - Wikipedia)\nTata Steel Limited is an Indian multinational steel company headquartered in Mumbai and is part of the Tata Group. Formerly known as Tata Iron and Steel Company Limited (TISCO), the company was established on 26 August 1907 in Jamshedpur.[4]\nTata Steel ranked 8th globally in crude steel production in 2024,[5] having an estimated annual capacity of 35 million tonnes and an output of 31.02 million tonnes. With domestic crude steel production of 21.6 million tonnes, it is one of India's largest steel producers.[6]\nAs of 2024, Tata Steel employed approximately 78,300 people worldwide and operated in 26 countries, including key operations in India, the Netherlands, and the United Kingdom.[7]\nHistory\n[edit]\n\nTata Iron and Steel Company (TISCO) was founded by Jamsetji Nusserwanji Tata and established by Sir Dorabji Tata on 26 August 1907. TISCO started pig iron production in 1911 and began producing steel in 1912 as a branch of Jamsetji's Tata Group.[8][9][10] During the First World War (1914–1918), the company maintained operations by supplying steel for the war effort in India.[11]\n\n[P2] (from Tata Group - Wikipedia)\n1868–1939\n[edit]\nIn 1870, with ₹21,000 of capital, he founded a trading company.[6] Further, he bought a bankrupt oil mill at Chinchpokli and converted it into a cotton mill,[7] under the name Empress Mill, which he sold for a profit after two years. In 1874, he set up another cotton mill at Nagpur named Empress Mill. During his lifetime, in 1903, the company opened the Taj Mahal Hotel at Colaba waterfront as the first hotel with electricity in British India.\nAfter Jamsetji's 1904 death, his older son Dorabji Tata became chairman.[6] Sir Dorabji established the Tata Iron and Steel Company (TISCO), now known as Tata Steel in 1907. Marking the group's global ambitions, Tata Limited opened its first overseas office in London. Following the founder's goals, Western India's first hydro plant was brought to life, giving birth to Tata Power. Fulfilling yet another dream, the Indian Institute of Science was established, admitting its first group of students in 1911.\n\n[P3] (from Tata Group - Wikipedia)\nThe Tata Group (/ˈtɑːtɑː/) is an Indian multinational conglomerate headquartered in Mumbai.[2][3] Established in 1868, it is India's largest conglomerate.[4]\nTata Group comprises numerous affiliate companies, with Tata Sons as the holding company and promoter. As of October 2025, there are more than 20 publicly listed Tata Group affiliate companies, with a combined market capitalisation of ₹31.17 trillion (US$330 billion).[5]\nHistory\n[edit]\n\n\nDuring the cotton boom in Bombay triggered by the American Civil War, Jamsetji Nusserwanji Tata and his father became involved with the Asiatic Banking Corporation. However, when the market declined, the firm faced significant financial difficulties. In 1868, the family’s fortunes improved substantially after securing a share in a profitable contract to supply the commissariat for Napier's expedition to Abyssinia. Throughout his career, Tata remained focused on four major aspirations: establishing an iron and steel company, building a landmark hotel, founding a world-class educational institution, and developing hydroelectric power.\n\n[P4] (from Tata Steel - Wikipedia; Tata Steel)\n| Tata Steel Limited |  | \n|---|---|\n|  |  | \n| Formerly | Tata Iron and Steel Company Limited | \n| Type | Public | \n| ISIN | INE081A01020 | \n| Industry | Steel Iron | \n| Founded | 26 August 1907 at Jamshedpur, Bihar (now in Jharkhand), India | \n| Founders | Jamsetji Tata Dorabji Tata | \n| Headquarters | Mumbai, Maharashtra, India[1] 18°55′54″N 72°49′58″E / 18.9316°N 72.8327°E | \n| Area served | Worldwide | \n| Key people | T. V. Narendran (MD & CEO) | \n| Products | Steel Long steel products Structural steel Wire products Steel casing pipes Household goods | \n| Revenue |  ₹232,140 crore (US$25 billion)[2] (2026) | \n|  |  ₹34,848 crore (US$3.7 billion)[2] (2026) | \n|  |  ₹10,886 crore (US$1.2 billion)[2] (2026) | \n| Total assets |  ₹272,747 crore (US$29 billion)[2] (2026) | \n| Total equity |  ₹93,420 crore (US$10 billion)[2] (2026) | \n| Number of employees | 75,260[3] (2026) | \n| Parent | Tata Group | \n| Subsidiaries | Tata Steel UK Tata Steel Netherlands Tata Steel Thailand Jamshedpur FC Tata Robins Fraser Ltd. | \n| Website | www.tatasteel.com |\n\n[P5] (from Tata Steel - Wikipedia)\nIn 2021, Tata Steel decided against divesting the Southeast Asian businesses, citing improvement in financials, including a reduction in total debt and an increase in the cash flow. This was confirmed through its regulatory filing, where Tata Steel reclassified its S.E. Asian assets from 'held for sale' to 'continuing operations'.[72]\nIn October 2021, Tata Steel announced the sale of its subsidiary, Natsteel Holdings Pte. Ltd to Top Tip Holding Pte, a Singapore-based steel and iron ore trading company. The deal was valued at $172 million (₹1,275 crore) and included two Singapore facilities and one Malaysian facility excluding the wire business in Thailand.[73]\nShareholders\n[edit]\nAs of 29 September 2023, the Tata Group held 33.90% shares in Tata Steel. 9.44% of its shares are held by private shareholders. Life Insurance Corporation of India is the largest non-promoter shareholder in the company with 10.89% shareholding.[7][74]\n\n[P6] (from Tata Group - Wikipedia)\nIn 1945, Tata Motors was founded, first focused on locomotives. In 1954, it entered the commercial vehicle market after forming a joint venture with Daimler-Benz. In 1968, Tata Consultancy Services (TCS) was founded.\n1991–2017\n[edit]\n\nIn 1991, Ratan Tata became chairman of Tata Group.[10] This was also the year of economic liberalization in India, opening up the market to foreign competitors.[11] During this time, Tata Group began to acquire several companies. Tata Group bought Tetley in February 2000. After that, it acquired Corus Group in 2007. The next year, the company's subsidiary Tata Motors launched the Tata Nano, presenting it as \"the world’s most affordable car,\" and acquired Jaguar and Land Rover from Ford Motor Company.[12]\n\n[P7] (from Jamsetji Tata - Wikipedia)\nAfter working in his father's export-trading firm and recognizing opportunities in the cotton industry during a business trip to China, Tata, at 29, founded a trading company in 1868. He later ventured into the textile industry and established Empress Mill, Nagpur,[3] afterwards purchasing a bankrupt oil mill in Mumbai and converting it into a cotton mill. Tata's innovative strategies and commitment to industrial development in India led him to establish key institutions and companies, including the Taj Mahal Hotel in Mumbai, which was India's first hotel with electricity, and made significant contributions towards the establishment of the Indian Institute of Science, Tata Steel, and Tata Power.[4] He was so influential in the world of industry that Jawaharlal Nehru referred to Tata as a One-Man Planning Commission.[5]\n\n[P8] (from Jamsetji Tata - Wikipedia)\nBusiness\n[edit]\n\nTata worked in his father's company until he was 29. He founded a trading company in 1868 with ₹21,000 capital (worth US$52 million in 2015 prices). He bought a bankrupt oil mill at Chinchpokli in 1869 and converted it to a cotton mill, which he renamed as Alexandra Mill. He sold the mill 2 years later for a profit. Later, in 1874, Jamsetji floated the Central India Spinning, Weaving, and Manufacturing Company in Nagpur because it seemed like a suitable place for him to establish another business venture. Due to this unconventional location, the people of Bombay scorned Tata for not making the smart move by taking the cotton business up in Bombay, known as the \"Cottonopolis\" of India. They did not understand why he went to Nagpur to start a new business.[5]\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2510,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1958,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 51.5
+}

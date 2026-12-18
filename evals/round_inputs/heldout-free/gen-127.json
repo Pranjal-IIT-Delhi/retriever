@@ -1,0 +1,711 @@
+{
+ "id": "gen-127",
+ "question": "Near which Ontario town was the Canadian scientist best known as a discoverer of insulin, who worked with Charles Best, born?",
+ "category": "multi_hop",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Near which Ontario town was the Canadian scientist best known as a discoverer of insulin, who worked with Charles Best, born?",
+  "Near Ontario town Canadian scientist best known discoverer insulin worked Charles Best born"
+ ],
+ "search_calls": [
+  {
+   "provider": "ddgs",
+   "query": "Near which Ontario town was the Canadian scientist best known as a discoverer of insulin, who worked with Charles Best, born?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.207,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "Near Ontario town Canadian scientist best known discoverer insulin worked Charles Best born",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.229,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Near which Ontario town was the Canadian scientist best known as a discoverer of insulin, who worked with Charles Best, born?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 36.706,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Near Ontario town Canadian scientist best known discoverer insulin worked Charles Best born",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 42.714,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "ddgs": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 6,
+ "wikimedia_wait_seconds": 42.0,
+ "search_results": {
+  "Near which Ontario town was the Canadian scientist best known as a discoverer of insulin, who worked with Charles Best, born?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Frederick_Banting",
+    "title": "Frederick Banting",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://1000towns.ca/frederick-banting-insulin-co-discoverer/",
+    "title": "Frederick Banting | Insulin Co-discoverer... - 1000 Towns of Canada",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/List_of_University_of_Toronto_alumni",
+    "title": "List of University of Toronto alumni",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.pepperpedia.net/wiki/frederick-banting",
+    "title": "Frederick Banting | Pepperpedia",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/List_of_people_from_London%2C_Ontario",
+    "title": "List of people from London, Ontario",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.cantechletter.com/2016/11/todays-google-doodle-celebrates-canadian-insulin-pioneer-frederick-banting/",
+    "title": "Today’s Google Doodle celebrates Canadian insulin discoverer...",
+    "provider": "ddgs"
+   }
+  ],
+  "Near Ontario town Canadian scientist best known discoverer insulin worked Charles Best born": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Frederick_Banting",
+    "title": "Frederick Banting",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://bantinglegacy.ca/insulin-discovery/",
+    "title": "Insulin Discovery - Banting Legacy Foundation",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/List_of_University_of_Toronto_alumni",
+    "title": "List of University of Toronto alumni",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.diabetes.org.uk/our-research/about-our-research/our-impact/discovery-of-insulin",
+    "title": "Who discovered insulin? | Diabetes research | Diabetes UK",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/List_of_people_from_London%2C_Ontario",
+    "title": "List of people from London, Ontario",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://diatribe.org/diabetes-medications/breakthrough-elizabeth-hughes-discovery-insulin-and-making-medical-miracle",
+    "title": "Breakthrough: Elizabeth Hughes, the Discovery of Insulin... | DiaTribe",
+    "provider": "ddgs"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://bantinglegacy.ca/insulin-discovery/",
+   "site": "bantinglegacy.ca",
+   "title": "Insulin Discovery - Banting Legacy Foundation",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 2,
+   "url": "https://1000towns.ca/frederick-banting-insulin-co-discoverer/",
+   "site": "1000towns.ca",
+   "title": "Frederick Banting | Insulin Co-discoverer... - 1000 Towns of Canada",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 3,
+   "url": "https://www.pepperpedia.net/wiki/frederick-banting",
+   "site": "pepperpedia.net",
+   "title": "Frederick Banting | Pepperpedia",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 4,
+   "url": "https://www.diabetes.org.uk/our-research/about-our-research/our-impact/discovery-of-insulin",
+   "site": "diabetes.org.uk",
+   "title": "Who discovered insulin? | Diabetes research | Diabetes UK",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 5,
+   "url": "https://www.cantechletter.com/2016/11/todays-google-doodle-celebrates-canadian-insulin-pioneer-frederick-banting/",
+   "site": "cantechletter.com",
+   "title": "Today’s Google Doodle celebrates Canadian insulin discoverer...",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 6,
+   "url": "https://en.wikipedia.org/wiki/Frederick_Banting",
+   "site": "en.wikipedia.org",
+   "title": "Frederick Banting",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 45957
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/List_of_people_from_London%2C_Ontario",
+   "site": "en.wikipedia.org",
+   "title": "List of people from London, Ontario",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 27432
+  },
+  {
+   "rank": 8,
+   "url": "https://diatribe.org/diabetes-medications/breakthrough-elizabeth-hughes-discovery-insulin-and-making-medical-miracle",
+   "site": "diatribe.org",
+   "title": "Breakthrough: Elizabeth Hughes, the Discovery of Insulin... | DiaTribe",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 9,
+   "url": "https://en.wikipedia.org/wiki/List_of_University_of_Toronto_alumni",
+   "site": "en.wikipedia.org",
+   "title": "List of University of Toronto alumni",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 146506
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Frederick_Banting",
+   "title": "Frederick Banting - Wikipedia",
+   "start": 45881,
+   "context": "",
+   "header": "",
+   "words": 11,
+   "text": "- The Discovery and Early Development of Insulin Digital Collection, Toronto"
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Frederick_Banting",
+   "title": "Frederick Banting - Wikipedia",
+   "start": 777,
+   "context": "",
+   "header": "",
+   "words": 114,
+   "text": "Sir Frederick Grant Banting (/ˈbæntiŋ/;[3] November 14, 1891 – February 21, 1941) was a Canadian pharmacologist, orthopedist, and field surgeon.[4] For his co-discovery of insulin and its therapeutic potential, Banting was awarded the Nobel Prize in Physiology or Medicine with John Macleod.[5]\nBanting and his student, Charles Best, isolated insulin at the University of Toronto in the lab of Scottish physiologist John Macleod.[6] When he and Macleod received the 1923 Nobel Prize in Physiology or Medicine, Banting shared the honours and award money with Best. That same year, the Government of Canada granted Banting a lifetime annuity to continue his work.[7] He is the youngest Nobel laureate for Physiology/Medicine, at 32.[8]\nEarly life\n[edit]"
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/List_of_University_of_Toronto_alumni",
+   "title": "List of University of Toronto alumni - Wikipedia",
+   "start": 41909,
+   "context": "Medicine and dentistry",
+   "header": "",
+   "words": 121,
+   "text": "- Ernest Black Struthers (B.A. 1910, M.B. 1912) – physician, professor, and medical missionary, noted for his research on kala- azar and missionary work for the London Missionary Society, Cheeloo University, and Severance Union Medical College\n- Frederick Banting (M.B. 1916) – co-discoverer of insulin, with student Charles Best, co-researcher James Collip and professor of physiology John Macleod\n- Frieda Fraser (B.A. 1922, M.B. 1925) – researcher in infectious diseases and Professor of Microbiology at the University of Toronto\n- Henry J. M. Barnett (M.D. 1944) – pioneer of the use of aspirin as a preventive therapy for heart attack and stroke\n- Staff Barootes (M.D. 1943) – physician and urologist, former treasurer and deputy president of the Canadian Medical Association"
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Frederick_Banting",
+   "title": "Frederick Banting - Wikipedia",
+   "start": 18,
+   "context": "Frederick Banting",
+   "header": "",
+   "words": 147,
+   "text": "| Frederick Banting |  | \n|---|---|\n|  Banting in 1923 |  | \n| Born | November 14, 1891 Near Alliston, Ontario, Canada | \n| Died | February 21, 1941 (aged 49) Near Musgrave Harbour, Dominion of Newfoundland | \n| Burial place | Mount Pleasant Cemetery | \n| Education | University of Toronto (MB, MD) | \n| Known for | Discovery of insulin | \n| Spouses |  | \n| Children | 1 | \n| Awards |  | \n| Scientific career |  | \n| Fields | Pharmacology | \n| Workplaces | University of Western Ontario University of Toronto | \n| Notable students | Charles Best | \n| Military career |  | \n| Branch | Royal Canadian Army Medical Corps | \n| Service years | 1915–1919[1] | \n| Rank | Captain[2] | \n| Conflicts |  | \n| Awards | Military Cross (1919) | \n| Signature |  | \n|  |  |"
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/List_of_people_from_London%2C_Ontario",
+   "title": "List of people from London, Ontario - Wikipedia",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 121,
+   "text": "List of people from London, Ontario\nAppearance\nThis is a list of notable people who were born in, residents of, or are otherwise connected to the city of London, Ontario. A person from London is referred to as a Londoner.\nA-B\n[edit]\n\n\n\n- Kelley Armstrong (born 1968), author of fantasy fiction[1]\n- Philip Aziz (1923–2009), painter and sculptor[2]\n- R. Scott Bakker (born 1967), author of fantasy fiction[3]\n- Karen Dianne Baldwin (born 1963), Miss Universe 1982[4]\n- Frederick Banting (1891–1941), co-discoverer of insulin[5]\n- Joan Barfoot (born 1946), novelist[6]\n- John Davis Barnett (1848–1926), curator-librarian[7]\n- Joe Bartoch (born 1983), Olympic swimmer[8]\n- Helen Battle (1903–1994), marine biologist[9]\n- Adam Beck (1857–1925), mayor of London, principal founder of Ontario Hydro[10]"
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/List_of_University_of_Toronto_alumni",
+   "title": "List of University of Toronto alumni - Wikipedia",
+   "start": 42690,
+   "context": "Medicine and dentistry",
+   "header": "",
+   "words": 132,
+   "text": "- John Basmajian (M.D. 1945) – physician, noted for his work in rehabilitation science, taught at Queen's University at Kingston, Emory University and McMaster University\n- Sheela Basrur (M.D. 1982) – Chief Medical Officer of Health and Assistant Deputy Minister of Public Health in the Ontario Ministry of Health and Long-Term Care, 2004–06\n- Gordon Bell (M.D. 1943) – drug and alcohol addiction researcher and founder of Donwood Institute and Bellwood Health Services\n- Charles Best (B.A. 1921, M.D. 1925) – student of Frederick Banting in the discovery of insulin; later adviser to the medical research committee of the World Health Organization\n- Norman Bethune (M.D. 1916) – physician and humanitarian; developed the first blood transfusion service in the Spanish Civil War, doctor to Mao Zedong's army in the Second Sino-Japanese War"
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/List_of_University_of_Toronto_alumni",
+   "title": "List of University of Toronto alumni - Wikipedia",
+   "start": 44338,
+   "context": "Medicine and dentistry",
+   "header": "",
+   "words": 120,
+   "text": "- Brock Chisholm (M.D. 1924) – director-general of the World Health Organization, 1948–53\n- Charles Kirk Clarke (M.D. 1879) – psychiatrist who co-founded the Canadian National Committee for Mental Hygiene (now the Canadian Mental Health Association)\n- James Collip (B.A. 1912 Trin., M.A. 1913, Ph.D. 1916) – significant member of the research team that discovered insulin; later served as the chair of the Department of Biochemistry at McGill University and dean of Medicine at the University of Western Ontario\n- Harold Copp (M.D. 1939) – biochemist who discovered and named calcitonin, a hormone used in the treatment of hypercalcemia and osteoporosis\n- Thomas Stephen Cullen (M.B. 1890) – gynecologist associated with Johns Hopkins Hospital; Cullen's sign is named for him"
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/List_of_people_from_London%2C_Ontario",
+   "title": "List of people from London, Ontario - Wikipedia",
+   "start": 10010,
+   "context": "",
+   "header": "",
+   "words": 127,
+   "text": "R-S\n[edit]\n\n\n- Jack Richardson, award-winning record producer, Lifetime Achievement Juno Award recipient, Order of Canada recipient, and educator at Fanshawe College\n- Michael Riley, television actor\n- John P. Robarts, premier of Ontario, 1961–1971\n- Jesse Ronson, professional mixed martial artist[89]\n- Ryan Roobroeck, hockey player[90]\n- Vic Roschkov Sr., newspaper editorial cartoonist/illustrator\n- Jacob Ruby, football player Edmonton Eskimos[91]\n- J. Philippe Rushton, researcher and academician at University of Western Ontario\n- Morley Safer, journalist[92]\n- Charles Edward Saunders, agricultural scientist, principal developer of Marquis wheat\n- William Saunders, agricultural scientist, founder of Canada's Experimental Farm system\n- Brett Seney, hockey player\n- Shad, hip-hop musician[93]\n- Shaedon Sharpe, NBA player for the Portland Trail Blazers[94]\n- David Shore, television writer best known for House"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nNear which Ontario town was the Canadian scientist best known as a discoverer of insulin, who worked with Charles Best, born?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Frederick Banting - Wikipedia)\n- The Discovery and Early Development of Insulin Digital Collection, Toronto\n\n[P2] (from Frederick Banting - Wikipedia)\nSir Frederick Grant Banting (/ˈbæntiŋ/;[3] November 14, 1891 – February 21, 1941) was a Canadian pharmacologist, orthopedist, and field surgeon.[4] For his co-discovery of insulin and its therapeutic potential, Banting was awarded the Nobel Prize in Physiology or Medicine with John Macleod.[5]\nBanting and his student, Charles Best, isolated insulin at the University of Toronto in the lab of Scottish physiologist John Macleod.[6] When he and Macleod received the 1923 Nobel Prize in Physiology or Medicine, Banting shared the honours and award money with Best. That same year, the Government of Canada granted Banting a lifetime annuity to continue his work.[7] He is the youngest Nobel laureate for Physiology/Medicine, at 32.[8]\nEarly life\n[edit]\n\n[P3] (from List of University of Toronto alumni - Wikipedia; Medicine and dentistry)\n- Ernest Black Struthers (B.A. 1910, M.B. 1912) – physician, professor, and medical missionary, noted for his research on kala- azar and missionary work for the London Missionary Society, Cheeloo University, and Severance Union Medical College\n- Frederick Banting (M.B. 1916) – co-discoverer of insulin, with student Charles Best, co-researcher James Collip and professor of physiology John Macleod\n- Frieda Fraser (B.A. 1922, M.B. 1925) – researcher in infectious diseases and Professor of Microbiology at the University of Toronto\n- Henry J. M. Barnett (M.D. 1944) – pioneer of the use of aspirin as a preventive therapy for heart attack and stroke\n- Staff Barootes (M.D. 1943) – physician and urologist, former treasurer and deputy president of the Canadian Medical Association\n\n[P4] (from Frederick Banting - Wikipedia; Frederick Banting)\n| Frederick Banting |  | \n|---|---|\n|  Banting in 1923 |  | \n| Born | November 14, 1891 Near Alliston, Ontario, Canada | \n| Died | February 21, 1941 (aged 49) Near Musgrave Harbour, Dominion of Newfoundland | \n| Burial place | Mount Pleasant Cemetery | \n| Education | University of Toronto (MB, MD) | \n| Known for | Discovery of insulin | \n| Spouses |  | \n| Children | 1 | \n| Awards |  | \n| Scientific career |  | \n| Fields | Pharmacology | \n| Workplaces | University of Western Ontario University of Toronto | \n| Notable students | Charles Best | \n| Military career |  | \n| Branch | Royal Canadian Army Medical Corps | \n| Service years | 1915–1919[1] | \n| Rank | Captain[2] | \n| Conflicts |  | \n| Awards | Military Cross (1919) | \n| Signature |  | \n|  |  |\n\n[P5] (from List of people from London, Ontario - Wikipedia)\nList of people from London, Ontario\nAppearance\nThis is a list of notable people who were born in, residents of, or are otherwise connected to the city of London, Ontario. A person from London is referred to as a Londoner.\nA-B\n[edit]\n\n\n\n- Kelley Armstrong (born 1968), author of fantasy fiction[1]\n- Philip Aziz (1923–2009), painter and sculptor[2]\n- R. Scott Bakker (born 1967), author of fantasy fiction[3]\n- Karen Dianne Baldwin (born 1963), Miss Universe 1982[4]\n- Frederick Banting (1891–1941), co-discoverer of insulin[5]\n- Joan Barfoot (born 1946), novelist[6]\n- John Davis Barnett (1848–1926), curator-librarian[7]\n- Joe Bartoch (born 1983), Olympic swimmer[8]\n- Helen Battle (1903–1994), marine biologist[9]\n- Adam Beck (1857–1925), mayor of London, principal founder of Ontario Hydro[10]\n\n[P6] (from List of University of Toronto alumni - Wikipedia; Medicine and dentistry)\n- John Basmajian (M.D. 1945) – physician, noted for his work in rehabilitation science, taught at Queen's University at Kingston, Emory University and McMaster University\n- Sheela Basrur (M.D. 1982) – Chief Medical Officer of Health and Assistant Deputy Minister of Public Health in the Ontario Ministry of Health and Long-Term Care, 2004–06\n- Gordon Bell (M.D. 1943) – drug and alcohol addiction researcher and founder of Donwood Institute and Bellwood Health Services\n- Charles Best (B.A. 1921, M.D. 1925) – student of Frederick Banting in the discovery of insulin; later adviser to the medical research committee of the World Health Organization\n- Norman Bethune (M.D. 1916) – physician and humanitarian; developed the first blood transfusion service in the Spanish Civil War, doctor to Mao Zedong's army in the Second Sino-Japanese War\n\n[P7] (from List of University of Toronto alumni - Wikipedia; Medicine and dentistry)\n- Brock Chisholm (M.D. 1924) – director-general of the World Health Organization, 1948–53\n- Charles Kirk Clarke (M.D. 1879) – psychiatrist who co-founded the Canadian National Committee for Mental Hygiene (now the Canadian Mental Health Association)\n- James Collip (B.A. 1912 Trin., M.A. 1913, Ph.D. 1916) – significant member of the research team that discovered insulin; later served as the chair of the Department of Biochemistry at McGill University and dean of Medicine at the University of Western Ontario\n- Harold Copp (M.D. 1939) – biochemist who discovered and named calcitonin, a hormone used in the treatment of hypercalcemia and osteoporosis\n- Thomas Stephen Cullen (M.B. 1890) – gynecologist associated with Johns Hopkins Hospital; Cullen's sign is named for him\n\n[P8] (from List of people from London, Ontario - Wikipedia)\nR-S\n[edit]\n\n\n- Jack Richardson, award-winning record producer, Lifetime Achievement Juno Award recipient, Order of Canada recipient, and educator at Fanshawe College\n- Michael Riley, television actor\n- John P. Robarts, premier of Ontario, 1961–1971\n- Jesse Ronson, professional mixed martial artist[89]\n- Ryan Roobroeck, hockey player[90]\n- Vic Roschkov Sr., newspaper editorial cartoonist/illustrator\n- Jacob Ruby, football player Edmonton Eskimos[91]\n- J. Philippe Rushton, researcher and academician at University of Western Ontario\n- Morley Safer, journalist[92]\n- Charles Edward Saunders, agricultural scientist, principal developer of Marquis wheat\n- William Saunders, agricultural scientist, founder of Canada's Experimental Farm system\n- Brett Seney, hockey player\n- Shad, hip-hop musician[93]\n- Shaedon Sharpe, NBA player for the Portland Trail Blazers[94]\n- David Shore, television writer best known for House\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2192,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1640,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 47.2
+}

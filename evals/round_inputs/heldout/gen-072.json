@@ -1,0 +1,717 @@
+{
+ "id": "gen-072",
+ "question": "What is the standard UTC offset of the time zone used in Kathmandu?",
+ "category": "table",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "What is the standard UTC offset of the time zone used in Kathmandu?",
+  "standard UTC offset time zone used Kathmandu"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "What is the standard UTC offset of the time zone used in Kathmandu?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.922,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "standard UTC offset time zone used Kathmandu",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.094,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "What is the standard UTC offset of the time zone used in Kathmandu?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.14,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "standard UTC offset time zone used Kathmandu",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.407,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "What is the standard UTC offset of the time zone used in Kathmandu?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.594,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "standard UTC offset time zone used Kathmandu",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 4.985,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "standard UTC offset time zone used Kathmandu",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 5.047,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "What is the standard UTC offset of the time zone used in Kathmandu?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 6.719,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "exa": 2,
+  "jina": 2,
+  "tavily": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "standard UTC offset time zone used Kathmandu": [
+   {
+    "rank": 1,
+    "url": "https://www.timeanddate.com/time/zone/nepal",
+    "title": "Time Zones in Nepal",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/UTC+05:45",
+    "title": "UTC+05:45",
+    "provider": "jina"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Nepal_Standard_Time",
+    "title": "Nepal Standard Time",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.timeanddate.com/time/zone/nepal/kathmandu",
+    "title": "Time Zone & Clock Changes in Kathmandu, Nepal",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://time.now/iana-time-zone/asia-kathmandu",
+    "title": "Asia/Kathmandu Time Zone - Current Time Now | Time.now",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/List_of_UTC_offsets",
+    "title": "List of UTC offsets",
+    "provider": "wikipedia"
+   }
+  ],
+  "What is the standard UTC offset of the time zone used in Kathmandu?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Nepal_Standard_Time",
+    "title": "Nepal Standard Time",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.timeanddate.com/time/zone/nepal",
+    "title": "Time Zones in Nepal",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.timeanddate.com/time/zone/nepal/kathmandu",
+    "title": "Time Zone & Clock Changes in Kathmandu, Nepal",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://time.now/iana-time-zone/asia-kathmandu",
+    "title": "Asia/Kathmandu Time Zone - Current Time Now | Time.now",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/List_of_UTC_offsets",
+    "title": "List of UTC offsets",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://codes.wmo.int/wmdr/Timezone/5.75",
+    "title": "WMO Codes Registry  : wmdr/Timezone/5.75",
+    "provider": "exa"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://time.now/iana-time-zone/asia-kathmandu",
+   "site": "time.now",
+   "title": "Asia/Kathmandu Time Zone - Current Time Now | Time.now",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 5093
+  },
+  {
+   "rank": 2,
+   "url": "https://en.wikipedia.org/wiki/UTC+05:45",
+   "site": "en.wikipedia.org",
+   "title": "UTC+05:45",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1404
+  },
+  {
+   "rank": 3,
+   "url": "https://en.wikipedia.org/wiki/Nepal_Standard_Time",
+   "site": "en.wikipedia.org",
+   "title": "Nepal Standard Time",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1736
+  },
+  {
+   "rank": 4,
+   "url": "https://www.timeanddate.com/time/zone/nepal/kathmandu",
+   "site": "timeanddate.com",
+   "title": "Time Zone & Clock Changes in Kathmandu, Nepal",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 958
+  },
+  {
+   "rank": 5,
+   "url": "https://www.timeanddate.com/time/zone/nepal",
+   "site": "timeanddate.com",
+   "title": "Time Zones in Nepal",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 1468
+  },
+  {
+   "rank": 6,
+   "url": "https://codes.wmo.int/wmdr/Timezone/5.75",
+   "site": "codes.wmo.int",
+   "title": "WMO Codes Registry  : wmdr/Timezone/5.75",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 245
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/List_of_UTC_offsets",
+   "site": "en.wikipedia.org",
+   "title": "List of UTC offsets",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://time.now/iana-time-zone/asia-kathmandu",
+   "title": "Asia/Kathmandu Time Zone - Current Time Now",
+   "start": 920,
+   "context": "",
+   "words": 158,
+   "text": "Offset and Abbreviation\nThe standard offset is UTC+05:45, meaning local time is 5 hours and 45 minutes ahead of Coordinated Universal Time (UTC). This unusual offset was adopted on January 1, 1986, when Nepal advanced its clocks by 15 minutes from the previous UTC+05:30 to better align with solar time. The time zone abbreviation is commonly written as +0545 or NPT (Nepal Time). Unlike many time zones that use a three-letter code (e.g., IST for India), Nepal's official abbreviation is NPT, though +0545 is frequently used in digital contexts.\nDaylight Saving Time (DST)\nNepal does not observe daylight saving time. The country has never implemented DST, and there are no plans to do so. As a result, the offset remains UTC+05:45 year-round. This means that the length of daylight hours changes naturally with the seasons, but the clock never shifts. For scheduling, this simplicity is an advantage: there is no need to adjust for spring-forward or fall-back transitions."
+  },
+  {
+   "id": "P2",
+   "url": "https://time.now/iana-time-zone/asia-kathmandu",
+   "title": "Asia/Kathmandu Time Zone - Current Time Now",
+   "start": 0,
+   "context": "",
+   "words": 142,
+   "text": "Current Time in Asia/Kathmandu Time Zone\nIANA Name: Asia/Kathmandu\nStandard Offset: UTC +5:45\nDaylight Saving: No\nCurrently Observing DST: No ❌\nAsia/Kathmandu: Nepal's Unique Time Zone\nAsia/Kathmandu is the IANA time zone identifier for Nepal, a landlocked country in South Asia. The zone uses a standard offset of UTC+05:45, which is one of the few quarter-hour offsets in the world. Nepal does not observe daylight saving time, so the offset remains constant throughout the year.\nGeographic Coverage and Usage\nAsia/Kathmandu applies exclusively to the entire country of Nepal. All of Nepal's provinces, cities, and villages use this single time zone. The anchor city is Kathmandu, the capital and largest city, but the zone also covers other major urban centers such as Pokhara, Bharatpur, Biratnagar, and Lalitpur. The offset is uniform across Nepal's diverse geography, from the Himalayan peaks to the Terai plains."
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Nepal_Standard_Time",
+   "title": "Nepal Standard Time - Wikipedia",
+   "start": 0,
+   "context": "",
+   "words": 301,
+   "text": "Nepal Standard Time\n| Nepal Standard Time |  | \n|---|---|\n| Time zone |  | \n| UTC offset |  | \n| NPT | UTC+05:45 | \n| Current time |  | \n| :: NPT [refresh] |  | \n| Observance of DST |  | \n| DST is not observed in this time zone. |  | \n\nNepal Time (NPT) is the time zone for Nepal.[1] With a time offset from Coordinated Universal Time (UTC) of UTC+05:45 all over Nepal,[2][3] it is one of only three time zones with a 45-minute offset from UTC.[n 1][4]\nCalculation\n[edit]\nNPT is an approximation of Kathmandu mean time, which is 5 hours, 41 minutes, and 16 seconds ahead of UTC. The standard meridian passes through the peak of Gaurishankar mountain about 100 kilometres (62 mi) east of Kathmandu.[2]\nHistory\n[edit]\nNepal used local solar time until the year 1920, in Kathmandu UTC+05:41:16. In 1920, Nepal adopted Indian Standard Time, UTC+05:30. In 1986 Nepal advanced their clocks by 15 minutes, giving them a time zone of UTC+05:45.[5]\nIANA time zone database\n[edit]\nThe IANA time zone database contains one zone for Nepal in the file zone.tab, named Asia/Kathmandu.\nSee also\n[edit]\nReferences\n[edit]\n- ↑ \"A Brief Legal History of Time: Part One of Two\". Bloomberg. Archived from the original on 15 April 2019.\n- 1 2 Gurung, Trishna. \"15 minutes of fame\". Nepali Times. Archived from the original on 25 July 2011. Retrieved 3 September 2012.\n- ↑ \"Time Zone & Clock Changes in Kathmandu, Nepal\". Retrieved 18 September 2021.\n- ↑ \"Half Hour and 45-Minute Time Zones\". www.timeanddate.com.\n- ↑ \"Time Zone & Clock Changes in Kathmandu, Nepal\". www.timeanddate.com.\nNotes\n[edit]\n- ↑ The others are Chatham Island Standard Time, with an offset of UTC+12:45, and the unofficial Australian Central Western Time, with an offset of UTC+08:45."
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/UTC+05:45",
+   "title": "UTC+05:45 - Wikipedia",
+   "start": 0,
+   "context": "",
+   "words": 241,
+   "text": "UTC+05:45\nAppearance\n| UTC+05:45 |  | \n|---|---|\n| Time zone |  | \n|  World map with the time zone highlighted |  | \n| UTC offset |  | \n| UTC | UTC+05:45 | \n| Current time |  | \n| :: UTC+05:45 [refresh] |  | \n| Central meridian |  | \n| 86.25 degrees E |  | \n\nUTC+05:45 is an identifier for a time offset of 5 hours and 45 minutes ahead of Coordinated Universal Time. The Nepal Standard Time, used in Nepal is based on it.[1] It is one of only three time zones with a 45-minute offset from UTC.[n 1][2] Till 1956 Nepal followed UTC+05:30, same as Indian Standard Time and Sri Lanka Standard Time.[citation needed ]\nAs standard time (year-round)\n[edit]\nPrincipal cities: Kathmandu, Pokhara, Biratnagar\nSouth Asia\n[edit]\n- Nepal – Nepal Standard Time has existed since 1 January 1986, when Nepal adopted the new time zone after they advanced their clocks by 15 minutes ahead of their previous time zone Indian Standard Time.[3]\nSee also\n[edit]\nReferences\n[edit]\n- ↑ Gurlung, Trishna (31 July 2003). \"15 minutes of fame- Nepali Times\". archive.nepalitimes.com. No. 155. Retrieved 17 June 2020.\n- ↑ \"Half Hour and 45-Minute Time Zones\". www.timeanddate.com. Retrieved 17 January 2021.\n- ↑ \"Time Zone & Clock Changes in Kathmandu, Nepal\".\nNotes\n[edit]\n- ↑ The others are Chatham Island Standard Time, with an offset of UTC+12:45, and the unofficial Australian Central Western Time, with an offset of UTC+08:45."
+  },
+  {
+   "id": "P5",
+   "url": "https://time.now/iana-time-zone/asia-kathmandu",
+   "title": "Asia/Kathmandu Time Zone - Current Time Now",
+   "start": 3543,
+   "context": "",
+   "words": 128,
+   "text": "Because Nepal uses a quarter-hour offset, always double-check the exact minute difference when scheduling international calls. Using world clock tools or setting up dual-time displays is recommended.\nFrequently Asked Questions\nWhat is the current time in Kathmandu?\nWhy does Nepal use a quarter-hour offset?\nDoes Nepal observe daylight saving time?\nNo, Nepal does not observe daylight saving time. The country has never used DST, and the offset remains UTC+05:45 throughout the year. This simplifies timekeeping and avoids the biannual clock changes.\nWhich countries share the same time zone as Nepal?\nNo other country uses UTC+05:45 as a standard time zone. The closest offsets are UTC+05:30 (India, Sri Lanka) and UTC+06:00 (Bangladesh, Bhutan). Nepal's quarter-hour offset is unique among nations.\nWhat is the time difference between Nepal and India?"
+  },
+  {
+   "id": "P6",
+   "url": "https://codes.wmo.int/wmdr/Timezone/5.75",
+   "title": "WMO Codes Registry  : wmdr/Timezone/5.75",
+   "start": 0,
+   "context": "",
+   "words": 16,
+   "text": "@id,dct:description,rdf:type,rdfs:label,skos:notation\n<http://codes.wmo.int/wmdr/Timezone/5.75>,\"'Timezone with a UTC offset of UTC+05:45 hours. Locations in this timezone include Asia/Katmandu, Asia/Kathmandu.'@en\",skos:Concept,UTC+05:45,'5.75'"
+  },
+  {
+   "id": "P7",
+   "url": "https://www.timeanddate.com/time/zone/nepal",
+   "title": "Time Zones in Nepal",
+   "start": 0,
+   "context": "",
+   "words": 276,
+   "text": "Time Zones in Nepal\n\n# Time Zone in Nepal\n\n1:33:47 pm \n\nWednesday, December 16, 2026\n\n| Country: | Nepal |\n| --- | --- |\n| Long Name: | Federal Democratic Republic of Nepal |\n| Abbreviations: | NP, NPL |\n| Capital: | Kathmandu |\n| Time Zones: | 1 |\n| Dial Code: | +977 |\n\n## Time Zone Currently Being Used in Nepal\n\n| Offset | Time Zone Abbreviation & Name | | Example City | Current Time |\n| --- | --- | --- | --- | --- |\n| UTC +5:45 | NPT | Nepal Time | Kathmandu | Wed, 1:33:47 pm |\n\n## Nepal Time Zone\n\nNepal uses Nepal Time (NPT). Standard time is used all year, and the country has never used Daylight Saving Time (DST). \n\nUnlike most countries, Nepal, with its UTC offset of +5:45, has a 45-minute offset instead of the usual full-hour offset: Clocks in Nepal are 5 hours and 45 minutes ahead of UTC. The time difference from its neighboring country, India, is only 15 minutes. \n\n## 15 Minute Change\n\nFrom 1920 through 1955, Nepal followed India's UTC offset of +5:30. However, when Indian Standard Time (IST) was introduced after India's independence in 1956, Nepal decided to change its clocks by 15 minutes to Nepal Time. \n\nThe time zone meridian was set to 86° east longitude—the mean solar time of the mountain Gauri Sankar, which is about 100 km (62 mi) from Nepal's capital Kathmandu.\n\nNepal observes Nepal Time all year. There are no Daylight Saving Time clock changes.\n\nNepal\n\n© Time and Date AS 1995–2026\n\n© Time and Date AS 1995–2026. Privacy & Terms"
+  },
+  {
+   "id": "P8",
+   "url": "https://www.timeanddate.com/time/zone/nepal/kathmandu",
+   "title": "Time Zone & Clock Changes in Kathmandu, Nepal",
+   "start": 0,
+   "context": "",
+   "words": 193,
+   "text": "Time Zone & Clock Changes in Kathmandu, Nepal\n\n# Time Zone in Kathmandu, Nepal (Katmandu)\n\n10:23:36 am NPT\n\nWednesday, December 16, 2026\n\n| Current: | NPT — Nepal Time |\n| --- | --- |\n| Current Offset: | UTC/GMT +5:45 hours |\n| Difference: | 10:45 hours ahead of New York |\n\n## 2026 Time Zones - Kathmandu\n\nNPT UTC+5:45h\n\nJan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec\n\nThe graph above shows that there is no clock change in Kathmandu during 2026.\n\nNote that Kathmandu uses a special quarter-hour time zone.\n\n## Time Changes in Kathmandu Over the Years\n\nDaylight Saving Time (DST) changes do not necessarily occur on the same date every year.\n\n| Year | Date & Time | Abbreviation | Time Change | Offset After |\n| --- | --- | --- | --- | --- |\n| 2020 — 2029 | No changes, UTC +5:45 hours all of the period | | | |\n| * All times are local Kathmandu time. | | | | |\n\nKathmandu\n\nNepal\n\n© Time and Date AS 1995–2026\n\n© Time and Date AS 1995–2026. Privacy & Terms"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhat is the standard UTC offset of the time zone used in Kathmandu?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Asia/Kathmandu Time Zone - Current Time Now)\nOffset and Abbreviation\nThe standard offset is UTC+05:45, meaning local time is 5 hours and 45 minutes ahead of Coordinated Universal Time (UTC). This unusual offset was adopted on January 1, 1986, when Nepal advanced its clocks by 15 minutes from the previous UTC+05:30 to better align with solar time. The time zone abbreviation is commonly written as +0545 or NPT (Nepal Time). Unlike many time zones that use a three-letter code (e.g., IST for India), Nepal's official abbreviation is NPT, though +0545 is frequently used in digital contexts.\nDaylight Saving Time (DST)\nNepal does not observe daylight saving time. The country has never implemented DST, and there are no plans to do so. As a result, the offset remains UTC+05:45 year-round. This means that the length of daylight hours changes naturally with the seasons, but the clock never shifts. For scheduling, this simplicity is an advantage: there is no need to adjust for spring-forward or fall-back transitions.\n\n[P2] (from Asia/Kathmandu Time Zone - Current Time Now)\nCurrent Time in Asia/Kathmandu Time Zone\nIANA Name: Asia/Kathmandu\nStandard Offset: UTC +5:45\nDaylight Saving: No\nCurrently Observing DST: No ❌\nAsia/Kathmandu: Nepal's Unique Time Zone\nAsia/Kathmandu is the IANA time zone identifier for Nepal, a landlocked country in South Asia. The zone uses a standard offset of UTC+05:45, which is one of the few quarter-hour offsets in the world. Nepal does not observe daylight saving time, so the offset remains constant throughout the year.\nGeographic Coverage and Usage\nAsia/Kathmandu applies exclusively to the entire country of Nepal. All of Nepal's provinces, cities, and villages use this single time zone. The anchor city is Kathmandu, the capital and largest city, but the zone also covers other major urban centers such as Pokhara, Bharatpur, Biratnagar, and Lalitpur. The offset is uniform across Nepal's diverse geography, from the Himalayan peaks to the Terai plains.\n\n[P3] (from Nepal Standard Time - Wikipedia)\nNepal Standard Time\n| Nepal Standard Time |  | \n|---|---|\n| Time zone |  | \n| UTC offset |  | \n| NPT | UTC+05:45 | \n| Current time |  | \n| :: NPT [refresh] |  | \n| Observance of DST |  | \n| DST is not observed in this time zone. |  | \n\nNepal Time (NPT) is the time zone for Nepal.[1] With a time offset from Coordinated Universal Time (UTC) of UTC+05:45 all over Nepal,[2][3] it is one of only three time zones with a 45-minute offset from UTC.[n 1][4]\nCalculation\n[edit]\nNPT is an approximation of Kathmandu mean time, which is 5 hours, 41 minutes, and 16 seconds ahead of UTC. The standard meridian passes through the peak of Gaurishankar mountain about 100 kilometres (62 mi) east of Kathmandu.[2]\nHistory\n[edit]\nNepal used local solar time until the year 1920, in Kathmandu UTC+05:41:16. In 1920, Nepal adopted Indian Standard Time, UTC+05:30. In 1986 Nepal advanced their clocks by 15 minutes, giving them a time zone of UTC+05:45.[5]\nIANA time zone database\n[edit]\nThe IANA time zone database contains one zone for Nepal in the file zone.tab, named Asia/Kathmandu.\nSee also\n[edit]\nReferences\n[edit]\n- ↑ \"A Brief Legal History of Time: Part One of Two\". Bloomberg. Archived from the original on 15 April 2019.\n- 1 2 Gurung, Trishna. \"15 minutes of fame\". Nepali Times. Archived from the original on 25 July 2011. Retrieved 3 September 2012.\n- ↑ \"Time Zone & Clock Changes in Kathmandu, Nepal\". Retrieved 18 September 2021.\n- ↑ \"Half Hour and 45-Minute Time Zones\". www.timeanddate.com.\n- ↑ \"Time Zone & Clock Changes in Kathmandu, Nepal\". www.timeanddate.com.\nNotes\n[edit]\n- ↑ The others are Chatham Island Standard Time, with an offset of UTC+12:45, and the unofficial Australian Central Western Time, with an offset of UTC+08:45.\n\n[P4] (from UTC+05:45 - Wikipedia)\nUTC+05:45\nAppearance\n| UTC+05:45 |  | \n|---|---|\n| Time zone |  | \n|  World map with the time zone highlighted |  | \n| UTC offset |  | \n| UTC | UTC+05:45 | \n| Current time |  | \n| :: UTC+05:45 [refresh] |  | \n| Central meridian |  | \n| 86.25 degrees E |  | \n\nUTC+05:45 is an identifier for a time offset of 5 hours and 45 minutes ahead of Coordinated Universal Time. The Nepal Standard Time, used in Nepal is based on it.[1] It is one of only three time zones with a 45-minute offset from UTC.[n 1][2] Till 1956 Nepal followed UTC+05:30, same as Indian Standard Time and Sri Lanka Standard Time.[citation needed ]\nAs standard time (year-round)\n[edit]\nPrincipal cities: Kathmandu, Pokhara, Biratnagar\nSouth Asia\n[edit]\n- Nepal – Nepal Standard Time has existed since 1 January 1986, when Nepal adopted the new time zone after they advanced their clocks by 15 minutes ahead of their previous time zone Indian Standard Time.[3]\nSee also\n[edit]\nReferences\n[edit]\n- ↑ Gurlung, Trishna (31 July 2003). \"15 minutes of fame- Nepali Times\". archive.nepalitimes.com. No. 155. Retrieved 17 June 2020.\n- ↑ \"Half Hour and 45-Minute Time Zones\". www.timeanddate.com. Retrieved 17 January 2021.\n- ↑ \"Time Zone & Clock Changes in Kathmandu, Nepal\".\nNotes\n[edit]\n- ↑ The others are Chatham Island Standard Time, with an offset of UTC+12:45, and the unofficial Australian Central Western Time, with an offset of UTC+08:45.\n\n[P5] (from Asia/Kathmandu Time Zone - Current Time Now)\nBecause Nepal uses a quarter-hour offset, always double-check the exact minute difference when scheduling international calls. Using world clock tools or setting up dual-time displays is recommended.\nFrequently Asked Questions\nWhat is the current time in Kathmandu?\nWhy does Nepal use a quarter-hour offset?\nDoes Nepal observe daylight saving time?\nNo, Nepal does not observe daylight saving time. The country has never used DST, and the offset remains UTC+05:45 throughout the year. This simplifies timekeeping and avoids the biannual clock changes.\nWhich countries share the same time zone as Nepal?\nNo other country uses UTC+05:45 as a standard time zone. The closest offsets are UTC+05:30 (India, Sri Lanka) and UTC+06:00 (Bangladesh, Bhutan). Nepal's quarter-hour offset is unique among nations.\nWhat is the time difference between Nepal and India?\n\n[P6] (from WMO Codes Registry  : wmdr/Timezone/5.75)\n@id,dct:description,rdf:type,rdfs:label,skos:notation\n<http://codes.wmo.int/wmdr/Timezone/5.75>,\"'Timezone with a UTC offset of UTC+05:45 hours. Locations in this timezone include Asia/Katmandu, Asia/Kathmandu.'@en\",skos:Concept,UTC+05:45,'5.75'\n\n[P7] (from Time Zones in Nepal)\nTime Zones in Nepal\n\n# Time Zone in Nepal\n\n1:33:47 pm \n\nWednesday, December 16, 2026\n\n| Country: | Nepal |\n| --- | --- |\n| Long Name: | Federal Democratic Republic of Nepal |\n| Abbreviations: | NP, NPL |\n| Capital: | Kathmandu |\n| Time Zones: | 1 |\n| Dial Code: | +977 |\n\n## Time Zone Currently Being Used in Nepal\n\n| Offset | Time Zone Abbreviation & Name | | Example City | Current Time |\n| --- | --- | --- | --- | --- |\n| UTC +5:45 | NPT | Nepal Time | Kathmandu | Wed, 1:33:47 pm |\n\n## Nepal Time Zone\n\nNepal uses Nepal Time (NPT). Standard time is used all year, and the country has never used Daylight Saving Time (DST). \n\nUnlike most countries, Nepal, with its UTC offset of +5:45, has a 45-minute offset instead of the usual full-hour offset: Clocks in Nepal are 5 hours and 45 minutes ahead of UTC. The time difference from its neighboring country, India, is only 15 minutes. \n\n## 15 Minute Change\n\nFrom 1920 through 1955, Nepal followed India's UTC offset of +5:30. However, when Indian Standard Time (IST) was introduced after India's independence in 1956, Nepal decided to change its clocks by 15 minutes to Nepal Time. \n\nThe time zone meridian was set to 86° east longitude—the mean solar time of the mountain Gauri Sankar, which is about 100 km (62 mi) from Nepal's capital Kathmandu.\n\nNepal observes Nepal Time all year. There are no Daylight Saving Time clock changes.\n\nNepal\n\n© Time and Date AS 1995–2026\n\n© Time and Date AS 1995–2026. Privacy & Terms\n\n[P8] (from Time Zone & Clock Changes in Kathmandu, Nepal)\nTime Zone & Clock Changes in Kathmandu, Nepal\n\n# Time Zone in Kathmandu, Nepal (Katmandu)\n\n10:23:36 am NPT\n\nWednesday, December 16, 2026\n\n| Current: | NPT — Nepal Time |\n| --- | --- |\n| Current Offset: | UTC/GMT +5:45 hours |\n| Difference: | 10:45 hours ahead of New York |\n\n## 2026 Time Zones - Kathmandu\n\nNPT UTC+5:45h\n\nJan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec\n\nThe graph above shows that there is no clock change in Kathmandu during 2026.\n\nNote that Kathmandu uses a special quarter-hour time zone.\n\n## Time Changes in Kathmandu Over the Years\n\nDaylight Saving Time (DST) changes do not necessarily occur on the same date every year.\n\n| Year | Date & Time | Abbreviation | Time Change | Offset After |\n| --- | --- | --- | --- | --- |\n| 2020 — 2029 | No changes, UTC +5:45 hours all of the period | | | |\n| * All times are local Kathmandu time. | | | | |\n\nKathmandu\n\nNepal\n\n© Time and Date AS 1995–2026\n\n© Time and Date AS 1995–2026. Privacy & Terms\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2964,
+ "input_tokens_system": 552,
+ "input_tokens_user": 2412,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 9.9
+}

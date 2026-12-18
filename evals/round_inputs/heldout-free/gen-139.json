@@ -1,0 +1,701 @@
+{
+ "id": "gen-139",
+ "question": "On what date did the Supreme Court of India hold its inaugural sitting?",
+ "category": "long_tail",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "On what date did the Supreme Court of India hold its inaugural sitting?",
+  "Supreme Court India hold inaugural sitting"
+ ],
+ "search_calls": [
+  {
+   "provider": "ddgs",
+   "query": "Supreme Court India hold inaugural sitting",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.264,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "On what date did the Supreme Court of India hold its inaugural sitting?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.469,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Supreme Court India hold inaugural sitting",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 42.701,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "On what date did the Supreme Court of India hold its inaugural sitting?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 48.744,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "ddgs": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 7,
+ "wikimedia_wait_seconds": 48.0,
+ "search_results": {
+  "Supreme Court India hold inaugural sitting": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Chief_Justice_of_India",
+    "title": "Chief Justice of India",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.hindustantimes.com/india-news/no-offs-could-be-annual-event-cji-on-supreme-court-s-inaugural-sitting-anniv-101611848921041.html",
+    "title": "No offs, could be annual event: CJI on Supreme Court's inaugural...",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/List_of_chief_justices_of_India",
+    "title": "List of chief justices of India",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.barandbench.com/columns/commemorating-first-sitting-supreme-court",
+    "title": "Commemorating the first sitting of the Supreme Court: A brief history",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Supreme_Court_of_the_United_States",
+    "title": "Supreme Court of the United States",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://theprint.in/india/independent-judiciary-means-independence-of-judges-in-performing-their-duties-cji-chandrachud/1942758/",
+    "title": "Independent judiciary means independence of judges in performing...",
+    "provider": "ddgs"
+   }
+  ],
+  "On what date did the Supreme Court of India hold its inaugural sitting?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Supreme_Court_of_the_United_States",
+    "title": "Supreme Court of the United States",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://cdnbbsr.s3waas.gov.in/s3ec0490f1f4972d133619a60c30f3559e/uploads/2024/01/2024012885.pdf",
+    "title": "Ceremonial Bench to commemorate seventy-five years of the...",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Chief_Justice_of_India",
+    "title": "Chief Justice of India",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.barandbench.com/columns/commemorating-first-sitting-supreme-court",
+    "title": "Commemorating the first sitting of the Supreme Court: A brief history",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/List_of_chief_justices_of_India",
+    "title": "List of chief justices of India",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://theprint.in/judiciary/indian-supreme-court-a-true-peoples-court-cji-khannas-full-speech-on-75th-anniversary-of-1st-sitting/2468305/",
+    "title": "Indian Supreme Court a true people's court—CJI Sanjiv Khanna's full...",
+    "provider": "ddgs"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.barandbench.com/columns/commemorating-first-sitting-supreme-court",
+   "site": "barandbench.com",
+   "title": "Commemorating the first sitting of the Supreme Court: A brief history",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 2,
+   "url": "https://cdnbbsr.s3waas.gov.in/s3ec0490f1f4972d133619a60c30f3559e/uploads/2024/01/2024012885.pdf",
+   "site": "cdnbbsr.s3waas.gov.in",
+   "title": "Ceremonial Bench to commemorate seventy-five years of the...",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 3,
+   "url": "https://theprint.in/judiciary/indian-supreme-court-a-true-peoples-court-cji-khannas-full-speech-on-75th-anniversary-of-1st-sitting/2468305/",
+   "site": "theprint.in",
+   "title": "Indian Supreme Court a true people's court—CJI Sanjiv Khanna's full...",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 4,
+   "url": "https://www.hindustantimes.com/india-news/no-offs-could-be-annual-event-cji-on-supreme-court-s-inaugural-sitting-anniv-101611848921041.html",
+   "site": "hindustantimes.com",
+   "title": "No offs, could be annual event: CJI on Supreme Court's inaugural...",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 5,
+   "url": "https://theprint.in/india/independent-judiciary-means-independence-of-judges-in-performing-their-duties-cji-chandrachud/1942758/",
+   "site": "theprint.in",
+   "title": "Independent judiciary means independence of judges in performing...",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 6,
+   "url": "https://en.wikipedia.org/wiki/Chief_Justice_of_India",
+   "site": "en.wikipedia.org",
+   "title": "Chief Justice of India",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 27325
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/Supreme_Court_of_the_United_States",
+   "site": "en.wikipedia.org",
+   "title": "Supreme Court of the United States",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 205033
+  },
+  {
+   "rank": 8,
+   "url": "https://en.wikipedia.org/wiki/List_of_chief_justices_of_India",
+   "site": "en.wikipedia.org",
+   "title": "List of chief justices of India",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 19566
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/List_of_chief_justices_of_India",
+   "title": "List of chief justices of India - Wikipedia",
+   "start": 1852,
+   "context": "",
+   "header": "",
+   "words": 45,
+   "text": "[edit]\nThe Federal Court of India came into being on 1 October 1937.[8] The seat of the court was in Delhi[9] and it functioned until the establishment of the Supreme Court of India on 28 January 1950. The first chief justice was Sir Maurice Gwyer."
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Chief_Justice_of_India",
+   "title": "Chief Justice of India - Wikipedia",
+   "start": 6403,
+   "context": "",
+   "header": "",
+   "words": 54,
+   "text": "[edit]\nChief Justices of the Federal Court of India\n[edit]\nThe Federal Court of India came into being on 1 October 1937.[28] The seat of the court was in Delhi[29] and it functioned until the establishment of the Supreme Court of India on 28 January 1950. The first chief justice was Sir Maurice Gwyer."
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Supreme_Court_of_the_United_States",
+   "title": "Supreme Court of the United States - Wikipedia",
+   "start": 4908,
+   "context": "",
+   "header": "",
+   "words": 120,
+   "text": "The Supreme Court held its inaugural session from February 2 through February 10, 1790, at the Royal Exchange in New York City, then the U.S. capital.[17] A second session was held there in August 1790.[18] The earliest sessions of the court were devoted to organizational proceedings, as the first cases did not reach it until 1791.[13] When the nation's capital was moved to Philadelphia in 1790, the Supreme Court moved to Philadelphia with it. After initially meeting in present-day Independence Hall, the court established its chambers at city hall. When the capital moved to Washington, D.C., the court was held in the U.S. Capitol Building (see, e.g. Old Supreme Court Chamber) until 1935 when it moved to its own building.[19]"
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Chief_Justice_of_India",
+   "title": "Chief Justice of India - Wikipedia",
+   "start": 19000,
+   "context": "References",
+   "header": "",
+   "words": 119,
+   "text": "- ↑ \"President Discharge of Functions Act 1969\". Legal Crystal. Archived from the original on 26 June 2020. Retrieved 22 January 2019.\n- ↑ \"Mohammad Hidayatullah\". Supreme Court observer. Retrieved 1 June 2025.\n- ↑ George H. Gadbois Jr. (1963). \"Evolution of the Federal Court of India: An Historical Footnote\". Journal of the Indian Law Institute. 5 (1): 19–46. JSTOR 43950330. Archived from the original on 10 October 2022. Retrieved 23 May 2024. ... October 1, 1937, the inaugural date of the Federal Court of India...\n- ↑ Kumar, Raj, ed. (2003). Essays on Legal Systems in India. New Delhi: Discovery Publishing House. pp. 108–11. ISBN 81-7141-701-9. Archived from the original on 30 April 2024. Retrieved 21 April 2024."
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/List_of_chief_justices_of_India",
+   "title": "List of chief justices of India - Wikipedia",
+   "start": 19053,
+   "context": "References",
+   "header": "",
+   "words": 87,
+   "text": "- ↑ \"Justice Uday Umesh Lalit\". Supreme Court of India. Archived from the original on 28 January 2024. Retrieved 21 April 2024.\n- ↑ \"Justice D Y Chandrachud\". Supreme Court of India. Archived from the original on 29 January 2024. Retrieved 21 April 2024.\n- ↑ \"Justice Sanjiv Khanna\". Supreme Court of India. Archived from the original on 11 November 2024. Retrieved 11 November 2024.\n- ↑ \"Justice Bhushan Ramkrishna Gavai\". Supreme Court of India. Archived from the original on 14 May 2025. Retrieved 14 May 2025."
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Chief_Justice_of_India",
+   "title": "Chief Justice of India - Wikipedia",
+   "start": 782,
+   "context": "",
+   "header": "",
+   "words": 128,
+   "text": "The chief justice of India (CJI) is the chief judge of the Supreme Court of India and the highest-ranking officer of the Indian judiciary. The Constitution of India grants power to the president of India to appoint the chief justice, as recommended by the outgoing chief justice in consultation with other judges of the Supreme Court. The chief justice serves until the age of 65 or if removed early by the constitutional process of impeachment. The chief justice ranks sixth in the Order of precedence in India.[5] As head of the Supreme Court, the chief justice is responsible for the allocation of cases and other administrative functions of the court.\nSurya Kant is the incumbent and 53rd chief justice of India, and was appointed on 24th November 2025.[6][7]"
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/List_of_chief_justices_of_India",
+   "title": "List of chief justices of India - Wikipedia",
+   "start": 15292,
+   "context": "References",
+   "header": "",
+   "words": 130,
+   "text": "- ↑ \"Justice Sabyasachi Mukherjee\". Supreme Court of India. Archived from the original on 30 April 2024. Retrieved 21 April 2024.\n- ↑ \"Justice Ranganath Misra\". Supreme Court of India. Archived from the original on 30 April 2024. Retrieved 21 April 2024.\n- ↑ \"Justice K N Singh\". Supreme Court of India. Archived from the original on 28 January 2024. Retrieved 21 April 2024.\n- ↑ \"Justice M H Kania\". Supreme Court of India. Archived from the original on 28 January 2024. Retrieved 21 April 2024.\n- ↑ \"Justice L M Sharma\". Supreme Court of India. Archived from the original on 28 January 2024. Retrieved 21 April 2024.\n- ↑ \"Justice M N Venkatachaliah\". Supreme Court of India. Archived from the original on 28 January 2024. Retrieved 21 April 2024."
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Supreme_Court_of_the_United_States",
+   "title": "Supreme Court of the United States - Wikipedia",
+   "start": 67694,
+   "context": "",
+   "header": "",
+   "words": 133,
+   "text": "Term\nA term of the Supreme Court commences on the first Monday of each October, and continues until June or early July of the following year. Each term consists of alternating periods of around two weeks known as \"sittings\" and \"recesses\"; justices hear cases and deliver rulings during sittings, and discuss cases and write opinions during recesses.[238]\nInstitutional powers\n\nThe federal court system and the judicial authority to interpret the Constitution received little attention in the debates over the drafting and ratification of the Constitution. The power of judicial review, in fact, is nowhere mentioned in it. Over the ensuing years, the question of whether the power of judicial review was even intended by the drafters of the Constitution was quickly frustrated by the lack of evidence bearing on the question either way.[239]"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nOn what date did the Supreme Court of India hold its inaugural sitting?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from List of chief justices of India - Wikipedia)\n[edit]\nThe Federal Court of India came into being on 1 October 1937.[8] The seat of the court was in Delhi[9] and it functioned until the establishment of the Supreme Court of India on 28 January 1950. The first chief justice was Sir Maurice Gwyer.\n\n[P2] (from Chief Justice of India - Wikipedia)\n[edit]\nChief Justices of the Federal Court of India\n[edit]\nThe Federal Court of India came into being on 1 October 1937.[28] The seat of the court was in Delhi[29] and it functioned until the establishment of the Supreme Court of India on 28 January 1950. The first chief justice was Sir Maurice Gwyer.\n\n[P3] (from Supreme Court of the United States - Wikipedia)\nThe Supreme Court held its inaugural session from February 2 through February 10, 1790, at the Royal Exchange in New York City, then the U.S. capital.[17] A second session was held there in August 1790.[18] The earliest sessions of the court were devoted to organizational proceedings, as the first cases did not reach it until 1791.[13] When the nation's capital was moved to Philadelphia in 1790, the Supreme Court moved to Philadelphia with it. After initially meeting in present-day Independence Hall, the court established its chambers at city hall. When the capital moved to Washington, D.C., the court was held in the U.S. Capitol Building (see, e.g. Old Supreme Court Chamber) until 1935 when it moved to its own building.[19]\n\n[P4] (from Chief Justice of India - Wikipedia; References)\n- ↑ \"President Discharge of Functions Act 1969\". Legal Crystal. Archived from the original on 26 June 2020. Retrieved 22 January 2019.\n- ↑ \"Mohammad Hidayatullah\". Supreme Court observer. Retrieved 1 June 2025.\n- ↑ George H. Gadbois Jr. (1963). \"Evolution of the Federal Court of India: An Historical Footnote\". Journal of the Indian Law Institute. 5 (1): 19–46. JSTOR 43950330. Archived from the original on 10 October 2022. Retrieved 23 May 2024. ... October 1, 1937, the inaugural date of the Federal Court of India...\n- ↑ Kumar, Raj, ed. (2003). Essays on Legal Systems in India. New Delhi: Discovery Publishing House. pp. 108–11. ISBN 81-7141-701-9. Archived from the original on 30 April 2024. Retrieved 21 April 2024.\n\n[P5] (from List of chief justices of India - Wikipedia; References)\n- ↑ \"Justice Uday Umesh Lalit\". Supreme Court of India. Archived from the original on 28 January 2024. Retrieved 21 April 2024.\n- ↑ \"Justice D Y Chandrachud\". Supreme Court of India. Archived from the original on 29 January 2024. Retrieved 21 April 2024.\n- ↑ \"Justice Sanjiv Khanna\". Supreme Court of India. Archived from the original on 11 November 2024. Retrieved 11 November 2024.\n- ↑ \"Justice Bhushan Ramkrishna Gavai\". Supreme Court of India. Archived from the original on 14 May 2025. Retrieved 14 May 2025.\n\n[P6] (from Chief Justice of India - Wikipedia)\nThe chief justice of India (CJI) is the chief judge of the Supreme Court of India and the highest-ranking officer of the Indian judiciary. The Constitution of India grants power to the president of India to appoint the chief justice, as recommended by the outgoing chief justice in consultation with other judges of the Supreme Court. The chief justice serves until the age of 65 or if removed early by the constitutional process of impeachment. The chief justice ranks sixth in the Order of precedence in India.[5] As head of the Supreme Court, the chief justice is responsible for the allocation of cases and other administrative functions of the court.\nSurya Kant is the incumbent and 53rd chief justice of India, and was appointed on 24th November 2025.[6][7]\n\n[P7] (from List of chief justices of India - Wikipedia; References)\n- ↑ \"Justice Sabyasachi Mukherjee\". Supreme Court of India. Archived from the original on 30 April 2024. Retrieved 21 April 2024.\n- ↑ \"Justice Ranganath Misra\". Supreme Court of India. Archived from the original on 30 April 2024. Retrieved 21 April 2024.\n- ↑ \"Justice K N Singh\". Supreme Court of India. Archived from the original on 28 January 2024. Retrieved 21 April 2024.\n- ↑ \"Justice M H Kania\". Supreme Court of India. Archived from the original on 28 January 2024. Retrieved 21 April 2024.\n- ↑ \"Justice L M Sharma\". Supreme Court of India. Archived from the original on 28 January 2024. Retrieved 21 April 2024.\n- ↑ \"Justice M N Venkatachaliah\". Supreme Court of India. Archived from the original on 28 January 2024. Retrieved 21 April 2024.\n\n[P8] (from Supreme Court of the United States - Wikipedia)\nTerm\nA term of the Supreme Court commences on the first Monday of each October, and continues until June or early July of the following year. Each term consists of alternating periods of around two weeks known as \"sittings\" and \"recesses\"; justices hear cases and deliver rulings during sittings, and discuss cases and write opinions during recesses.[238]\nInstitutional powers\n\nThe federal court system and the judicial authority to interpret the Constitution received little attention in the debates over the drafting and ratification of the Constitution. The power of judicial review, in fact, is nowhere mentioned in it. Over the ensuing years, the question of whether the power of judicial review was even intended by the drafters of the Constitution was quickly frustrated by the lack of evidence bearing on the question either way.[239]\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 1896,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1344,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 52.5
+}

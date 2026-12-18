@@ -1,0 +1,701 @@
+{
+ "id": "gen-067",
+ "question": "On what date was Bhutan admitted to the United Nations?",
+ "category": "long_tail",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "On what date was Bhutan admitted to the United Nations?",
+  "Bhutan admitted United Nations"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "On what date was Bhutan admitted to the United Nations?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.292,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "On what date was Bhutan admitted to the United Nations?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.356,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "Bhutan admitted United Nations",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.37,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Bhutan admitted United Nations",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 47.802,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "ddgs": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 1,
+ "wikimedia_wait_seconds": 47.0,
+ "search_results": {
+  "On what date was Bhutan admitted to the United Nations?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Member_states_of_the_United_Nations",
+    "title": "Member states of the United Nations",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "http://simon.rimal.free.fr/Bhutan/country.htm",
+    "title": "The Political Crisis Topic",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Bhutan",
+    "title": "Bhutan",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://fox8.com/news/1008883/",
+    "title": "fox8.com/news/1008883",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/United_Nations_Security_Council_Resolution_292",
+    "title": "United Nations Security Council Resolution 292",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://bhutantourisms.wordpress.com/",
+    "title": "Bhutan Tourism – travel to Bhutan and cultural tours in Bhutan...",
+    "provider": "ddgs"
+   }
+  ],
+  "Bhutan admitted United Nations": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Member_states_of_the_United_Nations",
+    "title": "Member states of the United Nations",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.bhutanwiki.org/articles/bhutan-admission-to-the-united-nations",
+    "title": "Bhutan's Admission to the United Nations (1971) | BhutanWiki",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Bhutan",
+    "title": "Bhutan",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.britannica.com/topic/member-states-of-the-United-Nations-UN-2226365",
+    "title": "Member states of the United Nations (UN) | Number... | Britannica",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/United_Nations_Security_Council_Resolution_292",
+    "title": "United Nations Security Council Resolution 292",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.un.org/en/about-us/member-states",
+    "title": "Member States | United Nations",
+    "provider": "ddgs"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.bhutanwiki.org/articles/bhutan-admission-to-the-united-nations",
+   "site": "bhutanwiki.org",
+   "title": "Bhutan's Admission to the United Nations (1971) | BhutanWiki",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 2,
+   "url": "https://en.wikipedia.org/wiki/Bhutan",
+   "site": "en.wikipedia.org",
+   "title": "Bhutan",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 131356
+  },
+  {
+   "rank": 3,
+   "url": "http://simon.rimal.free.fr/Bhutan/country.htm",
+   "site": "simon.rimal.free.fr",
+   "title": "The Political Crisis Topic",
+   "verdict": "failed",
+   "note": "ConnectError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 4,
+   "url": "https://bhutantourisms.wordpress.com/",
+   "site": "bhutantourisms.wordpress.com",
+   "title": "Bhutan Tourism – travel to Bhutan and cultural tours in Bhutan...",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 5,
+   "url": "https://en.wikipedia.org/wiki/United_Nations_Security_Council_Resolution_292",
+   "site": "en.wikipedia.org",
+   "title": "United Nations Security Council Resolution 292",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 796
+  },
+  {
+   "rank": 6,
+   "url": "https://fox8.com/news/1008883/",
+   "site": "fox8.com",
+   "title": "fox8.com/news/1008883",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://www.un.org/en/about-us/member-states",
+   "site": "un.org",
+   "title": "Member States | United Nations",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 8,
+   "url": "https://en.wikipedia.org/wiki/Member_states_of_the_United_Nations",
+   "site": "en.wikipedia.org",
+   "title": "Member states of the United Nations",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 76461
+  },
+  {
+   "rank": 9,
+   "url": "https://www.britannica.com/topic/member-states-of-the-United-Nations-UN-2226365",
+   "site": "britannica.com",
+   "title": "Member states of the United Nations (UN) | Number... | Britannica",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Bhutan",
+   "title": "Bhutan - Wikipedia",
+   "start": 12573,
+   "context": "",
+   "header": "",
+   "words": 75,
+   "text": "In 1953, King Jigme Dorji Wangchuck established the country's legislature—a 130-member National Assembly—to promote a more democratic form of governance. In 1965, he set up a Royal Advisory Council, and in 1968 he formed a Cabinet. In 1971, Bhutan was admitted to the United Nations, having held observer status for three years. In July 1972, Jigme Singye Wangchuck ascended to the throne at the age of sixteen after the death of his father, Dorji Wangchuck."
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/United_Nations_Security_Council_Resolution_292",
+   "title": "United Nations Security Council Resolution 292 - Wikipedia",
+   "start": 417,
+   "context": "",
+   "header": "",
+   "words": 55,
+   "text": "United Nations Security Council Resolution 292, adopted unanimously on February 10, 1971, after examining the application of Bhutan for membership in the United Nations, the Council recommended to the General Assembly that Bhutan be admitted.\nSee also\n[edit]\nReferences\n[edit]\nExternal links\n[edit]\n-  Works related to United Nations Security Council Resolution 292 at Wikisource"
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Bhutan",
+   "title": "Bhutan - Wikipedia",
+   "start": 10281,
+   "context": "",
+   "header": "",
+   "words": 139,
+   "text": "In the 18th century, the Bhutanese invaded and occupied the kingdom of Koch Bihar. In 1772, the Maharaja of Koch Bihar appealed to the British East India Company which assisted by ousting the Bhutanese and later attacking Bhutan itself in 1774. A peace treaty was signed in which Bhutan agreed to retreat to its pre-1730 borders. However, the peace was tenuous, and border skirmishes with the British were to continue for the next hundred years. The skirmishes eventually led to the Duar War (1864–65), a confrontation to control of the Bengal Duars. After Bhutan lost the war, the Treaty of Sinchula was signed between British India and Bhutan. As part of the war reparations, the Duars were ceded to the United Kingdom in exchange for a rent of ₹50,000. The treaty ended all hostilities between British India and Bhutan."
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Bhutan",
+   "title": "Bhutan - Wikipedia",
+   "start": 3668,
+   "context": "",
+   "header": "",
+   "words": 64,
+   "text": "The arrangement continued under a new treaty with India in 1949, signed at Darjeeling, in which both countries recognised each other's sovereignty.[20]\nBhutan joined the United Nations in 1971 and currently has relations with 62 countries. While dependent on the Indian military, Bhutan maintains its own military units. The 2008 Constitution established a parliamentary government with an elected National Assembly and a National Council."
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Member_states_of_the_United_Nations",
+   "title": "Member states of the United Nations - Wikipedia",
+   "start": 8699,
+   "context": "Current members",
+   "header": "| UN member states |  |  | \n|---|---|---|\n| Member state | Date of admission | Notes | \n|---|---|---|",
+   "words": 257,
+   "text": "|  Australia | 1 November 1945 | Australia and the United Nations | \n|  Austria | 14 December 1955 |  | \n|  Azerbaijan | 2 March 1992 | Former member: Union of Soviet Socialist Republics, and Azerbaijan and the United Nations | \n|  Bahamas, The | 18 September 1973 |  | \n|  Bahrain | 21 September 1971 |  | \n|  Bangladesh | 17 September 1974 | Bangladesh and the United Nations | \n|  Barbados | 9 December 1966 |  | \n|  Belarus | 24 October 1945 | Former member: Byelorussian Soviet Socialist Republic | \n|  Belgium | 27 December 1945 | Belgium and the United Nations | \n|  Belize | 25 September 1981 |  | \n|  Benin | 20 September 1960 | Name was changed from Dahomey on 2 December 1975. | \n|  Bhutan | 21 September 1971 |  | \n|  Bolivia | 14 November 1945 |  | \n|  Bosnia and Herzegovina | 22 May 1992 | Former member: Yugoslavia | \n|  Botswana | 17 October 1966 |  | \n|  Brazil | 24 October 1945 | Brazil and the United Nations | \n|  Brunei | 21 September 1984 |  | \n|  Bulgaria | 14 December 1955 |  | \n|  Burkina Faso | 20 September 1960 | Name was changed from Upper Volta on 6 August 1984. | \n|  Burundi | 18 September 1962 |  | \n|  Cabo Verde | 16 September 1975 | Previously referred to as Cape Verde. On 24 October 2013, Cabo Verde requested that its name no longer be translated into different languages.[24] |"
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Member_states_of_the_United_Nations",
+   "title": "Member states of the United Nations - Wikipedia",
+   "start": 24731,
+   "context": "",
+   "header": "",
+   "words": 124,
+   "text": "The impasse continued until the death of Stalin caused a brief thaw in the Cold War. By this time, 18 applications had been blocked, and the superpowers stated that they would no longer oppose a simultaneous vote. The veto of Mongolia by the Republic of China delayed the proceedings by one day, with the Soviet Union offering to exclude Mongolia from the list of 18 if Japan were also excluded. The United States abstained on the offering. In what was widely described as a \"package deal\", the remaining 16 countries (Albania, Jordan, Ireland, Portugal, Italy, Austria, Finland, Ceylon, Nepal, Libya, Cambodia, Laos, Hungary, Romania, Bulgaria, and Spain) were simultaneously admitted to the United Nations on 14 December 1955 (United Nations Security Council Resolution 109).[38]"
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Member_states_of_the_United_Nations",
+   "title": "Member states of the United Nations - Wikipedia",
+   "start": 14255,
+   "context": "Current members",
+   "header": "| UN member states |  |  | \n|---|---|---|\n| Member state | Date of admission | Notes | \n|---|---|---|",
+   "words": 287,
+   "text": "|  Kenya | 16 December 1963 |  | \n|  Kiribati | 14 September 1999 |  | \n|  Kuwait | 14 May 1963 |  | \n|  Kyrgyzstan | 2 March 1992 | Former member: Union of Soviet Socialist Republics | \n|  Lao People's Democratic Republic | 14 December 1955 | Name was changed from Laos on 2 December 1975. | \n|  Latvia | 17 September 1991 |  | \n|  Lebanon | 24 October 1945 | Lebanon and the United Nations | \n|  Lesotho | 17 October 1966 |  | \n|  Liberia | 2 November 1945 |  | \n|  Libya | 14 December 1955 | Formerly recognised as the Libyan Arab Republic from 1969 after originally being admitted as Libya. By notes verbales of 1 and 21 April 1977, the Libyan Arab Republic advised that it had changed its name to the Libyan Arab Jamahiriya. On 16 September 2011, the UN General Assembly awarded the UN seat to the National Transitional Council, thereby restoring the original name of Libya. On 12 December 2022, the Credentials Committee deferred a decision on allowing the Government of National Stability to represent Libya at the U.N., allowing the Government of National Unity to retain the seat.[21] | \n|  Liechtenstein | 18 September 1990 | Liechtenstein and the United Nations | \n|  Lithuania | 17 September 1991 |  | \n|  Luxembourg | 24 October 1945 | Luxembourg and the United Nations | \n|  Madagascar | 20 September 1960 |  | \n|  Malawi | 1 December 1964 |  | \n|  Malaysia | 17 September 1957 | Malaysia and the United Nations Name was changed from Federation of Malaya on 16 September 1963, following the admission to the new federation of Singapore, Sabah and Sarawak. |"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nOn what date was Bhutan admitted to the United Nations?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Bhutan - Wikipedia)\nIn 1953, King Jigme Dorji Wangchuck established the country's legislature—a 130-member National Assembly—to promote a more democratic form of governance. In 1965, he set up a Royal Advisory Council, and in 1968 he formed a Cabinet. In 1971, Bhutan was admitted to the United Nations, having held observer status for three years. In July 1972, Jigme Singye Wangchuck ascended to the throne at the age of sixteen after the death of his father, Dorji Wangchuck.\n\n[P2] (from United Nations Security Council Resolution 292 - Wikipedia)\nUnited Nations Security Council Resolution 292, adopted unanimously on February 10, 1971, after examining the application of Bhutan for membership in the United Nations, the Council recommended to the General Assembly that Bhutan be admitted.\nSee also\n[edit]\nReferences\n[edit]\nExternal links\n[edit]\n-  Works related to United Nations Security Council Resolution 292 at Wikisource\n\n[P3] (from Bhutan - Wikipedia)\nIn the 18th century, the Bhutanese invaded and occupied the kingdom of Koch Bihar. In 1772, the Maharaja of Koch Bihar appealed to the British East India Company which assisted by ousting the Bhutanese and later attacking Bhutan itself in 1774. A peace treaty was signed in which Bhutan agreed to retreat to its pre-1730 borders. However, the peace was tenuous, and border skirmishes with the British were to continue for the next hundred years. The skirmishes eventually led to the Duar War (1864–65), a confrontation to control of the Bengal Duars. After Bhutan lost the war, the Treaty of Sinchula was signed between British India and Bhutan. As part of the war reparations, the Duars were ceded to the United Kingdom in exchange for a rent of ₹50,000. The treaty ended all hostilities between British India and Bhutan.\n\n[P4] (from Bhutan - Wikipedia)\nThe arrangement continued under a new treaty with India in 1949, signed at Darjeeling, in which both countries recognised each other's sovereignty.[20]\nBhutan joined the United Nations in 1971 and currently has relations with 62 countries. While dependent on the Indian military, Bhutan maintains its own military units. The 2008 Constitution established a parliamentary government with an elected National Assembly and a National Council.\n\n[P5] (from Member states of the United Nations - Wikipedia; Current members)\n| UN member states |  |  | \n|---|---|---|\n| Member state | Date of admission | Notes | \n|---|---|---|\n|  Australia | 1 November 1945 | Australia and the United Nations | \n|  Austria | 14 December 1955 |  | \n|  Azerbaijan | 2 March 1992 | Former member: Union of Soviet Socialist Republics, and Azerbaijan and the United Nations | \n|  Bahamas, The | 18 September 1973 |  | \n|  Bahrain | 21 September 1971 |  | \n|  Bangladesh | 17 September 1974 | Bangladesh and the United Nations | \n|  Barbados | 9 December 1966 |  | \n|  Belarus | 24 October 1945 | Former member: Byelorussian Soviet Socialist Republic | \n|  Belgium | 27 December 1945 | Belgium and the United Nations | \n|  Belize | 25 September 1981 |  | \n|  Benin | 20 September 1960 | Name was changed from Dahomey on 2 December 1975. | \n|  Bhutan | 21 September 1971 |  | \n|  Bolivia | 14 November 1945 |  | \n|  Bosnia and Herzegovina | 22 May 1992 | Former member: Yugoslavia | \n|  Botswana | 17 October 1966 |  | \n|  Brazil | 24 October 1945 | Brazil and the United Nations | \n|  Brunei | 21 September 1984 |  | \n|  Bulgaria | 14 December 1955 |  | \n|  Burkina Faso | 20 September 1960 | Name was changed from Upper Volta on 6 August 1984. | \n|  Burundi | 18 September 1962 |  | \n|  Cabo Verde | 16 September 1975 | Previously referred to as Cape Verde. On 24 October 2013, Cabo Verde requested that its name no longer be translated into different languages.[24] |\n\n[P6] (from Member states of the United Nations - Wikipedia)\nThe impasse continued until the death of Stalin caused a brief thaw in the Cold War. By this time, 18 applications had been blocked, and the superpowers stated that they would no longer oppose a simultaneous vote. The veto of Mongolia by the Republic of China delayed the proceedings by one day, with the Soviet Union offering to exclude Mongolia from the list of 18 if Japan were also excluded. The United States abstained on the offering. In what was widely described as a \"package deal\", the remaining 16 countries (Albania, Jordan, Ireland, Portugal, Italy, Austria, Finland, Ceylon, Nepal, Libya, Cambodia, Laos, Hungary, Romania, Bulgaria, and Spain) were simultaneously admitted to the United Nations on 14 December 1955 (United Nations Security Council Resolution 109).[38]\n\n[P7] (from Member states of the United Nations - Wikipedia; Current members)\n| UN member states |  |  | \n|---|---|---|\n| Member state | Date of admission | Notes | \n|---|---|---|\n|  Kenya | 16 December 1963 |  | \n|  Kiribati | 14 September 1999 |  | \n|  Kuwait | 14 May 1963 |  | \n|  Kyrgyzstan | 2 March 1992 | Former member: Union of Soviet Socialist Republics | \n|  Lao People's Democratic Republic | 14 December 1955 | Name was changed from Laos on 2 December 1975. | \n|  Latvia | 17 September 1991 |  | \n|  Lebanon | 24 October 1945 | Lebanon and the United Nations | \n|  Lesotho | 17 October 1966 |  | \n|  Liberia | 2 November 1945 |  | \n|  Libya | 14 December 1955 | Formerly recognised as the Libyan Arab Republic from 1969 after originally being admitted as Libya. By notes verbales of 1 and 21 April 1977, the Libyan Arab Republic advised that it had changed its name to the Libyan Arab Jamahiriya. On 16 September 2011, the UN General Assembly awarded the UN seat to the National Transitional Council, thereby restoring the original name of Libya. On 12 December 2022, the Credentials Committee deferred a decision on allowing the Government of National Stability to represent Libya at the U.N., allowing the Government of National Unity to retain the seat.[21] | \n|  Liechtenstein | 18 September 1990 | Liechtenstein and the United Nations | \n|  Lithuania | 17 September 1991 |  | \n|  Luxembourg | 24 October 1945 | Luxembourg and the United Nations | \n|  Madagascar | 20 September 1960 |  | \n|  Malawi | 1 December 1964 |  | \n|  Malaysia | 17 September 1957 | Malaysia and the United Nations Name was changed from Federation of Malaya on 16 September 1963, following the admission to the new federation of Singapore, Sabah and Sarawak. |\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2208,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1656,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 52.7
+}

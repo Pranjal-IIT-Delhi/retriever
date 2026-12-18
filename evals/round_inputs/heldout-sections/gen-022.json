@@ -1,0 +1,735 @@
+{
+ "id": "gen-022",
+ "question": "What mean wind speed range, in knots, corresponds to force 8 on the Beaufort scale?",
+ "category": "near_miss",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "What mean wind speed range, in knots, corresponds to force 8 on the Beaufort scale?",
+  "mean wind speed range knots corresponds force 8 Beaufort scale"
+ ],
+ "search_calls": [
+  {
+   "provider": "exa",
+   "query": "mean wind speed range knots corresponds force 8 Beaufort scale",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.875,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "What mean wind speed range, in knots, corresponds to force 8 on the Beaufort scale?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.89,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "What mean wind speed range, in knots, corresponds to force 8 on the Beaufort scale?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.297,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "mean wind speed range knots corresponds force 8 Beaufort scale",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.359,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "What mean wind speed range, in knots, corresponds to force 8 on the Beaufort scale?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.203,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "mean wind speed range knots corresponds force 8 Beaufort scale",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.672,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "What mean wind speed range, in knots, corresponds to force 8 on the Beaufort scale?",
+   "outcome": "results",
+   "results": 2,
+   "seconds": 9.109,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "mean wind speed range knots corresponds force 8 Beaufort scale",
+   "outcome": "results",
+   "results": 2,
+   "seconds": 14.844,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 12.0,
+ "search_results": {
+  "What mean wind speed range, in knots, corresponds to force 8 on the Beaufort scale?": [
+   {
+    "rank": 1,
+    "url": "https://www.rmets.org/metmatters/beaufort-wind-scale",
+    "title": "The Beaufort Wind Scale",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://weather.metoffice.gov.uk/guides/coast-and-sea/beaufort-scale",
+    "title": "Beaufort wind force scale - Met Office",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://ukstorms.co.uk/beaufort-scale",
+    "title": "Beaufort scale: wind speeds from calm to hurricane force | UK Storms",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Glossary_of_meteorology",
+    "title": "Glossary of meteorology",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://slidetodoc.com/weather-quick-quiz-beaufort-force-8-mean-wind",
+    "title": "Weather Quick Quiz Beaufort Force 8 Mean wind",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.weather.gov/mfl/beaufort",
+    "title": "Beaufort Wind Scale",
+    "provider": "jina"
+   }
+  ],
+  "mean wind speed range knots corresponds force 8 Beaufort scale": [
+   {
+    "rank": 1,
+    "url": "https://www.rmets.org/metmatters/beaufort-wind-scale",
+    "title": "The Beaufort Wind Scale",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://weather.metoffice.gov.uk/guides/coast-and-sea/beaufort-scale",
+    "title": "Beaufort wind force scale - Met Office",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.weather.gov/mfl/beaufort",
+    "title": "Beaufort Wind Scale",
+    "provider": "jina"
+   },
+   {
+    "rank": 4,
+    "url": "https://wpcalc.com/en/converters/beaufort-wind-scale-converter",
+    "title": "Beaufort Wind Scale Converter - WPCalc",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Glossary_of_meteorology",
+    "title": "Glossary of meteorology",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://how.box/wind-scale",
+    "title": "Beaufort wind scale: m/s, km/h, knots and mph · HowToolbox",
+    "provider": "tavily"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.rmets.org/metmatters/beaufort-wind-scale",
+   "site": "rmets.org",
+   "title": "The Beaufort Wind Scale",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 4219
+  },
+  {
+   "rank": 2,
+   "url": "https://wpcalc.com/en/converters/beaufort-wind-scale-converter",
+   "site": "wpcalc.com",
+   "title": "Beaufort Wind Scale Converter - WPCalc",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 8194
+  },
+  {
+   "rank": 3,
+   "url": "https://how.box/wind-scale",
+   "site": "how.box",
+   "title": "Beaufort wind scale: m/s, km/h, knots and mph · HowToolbox",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 3166
+  },
+  {
+   "rank": 4,
+   "url": "https://ukstorms.co.uk/beaufort-scale",
+   "site": "ukstorms.co.uk",
+   "title": "Beaufort scale: wind speeds from calm to hurricane force | UK Storms",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 6427
+  },
+  {
+   "rank": 5,
+   "url": "https://slidetodoc.com/weather-quick-quiz-beaufort-force-8-mean-wind",
+   "site": "slidetodoc.com",
+   "title": "Weather Quick Quiz Beaufort Force 8 Mean wind",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 8983
+  },
+  {
+   "rank": 6,
+   "url": "https://www.weather.gov/mfl/beaufort",
+   "site": "weather.gov",
+   "title": "Beaufort Wind Scale",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 3625
+  },
+  {
+   "rank": 7,
+   "url": "https://weather.metoffice.gov.uk/guides/coast-and-sea/beaufort-scale",
+   "site": "weather.metoffice.gov.uk",
+   "title": "Beaufort wind force scale - Met Office",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1809
+  },
+  {
+   "rank": 8,
+   "url": "https://en.wikipedia.org/wiki/Glossary_of_meteorology",
+   "site": "en.wikipedia.org",
+   "title": "Glossary of meteorology",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 158946
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://www.rmets.org/metmatters/beaufort-wind-scale",
+   "title": "The Beaufort Wind Scale | Royal Meteorological Society",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 139,
+   "text": "The Beaufort Wind Scale | Royal Meteorological Society\n\n \n\n# The Beaufort Wind Scale \n\nThe Beaufort Scale is an empirical measure that relates wind speed to observed conditions at sea or on land. Its full name is the Beaufort wind force scale. \n\nBelow is a table showing the Beaufort Scale with speeds in knots, miles per hour and kilometres per hour. Please note that these are mean speeds, usually averaged over 10 minutes by convention, and do not capture the speed of wind gusts.\n\nThe wind speeds shown in the table below and that you hear quoted in weather or news reports are always measured at 10 metres above the ground using meteorological instruments.\n\nThey do not reflect the wind speeds that you would feel on the ground. At 2 metres, wind speed may be only 50-70% of these figures."
+  },
+  {
+   "id": "P2",
+   "url": "https://ukstorms.co.uk/beaufort-scale",
+   "title": "Beaufort scale: wind speeds from calm to hurricane force | UK Storms",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 43,
+   "text": "Beaufort scale\nThe Beaufort wind force scale describes mean wind speed from force 0 (calm) to force 12 (hurricane force), using what you can see on land and at sea. It is the scale behind “gale force” and “storm force” in marine forecasts."
+  },
+  {
+   "id": "P3",
+   "url": "https://wpcalc.com/en/converters/beaufort-wind-scale-converter",
+   "title": "Beaufort Wind Scale Converter - WPCalc",
+   "start": 732,
+   "context": "",
+   "header": "",
+   "words": 120,
+   "text": "Speeds in km/h, mph or knots are first converted to m/s (divide km/h by 3.6, mph by 2.237, knots by 1.944) before the thresholds are applied.\nBeaufort Wind Scale – Calculation Example\nExample: the mean wind is 12 m/s, measured 10 m above the ground.\n\\[ v = 12\\ \\text{m/s} \\ge t_6 = 10.8\\ \\text{m/s}, \\quad 12 < t_7 = 13.9\\ \\text{m/s} \\Rightarrow B = 6 \\]\nResult: Beaufort force 6 — Strong breeze. Corresponding range 10.8–13.8 m/s (21–27 kn). On land: large branches in motion; umbrellas used with difficulty.\nHow to use the calculator\n- Choose the Input type: “Wind speed” to convert a measured speed into a Beaufort force, or “Beaufort force number” to go the other way."
+  },
+  {
+   "id": "P4",
+   "url": "https://how.box/wind-scale",
+   "title": "Beaufort wind scale: m/s, km/h, knots and mph",
+   "start": 892,
+   "context": "",
+   "header": "",
+   "words": 123,
+   "text": "Turn a wind speed in m/s, km/h, knots or mph into its Beaufort force and name.\nHow to use\n- Type the wind speed from a forecast or an anemometer.\n- Choose its unit: metres per second, kilometres per hour, knots or miles per hour.\n- Read the Beaufort force and its name; the table shows every force, with yours marked.\nHow it works\nThe Beaufort scale sorts wind into 13 forces, from 0 (calm) to 12 (hurricane). Admiral Francis Beaufort made it in 1805 for sailors, who judged the wind by the sea and the sails. Today the World Meteorological Organization (WMO) defines each force as a range of mean wind speed, measured over ten minutes at 10 m above the ground."
+  },
+  {
+   "id": "P5",
+   "url": "https://wpcalc.com/en/converters/beaufort-wind-scale-converter",
+   "title": "Beaufort Wind Scale Converter - WPCalc",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 133,
+   "text": "Beaufort Wind Scale Converter\nConvert any wind speed (m/s, km/h, mph or knots) to its Beaufort force number and description, or enter a force from 0 to 12 to see the matching speed range.\nConvert Wind Speed to a Beaufort Force\nBeaufort Wind Scale Formula\n- \\(v_{\\text{m/s}}\\) — mean wind speed converted to metres per second, measured 10 m above the ground\n- \\(t_n\\) — the lower speed threshold for force \\(n\\): 0.3, 1.6, 3.4, 5.5, 8.0, 10.8, 13.9, 17.2, 20.8, 24.5, 28.5, 32.7 m/s for forces 1 to 12\n- \\(B\\) — the Beaufort force number, from 0 (calm) to 12 (hurricane force)\nThe Beaufort force is simply the highest scale step whose lower threshold the wind speed reaches or exceeds. If the speed is below 0.3 m/s, the force is 0."
+  },
+  {
+   "id": "P6",
+   "url": "https://wpcalc.com/en/converters/beaufort-wind-scale-converter",
+   "title": "Beaufort Wind Scale Converter - WPCalc",
+   "start": 3071,
+   "context": "",
+   "header": "",
+   "words": 41,
+   "text": "Note that the scale describes mean wind, not gusts. A gust of 20 m/s during a storm can occur while the mean wind sits comfortably in force 8. For safety decisions, always check both the mean wind and the gust forecast."
+  },
+  {
+   "id": "P7",
+   "url": "https://how.box/wind-scale",
+   "title": "Beaufort wind scale: m/s, km/h, knots and mph",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 75,
+   "text": "How strong is the wind on the Beaufort scale?\nTurn a wind speed in m/s, km/h, knots or mph into its Beaufort force and name.\nWhat you enter stays on your device while you use this tool. Opening a shared link sends the settings in its address to HowToolbox to prepare the page.\nBeaufort force\nForce 5\nFresh breeze, 8.0–10.7 m/s\nThe Beaufort scale\nMean wind speeds of each force, as in the WMO table."
+  },
+  {
+   "id": "P8",
+   "url": "https://ukstorms.co.uk/beaufort-scale",
+   "title": "Beaufort scale: wind speeds from calm to hurricane force | UK Storms",
+   "start": 2312,
+   "context": "",
+   "header": "",
+   "words": 137,
+   "text": "Knot ranges are the Met Office Beaufort wind force scale. Miles per hour and kilometres per hour are the standard equivalents of those knot limits. The Met Office uses “severe gale” for force 9; the international term is “strong gale”. Speeds in the table are mean wind, not gusts.\nGale force and storm force\nGale force is force 8: a mean wind of 34–40 knots, which is 39–46 mph (62–74 km/h). Force 9 is a severe gale, 41–47 knots (47–54 mph).\nStorm force is force 10: 48–55 knots, or 55–63 mph (89–102 km/h). Force 11 is a violent storm. Hurricane force is force 12, a mean wind of 64 or more knots (73 or more mph). That name is only about the strength of the wind. It does not mean a tropical hurricane is affecting the UK."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhat mean wind speed range, in knots, corresponds to force 8 on the Beaufort scale?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from The Beaufort Wind Scale | Royal Meteorological Society)\nThe Beaufort Wind Scale | Royal Meteorological Society\n\n \n\n# The Beaufort Wind Scale \n\nThe Beaufort Scale is an empirical measure that relates wind speed to observed conditions at sea or on land. Its full name is the Beaufort wind force scale. \n\nBelow is a table showing the Beaufort Scale with speeds in knots, miles per hour and kilometres per hour. Please note that these are mean speeds, usually averaged over 10 minutes by convention, and do not capture the speed of wind gusts.\n\nThe wind speeds shown in the table below and that you hear quoted in weather or news reports are always measured at 10 metres above the ground using meteorological instruments.\n\nThey do not reflect the wind speeds that you would feel on the ground. At 2 metres, wind speed may be only 50-70% of these figures.\n\n[P2] (from Beaufort scale: wind speeds from calm to hurricane force | UK Storms)\nBeaufort scale\nThe Beaufort wind force scale describes mean wind speed from force 0 (calm) to force 12 (hurricane force), using what you can see on land and at sea. It is the scale behind “gale force” and “storm force” in marine forecasts.\n\n[P3] (from Beaufort Wind Scale Converter - WPCalc)\nSpeeds in km/h, mph or knots are first converted to m/s (divide km/h by 3.6, mph by 2.237, knots by 1.944) before the thresholds are applied.\nBeaufort Wind Scale – Calculation Example\nExample: the mean wind is 12 m/s, measured 10 m above the ground.\n\\[ v = 12\\ \\text{m/s} \\ge t_6 = 10.8\\ \\text{m/s}, \\quad 12 < t_7 = 13.9\\ \\text{m/s} \\Rightarrow B = 6 \\]\nResult: Beaufort force 6 — Strong breeze. Corresponding range 10.8–13.8 m/s (21–27 kn). On land: large branches in motion; umbrellas used with difficulty.\nHow to use the calculator\n- Choose the Input type: “Wind speed” to convert a measured speed into a Beaufort force, or “Beaufort force number” to go the other way.\n\n[P4] (from Beaufort wind scale: m/s, km/h, knots and mph)\nTurn a wind speed in m/s, km/h, knots or mph into its Beaufort force and name.\nHow to use\n- Type the wind speed from a forecast or an anemometer.\n- Choose its unit: metres per second, kilometres per hour, knots or miles per hour.\n- Read the Beaufort force and its name; the table shows every force, with yours marked.\nHow it works\nThe Beaufort scale sorts wind into 13 forces, from 0 (calm) to 12 (hurricane). Admiral Francis Beaufort made it in 1805 for sailors, who judged the wind by the sea and the sails. Today the World Meteorological Organization (WMO) defines each force as a range of mean wind speed, measured over ten minutes at 10 m above the ground.\n\n[P5] (from Beaufort Wind Scale Converter - WPCalc)\nBeaufort Wind Scale Converter\nConvert any wind speed (m/s, km/h, mph or knots) to its Beaufort force number and description, or enter a force from 0 to 12 to see the matching speed range.\nConvert Wind Speed to a Beaufort Force\nBeaufort Wind Scale Formula\n- \\(v_{\\text{m/s}}\\) — mean wind speed converted to metres per second, measured 10 m above the ground\n- \\(t_n\\) — the lower speed threshold for force \\(n\\): 0.3, 1.6, 3.4, 5.5, 8.0, 10.8, 13.9, 17.2, 20.8, 24.5, 28.5, 32.7 m/s for forces 1 to 12\n- \\(B\\) — the Beaufort force number, from 0 (calm) to 12 (hurricane force)\nThe Beaufort force is simply the highest scale step whose lower threshold the wind speed reaches or exceeds. If the speed is below 0.3 m/s, the force is 0.\n\n[P6] (from Beaufort Wind Scale Converter - WPCalc)\nNote that the scale describes mean wind, not gusts. A gust of 20 m/s during a storm can occur while the mean wind sits comfortably in force 8. For safety decisions, always check both the mean wind and the gust forecast.\n\n[P7] (from Beaufort wind scale: m/s, km/h, knots and mph)\nHow strong is the wind on the Beaufort scale?\nTurn a wind speed in m/s, km/h, knots or mph into its Beaufort force and name.\nWhat you enter stays on your device while you use this tool. Opening a shared link sends the settings in its address to HowToolbox to prepare the page.\nBeaufort force\nForce 5\nFresh breeze, 8.0–10.7 m/s\nThe Beaufort scale\nMean wind speeds of each force, as in the WMO table.\n\n[P8] (from Beaufort scale: wind speeds from calm to hurricane force | UK Storms)\nKnot ranges are the Met Office Beaufort wind force scale. Miles per hour and kilometres per hour are the standard equivalents of those knot limits. The Met Office uses “severe gale” for force 9; the international term is “strong gale”. Speeds in the table are mean wind, not gusts.\nGale force and storm force\nGale force is force 8: a mean wind of 34–40 knots, which is 39–46 mph (62–74 km/h). Force 9 is a severe gale, 41–47 knots (47–54 mph).\nStorm force is force 10: 48–55 knots, or 55–63 mph (89–102 km/h). Force 11 is a violent storm. Hurricane force is force 12, a mean wind of 64 or more knots (73 or more mph). That name is only about the strength of the wind. It does not mean a tropical hurricane is affecting the UK.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 1949,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1397,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 21.1
+}

@@ -286,6 +286,16 @@ class Passage(BaseModel):
         description="For a passage that starts inside a table or list: the heading above it and the table's "
         "header row. Used for ranking and shown beside the passage, never part of its quotable text",
     )
+    scored_title: str = Field(
+        default="",
+        description="For a table section: its page's title, which the cross-encoder reads in front of the section "
+        "(table rows rarely name their subject); the model sees the page under the source label instead",
+    )
+    header: str = Field(
+        default="",
+        description="For a table section: the table's header (title, header row and its |---| line), shown above "
+        "the rows to the rankers and the model, never part of its quotable text",
+    )
 
 
 class SourceRef(BaseModel):
@@ -453,4 +463,7 @@ class Report(BaseModel):
     checklist: list[ChecklistItem] = Field(default_factory=list, description="The plan checklist as the run ended")
     notices: list[str] = Field(
         default_factory=list, description="Fixed sentences shown above the answer: a subject not found, an assumption not confirmed"
+    )
+    passages: list[Passage] = Field(
+        default_factory=list, description="Search only (mock_llm): the passages found, best first; no answer is written"
     )

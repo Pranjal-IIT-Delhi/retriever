@@ -1,0 +1,757 @@
+{
+ "id": "gen-026",
+ "question": "In what year did the architect of the glass pyramid in the courtyard of the Louvre win the Pritzker Architecture Prize?",
+ "category": "multi_hop",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "In what year did the architect of the glass pyramid in the courtyard of the Louvre win the Pritzker Architecture Prize?",
+  "architect glass pyramid courtyard Louvre win Pritzker Architecture Prize"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "architect glass pyramid courtyard Louvre win Pritzker Architecture Prize",
+   "outcome": "empty",
+   "results": 0,
+   "seconds": 1.297,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "In what year did the architect of the glass pyramid in the courtyard of the Louvre win the Pritzker Architecture Prize?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.313,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "architect glass pyramid courtyard Louvre win Pritzker Architecture Prize",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.547,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "In what year did the architect of the glass pyramid in the courtyard of the Louvre win the Pritzker Architecture Prize?",
+   "outcome": "empty",
+   "results": 0,
+   "seconds": 1.609,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "architect glass pyramid courtyard Louvre win Pritzker Architecture Prize",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.922,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "In what year did the architect of the glass pyramid in the courtyard of the Louvre win the Pritzker Architecture Prize?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.937,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "In what year did the architect of the glass pyramid in the courtyard of the Louvre win the Pritzker Architecture Prize?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 3.234,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "architect glass pyramid courtyard Louvre win Pritzker Architecture Prize",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 3.984,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "In what year did the architect of the glass pyramid in the courtyard of the Louvre win the Pritzker Architecture Prize?": [
+   {
+    "rank": 1,
+    "url": "https://www.pritzkerprize.com/laureates/1983",
+    "title": "I.M. Pei | The Pritzker Architecture Prize",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.pritzkerprize.com/announcement-im-pei",
+    "title": "Announcement: I.M. Pei | The Pritzker Architecture Prize",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://humansofhistory.com/person/i-m-pei",
+    "title": "I. M. Pei: Architect of the Louvre Pyramid (1917-2019)",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.architectmagazine.com/awards/aia-awards/louvre-pyramid-the-folly-that-became-a-triumph_o/",
+    "title": "Louvre Pyramid: The Folly that Became a Triumph",
+    "provider": "jina"
+   },
+   {
+    "rank": 5,
+    "url": "https://apnews.com/article/c49d1541ca434474bacff0275aacbaba",
+    "title": "I.M. Pei, architect who designed Louvre Pyramid, dies at 102 | AP News",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.indiatoday.in/education-today/gk-current-affairs/story/pillar-of-modern-architecture-im-pei-globally-recognised-for-building-louvre-pyramid-passes-away-at-102-1527256-2019-05-17",
+    "title": "Architect of Louvre Pyramid IM Pei passes away at 102: Facts on 5 iconic buildings designed by him - India Today",
+    "provider": "tavily"
+   }
+  ],
+  "architect glass pyramid courtyard Louvre win Pritzker Architecture Prize": [
+   {
+    "rank": 1,
+    "url": "https://www.pritzkerprize.com/laureates/1983",
+    "title": "I.M. Pei | The Pritzker Architecture Prize",
+    "provider": "tavily"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.louvre.fr/en/explore/the-palace/a-pyramid-for-a-symbol",
+    "title": "A pyramid for a symbol - Cour Napoléon & Pyramid",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://presse.louvre.fr/ieoh-ming-pei-2/?lang=en",
+    "title": "Ieoh Ming Pei - Espace presse du musée du Louvre",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.wonderfulmuseums.com/museum/glass-pyramid-museum",
+    "title": "Glass Pyramid Museum: A Comprehensive Guide to the Louvre's Iconic Architectural Marvel and Its Enduring Legacy - Wonderful Museums",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.pritzkerprize.com/about",
+    "title": "About the Prize | The Pritzker Architecture ...",
+    "provider": "jina"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.bbc.com/news/world-48303529",
+    "title": "I M Pei, Louvre pyramid architect, dies aged 102",
+    "provider": "exa"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://humansofhistory.com/person/i-m-pei",
+   "site": "humansofhistory.com",
+   "title": "I. M. Pei: Architect of the Louvre Pyramid (1917-2019)",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 12577
+  },
+  {
+   "rank": 2,
+   "url": "https://apnews.com/article/c49d1541ca434474bacff0275aacbaba",
+   "site": "apnews.com",
+   "title": "I.M. Pei, architect who designed Louvre Pyramid, dies at 102 | AP News",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 6984
+  },
+  {
+   "rank": 3,
+   "url": "https://www.architectmagazine.com/awards/aia-awards/louvre-pyramid-the-folly-that-became-a-triumph_o/",
+   "site": "architectmagazine.com",
+   "title": "Louvre Pyramid: The Folly that Became a Triumph",
+   "verdict": "read",
+   "note": "",
+   "via": "Jina Reader",
+   "chars": 14826
+  },
+  {
+   "rank": 4,
+   "url": "https://www.indiatoday.in/education-today/gk-current-affairs/story/pillar-of-modern-architecture-im-pei-globally-recognised-for-building-louvre-pyramid-passes-away-at-102-1527256-2019-05-17",
+   "site": "indiatoday.in",
+   "title": "Architect of Louvre Pyramid IM Pei passes away at 102: Facts on 5 iconic buildings designed by him - India Today",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 6869
+  },
+  {
+   "rank": 5,
+   "url": "https://www.wonderfulmuseums.com/museum/glass-pyramid-museum",
+   "site": "wonderfulmuseums.com",
+   "title": "Glass Pyramid Museum: A Comprehensive Guide to the Louvre's Iconic Architectural Marvel and Its Enduring Legacy - Wonderful Museums",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 55730
+  },
+  {
+   "rank": 6,
+   "url": "https://www.pritzkerprize.com/announcement-im-pei",
+   "site": "pritzkerprize.com",
+   "title": "Announcement: I.M. Pei | The Pritzker Architecture Prize",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1277
+  },
+  {
+   "rank": 7,
+   "url": "https://www.pritzkerprize.com/laureates/1983",
+   "site": "pritzkerprize.com",
+   "title": "I.M. Pei | The Pritzker Architecture Prize",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 8292
+  },
+  {
+   "rank": 8,
+   "url": "https://www.pritzkerprize.com/about",
+   "site": "pritzkerprize.com",
+   "title": "About the Prize | The Pritzker Architecture ...",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 4141
+  },
+  {
+   "rank": 9,
+   "url": "https://www.bbc.com/news/world-48303529",
+   "site": "bbc.com",
+   "title": "I M Pei, Louvre pyramid architect, dies aged 102",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2001
+  },
+  {
+   "rank": 10,
+   "url": "https://presse.louvre.fr/ieoh-ming-pei-2/?lang=en",
+   "site": "presse.louvre.fr",
+   "title": "Ieoh Ming Pei - Espace presse du musée du Louvre",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1853
+  },
+  {
+   "rank": 11,
+   "url": "https://www.louvre.fr/en/explore/the-palace/a-pyramid-for-a-symbol",
+   "site": "louvre.fr",
+   "title": "A pyramid for a symbol - Cour Napoléon & Pyramid",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 5546
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://www.wonderfulmuseums.com/museum/glass-pyramid-museum",
+   "title": "Glass Pyramid Museum: A Comprehensive Guide to the Louvre's Iconic Architectural Marvel and Its Enduring Legacy - Wonderful Museums",
+   "start": 42026,
+   "context": "",
+   "words": 109,
+   "text": "Who designed the Louvre Pyramid?\nThe iconic glass pyramid at the Louvre was designed by the acclaimed Chinese-American architect Ieoh Ming Pei, who is more commonly known by his initials, I. M. Pei. He was specifically handpicked by French President François Mitterrand in 1983 to lead the architectural aspects of the monumental “Grand Louvre” project. Pei, a recipient of the prestigious Pritzker Architecture Prize (often referred to as the Nobel Prize of architecture), was renowned for his distinctive modernist approach, his masterful use of geometric forms, and his exceptional ability to integrate bold, contemporary structures into sensitive historic contexts while always demonstrating a profound respect for the existing environment."
+  },
+  {
+   "id": "P2",
+   "url": "https://humansofhistory.com/person/i-m-pei",
+   "title": "I. M. Pei: Architect of the Louvre Pyramid (1917-2019)",
+   "start": 10402,
+   "context": "Questions & Answers",
+   "words": 150,
+   "text": "- Did I. M. Pei win the Pritzker Prize?\n- Yes. Pei received the Pritzker Architecture Prize in 1983, often described as the profession's highest honor. He used the prize money to create a scholarship for Chinese students to study architecture in the United States.\n- How old was I. M. Pei when he died?\n- Pei died on May 16, 2019, in New York City at the age of 102. He had continued designing well into his nineties, completing the Museum of Islamic Art in Doha when he was 91.\n- Why was the Louvre pyramid controversial?\n- When the design was unveiled in 1984, many in France saw a modern glass pyramid in the courtyard of a royal palace as an attack on national heritage. After it opened in 1989, public opinion shifted, and the pyramid is now one of the most visited and photographed landmarks in Paris."
+  },
+  {
+   "id": "P3",
+   "url": "https://humansofhistory.com/person/i-m-pei",
+   "title": "I. M. Pei: Architect of the Louvre Pyramid (1917-2019)",
+   "start": 0,
+   "context": "",
+   "words": 137,
+   "text": "from the archive · Modern era\nI. M. Pei\nApril 26, 1917 – May 16, 2019 · architect\n6 min read · 7 sources\nKept by The Keeper · written from cited sources · AI-assisted draft, not yet human-reviewed · How records are made\nI. M. Pei (1917–2019) was a Chinese-American architect whose glass, steel, and stone buildings reshaped skylines on four continents. Born in Guangzhou and trained at MIT and Harvard, he designed the glass pyramid at the Louvre, the East Building of the National Gallery of Art, and the Bank of China Tower in Hong Kong. He won the Pritzker Architecture Prize in 1983 and worked into his tenth decade, dying in New York at 102. His career answers the question of who I. M. Pei was: a modernist who married geometry to civic ambition."
+  },
+  {
+   "id": "P4",
+   "url": "https://www.architectmagazine.com/awards/aia-awards/louvre-pyramid-the-folly-that-became-a-triumph_o/",
+   "title": "Louvre Pyramid: The Folly that Became a Triumph",
+   "start": 5221,
+   "context": "",
+   "words": 141,
+   "text": "I.M. was awarded the Louvre commission in 1983, and the emergence of the solution was entirely his invention. It was important that the project had his singular vision, and at the same time it was the product of tremendous collaborative effort. I.M. made people feel empowered, but he was himself very decisive. He was open to dialogue and questions and gave people a lot of space to work things out.\n\nI joined the Louvre project in 1984. The idea of putting a pyramid in that courtyard was controversial, both politically but also architecturally. I think it was surprising, even in the firm. Given the controversy, it was a question about whether it was a wise thing to get embroiled in this whole Louvre project. I.M.’s reputation was already well established. The question was: Why did we need this in our lives?"
+  },
+  {
+   "id": "P5",
+   "url": "https://presse.louvre.fr/ieoh-ming-pei-2/?lang=en",
+   "title": "Ieoh Ming Pei",
+   "start": 0,
+   "context": "",
+   "words": 307,
+   "text": "Ieoh Ming Pei\nAppointed Head Architect of the new Grand Louvre project in July 1983, Pei designed an underground central reception area in the shape of a pyramid, enabling direct access to the Louvre’s three wings.\nAlong with this ingenious single entry point, Pei created new exhibition spaces in the Richelieu wing, storage rooms, an auditorium, a shopping center, bookstores, restaurants, and the Carrousel garden. His creations, which have become the Louvre’s heart and lungs, have been instrumental in making this the world’s leading museum.\nFrom its inauguration on March 30, 1989, the Pyramid took little time to become recognized as a masterpiece, held across the world as being iconic of both the Louvre and the city of Paris. As 2019 marks the 30th anniversary of the Pyramid, a full program of events has been organized this year to celebrate its creation.\nThe monument certainly attracts many admirers and to accommodate for growing visitor numbers—a record-breaking 10.2 million people passed through the museum in 2018; twice as many as when the Grand Louvre was first unveiled to the public—I.M. Pei continued to advise on ways to improve the facilities and visiting conditions, allowing us to develop a renovation project initiated in 2016.\nI. M. Pei was a diligent, dependable architect and a true master of his craft. He instilled great enthusiasm in all those who had the pleasure of working alongside him at the Louvre over the course of this vast project. His infectious smile will remain cherished in our memories.\nIn 1983, when accepting the Pritzker Prize, he spoke of the Louvre as the accomplishment of a lifetime.\nPress contacts\nMarion Benaiteau\nmarion.benaiteau@louvre.fr\nTel. : + 33(0)1 40 20 67 10\nMobile : + 33(0)6 88 42 52 62\nJeanne Scanvic\njeanne.scanvic@louvre.fr\nTel. : +33(0)1 40 20 51 42\nMobile : +33(0)6 22 84 55 52"
+  },
+  {
+   "id": "P6",
+   "url": "https://www.wonderfulmuseums.com/museum/glass-pyramid-museum",
+   "title": "Glass Pyramid Museum: A Comprehensive Guide to the Louvre's Iconic Architectural Marvel and Its Enduring Legacy - Wonderful Museums",
+   "start": 2999,
+   "context": "",
+   "words": 111,
+   "text": "I. M. Pei: The Architect of Choice\nIn 1983, Mitterrand handpicked Chinese-American architect Ieoh Ming Pei for the task. Pei, a Pritzker Prize laureate known for his modernist sensibilities and keen understanding of light and space, seemed an unconventional choice to many. He was not French, and his portfolio leaned heavily towards contemporary designs. Yet, it was precisely his outsider perspective and modernist approach that Mitterrand believed was necessary to shake up the status quo. Pei’s initial proposal, a transparent pyramid in the main courtyard, was met with a mixture of awe and outrage.\n“It’s a bizarre choice,” one prominent critic reportedly scoffed. “A foreign architect for such a French symbol?”"
+  },
+  {
+   "id": "P7",
+   "url": "https://www.pritzkerprize.com/laureates/1983",
+   "title": "The Pritzker Architecture Prize",
+   "start": 7673,
+   "context": "",
+   "words": 110,
+   "text": "In 1967, the temple was awarded to The Metropolitan Museum of Art, where it was installed in the Sackler Wing in 1978. A reflecting pool in front of the temple and a sloping wall behind it, represent the Nile and the cliffs of the original location. The glass on the ceiling and north wall of the Sackler is stippled, in order to diffuse the light and mimic the extraordinary quality of light in Nubia. The simplicity of its setting, like a minimal frame on a painting, gives the temple a context which does not overwhelm it.\nThe 1983 Pritzker Architecture prize ceremony, honoring I.M. Pei, took place in this setting."
+  },
+  {
+   "id": "P8",
+   "url": "https://www.bbc.com/news/world-48303529",
+   "title": "I M Pei, Louvre pyramid architect, dies aged 102",
+   "start": 0,
+   "context": "",
+   "words": 337,
+   "text": "I M Pei, Louvre pyramid architect, dies aged 102\n AFP\nI M Pei, the architect behind buildings including the glass pyramid outside the Louvre in Paris, has died aged 102.\nTributes have been pouring in, remembering him for a lifetime of designing iconic structures worldwide.\nPei's designs are renowned for their emphasis on precision geometry, plain surfaces and natural light.\nHe carried on working well into old age, creating one of his most famous masterpieces - the Museum of Islamic Art in Doha, Qatar - in his 80s.\nA pragmatic artist\nIeoh Ming Pei was born in Guangzhou in 1917, and moved to the US at the age of 18 to study at Pennsylvania, MIT and Harvard.\nHe worked as a research scientist for the US government during World War Two, and went on to work as an architect, founding his own firm in 1955.\nOne of the 20th Century's most prolific architects, he has designed municipal buildings, hotels, schools and other structures across North America, Asia and Europe.\n Getty Images\n AFP/Getty\nHis style was described as modernist with cubist themes, and was influenced by his love of Islamic architecture. His favoured building materials were glass and steel, with a combination of concrete.\nPei sparked controversy for his pyramid at the Louvre Museum. The glass structure, completed in 1989, is now one of Paris' most famous landmarks.\n Getty Images\n Getty Images\n Reuters\nHis other work includes Dallas City Hall and Japan's Miho Museum.\n\"I believe that architecture is a pragmatic art. To become art it must be built on a foundation of necessity,\" he once said.\nHe was won a variety awards and prizes for his buildings, including the AIA Gold Medal, the Praemium Imperiale for Architecture.\nIn 1983 Pei was given the prestigious Pritzker Prize. The jury said he had he \"has given this century some of its most beautiful interior spaces and exterior forms\".\nHe used his $100,000 prize money to start a scholarship fund for Chinese students to study architecture in America.\n Film Magic/Getty"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nIn what year did the architect of the glass pyramid in the courtyard of the Louvre win the Pritzker Architecture Prize?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Glass Pyramid Museum: A Comprehensive Guide to the Louvre's Iconic Architectural Marvel and Its Enduring Legacy - Wonderful Museums)\nWho designed the Louvre Pyramid?\nThe iconic glass pyramid at the Louvre was designed by the acclaimed Chinese-American architect Ieoh Ming Pei, who is more commonly known by his initials, I. M. Pei. He was specifically handpicked by French President François Mitterrand in 1983 to lead the architectural aspects of the monumental “Grand Louvre” project. Pei, a recipient of the prestigious Pritzker Architecture Prize (often referred to as the Nobel Prize of architecture), was renowned for his distinctive modernist approach, his masterful use of geometric forms, and his exceptional ability to integrate bold, contemporary structures into sensitive historic contexts while always demonstrating a profound respect for the existing environment.\n\n[P2] (from I. M. Pei: Architect of the Louvre Pyramid (1917-2019); Questions & Answers)\n- Did I. M. Pei win the Pritzker Prize?\n- Yes. Pei received the Pritzker Architecture Prize in 1983, often described as the profession's highest honor. He used the prize money to create a scholarship for Chinese students to study architecture in the United States.\n- How old was I. M. Pei when he died?\n- Pei died on May 16, 2019, in New York City at the age of 102. He had continued designing well into his nineties, completing the Museum of Islamic Art in Doha when he was 91.\n- Why was the Louvre pyramid controversial?\n- When the design was unveiled in 1984, many in France saw a modern glass pyramid in the courtyard of a royal palace as an attack on national heritage. After it opened in 1989, public opinion shifted, and the pyramid is now one of the most visited and photographed landmarks in Paris.\n\n[P3] (from I. M. Pei: Architect of the Louvre Pyramid (1917-2019))\nfrom the archive · Modern era\nI. M. Pei\nApril 26, 1917 – May 16, 2019 · architect\n6 min read · 7 sources\nKept by The Keeper · written from cited sources · AI-assisted draft, not yet human-reviewed · How records are made\nI. M. Pei (1917–2019) was a Chinese-American architect whose glass, steel, and stone buildings reshaped skylines on four continents. Born in Guangzhou and trained at MIT and Harvard, he designed the glass pyramid at the Louvre, the East Building of the National Gallery of Art, and the Bank of China Tower in Hong Kong. He won the Pritzker Architecture Prize in 1983 and worked into his tenth decade, dying in New York at 102. His career answers the question of who I. M. Pei was: a modernist who married geometry to civic ambition.\n\n[P4] (from Louvre Pyramid: The Folly that Became a Triumph)\nI.M. was awarded the Louvre commission in 1983, and the emergence of the solution was entirely his invention. It was important that the project had his singular vision, and at the same time it was the product of tremendous collaborative effort. I.M. made people feel empowered, but he was himself very decisive. He was open to dialogue and questions and gave people a lot of space to work things out.\n\nI joined the Louvre project in 1984. The idea of putting a pyramid in that courtyard was controversial, both politically but also architecturally. I think it was surprising, even in the firm. Given the controversy, it was a question about whether it was a wise thing to get embroiled in this whole Louvre project. I.M.’s reputation was already well established. The question was: Why did we need this in our lives?\n\n[P5] (from Ieoh Ming Pei)\nIeoh Ming Pei\nAppointed Head Architect of the new Grand Louvre project in July 1983, Pei designed an underground central reception area in the shape of a pyramid, enabling direct access to the Louvre’s three wings.\nAlong with this ingenious single entry point, Pei created new exhibition spaces in the Richelieu wing, storage rooms, an auditorium, a shopping center, bookstores, restaurants, and the Carrousel garden. His creations, which have become the Louvre’s heart and lungs, have been instrumental in making this the world’s leading museum.\nFrom its inauguration on March 30, 1989, the Pyramid took little time to become recognized as a masterpiece, held across the world as being iconic of both the Louvre and the city of Paris. As 2019 marks the 30th anniversary of the Pyramid, a full program of events has been organized this year to celebrate its creation.\nThe monument certainly attracts many admirers and to accommodate for growing visitor numbers—a record-breaking 10.2 million people passed through the museum in 2018; twice as many as when the Grand Louvre was first unveiled to the public—I.M. Pei continued to advise on ways to improve the facilities and visiting conditions, allowing us to develop a renovation project initiated in 2016.\nI. M. Pei was a diligent, dependable architect and a true master of his craft. He instilled great enthusiasm in all those who had the pleasure of working alongside him at the Louvre over the course of this vast project. His infectious smile will remain cherished in our memories.\nIn 1983, when accepting the Pritzker Prize, he spoke of the Louvre as the accomplishment of a lifetime.\nPress contacts\nMarion Benaiteau\nmarion.benaiteau@louvre.fr\nTel. : + 33(0)1 40 20 67 10\nMobile : + 33(0)6 88 42 52 62\nJeanne Scanvic\njeanne.scanvic@louvre.fr\nTel. : +33(0)1 40 20 51 42\nMobile : +33(0)6 22 84 55 52\n\n[P6] (from Glass Pyramid Museum: A Comprehensive Guide to the Louvre's Iconic Architectural Marvel and Its Enduring Legacy - Wonderful Museums)\nI. M. Pei: The Architect of Choice\nIn 1983, Mitterrand handpicked Chinese-American architect Ieoh Ming Pei for the task. Pei, a Pritzker Prize laureate known for his modernist sensibilities and keen understanding of light and space, seemed an unconventional choice to many. He was not French, and his portfolio leaned heavily towards contemporary designs. Yet, it was precisely his outsider perspective and modernist approach that Mitterrand believed was necessary to shake up the status quo. Pei’s initial proposal, a transparent pyramid in the main courtyard, was met with a mixture of awe and outrage.\n“It’s a bizarre choice,” one prominent critic reportedly scoffed. “A foreign architect for such a French symbol?”\n\n[P7] (from The Pritzker Architecture Prize)\nIn 1967, the temple was awarded to The Metropolitan Museum of Art, where it was installed in the Sackler Wing in 1978. A reflecting pool in front of the temple and a sloping wall behind it, represent the Nile and the cliffs of the original location. The glass on the ceiling and north wall of the Sackler is stippled, in order to diffuse the light and mimic the extraordinary quality of light in Nubia. The simplicity of its setting, like a minimal frame on a painting, gives the temple a context which does not overwhelm it.\nThe 1983 Pritzker Architecture prize ceremony, honoring I.M. Pei, took place in this setting.\n\n[P8] (from I M Pei, Louvre pyramid architect, dies aged 102)\nI M Pei, Louvre pyramid architect, dies aged 102\n AFP\nI M Pei, the architect behind buildings including the glass pyramid outside the Louvre in Paris, has died aged 102.\nTributes have been pouring in, remembering him for a lifetime of designing iconic structures worldwide.\nPei's designs are renowned for their emphasis on precision geometry, plain surfaces and natural light.\nHe carried on working well into old age, creating one of his most famous masterpieces - the Museum of Islamic Art in Doha, Qatar - in his 80s.\nA pragmatic artist\nIeoh Ming Pei was born in Guangzhou in 1917, and moved to the US at the age of 18 to study at Pennsylvania, MIT and Harvard.\nHe worked as a research scientist for the US government during World War Two, and went on to work as an architect, founding his own firm in 1955.\nOne of the 20th Century's most prolific architects, he has designed municipal buildings, hotels, schools and other structures across North America, Asia and Europe.\n Getty Images\n AFP/Getty\nHis style was described as modernist with cubist themes, and was influenced by his love of Islamic architecture. His favoured building materials were glass and steel, with a combination of concrete.\nPei sparked controversy for his pyramid at the Louvre Museum. The glass structure, completed in 1989, is now one of Paris' most famous landmarks.\n Getty Images\n Getty Images\n Reuters\nHis other work includes Dallas City Hall and Japan's Miho Museum.\n\"I believe that architecture is a pragmatic art. To become art it must be built on a foundation of necessity,\" he once said.\nHe was won a variety awards and prizes for his buildings, including the AIA Gold Medal, the Praemium Imperiale for Architecture.\nIn 1983 Pei was given the prestigious Pritzker Prize. The jury said he had he \"has given this century some of its most beautiful interior spaces and exterior forms\".\nHe used his $100,000 prize money to start a scholarship fund for Chinese students to study architecture in America.\n Film Magic/Getty\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2635,
+ "input_tokens_system": 552,
+ "input_tokens_user": 2083,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 16.3
+}

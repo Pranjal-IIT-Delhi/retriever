@@ -1,0 +1,727 @@
+{
+ "id": "gen-120",
+ "question": "In what year was construction of Bangladesh's National Parliament House (Jatiya Sangsad Bhaban), designed by Louis Kahn, completed?",
+ "category": "long_tail",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "In what year was construction of Bangladesh's National Parliament House (Jatiya Sangsad Bhaban), designed by Louis Kahn, completed?",
+  "construction Bangladesh's National Parliament House Jatiya Sangsad Bhaban designed Louis Kahn completed"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "In what year was construction of Bangladesh's National Parliament House (Jatiya Sangsad Bhaban), designed by Louis Kahn, completed?",
+   "outcome": "results",
+   "results": 5,
+   "seconds": 0.922,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "In what year was construction of Bangladesh's National Parliament House (Jatiya Sangsad Bhaban), designed by Louis Kahn, completed?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.046,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "construction Bangladesh's National Parliament House Jatiya Sangsad Bhaban designed Louis Kahn completed",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.313,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "construction Bangladesh's National Parliament House Jatiya Sangsad Bhaban designed Louis Kahn completed",
+   "outcome": "results",
+   "results": 5,
+   "seconds": 1.469,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "construction Bangladesh's National Parliament House Jatiya Sangsad Bhaban designed Louis Kahn completed",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.25,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "In what year was construction of Bangladesh's National Parliament House (Jatiya Sangsad Bhaban), designed by Louis Kahn, completed?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.375,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "In what year was construction of Bangladesh's National Parliament House (Jatiya Sangsad Bhaban), designed by Louis Kahn, completed?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 3.031,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "construction Bangladesh's National Parliament House Jatiya Sangsad Bhaban designed Louis Kahn completed",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 4.297,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "In what year was construction of Bangladesh's National Parliament House (Jatiya Sangsad Bhaban), designed by Louis Kahn, completed?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Jatiya_Sangsad_Bhaban",
+    "title": "Jatiya Sangsad Bhaban",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.parliament.gov.bd/about/history",
+    "title": "Bangladesh Parliament",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.banglapedia.org/index.php?title=Jatiya_Sangsad_Bhaban",
+    "title": "Jatiya Sangsad Bhaban",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://ghoorism.com/en/destinations/jatiya-sangsad-bhaban",
+    "title": "Jatiya Sangsad Bhaban Travel Guide 2026: How to Get There, Costs & Best Time | Ghoorism",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.dhaka.gov.bd/en/site/tourist_spot/uajl-%E0%A6%9C%E0%A6%BE%E0%A6%A4%E0%A7%80%E0%A6%AF%E0%A6%BC-%E0%A6%B8%E0%A6%82%E0%A6%B8%E0%A6%A6-%E0%A6%AD%E0%A6%AC%E0%A6%A8",
+    "title": "Dhaka District",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://baike.baidu.com/en/item/Jatiyo%20Sangsad%20Bhaban/3649600",
+    "title": "Jatiyo Sangsad Bhaban",
+    "provider": "tavily"
+   }
+  ],
+  "construction Bangladesh's National Parliament House Jatiya Sangsad Bhaban designed Louis Kahn completed": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Jatiya_Sangsad_Bhaban",
+    "title": "Jatiya Sangsad Bhaban",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.parliament.gov.bd/about/history",
+    "title": "Bangladesh Parliament",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.banglapedia.org/index.php/Jatiya_Sangsad_Bhaban",
+    "title": "Jatiya Sangsad Bhaban",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://baike.baidu.com/en/item/Jatiyo%20Sangsad%20Bhaban/3649600",
+    "title": "Jatiyo Sangsad Bhaban",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Louis_Kahn",
+    "title": "Louis Kahn",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://ghoorism.com/en/destinations/jatiya-sangsad-bhaban",
+    "title": "Jatiya Sangsad Bhaban Travel Guide 2026: How to Get There, Costs & Best Time | Ghoorism",
+    "provider": "tavily"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://baike.baidu.com/en/item/Jatiyo%20Sangsad%20Bhaban/3649600",
+   "site": "baike.baidu.com",
+   "title": "Jatiyo Sangsad Bhaban",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 2,
+   "url": "https://en.wikipedia.org/wiki/Jatiya_Sangsad_Bhaban",
+   "site": "en.wikipedia.org",
+   "title": "Jatiya Sangsad Bhaban",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 15590
+  },
+  {
+   "rank": 3,
+   "url": "https://en.wikipedia.org/wiki/Louis_Kahn",
+   "site": "en.wikipedia.org",
+   "title": "Louis Kahn",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 29250
+  },
+  {
+   "rank": 4,
+   "url": "https://www.parliament.gov.bd/about/history",
+   "site": "parliament.gov.bd",
+   "title": "Bangladesh Parliament",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 4759
+  },
+  {
+   "rank": 5,
+   "url": "https://ghoorism.com/en/destinations/jatiya-sangsad-bhaban",
+   "site": "ghoorism.com",
+   "title": "Jatiya Sangsad Bhaban Travel Guide 2026: How to Get There, Costs & Best Time | Ghoorism",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 14567
+  },
+  {
+   "rank": 6,
+   "url": "https://en.banglapedia.org/index.php/Jatiya_Sangsad_Bhaban",
+   "site": "en.banglapedia.org",
+   "title": "Jatiya Sangsad Bhaban",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 8583
+  },
+  {
+   "rank": 7,
+   "url": "https://en.banglapedia.org/index.php?title=Jatiya_Sangsad_Bhaban",
+   "site": "en.banglapedia.org",
+   "title": "Jatiya Sangsad Bhaban",
+   "verdict": "duplicate",
+   "note": "same page as https://en.banglapedia.org/index.php/Jatiya_Sangsad_Bhaban",
+   "via": "",
+   "chars": 8583
+  },
+  {
+   "rank": 8,
+   "url": "https://www.dhaka.gov.bd/en/site/tourist_spot/uajl-%E0%A6%9C%E0%A6%BE%E0%A6%A4%E0%A7%80%E0%A6%AF%E0%A6%BC-%E0%A6%B8%E0%A6%82%E0%A6%B8%E0%A6%A6-%E0%A6%AD%E0%A6%AC%E0%A6%A8",
+   "site": "dhaka.gov.bd",
+   "title": "Dhaka District",
+   "verdict": "failed",
+   "note": "ConnectError",
+   "via": "",
+   "chars": 0
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Jatiya_Sangsad_Bhaban",
+   "title": "Jatiya Sangsad Bhaban - Wikipedia",
+   "start": 2334,
+   "context": "",
+   "words": 116,
+   "text": "Since the building construction was halted during the war, the constituent assembly of Bangladesh governed through what is now the Old Sangsad Bhaban.[4] In 1974, three years after the independence of Bangladesh, the third Mujib ministry decided to continue construction without changing the original design.[2] Kahn died when the project was approximately three-quarters completed and it continued under David Wisdom, who worked for Kahn. It was completed on 28 January 1982.[3] It took total of ৳1,332.13 million to complete the parliament complex.[5]\nCurrent developments\n[edit]\n\nDuring the third Khaleda ministry, the government communicated plans to construct residences for the Speaker and Deputy Speaker. According to some prominent architects, no such plan existed in the original design.[6]"
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Louis_Kahn",
+   "title": "Louis Kahn - Wikipedia",
+   "start": 11495,
+   "context": "",
+   "words": 129,
+   "text": "- Jatiya Sangsad Bhaban (National Assembly Building) in Dhaka, East Pakistan (now Bangladesh) was Kahn's last project, developed 1962 to 1974. Kahn got the design contract with the help of Muzharul Islam, one of his students at Yale University, who worked with him on the project. The Bangladeshi Parliament building is the centerpiece of the national capital complex designed by Kahn, which includes hostels, dining halls, and a hospital. According to Robert McCarter, author of Louis I. Kahn, \"it is one of the twentieth century's greatest architectural monuments, and is without question Kahn's magnum opus.\"[31]\nTimeline of works\n[edit]\n\n\nAll dates refer to the year project commenced\n- 1935 – Jersey Homesteads Cooperative Development, Hightstown, New Jersey\n- 1940 – Jesse Oser House, 628 Stetson Road, Elkins Park, Pennsylvania"
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Jatiya_Sangsad_Bhaban",
+   "title": "Jatiya Sangsad Bhaban - Wikipedia",
+   "start": 751,
+   "context": "",
+   "words": 126,
+   "text": "The Jatiya Sangsad Bhaban[a] is the Parliament house of Bangladesh, located at Sher-e-Bangla Nagar in Dhaka. Initially designed for the Parliament of Pakistan by architect Louis Kahn, the complex is one of the largest legislative complexes in the world, covering 840,000 m2 (210 acres).[1]\nHistory\n[edit]\nEstablishment\n[edit]\n\nIn 1959, commander-in-chief Ayub Khan seized power in Pakistan through a military coup and imposed martial law. Aware of the economic, social and political disparity between the two administrative units of Pakistan, East and West, Khan declared Dhaka, the provincial capital of East Pakistan, the country's second capital and decided to build one of the buildings of National Assembly of Pakistan in the city. He believed constructing a modern legislative complex would placate the people of East Pakistan."
+  },
+  {
+   "id": "P4",
+   "url": "https://www.parliament.gov.bd/about/history",
+   "title": "Bangladesh Parliament",
+   "start": 0,
+   "context": "",
+   "words": 140,
+   "text": "Bangladesh Parliament\n\n# Bangladesh Parliament Building\n\nA monumental architectural achievement designed by Louis I. Kahn, representing the democratic aspirations of Bangladesh\n\nConstruction Period\n\n1962 – 1982\n\nLocation\n\nSher-e-Bangla Nagar, Dhaka\n\nCapacity\n\n354 Members + Galleries\n\n# The Visionary Architect\n\n## Louis Isadore Kahn (1901–1974)\n\nLouis Isadore Kahn was an American architect based in Philadelphia, renowned for his transcendent and visionary approach to architecture. He created monumental buildings based on his personal philosophy of 'Silence and light'. His work represented a profound understanding of the intersection between human life and the cosmos.\n\n## Architectural Philosophy\n\nFamous for his monumental brick works and use of natural materials, Kahn architected structures that celebrate the nature of human experience. He was one of the most significant architects of the 20th century, receiving prestigious awards including the AIA Gold Medal and the RIBA Gold Medal."
+  },
+  {
+   "id": "P5",
+   "url": "https://en.banglapedia.org/index.php/Jatiya_Sangsad_Bhaban",
+   "title": "Jatiya Sangsad Bhaban",
+   "start": 939,
+   "context": "",
+   "words": 125,
+   "text": "The decision to construct Jatiya Sangsad Complex at Dhaka was originally taken in 1959. The then Martial Law Administration planned to build the present Sangsad Bhaban as the second seat of the National Assembly of Pakistan in the proposed second capital area, which was designated as Sher-e-Bangla Nagar. Louis I Kahn was initially selected for designing the Jatiya Sangsad complex. He was not commissioned out-right but was asked to present a preliminary ideas and outline for the complex, and eventually in March 1962 he was formally commissioned for the job. A sprawling area of 208 acres of land to the north of present Manik Mia Avenue was acquired in 1961 for the project of the second capital and the master plan was ready in 1962."
+  },
+  {
+   "id": "P6",
+   "url": "https://www.parliament.gov.bd/about/history",
+   "title": "Bangladesh Parliament",
+   "start": 1771,
+   "context": "",
+   "words": 179,
+   "text": "The last session of Parliament commenced on February 15, 1982, in the new building at Sher-e-Bangla Nagar, marking a new chapter in Bangladesh's democratic journey.\n\n## Location & Boundaries\n\nThe Parliament complex is strategically located at Sher-e-Bangla Nagar, bounded by Rokeya Sarani to the west, Manik Mia Avenue to the south, Lake Road to the north, and Mirpur Road to the east. The complex spans approximately 215 acres, featuring the main Parliament Building, residential facilities, and beautifully landscaped areas.\n\n- Total Area\n\n215 acres of carefully planned complex\n- Building Area\n\n6.5 acres of marble building structure\n- Facilities\n\nHostel, lakes, and landscaped gardens\n\n## Architectural Design Philosophy\n\nThe design of the Bangladesh National Parliament Building (Jatiyo Sangsad Bhaban) reflects a deep respect for human needs, civic identity, and democratic authority. Architect Louis I. Kahn envisioned a monumental structure rooted in simplicity and symbolism, where massive geometric forms express strength and unity. The interplay of concrete and light, shaped by large geometric openings, creates distinctive visual characteristics while allowing natural illumination to define the interior’s spiritual and functional depth."
+  },
+  {
+   "id": "P7",
+   "url": "https://www.parliament.gov.bd/about/history",
+   "title": "Bangladesh Parliament",
+   "start": 999,
+   "context": "",
+   "words": 120,
+   "text": "### Documentary Recognition\n\nThe building was featured prominently in the Academy Award-winning documentary “My Architect”, which explored the name and legacy of Louis I. Kahn and his architectural achievements.\n\n# Parliamentary History\n\nFrom the Old Parliament House to the modern architectural marvel designed by Louis I. Kahn\n\n### Constituent Assembly\n\n1972 - 1973\n\nThe Constituent Assembly of Bangladesh held their first sittings in the building that now houses the Prime Minister's office, known as the Old Parliament House.\n\n### Transition Period\n\n1981 - 1982\n\nThe second Parliament held most of its sittings in the old building, with the last sitting on July 10, 1981. During this tenure, plans for the new building were finalized.\n\n### New Era\n\nFebruary 15, 1982"
+  },
+  {
+   "id": "P8",
+   "url": "https://en.banglapedia.org/index.php/Jatiya_Sangsad_Bhaban",
+   "title": "Jatiya Sangsad Bhaban",
+   "start": 1679,
+   "context": "",
+   "words": 69,
+   "text": "The construction started in 1964 with an initial estimated cost of about $15 million. The construction of the complex along with all services and facilities was completed in 1982 at a revised cost of $32 million. The complex includes the Jatiya Sangsad Bhaban, hostels for members of Parliament, ministers and secretaries, hospitality halls and community buildings all linked by roads and walkways and surrounded by attractive gardens and lakes."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nIn what year was construction of Bangladesh's National Parliament House (Jatiya Sangsad Bhaban), designed by Louis Kahn, completed?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Jatiya Sangsad Bhaban - Wikipedia)\nSince the building construction was halted during the war, the constituent assembly of Bangladesh governed through what is now the Old Sangsad Bhaban.[4] In 1974, three years after the independence of Bangladesh, the third Mujib ministry decided to continue construction without changing the original design.[2] Kahn died when the project was approximately three-quarters completed and it continued under David Wisdom, who worked for Kahn. It was completed on 28 January 1982.[3] It took total of ৳1,332.13 million to complete the parliament complex.[5]\nCurrent developments\n[edit]\n\nDuring the third Khaleda ministry, the government communicated plans to construct residences for the Speaker and Deputy Speaker. According to some prominent architects, no such plan existed in the original design.[6]\n\n[P2] (from Louis Kahn - Wikipedia)\n- Jatiya Sangsad Bhaban (National Assembly Building) in Dhaka, East Pakistan (now Bangladesh) was Kahn's last project, developed 1962 to 1974. Kahn got the design contract with the help of Muzharul Islam, one of his students at Yale University, who worked with him on the project. The Bangladeshi Parliament building is the centerpiece of the national capital complex designed by Kahn, which includes hostels, dining halls, and a hospital. According to Robert McCarter, author of Louis I. Kahn, \"it is one of the twentieth century's greatest architectural monuments, and is without question Kahn's magnum opus.\"[31]\nTimeline of works\n[edit]\n\n\nAll dates refer to the year project commenced\n- 1935 – Jersey Homesteads Cooperative Development, Hightstown, New Jersey\n- 1940 – Jesse Oser House, 628 Stetson Road, Elkins Park, Pennsylvania\n\n[P3] (from Jatiya Sangsad Bhaban - Wikipedia)\nThe Jatiya Sangsad Bhaban[a] is the Parliament house of Bangladesh, located at Sher-e-Bangla Nagar in Dhaka. Initially designed for the Parliament of Pakistan by architect Louis Kahn, the complex is one of the largest legislative complexes in the world, covering 840,000 m2 (210 acres).[1]\nHistory\n[edit]\nEstablishment\n[edit]\n\nIn 1959, commander-in-chief Ayub Khan seized power in Pakistan through a military coup and imposed martial law. Aware of the economic, social and political disparity between the two administrative units of Pakistan, East and West, Khan declared Dhaka, the provincial capital of East Pakistan, the country's second capital and decided to build one of the buildings of National Assembly of Pakistan in the city. He believed constructing a modern legislative complex would placate the people of East Pakistan.\n\n[P4] (from Bangladesh Parliament)\nBangladesh Parliament\n\n# Bangladesh Parliament Building\n\nA monumental architectural achievement designed by Louis I. Kahn, representing the democratic aspirations of Bangladesh\n\nConstruction Period\n\n1962 – 1982\n\nLocation\n\nSher-e-Bangla Nagar, Dhaka\n\nCapacity\n\n354 Members + Galleries\n\n# The Visionary Architect\n\n## Louis Isadore Kahn (1901–1974)\n\nLouis Isadore Kahn was an American architect based in Philadelphia, renowned for his transcendent and visionary approach to architecture. He created monumental buildings based on his personal philosophy of 'Silence and light'. His work represented a profound understanding of the intersection between human life and the cosmos.\n\n## Architectural Philosophy\n\nFamous for his monumental brick works and use of natural materials, Kahn architected structures that celebrate the nature of human experience. He was one of the most significant architects of the 20th century, receiving prestigious awards including the AIA Gold Medal and the RIBA Gold Medal.\n\n[P5] (from Jatiya Sangsad Bhaban)\nThe decision to construct Jatiya Sangsad Complex at Dhaka was originally taken in 1959. The then Martial Law Administration planned to build the present Sangsad Bhaban as the second seat of the National Assembly of Pakistan in the proposed second capital area, which was designated as Sher-e-Bangla Nagar. Louis I Kahn was initially selected for designing the Jatiya Sangsad complex. He was not commissioned out-right but was asked to present a preliminary ideas and outline for the complex, and eventually in March 1962 he was formally commissioned for the job. A sprawling area of 208 acres of land to the north of present Manik Mia Avenue was acquired in 1961 for the project of the second capital and the master plan was ready in 1962.\n\n[P6] (from Bangladesh Parliament)\nThe last session of Parliament commenced on February 15, 1982, in the new building at Sher-e-Bangla Nagar, marking a new chapter in Bangladesh's democratic journey.\n\n## Location & Boundaries\n\nThe Parliament complex is strategically located at Sher-e-Bangla Nagar, bounded by Rokeya Sarani to the west, Manik Mia Avenue to the south, Lake Road to the north, and Mirpur Road to the east. The complex spans approximately 215 acres, featuring the main Parliament Building, residential facilities, and beautifully landscaped areas.\n\n- Total Area\n\n215 acres of carefully planned complex\n- Building Area\n\n6.5 acres of marble building structure\n- Facilities\n\nHostel, lakes, and landscaped gardens\n\n## Architectural Design Philosophy\n\nThe design of the Bangladesh National Parliament Building (Jatiyo Sangsad Bhaban) reflects a deep respect for human needs, civic identity, and democratic authority. Architect Louis I. Kahn envisioned a monumental structure rooted in simplicity and symbolism, where massive geometric forms express strength and unity. The interplay of concrete and light, shaped by large geometric openings, creates distinctive visual characteristics while allowing natural illumination to define the interior’s spiritual and functional depth.\n\n[P7] (from Bangladesh Parliament)\n### Documentary Recognition\n\nThe building was featured prominently in the Academy Award-winning documentary “My Architect”, which explored the name and legacy of Louis I. Kahn and his architectural achievements.\n\n# Parliamentary History\n\nFrom the Old Parliament House to the modern architectural marvel designed by Louis I. Kahn\n\n### Constituent Assembly\n\n1972 - 1973\n\nThe Constituent Assembly of Bangladesh held their first sittings in the building that now houses the Prime Minister's office, known as the Old Parliament House.\n\n### Transition Period\n\n1981 - 1982\n\nThe second Parliament held most of its sittings in the old building, with the last sitting on July 10, 1981. During this tenure, plans for the new building were finalized.\n\n### New Era\n\nFebruary 15, 1982\n\n[P8] (from Jatiya Sangsad Bhaban)\nThe construction started in 1964 with an initial estimated cost of about $15 million. The construction of the complex along with all services and facilities was completed in 1982 at a revised cost of $32 million. The complex includes the Jatiya Sangsad Bhaban, hostels for members of Parliament, ministers and secretaries, hospitality halls and community buildings all linked by roads and walkways and surrounded by attractive gardens and lakes.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2085,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1533,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 17.3
+}

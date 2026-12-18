@@ -53,7 +53,10 @@ def load(path: Path) -> Results:
 
 
 def belongs(results: Results, questions: list[dict]) -> bool:
+    """Results of this question set, with answers: a search-only run (mock_llm) wrote none."""
     ids = {q["id"] for q in questions}
+    if any(r.get("search_only") for r in results.rows):
+        return False
     return bool(results.rows) and sum(r["id"] in ids for r in results.rows) > len(results.rows) / 2
 
 

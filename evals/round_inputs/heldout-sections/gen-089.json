@@ -1,0 +1,735 @@
+{
+ "id": "gen-089",
+ "question": "In which town was the author of the novel 'One Hundred Years of Solitude' born?",
+ "category": "multi_hop",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "In which town was the author of the novel 'One Hundred Years of Solitude' born?",
+  "town author novel 'One Hundred Years Solitude' born"
+ ],
+ "search_calls": [
+  {
+   "provider": "exa",
+   "query": "In which town was the author of the novel 'One Hundred Years of Solitude' born?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.0,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "town author novel 'One Hundred Years Solitude' born",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.078,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "town author novel 'One Hundred Years Solitude' born",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.375,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "In which town was the author of the novel 'One Hundred Years of Solitude' born?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.078,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "In which town was the author of the novel 'One Hundred Years of Solitude' born?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 3.25,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "town author novel 'One Hundred Years Solitude' born",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 3.25,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "In which town was the author of the novel 'One Hundred Years of Solitude' born?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 12.234,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "town author novel 'One Hundred Years Solitude' born",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 18.234,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 12.0,
+ "search_results": {
+  "In which town was the author of the novel 'One Hundred Years of Solitude' born?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/One_Hundred_Years_of_Solitude",
+    "title": "One Hundred Years of Solitude",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.nobelprize.org/prizes/literature/1982/marquez/facts/",
+    "title": "Gabriel García Márquez – Facts - NobelPrize.org",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.audible.com/blog/summary-one-hundred-years-of-solitude-by-gabriel-garcia-marquez",
+    "title": "One Hundred Years of Solitude by Gabriel García Márquez | Audible.com",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.nobelprize.org/prizes/literature/1982/marquez/biographical/",
+    "title": "Gabriel García Márquez – Biographical - NobelPrize.org",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.wttw.com/great-american-read/books/one-hundred-years-of-solitude",
+    "title": "One Hundred Years of Solitude | The Great American Read | WTTW Chicago",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://theconversation.com/the-book-that-sparked-a-revolution-one-hundred-years-of-solitude-the-literary-masterpiece-now-adapted-for-tv-236697",
+    "title": "The book that sparked a revolution: One Hundred Years of Solitude, ...",
+    "provider": "jina"
+   }
+  ],
+  "town author novel 'One Hundred Years Solitude' born": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/One_Hundred_Years_of_Solitude",
+    "title": "One Hundred Years of Solitude",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.nobelprize.org/prizes/literature/1982/marquez/facts/",
+    "title": "Gabriel García Márquez – Facts - NobelPrize.org",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://newsouthbookstore.com/book/9780060883287",
+    "title": "One Hundred Years of Solitude | The NewSouth Bookstore",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.nobelprize.org/prizes/literature/1982/marquez/biographical/",
+    "title": "Gabriel García Márquez – Biographical - NobelPrize.org",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://chapterly.ai/summaries/one-hundred-years-of-solitude-marquez",
+    "title": "One Hundred Years of Solitude Summary | Chapterly",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://theconversation.com/the-book-that-sparked-a-revolution-one-hundred-years-of-solitude-the-literary-masterpiece-now-adapted-for-tv-236697",
+    "title": "The book that sparked a revolution: One Hundred Years of Solitude, ...",
+    "provider": "jina"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://en.wikipedia.org/wiki/One_Hundred_Years_of_Solitude",
+   "site": "en.wikipedia.org",
+   "title": "One Hundred Years of Solitude",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 64538
+  },
+  {
+   "rank": 2,
+   "url": "https://www.audible.com/blog/summary-one-hundred-years-of-solitude-by-gabriel-garcia-marquez",
+   "site": "audible.com",
+   "title": "One Hundred Years of Solitude by Gabriel García Márquez | Audible.com",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 8101
+  },
+  {
+   "rank": 3,
+   "url": "https://newsouthbookstore.com/book/9780060883287",
+   "site": "newsouthbookstore.com",
+   "title": "One Hundred Years of Solitude | The NewSouth Bookstore",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 10100
+  },
+  {
+   "rank": 4,
+   "url": "https://chapterly.ai/summaries/one-hundred-years-of-solitude-marquez",
+   "site": "chapterly.ai",
+   "title": "One Hundred Years of Solitude Summary | Chapterly",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 22356
+  },
+  {
+   "rank": 5,
+   "url": "https://www.wttw.com/great-american-read/books/one-hundred-years-of-solitude",
+   "site": "wttw.com",
+   "title": "One Hundred Years of Solitude | The Great American Read | WTTW Chicago",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 1147
+  },
+  {
+   "rank": 6,
+   "url": "https://theconversation.com/the-book-that-sparked-a-revolution-one-hundred-years-of-solitude-the-literary-masterpiece-now-adapted-for-tv-236697",
+   "site": "theconversation.com",
+   "title": "The book that sparked a revolution: One Hundred Years of Solitude, ...",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 9171
+  },
+  {
+   "rank": 7,
+   "url": "https://www.nobelprize.org/prizes/literature/1982/marquez/biographical/",
+   "site": "nobelprize.org",
+   "title": "Gabriel García Márquez – Biographical - NobelPrize.org",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 8,
+   "url": "https://www.nobelprize.org/prizes/literature/1982/marquez/facts/",
+   "site": "nobelprize.org",
+   "title": "Gabriel García Márquez – Facts - NobelPrize.org",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1795
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/One_Hundred_Years_of_Solitude",
+   "title": "One Hundred Years of Solitude - Wikipedia",
+   "start": 447,
+   "context": "",
+   "header": "",
+   "words": 137,
+   "text": "One Hundred Years of Solitude (Spanish: Cien años de soledad, Latin American Spanish: [sjen ˈaɲos ðe soleˈðað]) is a 1967 novel by Colombian author Gabriel García Márquez that tells the multi-generational story of the Buendía family, whose patriarch, José Arcadio Buendía, founded the fictitious town of Macondo. The novel is often cited as one of the great achievements in world literature.[2][3][4][5] It was recognized as one of the most important works of the Spanish language during the 4th International Conference of the Spanish Language held in Cartagena de Indias in March 2007.[6][7]\nThe magical realist style and thematic substance of the book established it as an important representative novel of the literary Latin American Boom of the 1960s and 1970s, which was stylistically influenced by Modernism (European and North American) and the Cuban Vanguardia (Avant-Garde) literary movement.[8]"
+  },
+  {
+   "id": "P2",
+   "url": "https://newsouthbookstore.com/book/9780060883287",
+   "title": "One Hundred Years of Solitude | The NewSouth Bookstore",
+   "start": 898,
+   "context": "",
+   "header": "",
+   "words": 152,
+   "text": "*One Hundred Years of Solitude* tells the story of the rise and fall, birth and death of the mythical town of Macondo through the history of the Buendiá family. Inventive, amusing, magnetic, sad and alive with unforgettable men and women—brimming with truth, compassion, and a lyrical magic that strikes the soul—this novel is a masterpiece in the art of fiction.\n\n## About the Author\n\n**Gabriel García Márquez** was born in 1927 in the town of Aracataca, Columbia. Latin America's preeminent man of letters, he was awarded the Nobel Prize in Literature in 1982. García Márquez began his writing career as a journalist and is the author of numerous other works of fiction and nonfiction, including the novels *The Autumn of the Patriarch* and *Love in the Time of Cholera*, and the autobiography *Living to Tell the Tale*. There has been resounding acclaim for his life's work since his death in April 2014."
+  },
+  {
+   "id": "P3",
+   "url": "https://theconversation.com/the-book-that-sparked-a-revolution-one-hundred-years-of-solitude-the-literary-masterpiece-now-adapted-for-tv-236697",
+   "title": "The book that sparked a revolution: One Hundred Years of Solitude, the literary masterpiece now adapted for TV",
+   "start": 811,
+   "context": "",
+   "header": "",
+   "words": 155,
+   "text": "The story\nFirst published in 1967, One Hundred Years of Solitude takes place in Macondo, an imaginary town in Colombia based on Aracataca, García Márquez’s hometown. The book begins with the character of Colonel Buendía in one of the most captivating opening sentences of 20th century literature:\nMany years later, as he faced the firing squad, Colonel Aureliano Buendía was to remember that distant afternoon when his father took him to discover ice.\n\nFrom this we might infer the book’s main character is Colonel Aureliano, but he isn’t; the Buendía family is the protagonist here.\nThe novel tells the family’s story across seven generations (most readers need a family tree to keep track, and most editions include one.) It goes back to José Arcadio Buendía and Úrsula Iguarán, who found Macondo in the middle of the jungle, and it finishes roughly 100 years later with baby Aureliano, the cursed child born with a pig’s tail."
+  },
+  {
+   "id": "P4",
+   "url": "https://theconversation.com/the-book-that-sparked-a-revolution-one-hundred-years-of-solitude-the-literary-masterpiece-now-adapted-for-tv-236697",
+   "title": "The book that sparked a revolution: One Hundred Years of Solitude, the literary masterpiece now adapted for TV",
+   "start": 1741,
+   "context": "",
+   "header": "",
+   "words": 144,
+   "text": "One Hundred Years of Solitude is funny, tragic, sensual and political. The novel explores cyclical time, meta-fiction, social taboos, the history of Latin America and more specifically, Colombia.\nThe Buendías are constantly entangled in passionate and unhealthy love affairs, driven by their obsessions, haunted by their secrets. Members of each generation repeat, or respond to, the destructive choices of the last, the patterns of behaviour they are raised with and locked into.\nThe arrival of an unnamed American banana company to Macondo brings modernity to the town, and García Márquez’s historical, political commentary on an often-ignored chapter of Colombia’s past, the “banana massacre” of 1928. The events his novel describes are strikingly similar to the real-life massacre that took place in the Colombian town of Ciénaga, where workers of the American United Fruit Company went on strike demanding fair pay and better working conditions."
+  },
+  {
+   "id": "P5",
+   "url": "https://chapterly.ai/summaries/one-hundred-years-of-solitude-marquez",
+   "title": "One Hundred Years of Solitude by Gabriel García Márquez - Summary",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 171,
+   "text": "All Book Summaries\nOne Hundred Years of Solitude\nby Gabriel García Márquez\nColombian novelist and Nobel laureate (1927-2014) who pioneered magical realism and is widely regarded as one of the greatest writers of the twentieth century.\nIn a nutshell\nSeven generations of the Buendía family rise and fall in the mythical Colombian town of Macondo, trapped in cycles of solitude, passion, and repetition.\nOne Hundred Years of Solitude by Gabriel García Márquez: A Complete Summary\n\"Many years later, as he faced the firing squad, Colonel Aureliano Buendía was to remember that distant afternoon when his father took him to discover ice.\"\nOverview\nOne Hundred Years of Solitude (Cien años de soledad, 1967) is the novel that defined magical realism, established Latin American literature as a major force on the world stage, and earned Gabriel García Márquez the Nobel Prize in Literature. It tells the story of the Buendía family across seven generations in the fictional Colombian town of Macondo, from its founding in the jungle to its apocalyptic destruction by wind."
+  },
+  {
+   "id": "P6",
+   "url": "https://www.audible.com/blog/summary-one-hundred-years-of-solitude-by-gabriel-garcia-marquez",
+   "title": "One Hundred Years of Solitude by Gabriel García Márquez",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 170,
+   "text": "Summary\nGabriel García Márquez's One Hundred Years of Solitude, first published in 1967, is widely considered one of the most significant novels of the 20th century. This sweeping saga chronicles seven generations of the Buendía family in the fictional town of Macondo, weaving together elements of magical realism, Colombian history, and universal themes of love, war, and the cyclical nature of time. The novel sold millions of copies worldwide, won numerous awards, and helped García Márquez secure the Nobel Prize in Literature in 1982. Though García Márquez resisted film adaptations during his lifetime, Netflix announced in 2019 that it is developing the first-ever screen adaptation as a Spanish-language TV series.\nPlot\nThe novel follows seven generations of the Buendía family in the fictional town of Macondo. It begins with José Arcadio Buendía and Úrsula Iguarán founding Macondo after leaving their hometown due to José Arcadio’s killing a man. In Macondo, the Buendías experience many fantastical events over the decades, including annual visits from gypsies who bring new inventions and technologies."
+  },
+  {
+   "id": "P7",
+   "url": "https://www.wttw.com/great-american-read/books/one-hundred-years-of-solitude",
+   "title": "One Hundred Years of Solitude | The Great American Read | WTTW Chicago",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 146,
+   "text": "# One Hundred Years of Solitude | The Great American Read\n\n![One Hundred Years of Solitude cover](https://interactive.wttw.com/sites/default/files/one-hundred-years-of-solitude@2x.jpg)\n\n# One Hundred Years of Solitude\n\n## by Gabriel García Márquez\n\n*One Hundred Years of Solitude* tells the story of the rise and fall, birth and death of the mythical town of Macondo through the history of the Buendiafamily. Inventive, amusing, magnetic, sad, and alive with unforgettable men and women—brimming with truth, compassion, and a lyrical magic that strikes the soul—this novel is a masterpiece in the art of fiction.\n\n[Discover a discussion guide](https://www.greatbooks.org/great-american-read/) for Márquez's *Love in the Time of Cholera* and other books on the list from the Great Books Foundation.\n\n[The Notebook](https://www.wttw.com/great-american-read/books/the-notebook)\n\n[Outlander](https://www.wttw.com/great-american-read/books/outlander)\n\n### Gabriel García Márquez\n\nGabriel García Márquez was born in 1927 in the town of Aracataca, Colombia. Latin America's preeminent man of letters, he was awarded the Nobel Prize in Literature in 1982."
+  },
+  {
+   "id": "P8",
+   "url": "https://theconversation.com/the-book-that-sparked-a-revolution-one-hundred-years-of-solitude-the-literary-masterpiece-now-adapted-for-tv-236697",
+   "title": "The book that sparked a revolution: One Hundred Years of Solitude, the literary masterpiece now adapted for TV",
+   "start": 6683,
+   "context": "",
+   "header": "",
+   "words": 102,
+   "text": "One Hundred Years of Solitude has also inspired a generation of internationally famous magical realist authors like Salman Rushdie, Isabel Allende, Eka Kurniawan, and Haruki Murakami.\nThere is so much more to say about this book: from the influence of William Faulkner (Faulkner’s Snopes trilogy takes place in a fictional county modelled on a real one, and the genealogy of the Snopes family branches out in detail like the Buendías) to the group of young Latin American authors in the 1990s who rejected One Hundred Years of Solitude and started the “McOndo” movement to oppose it (a wordplay on “McDonalds” and “Macondo”)."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nIn which town was the author of the novel 'One Hundred Years of Solitude' born?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from One Hundred Years of Solitude - Wikipedia)\nOne Hundred Years of Solitude (Spanish: Cien años de soledad, Latin American Spanish: [sjen ˈaɲos ðe soleˈðað]) is a 1967 novel by Colombian author Gabriel García Márquez that tells the multi-generational story of the Buendía family, whose patriarch, José Arcadio Buendía, founded the fictitious town of Macondo. The novel is often cited as one of the great achievements in world literature.[2][3][4][5] It was recognized as one of the most important works of the Spanish language during the 4th International Conference of the Spanish Language held in Cartagena de Indias in March 2007.[6][7]\nThe magical realist style and thematic substance of the book established it as an important representative novel of the literary Latin American Boom of the 1960s and 1970s, which was stylistically influenced by Modernism (European and North American) and the Cuban Vanguardia (Avant-Garde) literary movement.[8]\n\n[P2] (from One Hundred Years of Solitude | The NewSouth Bookstore)\n*One Hundred Years of Solitude* tells the story of the rise and fall, birth and death of the mythical town of Macondo through the history of the Buendiá family. Inventive, amusing, magnetic, sad and alive with unforgettable men and women—brimming with truth, compassion, and a lyrical magic that strikes the soul—this novel is a masterpiece in the art of fiction.\n\n## About the Author\n\n**Gabriel García Márquez** was born in 1927 in the town of Aracataca, Columbia. Latin America's preeminent man of letters, he was awarded the Nobel Prize in Literature in 1982. García Márquez began his writing career as a journalist and is the author of numerous other works of fiction and nonfiction, including the novels *The Autumn of the Patriarch* and *Love in the Time of Cholera*, and the autobiography *Living to Tell the Tale*. There has been resounding acclaim for his life's work since his death in April 2014.\n\n[P3] (from The book that sparked a revolution: One Hundred Years of Solitude, the literary masterpiece now adapted for TV)\nThe story\nFirst published in 1967, One Hundred Years of Solitude takes place in Macondo, an imaginary town in Colombia based on Aracataca, García Márquez’s hometown. The book begins with the character of Colonel Buendía in one of the most captivating opening sentences of 20th century literature:\nMany years later, as he faced the firing squad, Colonel Aureliano Buendía was to remember that distant afternoon when his father took him to discover ice.\n\nFrom this we might infer the book’s main character is Colonel Aureliano, but he isn’t; the Buendía family is the protagonist here.\nThe novel tells the family’s story across seven generations (most readers need a family tree to keep track, and most editions include one.) It goes back to José Arcadio Buendía and Úrsula Iguarán, who found Macondo in the middle of the jungle, and it finishes roughly 100 years later with baby Aureliano, the cursed child born with a pig’s tail.\n\n[P4] (from The book that sparked a revolution: One Hundred Years of Solitude, the literary masterpiece now adapted for TV)\nOne Hundred Years of Solitude is funny, tragic, sensual and political. The novel explores cyclical time, meta-fiction, social taboos, the history of Latin America and more specifically, Colombia.\nThe Buendías are constantly entangled in passionate and unhealthy love affairs, driven by their obsessions, haunted by their secrets. Members of each generation repeat, or respond to, the destructive choices of the last, the patterns of behaviour they are raised with and locked into.\nThe arrival of an unnamed American banana company to Macondo brings modernity to the town, and García Márquez’s historical, political commentary on an often-ignored chapter of Colombia’s past, the “banana massacre” of 1928. The events his novel describes are strikingly similar to the real-life massacre that took place in the Colombian town of Ciénaga, where workers of the American United Fruit Company went on strike demanding fair pay and better working conditions.\n\n[P5] (from One Hundred Years of Solitude by Gabriel García Márquez - Summary)\nAll Book Summaries\nOne Hundred Years of Solitude\nby Gabriel García Márquez\nColombian novelist and Nobel laureate (1927-2014) who pioneered magical realism and is widely regarded as one of the greatest writers of the twentieth century.\nIn a nutshell\nSeven generations of the Buendía family rise and fall in the mythical Colombian town of Macondo, trapped in cycles of solitude, passion, and repetition.\nOne Hundred Years of Solitude by Gabriel García Márquez: A Complete Summary\n\"Many years later, as he faced the firing squad, Colonel Aureliano Buendía was to remember that distant afternoon when his father took him to discover ice.\"\nOverview\nOne Hundred Years of Solitude (Cien años de soledad, 1967) is the novel that defined magical realism, established Latin American literature as a major force on the world stage, and earned Gabriel García Márquez the Nobel Prize in Literature. It tells the story of the Buendía family across seven generations in the fictional Colombian town of Macondo, from its founding in the jungle to its apocalyptic destruction by wind.\n\n[P6] (from One Hundred Years of Solitude by Gabriel García Márquez)\nSummary\nGabriel García Márquez's One Hundred Years of Solitude, first published in 1967, is widely considered one of the most significant novels of the 20th century. This sweeping saga chronicles seven generations of the Buendía family in the fictional town of Macondo, weaving together elements of magical realism, Colombian history, and universal themes of love, war, and the cyclical nature of time. The novel sold millions of copies worldwide, won numerous awards, and helped García Márquez secure the Nobel Prize in Literature in 1982. Though García Márquez resisted film adaptations during his lifetime, Netflix announced in 2019 that it is developing the first-ever screen adaptation as a Spanish-language TV series.\nPlot\nThe novel follows seven generations of the Buendía family in the fictional town of Macondo. It begins with José Arcadio Buendía and Úrsula Iguarán founding Macondo after leaving their hometown due to José Arcadio’s killing a man. In Macondo, the Buendías experience many fantastical events over the decades, including annual visits from gypsies who bring new inventions and technologies.\n\n[P7] (from One Hundred Years of Solitude | The Great American Read | WTTW Chicago)\n# One Hundred Years of Solitude | The Great American Read\n\n![One Hundred Years of Solitude cover](https://interactive.wttw.com/sites/default/files/one-hundred-years-of-solitude@2x.jpg)\n\n# One Hundred Years of Solitude\n\n## by Gabriel García Márquez\n\n*One Hundred Years of Solitude* tells the story of the rise and fall, birth and death of the mythical town of Macondo through the history of the Buendiafamily. Inventive, amusing, magnetic, sad, and alive with unforgettable men and women—brimming with truth, compassion, and a lyrical magic that strikes the soul—this novel is a masterpiece in the art of fiction.\n\n[Discover a discussion guide](https://www.greatbooks.org/great-american-read/) for Márquez's *Love in the Time of Cholera* and other books on the list from the Great Books Foundation.\n\n[The Notebook](https://www.wttw.com/great-american-read/books/the-notebook)\n\n[Outlander](https://www.wttw.com/great-american-read/books/outlander)\n\n### Gabriel García Márquez\n\nGabriel García Márquez was born in 1927 in the town of Aracataca, Colombia. Latin America's preeminent man of letters, he was awarded the Nobel Prize in Literature in 1982.\n\n[P8] (from The book that sparked a revolution: One Hundred Years of Solitude, the literary masterpiece now adapted for TV)\nOne Hundred Years of Solitude has also inspired a generation of internationally famous magical realist authors like Salman Rushdie, Isabel Allende, Eka Kurniawan, and Haruki Murakami.\nThere is so much more to say about this book: from the influence of William Faulkner (Faulkner’s Snopes trilogy takes place in a fictional county modelled on a real one, and the genealogy of the Snopes family branches out in detail like the Buendías) to the group of young Latin American authors in the 1990s who rejected One Hundred Years of Solitude and started the “McOndo” movement to oppose it (a wordplay on “McDonalds” and “Macondo”).\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2459,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1907,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 23.6
+}

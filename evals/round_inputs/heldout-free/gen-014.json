@@ -1,0 +1,724 @@
+{
+ "id": "gen-014",
+ "question": "Who was awarded the 2025 Nobel Prize in Literature?",
+ "category": "recent",
+ "as_of": "2026-12-15",
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Who was awarded the 2025 Nobel Prize in Literature?",
+  "awarded 2025 Nobel Prize Literature"
+ ],
+ "search_calls": [
+  {
+   "provider": "ddgs",
+   "query": "Who was awarded the 2025 Nobel Prize in Literature?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.152,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "awarded 2025 Nobel Prize Literature",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.182,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Who was awarded the 2025 Nobel Prize in Literature?",
+   "outcome": "HTTPStatusError",
+   "results": null,
+   "seconds": 84.34,
+   "error": "Client error '429 Too Many Requests' for url 'https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=awarded+2025+Nobel+Prize+Literature&srlimit=6&format=json&utf8=1'\nFor more informatio"
+  },
+  {
+   "provider": "wikipedia",
+   "query": "awarded 2025 Nobel Prize Literature",
+   "outcome": "HTTPStatusError",
+   "results": null,
+   "seconds": 90.499,
+   "error": "Client error '429 Too Many Requests' for url 'https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=awarded+2025+Nobel+Prize+Literature&srlimit=6&format=json&utf8=1'\nFor more informatio"
+  }
+ ],
+ "search_calls_by_provider": {
+  "ddgs": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 16,
+ "wikimedia_wait_seconds": 90.0,
+ "search_results": {
+  "Who was awarded the 2025 Nobel Prize in Literature?": [
+   {
+    "rank": 1,
+    "url": "https://www.nobelprize.org/prizes/literature/2025/press-release/",
+    "title": "Nobel Prize in Literature 2025 - Press release - NobelPrize.org",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 2,
+    "url": "https://imxpa.com/38",
+    "title": "László Krasznahorkai Wins 2025 Nobel Prize in Literature",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.edgepedia.org/2025-nobel-prize-in-literature",
+    "title": "2025 Nobel Prize in Literature — Edgepedia",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 4,
+    "url": "https://symby.com/coverage/38907464",
+    "title": "\"László Krasznahorkai: Hungarian author beats Murakami to win Nobel...",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://u-szeged.hu/news-and-events/2026/human-being-astonishing",
+    "title": "Szegedi Tudományegyetem | “Human being – astonishing creature...”",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/Nobel_Prize_in_Literature",
+    "title": "Nobel Prize in Literature - Wikipedia",
+    "provider": "ddgs"
+   }
+  ],
+  "awarded 2025 Nobel Prize Literature": [
+   {
+    "rank": 1,
+    "url": "https://www.nobelprize.org/all-nobel-prizes-2025/",
+    "title": "All Nobel Prizes 2025 - NobelPrize.org",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/László_Krasznahorkai",
+    "title": "László Krasznahorkai - Wikipedia",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://teapawt.org/TranslateMonth",
+    "title": "#TranslationMonth (@TranslateMonth) | teapawt",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 4,
+    "url": "https://delhiiasinstitution.com/the-unending-sentence-how-laszlo-krasznahorkai-inherited-and-transformed-kafkas-torch-for-the-21st-century/",
+    "title": "The Unending Sentence, How László Krasznahorkai Inherited and...",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://web.archive.org/web/20251006142347/https://www.nobelprize.org/prizes/medicine/2025/summary/",
+    "title": "Nobel Prize in Physiology or Medicine 2025 - NobelPrize.org",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.pixnoy.com/profile/kraszna.k/",
+    "title": "Katalin Krasznahorkai... - Pixnoy (formerly Pixwox)",
+    "provider": "ddgs"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://imxpa.com/38",
+   "site": "imxpa.com",
+   "title": "László Krasznahorkai Wins 2025 Nobel Prize in Literature",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 2,
+   "url": "https://www.nobelprize.org/all-nobel-prizes-2025/",
+   "site": "nobelprize.org",
+   "title": "All Nobel Prizes 2025 - NobelPrize.org",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 3,
+   "url": "https://www.nobelprize.org/prizes/literature/2025/press-release/",
+   "site": "nobelprize.org",
+   "title": "Nobel Prize in Literature 2025 - Press release - NobelPrize.org",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 4,
+   "url": "https://teapawt.org/TranslateMonth",
+   "site": "teapawt.org",
+   "title": "#TranslationMonth (@TranslateMonth) | teapawt",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 5,
+   "url": "https://en.wikipedia.org/wiki/László_Krasznahorkai",
+   "site": "en.wikipedia.org",
+   "title": "László Krasznahorkai - Wikipedia",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 23123
+  },
+  {
+   "rank": 6,
+   "url": "https://www.edgepedia.org/2025-nobel-prize-in-literature",
+   "site": "edgepedia.org",
+   "title": "2025 Nobel Prize in Literature — Edgepedia",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://symby.com/coverage/38907464",
+   "site": "symby.com",
+   "title": "\"László Krasznahorkai: Hungarian author beats Murakami to win Nobel...",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 8,
+   "url": "https://www.pixnoy.com/profile/kraszna.k/",
+   "site": "pixnoy.com",
+   "title": "Katalin Krasznahorkai... - Pixnoy (formerly Pixwox)",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 9,
+   "url": "https://u-szeged.hu/news-and-events/2026/human-being-astonishing",
+   "site": "u-szeged.hu",
+   "title": "Szegedi Tudományegyetem | “Human being – astonishing creature...”",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 10,
+   "url": "https://web.archive.org/web/20251006142347/https://www.nobelprize.org/prizes/medicine/2025/summary/",
+   "site": "web.archive.org",
+   "title": "Nobel Prize in Physiology or Medicine 2025 - NobelPrize.org",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 11,
+   "url": "https://delhiiasinstitution.com/the-unending-sentence-how-laszlo-krasznahorkai-inherited-and-transformed-kafkas-torch-for-the-21st-century/",
+   "site": "delhiiasinstitution.com",
+   "title": "The Unending Sentence, How László Krasznahorkai Inherited and...",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 12,
+   "url": "https://en.wikipedia.org/wiki/Nobel_Prize_in_Literature",
+   "site": "en.wikipedia.org",
+   "title": "Nobel Prize in Literature - Wikipedia",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 40760
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/László_Krasznahorkai",
+   "title": "László Krasznahorkai - Wikipedia",
+   "start": 15072,
+   "context": "References",
+   "header": "",
+   "words": 121,
+   "text": "- 1 2 Saunders, Emma (9 October 2025). \"Hungarian author László Krasznahorkai wins Nobel Prize for Literature\". BBC. Retrieved 10 October 2025.\n- ↑ Marshall, Alex (9 October 2025). \"Laszlo Krasznahorkai Is Awarded Nobel Prize in Literature\". The New York Times.\n- 1 2 3 4 Görömbei, András. \"László Krasznahorkai\". NedWeb. University of Vienna. Archived from the original on 20 May 2015. Retrieved 20 May 2015.\n- 1 2 Rohter, Larry (9 August 2014). \"László Krasznahorkai's Novels Find a U.S. Audience\". The New York Times. Retrieved 10 March 2019. He was born into a middle-class Jewish family (his father was a lawyer, his mother an employee of the social welfare ministry), in Gyula, a town on the border with Romanian Transylvania."
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/László_Krasznahorkai",
+   "title": "László Krasznahorkai - Wikipedia",
+   "start": 538,
+   "context": "",
+   "header": "",
+   "words": 123,
+   "text": "László Krasznahorkai[a] (born 5 January 1954) is a Hungarian writer, novelist and screenwriter. Krasznahorkai is known for his difficult and demanding novels, often labeled postmodern, which explore dystopian and melancholic themes.[1] Several of his works, including his novels Satantango (1985) and The Melancholy of Resistance (1989), have been adapted into feature films by the director Béla Tarr.\nIn 2025, he was awarded the Nobel Prize in Literature \"for his compelling and visionary oeuvre that, in the midst of apocalyptic terror, reaffirms the power of art\".[2][3]\nEarly life and education\n[edit]\nLászló Krasznahorkai was born into a middle-class family on 5 January 1954 in Gyula, eastern Hungary.[4][5] His father, György Krasznahorkai, was a lawyer, and his mother, Júlia Pálinkás, was a social security administrator.[6][5]"
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Nobel_Prize_in_Literature",
+   "title": "Nobel Prize in Literature - Wikipedia",
+   "start": 31165,
+   "context": "References",
+   "header": "",
+   "words": 133,
+   "text": "- ↑ Berg, Mattias (29 June 2015). \"Avgörande ögonblick: När tvivlet kom till Akademien\". Sveriges Radio (in Swedish). Archived from the original on 4 March 2023. Retrieved 1 October 2023.\n- 1 2 \"Facts on the Nobel Prize in Literature\". nobelprize.org. 1 November 2025.\n- ↑ \"Nomination archive – Literature 1911\". nobelprize.org. 1 November 2025.\n- ↑ \"Nomination archive – Literature 1904\". nobelprize.org. 1 November 2025.\n- ↑ \"Nomination archive – Literature 1906\". nobelprize.org. 1 November 2025.\n- 1 2 Svensén, Bo (2001). Nobelpriset i litteratur. Nomineringar och utlåtanden 1901–1950. Svenska Akademien. ISBN 9789113010076. Retrieved 1 November 2025.\n- ↑ \"Nomination archive – Literature 1905\". nobelprize.org. 1 November 2025.\n- 1 2 Tenngart, Paul (2025). \"Kapitel 5: Mot moderniteten\". Det litterära Nobelpriset : historien om världslitteraturens största utmärkelse (in Swedish). Albert Bonniers förlag."
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Nobel_Prize_in_Literature",
+   "title": "Nobel Prize in Literature - Wikipedia",
+   "start": 360,
+   "context": "",
+   "header": "",
+   "words": 140,
+   "text": "The Nobel Prize in Literature, here meaning for Literature (Swedish: Nobelpriset i litteratur), is a Swedish literature prize that is awarded annually to an author from any country who has, in the words of Alfred Nobel, \"in the field of literature, produced the most outstanding work in an idealistic direction\".[2][3] Though individual works are sometimes cited as being particularly noteworthy, the award is based on an author's body of work as a whole. The Swedish Academy decides who, if anyone, will receive the prize.\nThe academy announces the name of the laureate in early October. It is one of the five Nobel Prizes established by the will of Alfred Nobel in 1895. Literature is traditionally the final award presented at the Nobel Prize ceremony. On some occasions, the award has been postponed to the following year, most recently in 2018.[4][5][6]"
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Nobel_Prize_in_Literature",
+   "title": "Nobel Prize in Literature - Wikipedia",
+   "start": 32077,
+   "context": "References",
+   "header": "",
+   "words": 84,
+   "text": "- ↑ \"Nomination archive – Literature 1944\". nobelprize.org. 1 November 2025.\n- ↑ Tom Rivers (10 December 2009). \"2009 Nobel Laureates Receive Their Honors – Europe- English\". Voice of America. Archived from the original on 4 October 2012. Retrieved 15 January 2010.\n- ↑ \"The Nobel Prize Amounts\". Nobel Foundation. Archived from the original on 19 November 2011. Retrieved 12 October 2011.\n- ↑ Kjell Espmark. \"The Nobel Prize in Literature\". nobelprize.org. Archived from the original on 5 October 2023. Retrieved 4 October 2023."
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/László_Krasznahorkai",
+   "title": "László Krasznahorkai - Wikipedia",
+   "start": 21834,
+   "context": "References",
+   "header": "",
+   "words": 134,
+   "text": "- ↑ \"Staatspreis für europäische Literatur an Krasznahorkai\". oe1.orf.at (in German). 23 March 2022. Retrieved 9 October 2025.\n- ↑ онлајн, Политика. \"Нобеловац Краснахоркаи већ овенчан признањем у Србији\". Politika Online. Retrieved 13 October 2025.\n- ↑ \"László Krasznahorkai receives prestigious Spanish Formentor Literary Award\". rcwlitagency.com. 20 March 2024. Retrieved 9 October 2025.\n- ↑ \"László Krasznahorkai Receives Formentor Literary Award\". harriman.columbia.edu. Harriman Institute at Columbia University. 30 October 2024. Retrieved 9 October 2025.\n- ↑ \"Nobel Prize in Literature 2025\". NobelPrize.org. Retrieved 9 October 2025.\nFurther reading\n[edit]\n- Auerbach, David. \"The Mythology of László Krasznahorkai,\" The Quarterly Conversation, 7 June 2010\n- Ervin, Andrew (18 January 2001). \"Hungary for More: Let The Melancholy of Resistance be your introduction to Hungarian literature\". Philadelphia City Paper. Archived from the original on 1 October 2015."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWho was awarded the 2025 Nobel Prize in Literature?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from László Krasznahorkai - Wikipedia; References)\n- 1 2 Saunders, Emma (9 October 2025). \"Hungarian author László Krasznahorkai wins Nobel Prize for Literature\". BBC. Retrieved 10 October 2025.\n- ↑ Marshall, Alex (9 October 2025). \"Laszlo Krasznahorkai Is Awarded Nobel Prize in Literature\". The New York Times.\n- 1 2 3 4 Görömbei, András. \"László Krasznahorkai\". NedWeb. University of Vienna. Archived from the original on 20 May 2015. Retrieved 20 May 2015.\n- 1 2 Rohter, Larry (9 August 2014). \"László Krasznahorkai's Novels Find a U.S. Audience\". The New York Times. Retrieved 10 March 2019. He was born into a middle-class Jewish family (his father was a lawyer, his mother an employee of the social welfare ministry), in Gyula, a town on the border with Romanian Transylvania.\n\n[P2] (from László Krasznahorkai - Wikipedia)\nLászló Krasznahorkai[a] (born 5 January 1954) is a Hungarian writer, novelist and screenwriter. Krasznahorkai is known for his difficult and demanding novels, often labeled postmodern, which explore dystopian and melancholic themes.[1] Several of his works, including his novels Satantango (1985) and The Melancholy of Resistance (1989), have been adapted into feature films by the director Béla Tarr.\nIn 2025, he was awarded the Nobel Prize in Literature \"for his compelling and visionary oeuvre that, in the midst of apocalyptic terror, reaffirms the power of art\".[2][3]\nEarly life and education\n[edit]\nLászló Krasznahorkai was born into a middle-class family on 5 January 1954 in Gyula, eastern Hungary.[4][5] His father, György Krasznahorkai, was a lawyer, and his mother, Júlia Pálinkás, was a social security administrator.[6][5]\n\n[P3] (from Nobel Prize in Literature - Wikipedia; References)\n- ↑ Berg, Mattias (29 June 2015). \"Avgörande ögonblick: När tvivlet kom till Akademien\". Sveriges Radio (in Swedish). Archived from the original on 4 March 2023. Retrieved 1 October 2023.\n- 1 2 \"Facts on the Nobel Prize in Literature\". nobelprize.org. 1 November 2025.\n- ↑ \"Nomination archive – Literature 1911\". nobelprize.org. 1 November 2025.\n- ↑ \"Nomination archive – Literature 1904\". nobelprize.org. 1 November 2025.\n- ↑ \"Nomination archive – Literature 1906\". nobelprize.org. 1 November 2025.\n- 1 2 Svensén, Bo (2001). Nobelpriset i litteratur. Nomineringar och utlåtanden 1901–1950. Svenska Akademien. ISBN 9789113010076. Retrieved 1 November 2025.\n- ↑ \"Nomination archive – Literature 1905\". nobelprize.org. 1 November 2025.\n- 1 2 Tenngart, Paul (2025). \"Kapitel 5: Mot moderniteten\". Det litterära Nobelpriset : historien om världslitteraturens största utmärkelse (in Swedish). Albert Bonniers förlag.\n\n[P4] (from Nobel Prize in Literature - Wikipedia)\nThe Nobel Prize in Literature, here meaning for Literature (Swedish: Nobelpriset i litteratur), is a Swedish literature prize that is awarded annually to an author from any country who has, in the words of Alfred Nobel, \"in the field of literature, produced the most outstanding work in an idealistic direction\".[2][3] Though individual works are sometimes cited as being particularly noteworthy, the award is based on an author's body of work as a whole. The Swedish Academy decides who, if anyone, will receive the prize.\nThe academy announces the name of the laureate in early October. It is one of the five Nobel Prizes established by the will of Alfred Nobel in 1895. Literature is traditionally the final award presented at the Nobel Prize ceremony. On some occasions, the award has been postponed to the following year, most recently in 2018.[4][5][6]\n\n[P5] (from Nobel Prize in Literature - Wikipedia; References)\n- ↑ \"Nomination archive – Literature 1944\". nobelprize.org. 1 November 2025.\n- ↑ Tom Rivers (10 December 2009). \"2009 Nobel Laureates Receive Their Honors – Europe- English\". Voice of America. Archived from the original on 4 October 2012. Retrieved 15 January 2010.\n- ↑ \"The Nobel Prize Amounts\". Nobel Foundation. Archived from the original on 19 November 2011. Retrieved 12 October 2011.\n- ↑ Kjell Espmark. \"The Nobel Prize in Literature\". nobelprize.org. Archived from the original on 5 October 2023. Retrieved 4 October 2023.\n\n[P6] (from László Krasznahorkai - Wikipedia; References)\n- ↑ \"Staatspreis für europäische Literatur an Krasznahorkai\". oe1.orf.at (in German). 23 March 2022. Retrieved 9 October 2025.\n- ↑ онлајн, Политика. \"Нобеловац Краснахоркаи већ овенчан признањем у Србији\". Politika Online. Retrieved 13 October 2025.\n- ↑ \"László Krasznahorkai receives prestigious Spanish Formentor Literary Award\". rcwlitagency.com. 20 March 2024. Retrieved 9 October 2025.\n- ↑ \"László Krasznahorkai Receives Formentor Literary Award\". harriman.columbia.edu. Harriman Institute at Columbia University. 30 October 2024. Retrieved 9 October 2025.\n- ↑ \"Nobel Prize in Literature 2025\". NobelPrize.org. Retrieved 9 October 2025.\nFurther reading\n[edit]\n- Auerbach, David. \"The Mythology of László Krasznahorkai,\" The Quarterly Conversation, 7 June 2010\n- Ervin, Andrew (18 January 2001). \"Hungary for More: Let The Melancholy of Resistance be your introduction to Hungarian literature\". Philadelphia City Paper. Archived from the original on 1 October 2015.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2027,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1475,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [
+  "search wikipedia (Who was awarded the 2025 Nobel Prize in Literature?): HTTPStatusError Client error '429 Too Many Requests' for url 'https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=awarded+2025+Nobel+Prize+Literature&srlimit=6&format=json&utf8=1'\nFor more informatio",
+  "search wikipedia (awarded 2025 Nobel Prize Literature): HTTPStatusError Client error '429 Too Many Requests' for url 'https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=awarded+2025+Nobel+Prize+Literature&srlimit=6&format=json&utf8=1'\nFor more informatio"
+ ],
+ "seconds": 92.8
+}

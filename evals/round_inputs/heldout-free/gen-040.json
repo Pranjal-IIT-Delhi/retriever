@@ -1,0 +1,691 @@
+{
+ "id": "gen-040",
+ "question": "Why is the Dead Sea so much saltier than the ocean?",
+ "category": "explain",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Why is the Dead Sea so much saltier than the ocean?",
+  "Dead Sea so much saltier ocean"
+ ],
+ "search_calls": [
+  {
+   "provider": "ddgs",
+   "query": "Dead Sea so much saltier ocean",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.123,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "Why is the Dead Sea so much saltier than the ocean?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.289,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Dead Sea so much saltier ocean",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 42.686,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Why is the Dead Sea so much saltier than the ocean?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 48.688,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "ddgs": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 7,
+ "wikimedia_wait_seconds": 48.0,
+ "search_results": {
+  "Dead Sea so much saltier ocean": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Dead_Sea",
+    "title": "Dead Sea",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.reddit.com/r/explainlikeimfive/comments/w05vn8/eli5_why_is_the_dead_sea_so_much_saltier_than_the/",
+    "title": "Link to reddit.com",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Ocean",
+    "title": "Ocean",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.theanswerbank.co.uk/How-it-Works/article/why-is-the-dead-sea-so-much-saltier-than-any-other/",
+    "title": "Why is the Dead Sea so much saltier than any other?",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Mediterranean_Sea",
+    "title": "Mediterranean Sea",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.worldatlas.com/seas/why-is-the-sea-salty.html",
+    "title": "Why Is The Sea Salty?",
+    "provider": "ddgs"
+   }
+  ],
+  "Why is the Dead Sea so much saltier than the ocean?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Dead_Sea",
+    "title": "Dead Sea",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.reddit.com/r/explainlikeimfive/comments/w05vn8/eli5_why_is_the_dead_sea_so_much_saltier_than_the/",
+    "title": "Link to reddit.com",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Ocean",
+    "title": "Ocean",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.theanswerbank.co.uk/How-it-Works/article/why-is-the-dead-sea-so-much-saltier-than-any-other/",
+    "title": "Why is the Dead Sea so much saltier than any other?",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Mediterranean_Sea",
+    "title": "Mediterranean Sea",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.triviaoasis.com/dead-sea-saltier-than-ocean/",
+    "title": "Why the Dead Sea Is 9 Times Saltier Than the Ocean | Trivia Oasis",
+    "provider": "ddgs"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.theanswerbank.co.uk/How-it-Works/article/why-is-the-dead-sea-so-much-saltier-than-any-other/",
+   "site": "theanswerbank.co.uk",
+   "title": "Why is the Dead Sea so much saltier than any other?",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 2,
+   "url": "https://www.reddit.com/r/explainlikeimfive/comments/w05vn8/eli5_why_is_the_dead_sea_so_much_saltier_than_the/",
+   "site": "reddit.com",
+   "title": "Link to reddit.com",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 3,
+   "url": "https://www.triviaoasis.com/dead-sea-saltier-than-ocean/",
+   "site": "triviaoasis.com",
+   "title": "Why the Dead Sea Is 9 Times Saltier Than the Ocean | Trivia Oasis",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 4,
+   "url": "https://www.worldatlas.com/seas/why-is-the-sea-salty.html",
+   "site": "worldatlas.com",
+   "title": "Why Is The Sea Salty?",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 5,
+   "url": "https://en.wikipedia.org/wiki/Dead_Sea",
+   "site": "en.wikipedia.org",
+   "title": "Dead Sea",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 61835
+  },
+  {
+   "rank": 6,
+   "url": "https://en.wikipedia.org/wiki/Mediterranean_Sea",
+   "site": "en.wikipedia.org",
+   "title": "Mediterranean Sea",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 113170
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/Ocean",
+   "site": "en.wikipedia.org",
+   "title": "Ocean",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 112474
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Dead_Sea",
+   "title": "Dead Sea - Wikipedia",
+   "start": 17721,
+   "context": "",
+   "header": "",
+   "words": 108,
+   "text": "The salt concentration of the Dead Sea fluctuates around 31.5%. This is unusually high and results in a nominal density of 1.24 kg/L. Anyone can easily float in the Dead Sea because of natural buoyancy. In this respect the Dead Sea is similar to the Great Salt Lake in Utah in the United States.\nAn unusual feature of the Dead Sea is its discharge of asphalt. From deep seeps, the Dead Sea constantly spits up small pebbles and blocks of the black substance.[47] Asphalt-coated figurines and bitumen-coated Neolithic skulls from archaeological sites have been found. Egyptian mummification processes used asphalt imported from the Dead Sea region.[48][49]\nPutative therapies"
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Dead_Sea",
+   "title": "Dead Sea - Wikipedia",
+   "start": 1382,
+   "context": "",
+   "header": "",
+   "words": 176,
+   "text": "As of 2025, the lake's surface is 439.78 metres (1,443 ft) below sea level,[4] making its shores the lowest land-based elevation on Earth. It is 304 m (997 ft) deep, which makes it the deepest hypersaline lake in the world. With a salinity of 342 g/kg, or 34.2% (in 2011), it is one of the world's saltiest bodies of water,[8] 9.6 times as salty as the ocean—and has a density of 1.24 kg/L, which makes swimming similar to floating.[9][10] This salinity makes for a harsh environment in which plants and animals cannot flourish, hence its name. The Dead Sea's main, northern basin is 50 kilometres (31 mi) long and 15 kilometres (9 mi) wide at its widest point.[1]\nThe Dead Sea has attracted visitors from around the Mediterranean basin for thousands of years. It was one of the world's first health resorts, and it has been the supplier of a wide variety of products, from asphalt for Egyptian mummification to potash for fertilisers. Today, tourists visit the sea on its Israeli, Jordanian and West Bank coastlines."
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Dead_Sea",
+   "title": "Dead Sea - Wikipedia",
+   "start": 16241,
+   "context": "",
+   "header": "",
+   "words": 98,
+   "text": "Beginning in the 1960s, water inflow to the Dead Sea from the Jordan River was reduced as a result of large-scale irrigation and generally low rainfall. By 1975, the upper water layer was saltier than the lower layer. Nevertheless, the upper layer remained suspended above the lower layer because its waters were warmer and thus less dense. When the upper layer cooled so its density was greater than the lower layer, the waters mixed (1978–79). For the first time in centuries,[citation needed ] the lake was a homogeneous body of water. Since then, stratification has begun to redevelop.[44]"
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Ocean",
+   "title": "Ocean - Wikipedia",
+   "start": 821,
+   "context": "",
+   "header": "",
+   "words": 140,
+   "text": "The ocean is the body of salt water that covers approximately 70.8% of Earth.[8] The ocean is conventionally divided into large bodies of water, which are also referred to as oceans (in descending order by area: the Pacific Ocean, the Atlantic Ocean, the Indian Ocean, the Antarctic/Southern Ocean, and the Arctic Ocean),[9][10][11] and are themselves mostly divided into seas, gulfs, and subsequent bodies of water. The ocean contains 97% of Earth's water[8] and is the primary component of Earth's hydrosphere, acting as a huge reservoir of heat for Earth's energy budget, as well as for its carbon cycle and water cycle, forming the basis for climate and weather patterns worldwide. The ocean is essential to life on Earth, harboring most of Earth's animals and protist life.[12] It originated photosynthesis and therefore Earth's atmospheric oxygen, and still supplies half of it.[13]"
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Mediterranean_Sea",
+   "title": "Mediterranean Sea - Wikipedia",
+   "start": 32310,
+   "context": "",
+   "header": "",
+   "words": 151,
+   "text": "Sediment cores drilled in 1970 and 1975 led to theories that about 6 million years ago, the Mediterranean was around 3,000 metres (10,000 ft) below the current sea level and included arid deserts blanketed with evaporite salts. It was thought that Gibraltar's high ridges prevented Atlantic waters from entering until roughly 5.5 million years ago, when they broke through and flooded the Mediterranean. According to more recent seismic and microfossil research, the seafloor was never entirely dry. Rather, approximately 5 million years ago, the seafloor was made up of many basins with varying topography and sizes, spanning in depth from 200 to 1,520 metres (650 to 5,000 ft). Salts were likely accumulated on the bottom of highly salinised waters of widely differing depths. The uncertainty of the timing and nature of sea-bottom salt formation and evidence from later seismic research and core samples has been the subject of intense scientific debate.[107]"
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Ocean",
+   "title": "Ocean - Wikipedia",
+   "start": 37527,
+   "context": "",
+   "header": "",
+   "words": 132,
+   "text": "Sea ice\nSeawater with a typical salinity of 35‰ has a freezing point of about −1.8 °C (28.8 °F).[95][113] Because sea ice is less dense than water, it floats on the ocean's surface (as does fresh water ice, which has an even lower density). Sea ice covers about 7% of the Earth's surface and about 12% of the world's oceans.[114][115][116] Sea ice usually starts to freeze at the very surface, initially as a very thin ice film. As further freezing takes place, this ice film thickens and can form ice sheets. The ice formed incorporates some sea salt, but much less than the seawater it forms from. As the ice forms with low salinity, this results in saltier residual seawater. This in turn increases density and promotes vertical sinking of the water.[117]"
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Ocean",
+   "title": "Ocean - Wikipedia",
+   "start": 65079,
+   "context": "",
+   "header": "",
+   "words": 151,
+   "text": "The various layers of the oceans have different temperatures. For example, the water is colder towards the bottom of the ocean. This temperature stratification will increase as the ocean surface warms due to rising air temperatures.[174]: 471 Connected to this is a decline in mixing of the ocean layers, so that warm water stabilises near the surface. A reduction of cold, deep water circulation follows. The reduced vertical mixing makes it harder for the ocean to absorb heat. So a larger share of future warming goes into the atmosphere and land. One result is an increase in the amount of energy available for tropical cyclones and other storms. Another result is a decrease in nutrients for fish in the upper ocean layers. These changes also reduce the ocean's capacity to store carbon.[175] At the same time, contrasts in salinity are increasing. Salty areas are becoming saltier and fresher areas less salty.[176]"
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Mediterranean_Sea",
+   "title": "Mediterranean Sea - Wikipedia",
+   "start": 47986,
+   "context": "",
+   "header": "",
+   "words": 157,
+   "text": "Today, evaporation of surface seawater (output) is more than the supply (input) of fresh water by precipitation and coastal drainage systems, causing the salinity of the Mediterranean to be much higher than that of the Atlantic—so much so that the saltier Mediterranean waters sink below the waters incoming from the Atlantic, causing a two-layer flow across the Strait of Gibraltar: that is, an outflow submarine current of warm saline Mediterranean water, counterbalanced by an inflow surface current of less saline cold oceanic water from the Atlantic. In the 1920s, Herman Sörgel proposed the building of a hydroelectric dam (the Atlantropa project) across the Straits, using the inflow current to provide a large amount of hydroelectric energy. The underlying energy grid was also intended to support a political union between Europe and, at least, the Maghreb part of Africa (compare Eurafrika for the later impact and Desertec for a later project with some parallels in the planned grid).[166]"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhy is the Dead Sea so much saltier than the ocean?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Dead Sea - Wikipedia)\nThe salt concentration of the Dead Sea fluctuates around 31.5%. This is unusually high and results in a nominal density of 1.24 kg/L. Anyone can easily float in the Dead Sea because of natural buoyancy. In this respect the Dead Sea is similar to the Great Salt Lake in Utah in the United States.\nAn unusual feature of the Dead Sea is its discharge of asphalt. From deep seeps, the Dead Sea constantly spits up small pebbles and blocks of the black substance.[47] Asphalt-coated figurines and bitumen-coated Neolithic skulls from archaeological sites have been found. Egyptian mummification processes used asphalt imported from the Dead Sea region.[48][49]\nPutative therapies\n\n[P2] (from Dead Sea - Wikipedia)\nAs of 2025, the lake's surface is 439.78 metres (1,443 ft) below sea level,[4] making its shores the lowest land-based elevation on Earth. It is 304 m (997 ft) deep, which makes it the deepest hypersaline lake in the world. With a salinity of 342 g/kg, or 34.2% (in 2011), it is one of the world's saltiest bodies of water,[8] 9.6 times as salty as the ocean—and has a density of 1.24 kg/L, which makes swimming similar to floating.[9][10] This salinity makes for a harsh environment in which plants and animals cannot flourish, hence its name. The Dead Sea's main, northern basin is 50 kilometres (31 mi) long and 15 kilometres (9 mi) wide at its widest point.[1]\nThe Dead Sea has attracted visitors from around the Mediterranean basin for thousands of years. It was one of the world's first health resorts, and it has been the supplier of a wide variety of products, from asphalt for Egyptian mummification to potash for fertilisers. Today, tourists visit the sea on its Israeli, Jordanian and West Bank coastlines.\n\n[P3] (from Dead Sea - Wikipedia)\nBeginning in the 1960s, water inflow to the Dead Sea from the Jordan River was reduced as a result of large-scale irrigation and generally low rainfall. By 1975, the upper water layer was saltier than the lower layer. Nevertheless, the upper layer remained suspended above the lower layer because its waters were warmer and thus less dense. When the upper layer cooled so its density was greater than the lower layer, the waters mixed (1978–79). For the first time in centuries,[citation needed ] the lake was a homogeneous body of water. Since then, stratification has begun to redevelop.[44]\n\n[P4] (from Ocean - Wikipedia)\nThe ocean is the body of salt water that covers approximately 70.8% of Earth.[8] The ocean is conventionally divided into large bodies of water, which are also referred to as oceans (in descending order by area: the Pacific Ocean, the Atlantic Ocean, the Indian Ocean, the Antarctic/Southern Ocean, and the Arctic Ocean),[9][10][11] and are themselves mostly divided into seas, gulfs, and subsequent bodies of water. The ocean contains 97% of Earth's water[8] and is the primary component of Earth's hydrosphere, acting as a huge reservoir of heat for Earth's energy budget, as well as for its carbon cycle and water cycle, forming the basis for climate and weather patterns worldwide. The ocean is essential to life on Earth, harboring most of Earth's animals and protist life.[12] It originated photosynthesis and therefore Earth's atmospheric oxygen, and still supplies half of it.[13]\n\n[P5] (from Mediterranean Sea - Wikipedia)\nSediment cores drilled in 1970 and 1975 led to theories that about 6 million years ago, the Mediterranean was around 3,000 metres (10,000 ft) below the current sea level and included arid deserts blanketed with evaporite salts. It was thought that Gibraltar's high ridges prevented Atlantic waters from entering until roughly 5.5 million years ago, when they broke through and flooded the Mediterranean. According to more recent seismic and microfossil research, the seafloor was never entirely dry. Rather, approximately 5 million years ago, the seafloor was made up of many basins with varying topography and sizes, spanning in depth from 200 to 1,520 metres (650 to 5,000 ft). Salts were likely accumulated on the bottom of highly salinised waters of widely differing depths. The uncertainty of the timing and nature of sea-bottom salt formation and evidence from later seismic research and core samples has been the subject of intense scientific debate.[107]\n\n[P6] (from Ocean - Wikipedia)\nSea ice\nSeawater with a typical salinity of 35‰ has a freezing point of about −1.8 °C (28.8 °F).[95][113] Because sea ice is less dense than water, it floats on the ocean's surface (as does fresh water ice, which has an even lower density). Sea ice covers about 7% of the Earth's surface and about 12% of the world's oceans.[114][115][116] Sea ice usually starts to freeze at the very surface, initially as a very thin ice film. As further freezing takes place, this ice film thickens and can form ice sheets. The ice formed incorporates some sea salt, but much less than the seawater it forms from. As the ice forms with low salinity, this results in saltier residual seawater. This in turn increases density and promotes vertical sinking of the water.[117]\n\n[P7] (from Ocean - Wikipedia)\nThe various layers of the oceans have different temperatures. For example, the water is colder towards the bottom of the ocean. This temperature stratification will increase as the ocean surface warms due to rising air temperatures.[174]: 471 Connected to this is a decline in mixing of the ocean layers, so that warm water stabilises near the surface. A reduction of cold, deep water circulation follows. The reduced vertical mixing makes it harder for the ocean to absorb heat. So a larger share of future warming goes into the atmosphere and land. One result is an increase in the amount of energy available for tropical cyclones and other storms. Another result is a decrease in nutrients for fish in the upper ocean layers. These changes also reduce the ocean's capacity to store carbon.[175] At the same time, contrasts in salinity are increasing. Salty areas are becoming saltier and fresher areas less salty.[176]\n\n[P8] (from Mediterranean Sea - Wikipedia)\nToday, evaporation of surface seawater (output) is more than the supply (input) of fresh water by precipitation and coastal drainage systems, causing the salinity of the Mediterranean to be much higher than that of the Atlantic—so much so that the saltier Mediterranean waters sink below the waters incoming from the Atlantic, causing a two-layer flow across the Strait of Gibraltar: that is, an outflow submarine current of warm saline Mediterranean water, counterbalanced by an inflow surface current of less saline cold oceanic water from the Atlantic. In the 1920s, Herman Sörgel proposed the building of a hydroelectric dam (the Atlantropa project) across the Straits, using the inflow current to provide a large amount of hydroelectric energy. The underlying energy grid was also intended to support a political union between Europe and, at least, the Maghreb part of Africa (compare Eurafrika for the later impact and Desertec for a later project with some parallels in the planned grid).[166]\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2162,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1610,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 54.6
+}

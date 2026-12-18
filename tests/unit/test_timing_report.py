@@ -68,3 +68,16 @@ def test_fixtures_and_eval_results_are_both_read(tmp_path):
     (tmp_path / "results.json").write_text(json.dumps({"rows": [{"id": "w1", "seconds": 3, "timings": entry}]}))
     runs = tr.load_runs([tmp_path / "fixtures", tmp_path / "results.json"])
     assert [r["id"] for r in runs] == ["q1", "w1"]
+
+
+def test_stages_split_a_search_only_question():
+    stages = load().stages
+    timings = [
+        {"step": "search", "start": 10.0, "seconds": 1.5, "provider": "ddgs"},
+        {"step": "search", "start": 10.0, "seconds": 0.5, "provider": "wikipedia"},
+        {"step": "page_rerank", "start": 11.5, "seconds": 0.2},
+        {"step": "page", "start": 11.7, "seconds": 2.0},
+        {"step": "passages", "start": 13.9, "seconds": 0.8},
+    ]
+    assert stages(timings) == {"search": 1.5, "pick": 0.2, "read": 2.2, "passages": 0.8}
+    assert stages([]) == {}

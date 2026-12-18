@@ -649,7 +649,7 @@ def test_piped_output_says_once_what_became_of_a_sub_questions_pages():
     assert out.getvalue().splitlines() == ["  S1 pages: 1 page read, 1 blocked"]
 
 
-def test_a_terminal_shows_the_cards_while_reading_and_one_line_after():
+def test_a_terminal_shows_the_cards_while_reading_and_keeps_them_after():
     from retriever.cli import Progress
 
     out = io.StringIO()
@@ -660,8 +660,12 @@ def test_a_terminal_shows_the_cards_while_reading_and_one_line_after():
     shown = out.getvalue()
     assert "s0.org" in shown and "s5.org" in shown and "HTTP 403" in shown and "4k chars" in shown
     progress.on_event("pages", grid_event(["used", "blocked", "read", "short", "failed", "not needed"]))
+    final = progress.live.renderable  # what stays on screen once the grid is finished
     progress.stop()
     assert "S1 pages: 2 pages read (1 used), 1 blocked, 1 short, 1 failed, 1 not needed" in out.getvalue()
+    drawn = io.StringIO()
+    Console(file=drawn, width=150, legacy_windows=False).print(final)
+    assert "s0.org" in drawn.getvalue() and "s5.org" in drawn.getvalue() and "HTTP 403" in drawn.getvalue()
     assert progress.live is None and progress.grids == {}
 
 

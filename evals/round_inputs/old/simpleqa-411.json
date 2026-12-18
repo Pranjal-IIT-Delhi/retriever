@@ -1,0 +1,727 @@
+{
+ "id": "simpleqa-411",
+ "question": "To whom does the garment held by one of the angels in \"The Baptism of Christ\" by Andrea del Verrocchio and Leonardo da Vinci belong?",
+ "category": "simpleqa",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "To whom does the garment held by one of the angels in \"The Baptism of Christ\" by Andrea del Verrocchio and Leonardo da Vinci belong?",
+  "garment held one angels Baptism Christ Andrea del Verrocchio Leonardo da Vinci belong"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "To whom does the garment held by one of the angels in \"The Baptism of Christ\" by Andrea del Verrocchio and Leonardo da Vinci belong?",
+   "outcome": "results",
+   "results": 2,
+   "seconds": 1.016,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "garment held one angels Baptism Christ Andrea del Verrocchio Leonardo da Vinci belong",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.125,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "garment held one angels Baptism Christ Andrea del Verrocchio Leonardo da Vinci belong",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.234,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "To whom does the garment held by one of the angels in \"The Baptism of Christ\" by Andrea del Verrocchio and Leonardo da Vinci belong?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.344,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "garment held one angels Baptism Christ Andrea del Verrocchio Leonardo da Vinci belong",
+   "outcome": "results",
+   "results": 2,
+   "seconds": 1.5,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "To whom does the garment held by one of the angels in \"The Baptism of Christ\" by Andrea del Verrocchio and Leonardo da Vinci belong?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.359,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "garment held one angels Baptism Christ Andrea del Verrocchio Leonardo da Vinci belong",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.859,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "To whom does the garment held by one of the angels in \"The Baptism of Christ\" by Andrea del Verrocchio and Leonardo da Vinci belong?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 3.0,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "garment held one angels Baptism Christ Andrea del Verrocchio Leonardo da Vinci belong": [
+   {
+    "rank": 1,
+    "url": "https://www.christiancentury.org/art/baptism-christ-andrea-del-verrocchio",
+    "title": "Baptism of Christ, by Andrea del Verrocchio | The Christian Century",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.uffizi.it/en/artworks/verrocchio-leonardo-baptism-of-christ",
+    "title": "The Baptism of Christ by Verrocchio and Leonardo",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/The_Baptism_of_Christ_(Verrocchio_and_Leonardo)",
+    "title": "The Baptism of Christ (Verrocchio and Leonardo)",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://thewallartboutique.com/blogs/art-insights/the-divine-dance-exploring-the-baptism-of-christ-by-da-vinci-verrocchio",
+    "title": "Baptism of Christ: Which Angel Did Leonardo Paint? – The Wall Art Boutique",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Leonardo_da_Vinci",
+    "title": "Leonardo da Vinci",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://catchlight.blog/baptism-of-christ",
+    "title": "Baptism of Christ | C A T C H L I G H T",
+    "provider": "tavily"
+   }
+  ],
+  "To whom does the garment held by one of the angels in \"The Baptism of Christ\" by Andrea del Verrocchio and Leonardo da Vinci belong?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/The_Baptism_of_Christ_(Verrocchio_and_Leonardo)",
+    "title": "The Baptism of Christ (Verrocchio and Leonardo)",
+    "provider": "tavily"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.uffizi.it/en/artworks/verrocchio-leonardo-baptism-of-christ",
+    "title": "The Baptism of Christ by Verrocchio and Leonardo",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Leonardo_da_Vinci",
+    "title": "Leonardo da Vinci",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.uffizi.it/en/online-exhibitions/in-the-light-of-angels",
+    "title": "In the Light of Angels | Uffizi Galleries",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.christiancentury.org/art/baptism-christ-andrea-del-verrocchio",
+    "title": "Baptism of Christ, by Andrea del Verrocchio | The Christian Century",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/God_in_Christianity",
+    "title": "God in Christianity",
+    "provider": "wikipedia"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://catchlight.blog/baptism-of-christ",
+   "site": "catchlight.blog",
+   "title": "Baptism of Christ | C A T C H L I G H T",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 9071
+  },
+  {
+   "rank": 2,
+   "url": "https://en.wikipedia.org/wiki/The_Baptism_of_Christ_(Verrocchio_and_Leonardo)",
+   "site": "en.wikipedia.org",
+   "title": "The Baptism of Christ (Verrocchio and Leonardo)",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 7789
+  },
+  {
+   "rank": 3,
+   "url": "https://thewallartboutique.com/blogs/art-insights/the-divine-dance-exploring-the-baptism-of-christ-by-da-vinci-verrocchio",
+   "site": "thewallartboutique.com",
+   "title": "Baptism of Christ: Which Angel Did Leonardo Paint? – The Wall Art Boutique",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2818
+  },
+  {
+   "rank": 4,
+   "url": "https://www.christiancentury.org/art/baptism-christ-andrea-del-verrocchio",
+   "site": "christiancentury.org",
+   "title": "Baptism of Christ, by Andrea del Verrocchio | The Christian Century",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 930
+  },
+  {
+   "rank": 5,
+   "url": "https://www.uffizi.it/en/artworks/verrocchio-leonardo-baptism-of-christ",
+   "site": "uffizi.it",
+   "title": "The Baptism of Christ by Verrocchio and Leonardo",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1978
+  },
+  {
+   "rank": 6,
+   "url": "https://en.wikipedia.org/wiki/Leonardo_da_Vinci",
+   "site": "en.wikipedia.org",
+   "title": "Leonardo da Vinci",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 93541
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/God_in_Christianity",
+   "site": "en.wikipedia.org",
+   "title": "God in Christianity",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 8,
+   "url": "https://www.uffizi.it/en/online-exhibitions/in-the-light-of-angels",
+   "site": "uffizi.it",
+   "title": "In the Light of Angels | Uffizi Galleries",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://thewallartboutique.com/blogs/art-insights/the-divine-dance-exploring-the-baptism-of-christ-by-da-vinci-verrocchio",
+   "title": "Baptism of Christ: Which Angel Did Leonardo Paint?",
+   "start": 0,
+   "context": "",
+   "words": 163,
+   "text": "The Baptism of Christ is a panel painting from Andrea del Verrocchio's workshop in Florence, dated by the Uffizi to about 1470 to 1475 and painted in tempera and oil on wood. It shows John the Baptist pouring water over Christ in the river Jordan, with two kneeling angels at the left. The angel on the far left was painted by the young Leonardo da Vinci, Verrocchio's pupil. Our print of the Baptism of Christ shows a detail of those two angels.\nWhich angel did Leonardo paint?\nThe one on the far left, seen almost from behind, with his head turned in profile and long curling hair. He holds Christ's garment over his arm. The angel next to him, who looks up with his hands folded, was added by Verrocchio. The difference is easy to see in the detail: Leonardo's angel turns in space and his face is lit softly from the side, while Verrocchio's is seen from the front, with firmer outlines."
+  },
+  {
+   "id": "P2",
+   "url": "https://www.uffizi.it/en/artworks/verrocchio-leonardo-baptism-of-christ",
+   "title": "The Baptism of Christ by Verrocchio and Leonardo",
+   "start": 0,
+   "context": "",
+   "words": 339,
+   "text": "The Baptism of Christ\nAndrea del Verrocchio (Florence 1435- Venice 1488) and Leonardo da Vinci (Vinci 1452 – Amboise 1519)\nECCE AGNUS DEI [QUI TOLLIT PECCATA MUNDI]\nOn the banks of the River Jordan in Palestine, Jesus is being baptised by St John, who is wetting Christ’s head with water. St John the Baptist is holding a slender cross and a scroll inscribed with the announcement of the Saviour’s advent: ECCE AGNUS DEI [QUI TOLLIT PECCATA MUNDI] (\"Behold the Lamb of God who takes away the sin of the world.\" Gospel according to John 1, 29). Also present at the event are two kneeling angels, one of whom is holding Jesus’ clothes.\nIn the mid-16th century, historian, Giorgio Vasari narrates that for the execution of the painting, Andrea del Verrocchio was helped by a young pupil, Leonardo, who painted the figure of the angel on the left with such skill that he upset the older Verrocchio. Current studies are orientated towards considering Leonardo’s interventions to be more extensive, including the charming riparian landscape, golden light and the figure of Christ. It was usual, in 15th-century artist’s studios, for the studio head to design the piece, leaving the secondary parts to be painted by pupils and collaborators. It is likely that on the panel with the Baptism of Christ, as well as Verrocchio and Leonardo, another, older painter also worked on the piece. This is suggested by the less developed nature of some detail, such as the hands of God and the dove of the Holy Spirit, above. Leonardo’s angel stands out for the articulated pose of its body, where it is possible to see the shoulders and the young face, as if it were turning round, together with the natural drapes of the light blue robe.\nThe panel comes from the church of the Vallombrosan monastery of San Salvi in Florence. In 1730 it was taken to another Vallombrosan monastery in Florence, Santa Verdiana, and from there, it joined the Florentine Galleries in 1810. In the Uffizi since 1919."
+  },
+  {
+   "id": "P3",
+   "url": "https://catchlight.blog/baptism-of-christ",
+   "title": "Baptism of Christ",
+   "start": 0,
+   "context": "",
+   "words": 120,
+   "text": "NOTES ON ANDREA DEL VERROCCHIO’S BAPTISM OF CHRIST\nUPDATE: March 02, 2024\nThe Michelangelo connection\n• The Baptism of Christ is attributed to Andrea del Verrocchio and partly to a young Leonardo da Vinci who worked in Verrecchio’s studio at the time when the painting was produced around 1475. It depicts Jesus being baptised in the Jordan by John the Baptist. Two young angels kneel on the bank of the river, one holding Christ’s garments. It was said by Francesco Alberti in a guidebook published in 1510 that this figure was painted by Leonardo. Some art historians suggest that he had a hand in other parts of the painting, notably the background scene and perhaps even the figure of Christ"
+  },
+  {
+   "id": "P4",
+   "url": "https://www.christiancentury.org/art/baptism-christ-andrea-del-verrocchio",
+   "title": "Baptism of Christ, by Andrea del Verrocchio",
+   "start": 0,
+   "context": "",
+   "words": 151,
+   "text": "Andrea del Verrocchio (1435–1488), created Baptism of Christ in Florence between 1470 and 1475, on the cusp of the High Renaissance. Verrocchio, whose name means “true eye,” was known for his ability to observe nature and render lifelike figures. One of his students was Leonardo da Vinci, who was asked to do a portion of this painting. The leftmost angel, holding Christ’s drapery, is attributed to Leonardo. By comparing that angel to Verrocchio’s next to it, one sees Leonardo’s ability to convey transcendence and softness. This otherworldliness comes to represent the divine and is a distinctive feature of the religious figures Leonardo created in the 1490s.\nBaptism of Christ, by Andrea del Verrocchio\n \nBaptism of Christ, by Andrea del Verrocchio, in collaboration with Leonardo da Vinci. Photo © Scala / Ministero per i Beni e le Attività Culturali / Art Resource, NY.\nThis artwork appears in the January 31, 2018 issue."
+  },
+  {
+   "id": "P5",
+   "url": "https://catchlight.blog/baptism-of-christ",
+   "title": "Baptism of Christ",
+   "start": 5560,
+   "context": "",
+   "words": 154,
+   "text": "The niche, or tabernacle, where Christ and St Thomas was displayed (it still is, but a copy), was previously occupied by Donatello’s gilded bronze sculpture of St Louis of Toulouse, completed in 1425. However, in 1459 the niche was sold to the Merchant’s Guild and Verrochio was commissioned to fill the gap with his bronze. The niche itself is said to have been sculpted by Donatello. Verrochio paid tribute to his former master by referencing some its features for his Baptism of Christ, as well as linking his painting to a legend attributed to St Louis.\nThe stance of Christ and St Thomas in the bronze commissioned by the Merchant’s Guild echoes the two standing figures in the Baptism painting. Donatello’s predella supporting the tabenacle area features two winged-angels carrying a wreath crown. These are the two ‘angels’ portrayed by Verrocchio. One carrying Christ’s garments and kneeling on the rock shelf by the waterside."
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/The_Baptism_of_Christ_(Verrocchio_and_Leonardo)",
+   "title": "The Baptism of Christ (Verrocchio and Leonardo) - Wikipedia",
+   "start": 1114,
+   "context": "",
+   "words": 229,
+   "text": "Subject matter\n[edit]\nThe picture depicts the Baptism of Jesus by John the Baptist on the banks of the Jordan River. There are two kneeling angels, one holding Jesus's garment, and the other with its hands folded, both in front of the symbolization of salvation and life, the palm tree.[2] While barefoot in the river, John the Baptist is clothed in robes with a halo over his head. He is holding a staff with a gold cross at the top as he pours the river water on Jesus's head.[2] Jesus has a halo over his head as he is depicted praying barefoot in the river. He has a small garment covering his genitals with visible pubic hair peeking through.[2] The scroll by John's left hand contains the two Latin words \"ECCE AGNIUS\", a reference to a phrase in the description of Jesus' baptism in the Vulgate translation of John 1:29, Ecce agnus Dei, qui tollit peccata mundi (\"Behold the Lamb of God which taketh away the sins of the world\").[3] There is also a bright-eyed raptor that swoops down over the head of John and into the trees in the background. God's hands can be seen at the top of the painting coming from heaven as it opens up.[2] A dove and rays of sunlight shine through which symbolize the holy spirit shining above them revealing Jesus's divine nature.[2]"
+  },
+  {
+   "id": "P7",
+   "url": "https://catchlight.blog/baptism-of-christ",
+   "title": "Baptism of Christ",
+   "start": 697,
+   "context": "",
+   "words": 131,
+   "text": "According to the art historian, painter and architect Georgio Vasari: “Leonardo painted an angel who was holding some garments; and despite his youth, he executed it in such a manner that his angel was far better than the figures painted by Verrocchio. This was the reason why Andrea would never touch colours again, he was so ashamed that a boy understood their use better than he did.”\nPerhaps an exaggeration by Vasari who was born in 1511, forty years after the painting was completed and never spoke with Verrochio who died in 1488.\nWhat Vasari failed to record and may not have noticed about the painting is that the Baptist figure is modelled on Leonardo, and whose angel rendition is another image of himself. Verrichio knew this but seemingly not Vasari."
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/The_Baptism_of_Christ_(Verrocchio_and_Leonardo)",
+   "title": "The Baptism of Christ (Verrocchio and Leonardo) - Wikipedia",
+   "start": 269,
+   "context": "",
+   "words": 143,
+   "text": "The Baptism of Christ is an oil-on-panel painting finished around 1475 in the studio of the Italian Renaissance painter Andrea del Verrocchio and generally ascribed to him and his pupil Leonardo da Vinci. Some art historians discern the hands of other members of Verrocchio's workshop in the painting as well.\nThe picture depicts the Baptism of Jesus by John the Baptist as recorded in the Biblical Gospels of Matthew, Mark and Luke. The angel to the left is recorded as having been painted by the youthful Leonardo, a fact which has excited so much special comment and mythology, that the importance and value of the picture as a whole and within the œuvre of Verrocchio is often overlooked. Modern critics also attribute much of the landscape in the background to Leonardo as well.[1] The painting is housed in the Uffizi Gallery in Florence."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nTo whom does the garment held by one of the angels in \"The Baptism of Christ\" by Andrea del Verrocchio and Leonardo da Vinci belong?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Baptism of Christ: Which Angel Did Leonardo Paint?)\nThe Baptism of Christ is a panel painting from Andrea del Verrocchio's workshop in Florence, dated by the Uffizi to about 1470 to 1475 and painted in tempera and oil on wood. It shows John the Baptist pouring water over Christ in the river Jordan, with two kneeling angels at the left. The angel on the far left was painted by the young Leonardo da Vinci, Verrocchio's pupil. Our print of the Baptism of Christ shows a detail of those two angels.\nWhich angel did Leonardo paint?\nThe one on the far left, seen almost from behind, with his head turned in profile and long curling hair. He holds Christ's garment over his arm. The angel next to him, who looks up with his hands folded, was added by Verrocchio. The difference is easy to see in the detail: Leonardo's angel turns in space and his face is lit softly from the side, while Verrocchio's is seen from the front, with firmer outlines.\n\n[P2] (from The Baptism of Christ by Verrocchio and Leonardo)\nThe Baptism of Christ\nAndrea del Verrocchio (Florence 1435- Venice 1488) and Leonardo da Vinci (Vinci 1452 – Amboise 1519)\nECCE AGNUS DEI [QUI TOLLIT PECCATA MUNDI]\nOn the banks of the River Jordan in Palestine, Jesus is being baptised by St John, who is wetting Christ’s head with water. St John the Baptist is holding a slender cross and a scroll inscribed with the announcement of the Saviour’s advent: ECCE AGNUS DEI [QUI TOLLIT PECCATA MUNDI] (\"Behold the Lamb of God who takes away the sin of the world.\" Gospel according to John 1, 29). Also present at the event are two kneeling angels, one of whom is holding Jesus’ clothes.\nIn the mid-16th century, historian, Giorgio Vasari narrates that for the execution of the painting, Andrea del Verrocchio was helped by a young pupil, Leonardo, who painted the figure of the angel on the left with such skill that he upset the older Verrocchio. Current studies are orientated towards considering Leonardo’s interventions to be more extensive, including the charming riparian landscape, golden light and the figure of Christ. It was usual, in 15th-century artist’s studios, for the studio head to design the piece, leaving the secondary parts to be painted by pupils and collaborators. It is likely that on the panel with the Baptism of Christ, as well as Verrocchio and Leonardo, another, older painter also worked on the piece. This is suggested by the less developed nature of some detail, such as the hands of God and the dove of the Holy Spirit, above. Leonardo’s angel stands out for the articulated pose of its body, where it is possible to see the shoulders and the young face, as if it were turning round, together with the natural drapes of the light blue robe.\nThe panel comes from the church of the Vallombrosan monastery of San Salvi in Florence. In 1730 it was taken to another Vallombrosan monastery in Florence, Santa Verdiana, and from there, it joined the Florentine Galleries in 1810. In the Uffizi since 1919.\n\n[P3] (from Baptism of Christ)\nNOTES ON ANDREA DEL VERROCCHIO’S BAPTISM OF CHRIST\nUPDATE: March 02, 2024\nThe Michelangelo connection\n• The Baptism of Christ is attributed to Andrea del Verrocchio and partly to a young Leonardo da Vinci who worked in Verrecchio’s studio at the time when the painting was produced around 1475. It depicts Jesus being baptised in the Jordan by John the Baptist. Two young angels kneel on the bank of the river, one holding Christ’s garments. It was said by Francesco Alberti in a guidebook published in 1510 that this figure was painted by Leonardo. Some art historians suggest that he had a hand in other parts of the painting, notably the background scene and perhaps even the figure of Christ\n\n[P4] (from Baptism of Christ, by Andrea del Verrocchio)\nAndrea del Verrocchio (1435–1488), created Baptism of Christ in Florence between 1470 and 1475, on the cusp of the High Renaissance. Verrocchio, whose name means “true eye,” was known for his ability to observe nature and render lifelike figures. One of his students was Leonardo da Vinci, who was asked to do a portion of this painting. The leftmost angel, holding Christ’s drapery, is attributed to Leonardo. By comparing that angel to Verrocchio’s next to it, one sees Leonardo’s ability to convey transcendence and softness. This otherworldliness comes to represent the divine and is a distinctive feature of the religious figures Leonardo created in the 1490s.\nBaptism of Christ, by Andrea del Verrocchio\n \nBaptism of Christ, by Andrea del Verrocchio, in collaboration with Leonardo da Vinci. Photo © Scala / Ministero per i Beni e le Attività Culturali / Art Resource, NY.\nThis artwork appears in the January 31, 2018 issue.\n\n[P5] (from Baptism of Christ)\nThe niche, or tabernacle, where Christ and St Thomas was displayed (it still is, but a copy), was previously occupied by Donatello’s gilded bronze sculpture of St Louis of Toulouse, completed in 1425. However, in 1459 the niche was sold to the Merchant’s Guild and Verrochio was commissioned to fill the gap with his bronze. The niche itself is said to have been sculpted by Donatello. Verrochio paid tribute to his former master by referencing some its features for his Baptism of Christ, as well as linking his painting to a legend attributed to St Louis.\nThe stance of Christ and St Thomas in the bronze commissioned by the Merchant’s Guild echoes the two standing figures in the Baptism painting. Donatello’s predella supporting the tabenacle area features two winged-angels carrying a wreath crown. These are the two ‘angels’ portrayed by Verrocchio. One carrying Christ’s garments and kneeling on the rock shelf by the waterside.\n\n[P6] (from The Baptism of Christ (Verrocchio and Leonardo) - Wikipedia)\nSubject matter\n[edit]\nThe picture depicts the Baptism of Jesus by John the Baptist on the banks of the Jordan River. There are two kneeling angels, one holding Jesus's garment, and the other with its hands folded, both in front of the symbolization of salvation and life, the palm tree.[2] While barefoot in the river, John the Baptist is clothed in robes with a halo over his head. He is holding a staff with a gold cross at the top as he pours the river water on Jesus's head.[2] Jesus has a halo over his head as he is depicted praying barefoot in the river. He has a small garment covering his genitals with visible pubic hair peeking through.[2] The scroll by John's left hand contains the two Latin words \"ECCE AGNIUS\", a reference to a phrase in the description of Jesus' baptism in the Vulgate translation of John 1:29, Ecce agnus Dei, qui tollit peccata mundi (\"Behold the Lamb of God which taketh away the sins of the world\").[3] There is also a bright-eyed raptor that swoops down over the head of John and into the trees in the background. God's hands can be seen at the top of the painting coming from heaven as it opens up.[2] A dove and rays of sunlight shine through which symbolize the holy spirit shining above them revealing Jesus's divine nature.[2]\n\n[P7] (from Baptism of Christ)\nAccording to the art historian, painter and architect Georgio Vasari: “Leonardo painted an angel who was holding some garments; and despite his youth, he executed it in such a manner that his angel was far better than the figures painted by Verrocchio. This was the reason why Andrea would never touch colours again, he was so ashamed that a boy understood their use better than he did.”\nPerhaps an exaggeration by Vasari who was born in 1511, forty years after the painting was completed and never spoke with Verrochio who died in 1488.\nWhat Vasari failed to record and may not have noticed about the painting is that the Baptist figure is modelled on Leonardo, and whose angel rendition is another image of himself. Verrichio knew this but seemingly not Vasari.\n\n[P8] (from The Baptism of Christ (Verrocchio and Leonardo) - Wikipedia)\nThe Baptism of Christ is an oil-on-panel painting finished around 1475 in the studio of the Italian Renaissance painter Andrea del Verrocchio and generally ascribed to him and his pupil Leonardo da Vinci. Some art historians discern the hands of other members of Verrocchio's workshop in the painting as well.\nThe picture depicts the Baptism of Jesus by John the Baptist as recorded in the Biblical Gospels of Matthew, Mark and Luke. The angel to the left is recorded as having been painted by the youthful Leonardo, a fact which has excited so much special comment and mythology, that the importance and value of the picture as a whole and within the œuvre of Verrocchio is often overlooked. Modern critics also attribute much of the landscape in the background to Leonardo as well.[1] The painting is housed in the Uffizi Gallery in Florence.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2621,
+ "input_tokens_system": 552,
+ "input_tokens_user": 2069,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 10.1
+}

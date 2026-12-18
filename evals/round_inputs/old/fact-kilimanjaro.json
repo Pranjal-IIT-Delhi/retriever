@@ -1,0 +1,717 @@
+{
+ "id": "fact-kilimanjaro",
+ "question": "What is the tallest mountain in Africa?",
+ "category": "fact",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "What is the tallest mountain in Africa?",
+  "tallest mountain Africa"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "What is the tallest mountain in Africa?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.828,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "What is the tallest mountain in Africa?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.141,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "tallest mountain Africa",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.234,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "tallest mountain Africa",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.375,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "tallest mountain Africa",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.5,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "What is the tallest mountain in Africa?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.0,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "What is the tallest mountain in Africa?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.61,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "tallest mountain Africa",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 3.031,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "What is the tallest mountain in Africa?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/List_of_highest_major_summits_of_Africa",
+    "title": "List of highest major summits of Africa",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://education.nationalgeographic.org/resource/kilimanjaro/",
+    "title": "Kilimanjaro",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Mount_Kilimanjaro",
+    "title": "Mount Kilimanjaro",
+    "provider": "jina"
+   },
+   {
+    "rank": 4,
+    "url": "https://whc.unesco.org/en/list/403/",
+    "title": "Kilimanjaro National Park - UNESCO World Heritage Centre",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.discoveryuk.com/travel-and-exploration/what-are-the-highest-mountains-in-africa-and-where-are-they-located",
+    "title": "What are the Highest Mountains in Africa and where are they Located? - Discovery UK",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://science.nasa.gov/earth/earth-observatory/mount-kilimanjaro-tanzania-2720/",
+    "title": "Mount Kilimanjaro, Tanzania - NASA Science",
+    "provider": "exa"
+   }
+  ],
+  "tallest mountain Africa": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Mount_Kilimanjaro",
+    "title": "Mount Kilimanjaro",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://education.nationalgeographic.org/resource/kilimanjaro/",
+    "title": "Kilimanjaro",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/List_of_highest_major_summits_of_Africa",
+    "title": "List of highest major summits of Africa",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://whc.unesco.org/en/list/403/",
+    "title": "Kilimanjaro National Park - UNESCO World Heritage Centre",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://safarisafricana.com/highest-mountains-in-africa",
+    "title": "Highest Mountains In Africa: Top 10 African Mountains ⛰️",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.discoveryuk.com/travel-and-exploration/what-are-the-highest-mountains-in-africa-and-where-are-they-located",
+    "title": "What are the Highest Mountains in Africa and where are they Located? - Discovery UK",
+    "provider": "tavily"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://safarisafricana.com/highest-mountains-in-africa",
+   "site": "safarisafricana.com",
+   "title": "Highest Mountains In Africa: Top 10 African Mountains ⛰️",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 9683
+  },
+  {
+   "rank": 2,
+   "url": "https://en.wikipedia.org/wiki/Mount_Kilimanjaro",
+   "site": "en.wikipedia.org",
+   "title": "Mount Kilimanjaro",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 72071
+  },
+  {
+   "rank": 3,
+   "url": "https://www.discoveryuk.com/travel-and-exploration/what-are-the-highest-mountains-in-africa-and-where-are-they-located",
+   "site": "discoveryuk.com",
+   "title": "What are the Highest Mountains in Africa and where are they Located? - Discovery UK",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 5757
+  },
+  {
+   "rank": 4,
+   "url": "https://education.nationalgeographic.org/resource/kilimanjaro/",
+   "site": "education.nationalgeographic.org",
+   "title": "Kilimanjaro",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 4449
+  },
+  {
+   "rank": 5,
+   "url": "https://en.wikipedia.org/wiki/List_of_highest_major_summits_of_Africa",
+   "site": "en.wikipedia.org",
+   "title": "List of highest major summits of Africa",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 3222
+  },
+  {
+   "rank": 6,
+   "url": "https://science.nasa.gov/earth/earth-observatory/mount-kilimanjaro-tanzania-2720/",
+   "site": "science.nasa.gov",
+   "title": "Mount Kilimanjaro, Tanzania - NASA Science",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1673
+  },
+  {
+   "rank": 7,
+   "url": "https://whc.unesco.org/en/list/403/",
+   "site": "whc.unesco.org",
+   "title": "Kilimanjaro National Park - UNESCO World Heritage Centre",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://www.discoveryuk.com/travel-and-exploration/what-are-the-highest-mountains-in-africa-and-where-are-they-located",
+   "title": "What are the Highest Mountains in Africa and where are they Located? - Discovery UK",
+   "start": 1570,
+   "context": "",
+   "words": 125,
+   "text": "Mount Kilimanjaro holds several impressive titles. At 19,340 feet, it is the tallest mountain in Africa. This also makes it a member of the Seven Summits, a list of the highest mountains on each continent. And it is the world’s fourth most topographically prominent mountain, ahead of European giants such as Mount Elbra and Mont Blanc.\nLocated in northeastern Tanzania, Kilimanjaro is technically a volcano rather than a mountain. And this leads us on to its next accolade, that of being the tallest volcano on Earth. This is thanks to the highest of its three volcanic cones, Kibo. Its other two cones, Mawenzi, and Shira have elevations of approximately 16,890 and 13,140 feet respectively. And, in fact, Mawenzi is the fourth highest peak in Africa."
+  },
+  {
+   "id": "P2",
+   "url": "https://safarisafricana.com/highest-mountains-in-africa",
+   "title": "Highest Mountains In Africa: Top 10 African Mountains ⛰️",
+   "start": 1033,
+   "context": "",
+   "words": 138,
+   "text": "Another note about this list of Africa’s highest mountains is that in the Ethiopian Highlands there are a number of peaks (Tullua Dimtu, Ancua, and Kidus Yared) where surveyance is not robust, and heights on maps can differ by up to 500 meters. For this reason, we’ve only included the Rash Dashen peak.\nSo, with these caveats in mind, here is our list of the 10 highest mountains in Africa:\n#1. Mount Kilimanjaro, Tanzania\nKibo peak, 5,895 meters\n\nSituated in Northern Tanzania close to the Kenya border, Mount Kilimanjaro – also known as ‘the roof of Africa’ or simply as ‘Kili’ – is the tallest mountain in Africa and the highest freestanding mountain in the world, with the summit about 4,900 meters from its base. Kibo peak at the top of Kilimanjaro is the highest point in Africa."
+  },
+  {
+   "id": "P3",
+   "url": "https://safarisafricana.com/highest-mountains-in-africa",
+   "title": "Highest Mountains In Africa: Top 10 African Mountains ⛰️",
+   "start": 0,
+   "context": "",
+   "words": 169,
+   "text": "Interested in the highest mountains in Africa? It’s a well-known fact that Mount Kilimanjaro is the highest mountain in Africa… but what about Africa’s other large mountains?\nThere are dozens of mountain ranges in Africa, from the Atlas Mountains in Morocco to the Drakensberg Mountains in South Africa. Africa also has some of the oldest mountains anywhere – the Barberton Greenstone Belt in South Africa is believed to the oldest mountain range in the world, dating back around 3.6 billion years.\nThe list below shows the 10 tallest mountains in Africa, along with the country or countries they’re located, and their highest peak name and elevation in meters. Some of the mountains listed have additional peaks that are higher than other mountains, but to keep the list simple we haven’t included these. For example, Mount Kilimanjaro has a second peak, Mawenzi, which at 5,148 meters is the third highest peak in Africa, but we’ve only included Kibo, Mount Kilimanjaro’s highest peak (and, of course, the highest peak in Africa)."
+  },
+  {
+   "id": "P4",
+   "url": "https://safarisafricana.com/highest-mountains-in-africa",
+   "title": "Highest Mountains In Africa: Top 10 African Mountains ⛰️",
+   "start": 1820,
+   "context": "",
+   "words": 162,
+   "text": "This tallest mountain in Africa is a near-perfect cone 40 kilometers across, reaching almost six kilometers to the sky from sea level. The East African mountain is actually made up of three volcanic cones – Kibo, Mawenzi, and Shira, and because of it’s shape and ease of summiting has around 50,000 visitors attempt to reach its peak each year.\n#2. Mount Kenya, Kenya\nBastian peak, 5,199 metres\n\nMount Kenya is the second-highest in Africa, and Kenya’s highest peak. This extinct volcano is located in the middle of the country, in Kenya National Park. The pristine wilderness surrounding this World Heritage Site is truly stunning, with lakes, glaciers, dense forest, mineral springs, and a broad range of African wildlife.\nReferred to as ‘Place of Light’, Mount Kenya has three summits – Batian, Nelion, and Lenana, the highest of which is 5,199 meters. Like Mount Kilimanjaro, it’s possible for inexperienced climbers to summit Mount Kenya, and there’s a range of guided trek options available."
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/List_of_highest_major_summits_of_Africa",
+   "title": "List of highest major summits of Africa - Wikipedia",
+   "start": 0,
+   "context": "",
+   "words": 165,
+   "text": "List of highest major summits of Africa\n\nThis is an incomplete list of the highest mountains of Africa. Peaks with less than 500 metres (1,640 ft) of topographic prominence (such as Mount Kenya's Nelion and Lenana peaks) are considered sub-peaks rather than independent mountains, and thus are not included.\nThe highest African mountain is Kilimanjaro, which has three peaks, named Kibo, Mawenzi and Shira, of which Kibo is the tallest and Mawenzi is sufficiently prominent to be a mountain. Mount Kenya is the second highest mountain in Africa which also has three main peaks, namely Batian, Nelion and Lenana Point.\nSome regions are still poorly described and the list is likely to be both incomplete and not completely accurate. This is especially true for the Ethiopian Highlands, where heights on maps and in the literature differ between each other by up to 500 m. All elevations have been checked or chosen to match the Shuttle Radar Topography Mission-based contour lines in the Google terrain maps."
+  },
+  {
+   "id": "P6",
+   "url": "https://science.nasa.gov/earth/earth-observatory/mount-kilimanjaro-tanzania-2720/",
+   "title": "Mount Kilimanjaro, Tanzania - NASA Science",
+   "start": 0,
+   "context": "",
+   "words": 244,
+   "text": "Mount Kilimanjaro (Kilima Njaro or “shining mountain” in Swahili), thehighest point in Africa, reaches 5,895 meters (19,340 feet) above sea level,tall enough to maintain a permanent snow cap despite being just 330 kilometers(210 miles) south of the equator. It is the tallest free-standing mountain onthe Earth’s land surface, rising about 4,600 meters (15,000 feet) above thesurrounding plain. Kilimanjaro is a triple volcano (has three peaks) that lasterupted perhaps more than 100,000 years ago but still exudes volcanic gases. Itis accompanied by about 20 other nearby volcanoes, some of which are seen to thewest (left) in the large image,prominently including Mount Meru, which last eruptedonly about a century ago. The volcanic mountain slopes are commonly fertile andsupport thick forests, while the much drier grasslands of the plains are home toelephants, lions, and other savanna wildlife.\nThis 3-D perspective view was generated using topographic data from theShuttle Radar Topography Mission (SRTM), a Landsat 7 satellite image, and afalse sky. Topographic expression is vertically exaggerated two times.\nSize (large image): View width 124 kilometers (77 miles), View distance 166 kilometers (103miles)\nLocation: 3 degrees South latitude, 37 degrees East longitude\nOrientation: View North, 2 degrees below horizontal, 2 times verticalexaggeration\nImage Data: Landsat Bands 3, 2+4, 1 as red, green, blue, respectively.\nOriginal Data Resolution: SRTM 1 arc-second (30 meters or 98 feet), ThematicMapper 30 meters (98 feet)\nDate Acquired: February 2000 (SRTM);  February 21, 2000 (Landsat 7)\nReferences & Resources\nImage Courtesy SRTM Team NASA/JPL/NIMA\nDownloads"
+  },
+  {
+   "id": "P7",
+   "url": "https://www.discoveryuk.com/travel-and-exploration/what-are-the-highest-mountains-in-africa-and-where-are-they-located",
+   "title": "What are the Highest Mountains in Africa and where are they Located? - Discovery UK",
+   "start": 762,
+   "context": "",
+   "words": 130,
+   "text": "The Highest Peak in Africa\n\nMountain top during a spectacular sunset (Photo: wilpunt via Getty Images)\nThe identities of the highest mountains in Africa and its highest peaks are not necessarily one and the same. Most of Africa’s highest mountains have more than one peak and these appear numerous times in any list of highest elevations. Take, for example, Mount Kilimanjaro. Two of its three peaks feature in Africa’s top ten tallest points. Mount Kenya has three entries. For our list’s purposes, we’re counting down the four mountains that make up the ten highest peaks in Africa. And we’re starting with the tallest mountain in Africa.\n1. Mount Kilimanjaro\n\nMount Kilimanjaro (Photo: Torleif Svensson via Getty Images)\nHeight: 19,340 feet | Location: Tanzania | Parent range: The Eastern Rift mountains"
+  },
+  {
+   "id": "P8",
+   "url": "https://education.nationalgeographic.org/resource/kilimanjaro/",
+   "title": "Kilimanjaro",
+   "start": 0,
+   "context": "",
+   "words": 97,
+   "text": "Kilimanjaro\nKilimanjaro\nMount Kilimanjaro is Africa’s tallest mountain and the world’s largest free-standing mountain.\nGrades\n5 - 8\nSubjects\nEarth Science, Geology, Geography, Physical Geography\nImage\nMount Kilimanjaro\nLocated in Tanzania, Mount Kilimanjaro is the African continent's highest peak at 5,895 meters (19,340 feet). The majestic mountain is a snow-capped volcano.\nPhotograph by W. Robert Moore, courtesy of the National Geographic image collection\n\nLocated in Tanzania, Mount Kilimanjaro is Africa’s tallest mountain at about 5,895 meters (19,340 feet). It is the largest free-standing mountain rise in the world, meaning it is not part of a mountain range."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhat is the tallest mountain in Africa?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from What are the Highest Mountains in Africa and where are they Located? - Discovery UK)\nMount Kilimanjaro holds several impressive titles. At 19,340 feet, it is the tallest mountain in Africa. This also makes it a member of the Seven Summits, a list of the highest mountains on each continent. And it is the world’s fourth most topographically prominent mountain, ahead of European giants such as Mount Elbra and Mont Blanc.\nLocated in northeastern Tanzania, Kilimanjaro is technically a volcano rather than a mountain. And this leads us on to its next accolade, that of being the tallest volcano on Earth. This is thanks to the highest of its three volcanic cones, Kibo. Its other two cones, Mawenzi, and Shira have elevations of approximately 16,890 and 13,140 feet respectively. And, in fact, Mawenzi is the fourth highest peak in Africa.\n\n[P2] (from Highest Mountains In Africa: Top 10 African Mountains ⛰️)\nAnother note about this list of Africa’s highest mountains is that in the Ethiopian Highlands there are a number of peaks (Tullua Dimtu, Ancua, and Kidus Yared) where surveyance is not robust, and heights on maps can differ by up to 500 meters. For this reason, we’ve only included the Rash Dashen peak.\nSo, with these caveats in mind, here is our list of the 10 highest mountains in Africa:\n#1. Mount Kilimanjaro, Tanzania\nKibo peak, 5,895 meters\n\nSituated in Northern Tanzania close to the Kenya border, Mount Kilimanjaro – also known as ‘the roof of Africa’ or simply as ‘Kili’ – is the tallest mountain in Africa and the highest freestanding mountain in the world, with the summit about 4,900 meters from its base. Kibo peak at the top of Kilimanjaro is the highest point in Africa.\n\n[P3] (from Highest Mountains In Africa: Top 10 African Mountains ⛰️)\nInterested in the highest mountains in Africa? It’s a well-known fact that Mount Kilimanjaro is the highest mountain in Africa… but what about Africa’s other large mountains?\nThere are dozens of mountain ranges in Africa, from the Atlas Mountains in Morocco to the Drakensberg Mountains in South Africa. Africa also has some of the oldest mountains anywhere – the Barberton Greenstone Belt in South Africa is believed to the oldest mountain range in the world, dating back around 3.6 billion years.\nThe list below shows the 10 tallest mountains in Africa, along with the country or countries they’re located, and their highest peak name and elevation in meters. Some of the mountains listed have additional peaks that are higher than other mountains, but to keep the list simple we haven’t included these. For example, Mount Kilimanjaro has a second peak, Mawenzi, which at 5,148 meters is the third highest peak in Africa, but we’ve only included Kibo, Mount Kilimanjaro’s highest peak (and, of course, the highest peak in Africa).\n\n[P4] (from Highest Mountains In Africa: Top 10 African Mountains ⛰️)\nThis tallest mountain in Africa is a near-perfect cone 40 kilometers across, reaching almost six kilometers to the sky from sea level. The East African mountain is actually made up of three volcanic cones – Kibo, Mawenzi, and Shira, and because of it’s shape and ease of summiting has around 50,000 visitors attempt to reach its peak each year.\n#2. Mount Kenya, Kenya\nBastian peak, 5,199 metres\n\nMount Kenya is the second-highest in Africa, and Kenya’s highest peak. This extinct volcano is located in the middle of the country, in Kenya National Park. The pristine wilderness surrounding this World Heritage Site is truly stunning, with lakes, glaciers, dense forest, mineral springs, and a broad range of African wildlife.\nReferred to as ‘Place of Light’, Mount Kenya has three summits – Batian, Nelion, and Lenana, the highest of which is 5,199 meters. Like Mount Kilimanjaro, it’s possible for inexperienced climbers to summit Mount Kenya, and there’s a range of guided trek options available.\n\n[P5] (from List of highest major summits of Africa - Wikipedia)\nList of highest major summits of Africa\n\nThis is an incomplete list of the highest mountains of Africa. Peaks with less than 500 metres (1,640 ft) of topographic prominence (such as Mount Kenya's Nelion and Lenana peaks) are considered sub-peaks rather than independent mountains, and thus are not included.\nThe highest African mountain is Kilimanjaro, which has three peaks, named Kibo, Mawenzi and Shira, of which Kibo is the tallest and Mawenzi is sufficiently prominent to be a mountain. Mount Kenya is the second highest mountain in Africa which also has three main peaks, namely Batian, Nelion and Lenana Point.\nSome regions are still poorly described and the list is likely to be both incomplete and not completely accurate. This is especially true for the Ethiopian Highlands, where heights on maps and in the literature differ between each other by up to 500 m. All elevations have been checked or chosen to match the Shuttle Radar Topography Mission-based contour lines in the Google terrain maps.\n\n[P6] (from Mount Kilimanjaro, Tanzania - NASA Science)\nMount Kilimanjaro (Kilima Njaro or “shining mountain” in Swahili), thehighest point in Africa, reaches 5,895 meters (19,340 feet) above sea level,tall enough to maintain a permanent snow cap despite being just 330 kilometers(210 miles) south of the equator. It is the tallest free-standing mountain onthe Earth’s land surface, rising about 4,600 meters (15,000 feet) above thesurrounding plain. Kilimanjaro is a triple volcano (has three peaks) that lasterupted perhaps more than 100,000 years ago but still exudes volcanic gases. Itis accompanied by about 20 other nearby volcanoes, some of which are seen to thewest (left) in the large image,prominently including Mount Meru, which last eruptedonly about a century ago. The volcanic mountain slopes are commonly fertile andsupport thick forests, while the much drier grasslands of the plains are home toelephants, lions, and other savanna wildlife.\nThis 3-D perspective view was generated using topographic data from theShuttle Radar Topography Mission (SRTM), a Landsat 7 satellite image, and afalse sky. Topographic expression is vertically exaggerated two times.\nSize (large image): View width 124 kilometers (77 miles), View distance 166 kilometers (103miles)\nLocation: 3 degrees South latitude, 37 degrees East longitude\nOrientation: View North, 2 degrees below horizontal, 2 times verticalexaggeration\nImage Data: Landsat Bands 3, 2+4, 1 as red, green, blue, respectively.\nOriginal Data Resolution: SRTM 1 arc-second (30 meters or 98 feet), ThematicMapper 30 meters (98 feet)\nDate Acquired: February 2000 (SRTM);  February 21, 2000 (Landsat 7)\nReferences & Resources\nImage Courtesy SRTM Team NASA/JPL/NIMA\nDownloads\n\n[P7] (from What are the Highest Mountains in Africa and where are they Located? - Discovery UK)\nThe Highest Peak in Africa\n\nMountain top during a spectacular sunset (Photo: wilpunt via Getty Images)\nThe identities of the highest mountains in Africa and its highest peaks are not necessarily one and the same. Most of Africa’s highest mountains have more than one peak and these appear numerous times in any list of highest elevations. Take, for example, Mount Kilimanjaro. Two of its three peaks feature in Africa’s top ten tallest points. Mount Kenya has three entries. For our list’s purposes, we’re counting down the four mountains that make up the ten highest peaks in Africa. And we’re starting with the tallest mountain in Africa.\n1. Mount Kilimanjaro\n\nMount Kilimanjaro (Photo: Torleif Svensson via Getty Images)\nHeight: 19,340 feet | Location: Tanzania | Parent range: The Eastern Rift mountains\n\n[P8] (from Kilimanjaro)\nKilimanjaro\nKilimanjaro\nMount Kilimanjaro is Africa’s tallest mountain and the world’s largest free-standing mountain.\nGrades\n5 - 8\nSubjects\nEarth Science, Geology, Geography, Physical Geography\nImage\nMount Kilimanjaro\nLocated in Tanzania, Mount Kilimanjaro is the African continent's highest peak at 5,895 meters (19,340 feet). The majestic mountain is a snow-capped volcano.\nPhotograph by W. Robert Moore, courtesy of the National Geographic image collection\n\nLocated in Tanzania, Mount Kilimanjaro is Africa’s tallest mountain at about 5,895 meters (19,340 feet). It is the largest free-standing mountain rise in the world, meaning it is not part of a mountain range.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2496,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1944,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 8.8
+}

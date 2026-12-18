@@ -100,10 +100,11 @@ async def diagnose(fixture: dict, settings) -> dict | None:
 
 def split_all(docs: list, settings) -> list:
     """Every passage of the pages read, split as select_passages splits them."""
-    from retriever.evidence import split_passages
+    from retriever.evidence import split_passages, table_ruler
 
     return [p for d in docs for p in split_passages(d, settings.passage_words, settings.table_headers,
-                                                   settings.table_passage_words, settings.whole_page_words)]
+                                                   table_ruler(settings), settings.whole_page_words,
+                                                   settings.table_section_titles)]
 
 
 def ranked_lists(focus: str, passages: list, settings) -> tuple[list, list, list]:
@@ -147,13 +148,13 @@ async def trace(fixture: dict, settings, model, which: str = "both") -> dict:
     `model` scores (query, text) pairs and has the tokenizer it reads them with; it scores all the
     passages, so its rank is known even for a passage the rerank cut leaves out."""
     from retriever.cross_encoder import MAX_TOKENS
-    from retriever.evidence import passage_key, passage_text
+    from retriever.evidence import passage_key, scored_text
 
     expected, aliases = fixture["expected"], fixture.get("aliases")
     focus, model_query, _hits, docs = await read_pages(fixture, queries_for(fixture, which), settings)
     passages = split_all(docs, settings)
     words, meaning, fused = await asyncio.to_thread(ranked_lists, focus, passages, settings)
-    scores = await asyncio.to_thread(model.score, [(model_query, passage_text(p)) for p in passages])
+    scores = await asyncio.to_thread(model.score, [(model_query, scored_text(p)) for p in passages])
     by_score = sorted(range(len(passages)), key=lambda i: -scores[i])
     order_all = [passage_key(passages[i]) for i in by_score]
     order_candidates = [key for key in order_all if key in set(fused)]
@@ -170,7 +171,7 @@ async def trace(fixture: dict, settings, model, which: str = "both") -> dict:
             "page": p.url, "words": len(p.text.split()),
             "bm25": rank(key, words), "meaning": rank(key, meaning), "fused": rank(key, fused),
             "cross_encoder_in_candidates": rank(key, order_candidates), "cross_encoder_in_all": rank(key, order_all),
-            "tokens": pair_tokens(model.tokenizer, model_query, passage_text(p), MAX_TOKENS, expected, aliases),
+            "tokens": pair_tokens(model.tokenizer, model_query, scored_text(p), MAX_TOKENS, expected, aliases),
             "text": _short(p.text, 200),
         })
     return {"id": fixture["id"], "passages": len(passages), "bm25_list": len(words), "meaning_list": len(meaning),

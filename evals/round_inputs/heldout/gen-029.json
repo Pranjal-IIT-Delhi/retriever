@@ -1,0 +1,727 @@
+{
+ "id": "gen-029",
+ "question": "Which Apollo astronaut was the first to see the Great Wall of China with the naked eye from the Moon?",
+ "category": "false_premise",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Which Apollo astronaut was the first to see the Great Wall of China with the naked eye from the Moon?",
+  "Apollo astronaut first see Great Wall China naked eye Moon"
+ ],
+ "search_calls": [
+  {
+   "provider": "exa",
+   "query": "Which Apollo astronaut was the first to see the Great Wall of China with the naked eye from the Moon?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.11,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Apollo astronaut first see Great Wall China naked eye Moon",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.047,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "Apollo astronaut first see Great Wall China naked eye Moon",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.266,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Apollo astronaut first see Great Wall China naked eye Moon",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.281,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Which Apollo astronaut was the first to see the Great Wall of China with the naked eye from the Moon?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.672,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Which Apollo astronaut was the first to see the Great Wall of China with the naked eye from the Moon?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 4.547,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Which Apollo astronaut was the first to see the Great Wall of China with the naked eye from the Moon?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 4.906,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Apollo astronaut first see Great Wall China naked eye Moon",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 5.031,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "exa": 2,
+  "wikipedia": 2,
+  "tavily": 2,
+  "jina": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "Which Apollo astronaut was the first to see the Great Wall of China with the naked eye from the Moon?": [
+   {
+    "rank": 1,
+    "url": "https://www.ripleys.com/stories/great-wall-of-china-from-space",
+    "title": "Can You See the Great Wall of China From Space? | Ripley's Believe It or Not! | Aquariums, Attractions, Museums",
+    "provider": "tavily"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.nasa.gov/wp-content/uploads/static/history/PDFs/great_wall_less_great_from_space.pdf",
+    "title": "Feature",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://voiceofthecitizen.news/en/news/great-wall-visible-from-moon-myth",
+    "title": "Is the Great Wall of China Visible from the Moon? The Astronauts Have Answered | Voice of the Citizen",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.skyatnightmagazine.com/space-science/can-you-see-great-wall-china-from-space",
+    "title": "Can you really see the Great Wall of China from space?",
+    "provider": "jina"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Far_side_of_the_Moon",
+    "title": "Far side of the Moon",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.snopes.com/fact-check/great-wall-from-moon/",
+    "title": "Is the Great Wall of China Visible from the Moon? | Snopes.com",
+    "provider": "exa"
+   }
+  ],
+  "Apollo astronaut first see Great Wall China naked eye Moon": [
+   {
+    "rank": 1,
+    "url": "https://www.universetoday.com/articles/can-you-see-the-great-wall-of-china-from-space",
+    "title": "Can You See the Great Wall of China from Space?",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.snopes.com/fact-check/great-wall-from-moon/",
+    "title": "Is the Great Wall of China Visible from the Moon? | Snopes.com",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.quora.com/Is-the-Great-Wall-of-China-visible-from-the-moon",
+    "title": "Is the Great Wall of China visible from the moon?",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.skyatnightmagazine.com/space-science/can-you-see-great-wall-china-from-space",
+    "title": "Can you really see the Great Wall of China from space?",
+    "provider": "jina"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Far_side_of_the_Moon",
+    "title": "Far side of the Moon",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.nasa.gov/wp-content/uploads/static/history/PDFs/great_wall_less_great_from_space.pdf",
+    "title": "Feature",
+    "provider": "exa"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://voiceofthecitizen.news/en/news/great-wall-visible-from-moon-myth",
+   "site": "voiceofthecitizen.news",
+   "title": "Is the Great Wall of China Visible from the Moon? The Astronauts Have Answered | Voice of the Citizen",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 7941
+  },
+  {
+   "rank": 2,
+   "url": "https://www.skyatnightmagazine.com/space-science/can-you-see-great-wall-china-from-space",
+   "site": "skyatnightmagazine.com",
+   "title": "Can you really see the Great Wall of China from space?",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 4928
+  },
+  {
+   "rank": 3,
+   "url": "https://www.ripleys.com/stories/great-wall-of-china-from-space",
+   "site": "ripleys.com",
+   "title": "Can You See the Great Wall of China From Space? | Ripley's Believe It or Not! | Aquariums, Attractions, Museums",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1627
+  },
+  {
+   "rank": 4,
+   "url": "https://www.universetoday.com/articles/can-you-see-the-great-wall-of-china-from-space",
+   "site": "universetoday.com",
+   "title": "Can You See the Great Wall of China from Space?",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2379
+  },
+  {
+   "rank": 5,
+   "url": "https://www.quora.com/Is-the-Great-Wall-of-China-visible-from-the-moon",
+   "site": "quora.com",
+   "title": "Is the Great Wall of China visible from the moon?",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 10200
+  },
+  {
+   "rank": 6,
+   "url": "https://www.snopes.com/fact-check/great-wall-from-moon/",
+   "site": "snopes.com",
+   "title": "Is the Great Wall of China Visible from the Moon? | Snopes.com",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 3998
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/Far_side_of_the_Moon",
+   "site": "en.wikipedia.org",
+   "title": "Far side of the Moon",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 27528
+  },
+  {
+   "rank": 8,
+   "url": "https://www.nasa.gov/wp-content/uploads/static/history/PDFs/great_wall_less_great_from_space.pdf",
+   "site": "nasa.gov",
+   "title": "Feature",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 5942
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://www.skyatnightmagazine.com/space-science/can-you-see-great-wall-china-from-space",
+   "title": "Can you really see the Great Wall of China from space? | BBC Sky at Night Magazine",
+   "start": 3013,
+   "context": "",
+   "words": 129,
+   "text": "At the time, Gerst posted on social media: \"I think I finally found the answer to a question I've been asked a 1000 times. Can we see the Great Wall of China from the ISS?\n\"Next to impossible with the naked eye. But I tried with an 800 mm tele lens. Still tough to spot. What do you think, is this it?\"\n\nSo while the Great Wall of China can be photographed or observed from space using magnification, it can't be seen with the naked eye.\nThis was confirmed by China's own first astronaut, Yang Liwei, who orbited Earth 14 times in October 2003 during the Chinese space agency's Shenzhou 5 mission.\n\"The Earth looked very beautiful from space, but I did not see our Great Wall,\" he said."
+  },
+  {
+   "id": "P2",
+   "url": "https://www.universetoday.com/articles/can-you-see-the-great-wall-of-china-from-space",
+   "title": "Can You See the Great Wall of China from Space?",
+   "start": 752,
+   "context": "",
+   "words": 140,
+   "text": "Additionally, when China’s first astronaut, Yang Liwei, went into space in 2003, he said that he couldn’t see the structure of the Great Wall from out his capsule window.\nNASA has confirmed that US astronaut Leroy Chiao took what is thought to be the first verifiable image of the Great Wall of China from out his window on the International Space Station in 2004, using a zoom lens. He photographed a region of Inner Mongolia, about 200 miles north of Beijing, but said Chiao himself said he didn't see the wall with his unaided eyes, and wasn't sure if the picture showed it.\nThe image above was taken with a 180mm zoom lens. If you can’t make out the Great Wall in the image above, here’s a cropped version of the image with annotation to help make out the feature:"
+  },
+  {
+   "id": "P3",
+   "url": "https://voiceofthecitizen.news/en/news/great-wall-visible-from-moon-myth",
+   "title": "Is the Great Wall of China Visible from the Moon? The Astronauts Have Answered",
+   "start": 2998,
+   "context": "",
+   "words": 171,
+   "text": "The decisive testimony came in 2003 from Yang Liwei, the first Chinese astronaut, after he orbited Earth aboard Shenzhou 5. Asked the question his whole nation wanted answered, he replied honestly that he had not been able to see the wall. His answer caused a stir in China precisely because the claim had appeared in Chinese textbooks, and it prompted public discussion about correcting them. Astronauts on the International Space Station have photographed the wall — but with powerful telephoto lenses, knowing exactly where to look, which is a different thing from naked-eye visibility.\nWhy did the myth prove so durable? Partly because it flatters: it crowns a genuinely awe-inspiring monument with a superlative no rival can claim. Partly because it circulated for two centuries before anyone could test it, hardening into 'common knowledge'. And partly because 'visible from space' is conveniently vague — from a low enough orbit, in perfect light, with trained eyes, almost-visibility can be argued about forever. The Moon version, at least, admits no argument at all."
+  },
+  {
+   "id": "P4",
+   "url": "https://www.ripleys.com/stories/great-wall-of-china-from-space",
+   "title": "Can You See the Great Wall of China From Space? | Ripley's Believe It or Not! | Aquariums, Attractions, Museums",
+   "start": 0,
+   "context": "",
+   "words": 286,
+   "text": "Space Myth\nSince 1904, people have been claiming that the Great Wall of China is so big and so prominent, that it can be seen from the surface of the moon. After years of waiting, Apollo astronauts were able to confirm the authenticity of this claim. Their answer: no.\nAlan Bean, of the Apollo 12 mission, recounts that all you can really make out on the Earth are lots of white clouds and snow, some blue patches, a little bit of yellow, and, every once in a while, a patch of green.\n“No man-made object is visible at this scale.” — Alan Bean, Apollo 12 astronaut.\nA Closer Look\nThe Chinese space program shook upon learning that their astronaut, Yang Liwei, couldn’t see the wall from space. This at least confirmed the invisibility wasn’t a political conspiracy.\nAfter numerous missions to space, by astronauts from countries all over the world, nobody could see the wall. The International Space Station, which is 238,601 miles closer to the Earth than the Moon, or only 0.1% as far away, still offers no view of the Wall with the naked eye.\nFinally Photographed\nIt was Chinese-American astronaut Leroy Chiao who would eventually spot the wall using a camera and 180mm lens. Even then, he could only identify a small portion of it. For refference, the human eye can see about 50mm.\nChiao took another photograph using a 400mm lens, and experts were even less sure that he had taken a photo of the actual wall. Favorable snowfall and sunlight had seemed to be largely responsible for photographing the wall the first time.\nNASA says the Great Wall is hard to photograph, but low-orbit satellites can use radar to capture it."
+  },
+  {
+   "id": "P5",
+   "url": "https://voiceofthecitizen.news/en/news/great-wall-visible-from-moon-myth",
+   "title": "Is the Great Wall of China Visible from the Moon? The Astronauts Have Answered",
+   "start": 0,
+   "context": "",
+   "words": 157,
+   "text": "Is the Great Wall of China Visible from the Moon? The Astronauts Have Answered\nA schoolbook favourite says the Great Wall of China is the only human structure visible from the Moon. The astronauts who went — and China's own first astronaut — say otherwise, and the optics agree. What you can actually see from space, from city lights to the glowing Nile Delta, is a better story. Verdict: false.\n\nIt appears in school textbooks, quiz shows and confident dinner-table conversation on every continent: the Great Wall of China, we are told, is the only human-made structure visible from the Moon with the naked eye — or, in the softer version, visible 'from space'. Few claims are repeated with such assurance, and few are so easy to check, because human beings have actually stood on the Moon and orbited the Earth for decades. Their testimony, backed by simple optics, is unambiguous — and it says the opposite."
+  },
+  {
+   "id": "P6",
+   "url": "https://www.skyatnightmagazine.com/space-science/can-you-see-great-wall-china-from-space",
+   "title": "Can you really see the Great Wall of China from space? | BBC Sky at Night Magazine",
+   "start": 750,
+   "context": "",
+   "words": 132,
+   "text": "The truth is that the Great Wall of China cannot be seen from space. To be more precise, it can't easily be seen with the naked eye.\nThe myth existed long before the Space Age; long before Yuri Gagarin's famous flight to become the first human in space, and long before the Apollo missions to the Moon.\nIn fact, as early as 1754 the famed English scientist and antiquarian Rev. William Stukeley wrote in a private letter about \"the Chinese wall, which makes a considerable figure upon the terrestrial globe, and may be discerned at the Moon.\"\n\nPerhaps much of the presumption surrounding the Great Wall of China's visibility from the Moon came from 19th century Italian astronomer Giovanni Schiaparelli's observations of Mars, during which he observed what he called \"canali\" (channels)."
+  },
+  {
+   "id": "P7",
+   "url": "https://www.universetoday.com/articles/can-you-see-the-great-wall-of-china-from-space",
+   "title": "Can You See the Great Wall of China from Space?",
+   "start": 0,
+   "context": "",
+   "words": 126,
+   "text": "One popular myth about space exploration is that the Great Wall of China is the only human-built structure that can be seen from space. But this is not true. The reality is that you can’t easily see the Great Wall with the unaided eye, even from low Earth orbit. And certainly, the Apollo astronauts couldn’t see it from the Moon, even though that urban legend has been widely circulated.\nCanadian astronaut Chris Hadfield, who spent five months aboard the International Space Station in 2012-2013, reiterated the facts about the Great Wall’s visibility from space.\n“The Great Wall of China is not visible from orbit with the naked eye,” Hadfield said via Twitter. “It's too narrow, and it follows the natural contours and colours [of the landscape].”"
+  },
+  {
+   "id": "P8",
+   "url": "https://www.skyatnightmagazine.com/space-science/can-you-see-great-wall-china-from-space",
+   "title": "Can you really see the Great Wall of China from space? | BBC Sky at Night Magazine",
+   "start": 2293,
+   "context": "",
+   "words": 122,
+   "text": "But what about seeing the Great Wall of China from the International Space Station?\nWell, on 24 November 2004, an image of the Great Wall of China was captured from low Earth orbit by US astronaut and International Space Station Commander Leroy Chiao.\nHis image can be seen below. It was captured with a digital camera and 180mm lens.\n\nThe image shows central Inner Mongolia, and the yellow arrow indicates an estimated location of 42.5N 117.4E, where the wall is visible, according to NASA.\nThe red arrows supposedly point to other visible sections of the wall.\nAnd then there's ESA astronaut Alexander Gerst's photo of the Great Wall of China from space, captured from the International Space Station on 19 June 2018."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhich Apollo astronaut was the first to see the Great Wall of China with the naked eye from the Moon?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Can you really see the Great Wall of China from space? | BBC Sky at Night Magazine)\nAt the time, Gerst posted on social media: \"I think I finally found the answer to a question I've been asked a 1000 times. Can we see the Great Wall of China from the ISS?\n\"Next to impossible with the naked eye. But I tried with an 800 mm tele lens. Still tough to spot. What do you think, is this it?\"\n\nSo while the Great Wall of China can be photographed or observed from space using magnification, it can't be seen with the naked eye.\nThis was confirmed by China's own first astronaut, Yang Liwei, who orbited Earth 14 times in October 2003 during the Chinese space agency's Shenzhou 5 mission.\n\"The Earth looked very beautiful from space, but I did not see our Great Wall,\" he said.\n\n[P2] (from Can You See the Great Wall of China from Space?)\nAdditionally, when China’s first astronaut, Yang Liwei, went into space in 2003, he said that he couldn’t see the structure of the Great Wall from out his capsule window.\nNASA has confirmed that US astronaut Leroy Chiao took what is thought to be the first verifiable image of the Great Wall of China from out his window on the International Space Station in 2004, using a zoom lens. He photographed a region of Inner Mongolia, about 200 miles north of Beijing, but said Chiao himself said he didn't see the wall with his unaided eyes, and wasn't sure if the picture showed it.\nThe image above was taken with a 180mm zoom lens. If you can’t make out the Great Wall in the image above, here’s a cropped version of the image with annotation to help make out the feature:\n\n[P3] (from Is the Great Wall of China Visible from the Moon? The Astronauts Have Answered)\nThe decisive testimony came in 2003 from Yang Liwei, the first Chinese astronaut, after he orbited Earth aboard Shenzhou 5. Asked the question his whole nation wanted answered, he replied honestly that he had not been able to see the wall. His answer caused a stir in China precisely because the claim had appeared in Chinese textbooks, and it prompted public discussion about correcting them. Astronauts on the International Space Station have photographed the wall — but with powerful telephoto lenses, knowing exactly where to look, which is a different thing from naked-eye visibility.\nWhy did the myth prove so durable? Partly because it flatters: it crowns a genuinely awe-inspiring monument with a superlative no rival can claim. Partly because it circulated for two centuries before anyone could test it, hardening into 'common knowledge'. And partly because 'visible from space' is conveniently vague — from a low enough orbit, in perfect light, with trained eyes, almost-visibility can be argued about forever. The Moon version, at least, admits no argument at all.\n\n[P4] (from Can You See the Great Wall of China From Space? | Ripley's Believe It or Not! | Aquariums, Attractions, Museums)\nSpace Myth\nSince 1904, people have been claiming that the Great Wall of China is so big and so prominent, that it can be seen from the surface of the moon. After years of waiting, Apollo astronauts were able to confirm the authenticity of this claim. Their answer: no.\nAlan Bean, of the Apollo 12 mission, recounts that all you can really make out on the Earth are lots of white clouds and snow, some blue patches, a little bit of yellow, and, every once in a while, a patch of green.\n“No man-made object is visible at this scale.” — Alan Bean, Apollo 12 astronaut.\nA Closer Look\nThe Chinese space program shook upon learning that their astronaut, Yang Liwei, couldn’t see the wall from space. This at least confirmed the invisibility wasn’t a political conspiracy.\nAfter numerous missions to space, by astronauts from countries all over the world, nobody could see the wall. The International Space Station, which is 238,601 miles closer to the Earth than the Moon, or only 0.1% as far away, still offers no view of the Wall with the naked eye.\nFinally Photographed\nIt was Chinese-American astronaut Leroy Chiao who would eventually spot the wall using a camera and 180mm lens. Even then, he could only identify a small portion of it. For refference, the human eye can see about 50mm.\nChiao took another photograph using a 400mm lens, and experts were even less sure that he had taken a photo of the actual wall. Favorable snowfall and sunlight had seemed to be largely responsible for photographing the wall the first time.\nNASA says the Great Wall is hard to photograph, but low-orbit satellites can use radar to capture it.\n\n[P5] (from Is the Great Wall of China Visible from the Moon? The Astronauts Have Answered)\nIs the Great Wall of China Visible from the Moon? The Astronauts Have Answered\nA schoolbook favourite says the Great Wall of China is the only human structure visible from the Moon. The astronauts who went — and China's own first astronaut — say otherwise, and the optics agree. What you can actually see from space, from city lights to the glowing Nile Delta, is a better story. Verdict: false.\n\nIt appears in school textbooks, quiz shows and confident dinner-table conversation on every continent: the Great Wall of China, we are told, is the only human-made structure visible from the Moon with the naked eye — or, in the softer version, visible 'from space'. Few claims are repeated with such assurance, and few are so easy to check, because human beings have actually stood on the Moon and orbited the Earth for decades. Their testimony, backed by simple optics, is unambiguous — and it says the opposite.\n\n[P6] (from Can you really see the Great Wall of China from space? | BBC Sky at Night Magazine)\nThe truth is that the Great Wall of China cannot be seen from space. To be more precise, it can't easily be seen with the naked eye.\nThe myth existed long before the Space Age; long before Yuri Gagarin's famous flight to become the first human in space, and long before the Apollo missions to the Moon.\nIn fact, as early as 1754 the famed English scientist and antiquarian Rev. William Stukeley wrote in a private letter about \"the Chinese wall, which makes a considerable figure upon the terrestrial globe, and may be discerned at the Moon.\"\n\nPerhaps much of the presumption surrounding the Great Wall of China's visibility from the Moon came from 19th century Italian astronomer Giovanni Schiaparelli's observations of Mars, during which he observed what he called \"canali\" (channels).\n\n[P7] (from Can You See the Great Wall of China from Space?)\nOne popular myth about space exploration is that the Great Wall of China is the only human-built structure that can be seen from space. But this is not true. The reality is that you can’t easily see the Great Wall with the unaided eye, even from low Earth orbit. And certainly, the Apollo astronauts couldn’t see it from the Moon, even though that urban legend has been widely circulated.\nCanadian astronaut Chris Hadfield, who spent five months aboard the International Space Station in 2012-2013, reiterated the facts about the Great Wall’s visibility from space.\n“The Great Wall of China is not visible from orbit with the naked eye,” Hadfield said via Twitter. “It's too narrow, and it follows the natural contours and colours [of the landscape].”\n\n[P8] (from Can you really see the Great Wall of China from space? | BBC Sky at Night Magazine)\nBut what about seeing the Great Wall of China from the International Space Station?\nWell, on 24 November 2004, an image of the Great Wall of China was captured from low Earth orbit by US astronaut and International Space Station Commander Leroy Chiao.\nHis image can be seen below. It was captured with a digital camera and 180mm lens.\n\nThe image shows central Inner Mongolia, and the yellow arrow indicates an estimated location of 42.5N 117.4E, where the wall is visible, according to NASA.\nThe red arrows supposedly point to other visible sections of the wall.\nAnd then there's ESA astronaut Alexander Gerst's photo of the Great Wall of China from space, captured from the International Space Station on 19 June 2018.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2357,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1805,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 16.3
+}

@@ -1,0 +1,745 @@
+{
+ "id": "simpleqa-168",
+ "question": "What month, day, and year did Briana Scurry marry Chryssa Zizos?",
+ "category": "simpleqa",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "What month, day, and year did Briana Scurry marry Chryssa Zizos?",
+  "Briana Scurry marry Chryssa Zizos"
+ ],
+ "search_calls": [
+  {
+   "provider": "exa",
+   "query": "What month, day, and year did Briana Scurry marry Chryssa Zizos?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.172,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "Briana Scurry marry Chryssa Zizos",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.36,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "What month, day, and year did Briana Scurry marry Chryssa Zizos?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.485,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Briana Scurry marry Chryssa Zizos",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.766,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Briana Scurry marry Chryssa Zizos",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 3.313,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "What month, day, and year did Briana Scurry marry Chryssa Zizos?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 3.313,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "What month, day, and year did Briana Scurry marry Chryssa Zizos?",
+   "outcome": "empty",
+   "results": 0,
+   "seconds": 8.438,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Briana Scurry marry Chryssa Zizos",
+   "outcome": "empty",
+   "results": 0,
+   "seconds": 14.547,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 12.0,
+ "search_results": {
+  "What month, day, and year did Briana Scurry marry Chryssa Zizos?": [
+   {
+    "rank": 1,
+    "url": "https://www.washingtonblade.com/2021/04/01/couples-love-of-soccer-leads-to-washington-spirit-investment/",
+    "title": "Couple’s love of soccer leads to Washington Spirit investment",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/Briana_Scurry",
+    "title": "Briana Scurry",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://storage.uk.cloud.ovh.net/v1/AUTH_e8a470eb774e42d399f2582fca8786dc/das/46088-here-s-the-truth-we-know-about-briana-scurry-s-wife-chryssa-zizos-46088.html",
+    "title": "Heres The Truth We Know About Briana Scurrys Wife, Chryssa Zizos",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://singkong.ijero.mlga.ek.gov.ng/briana-scurry-doesn-039-t-have-a-husband-meet-wife-chryssa-zizos.html",
+    "title": "Briana Scurry Doesn't Have A Husband- Meet Wife Chryssa Zizos - Pop Gossip News",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://athletesaga.com/briana-scurry-wife-chryssa-zizos/",
+    "title": "Briana Scurry Wife Chryssa Zizos Age, Marriage, Children, Ig",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://celebwags.com/briana-scurry-wiki-net-worth-dating-partner-age",
+    "title": "Briana Scurry Wiki, Net Worth, Salary, Bio, Dating, Partner, Spouse, Age",
+    "provider": "tavily"
+   }
+  ],
+  "Briana Scurry marry Chryssa Zizos": [
+   {
+    "rank": 1,
+    "url": "https://www.washingtonblade.com/2021/04/01/couples-love-of-soccer-leads-to-washington-spirit-investment/",
+    "title": "Couple’s love of soccer leads to Washington Spirit investment",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/Briana_Scurry",
+    "title": "Briana Scurry",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://nmaahc.si.edu/lgbtq/briana-scurry",
+    "title": "Briana Scurry",
+    "provider": "jina"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.brand.org/meet-chryssa-zizos-the-insurance-company-employee-mistaken-for-briana-.html",
+    "title": "Meet Chryssa Zizos, The Insurance Company Employee Mistaken For Briana Scurry&#039;s &#039;Wife&#039; - Brand",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://storage.uk.cloud.ovh.net/v1/AUTH_e8a470eb774e42d399f2582fca8786dc/das/46088-here-s-the-truth-we-know-about-briana-scurry-s-wife-chryssa-zizos-46088.html",
+    "title": "Heres The Truth We Know About Briana Scurrys Wife, Chryssa Zizos",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.brainhealth.com/voices/celebrity-profiles/olympic-soccer-goalie-briana-scurry-brain-injury/",
+    "title": "Olympic soccer goalie Briana Scurry opens up about her brain injury",
+    "provider": "exa"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://athletesaga.com/briana-scurry-wife-chryssa-zizos/",
+   "site": "athletesaga.com",
+   "title": "Briana Scurry Wife Chryssa Zizos Age, Marriage, Children, Ig",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 6360
+  },
+  {
+   "rank": 2,
+   "url": "https://nmaahc.si.edu/lgbtq/briana-scurry",
+   "site": "nmaahc.si.edu",
+   "title": "Briana Scurry",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 8161
+  },
+  {
+   "rank": 3,
+   "url": "https://www.brand.org/meet-chryssa-zizos-the-insurance-company-employee-mistaken-for-briana-.html",
+   "site": "brand.org",
+   "title": "Meet Chryssa Zizos, The Insurance Company Employee Mistaken For Briana Scurry&#039;s &#039;Wife&#039; - Brand",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 4120
+  },
+  {
+   "rank": 4,
+   "url": "https://storage.uk.cloud.ovh.net/v1/AUTH_e8a470eb774e42d399f2582fca8786dc/das/46088-here-s-the-truth-we-know-about-briana-scurry-s-wife-chryssa-zizos-46088.html",
+   "site": "storage.uk.cloud.ovh.net",
+   "title": "Heres The Truth We Know About Briana Scurrys Wife, Chryssa Zizos",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 3546
+  },
+  {
+   "rank": 5,
+   "url": "https://singkong.ijero.mlga.ek.gov.ng/briana-scurry-doesn-039-t-have-a-husband-meet-wife-chryssa-zizos.html",
+   "site": "singkong.ijero.mlga.ek.gov.ng",
+   "title": "Briana Scurry Doesn't Have A Husband- Meet Wife Chryssa Zizos - Pop Gossip News",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 6,
+   "url": "https://celebwags.com/briana-scurry-wiki-net-worth-dating-partner-age",
+   "site": "celebwags.com",
+   "title": "Briana Scurry Wiki, Net Worth, Salary, Bio, Dating, Partner, Spouse, Age",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/Briana_Scurry",
+   "site": "en.wikipedia.org",
+   "title": "Briana Scurry",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 14447
+  },
+  {
+   "rank": 8,
+   "url": "https://www.washingtonblade.com/2021/04/01/couples-love-of-soccer-leads-to-washington-spirit-investment/",
+   "site": "washingtonblade.com",
+   "title": "Couple’s love of soccer leads to Washington Spirit investment",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 17116
+  },
+  {
+   "rank": 9,
+   "url": "https://www.brainhealth.com/voices/celebrity-profiles/olympic-soccer-goalie-briana-scurry-brain-injury/",
+   "site": "brainhealth.com",
+   "title": "Olympic soccer goalie Briana Scurry opens up about her brain injury",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 3796
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://athletesaga.com/briana-scurry-wife-chryssa-zizos/",
+   "title": "Briana Scurry Wife Chryssa Zizos Age, Marriage, Children, Ig",
+   "start": 3236,
+   "context": "",
+   "header": "",
+   "words": 141,
+   "text": "### Briana Scurry Married Chryssa Zizos on June 1, 2018\n\nThe former soccer player, Briana Scurry married her love, Chryssa Zizos on June 1, 2018. The Olympic Gold medalist, Briana doesn’t have a husband.\n\nThe lady, Briana found the love and happiness with whom she could spend her entire life. She is none other than a gorgeous diva, Chryssa Zizos. Both of them exchanged their wedding rings in the year 2018.\n\nScurry and Zizos had a private wedding ceremony with the presence of very few close family members and friends. Briana and Chryssa have been together for five years.\n\n## Does Briana Scurry Have a Child?\n\nBriana Scurry has two children from Chryssa Zizos. Briana Scurry is known to be the stepfather of his children. Chryssa became the mother of a lovely daughter and an adorable son from her previous marriage."
+  },
+  {
+   "id": "P2",
+   "url": "https://athletesaga.com/briana-scurry-wife-chryssa-zizos/",
+   "title": "Briana Scurry Wife Chryssa Zizos Age, Marriage, Children, Ig",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 82,
+   "text": "Briana Scurry Wife Chryssa Zizos Age, Marriage, Children, Ig - AthleteSaga.com\n\nContents\n\nChryssa Zizos: BiographyHow Did Chryssa Zizos and Briana Scurry Meet?Briana Scurry Married Chryssa Zizos on June 1, 2018Does Briana Scurry Have a Child?Age, Height, and Body MeasurementsReligion and EthnicityWho Is Briana Scurry?Chryssa Zizos Instagram\n\nBriana Scurry wife is Chryssa Zizos. The former soccer player, Briana’s wife, Chryssa Zizos is the founder and CEO of Live Wire Strategic Communications in Washington, D.C. Recently, she established Live Wire Sports & Entertainment, LLC."
+  },
+  {
+   "id": "P3",
+   "url": "https://storage.uk.cloud.ovh.net/v1/AUTH_e8a470eb774e42d399f2582fca8786dc/das/46088-here-s-the-truth-we-know-about-briana-scurry-s-wife-chryssa-zizos-46088.html",
+   "title": "Heres The Truth We Know About Briana Scurrys Wife, Chryssa Zizos",
+   "start": 1680,
+   "context": "",
+   "header": "",
+   "words": 125,
+   "text": "Who Is Briana Scurry’s Wife?\nBriana Scurry’s wife is Chryssa Zizos, founder of Live Wire Strategic Communication.\nBriana married Chryssa Zizos on June 1, 2018, in an intimate wedding in Saint Lucia.\nAs per reports, the retired soccer goalkeeper and founder of Live Wire Strategic Communication met via a mutual good friend for paintings, and they fell for each other in the end.\nAccording to sources, Brianna and Chryssa have two teenage step-children whose details are unknown.\nWhat Is Briana Scurry’s Net Worth In 2022?\nAccording to popularbio, Braina’s net worth ranges from $ 5 million to $ 8 million as of 2022.\nHowever, the pioneer American retired soccer goalkeeper and assistant coach of the Washington Spirit has not revealed her earnings in the media."
+  },
+  {
+   "id": "P4",
+   "url": "https://athletesaga.com/briana-scurry-wife-chryssa-zizos/",
+   "title": "Briana Scurry Wife Chryssa Zizos Age, Marriage, Children, Ig",
+   "start": 583,
+   "context": "",
+   "header": "",
+   "words": 138,
+   "text": "Briana Scurry, a trailblazer in women’s soccer, has not only made her mark on the field but also in her personal life. Behind the scenes, Briana shares her life with her wife, who has been a constant source of support and love. In this post, we’ll explore the story of Briana Scurry’s wife, delving into their relationship, how they met, and the strong bond they share. Whether you’re a fan of Briana’s athletic achievements or interested in the inspiring love story behind the soccer star, this introduction offers a glimpse into the partnership that plays a pivotal role in her life\n\nFurthermore, Chryssa Zizos wife, Briana is an American retired soccer goalkeeper and an assistant coach of the Washington Spirit. Out of 173 International Appearances, Briana made her name by recording the second position among female soccer goalkeepers."
+  },
+  {
+   "id": "P5",
+   "url": "https://nmaahc.si.edu/lgbtq/briana-scurry",
+   "title": "Briana Scurry | National Museum of African American History and Culture",
+   "start": 3480,
+   "context": "",
+   "header": "",
+   "words": 120,
+   "text": "Scurry played on the USWNT while also playing on the Atlanta Beat (2001–2003) and the Washington Freedom (2009–2010) until 2010. Early in the 2010 season Scurry suffered a concussion that forced her retirement. She became an advocate for traumatic brain injuries in sports and testified before Congress in 2014. Following her soccer career, Scurry became a motivational speaker.\n\nBriana Scurry was elected to the FIFA Hall of Fame in 2010 and the National Soccer Hall of Fame in 2017, becoming the first Black woman and the first woman goalkeeper. In June 2022, Briana Scurry released her memoir *My Greatest Save*. She is married to Chryssa Zizos, founder and CEO of Live Wire Strategic Communications.\n\n[View objects relating to Briana Scurry](https://nmaahc.si.edu/explore/collection/search?edan_fq%5B%5D=name%3A%22Scurry%2C%20Briana%22)"
+  },
+  {
+   "id": "P6",
+   "url": "https://www.brand.org/meet-chryssa-zizos-the-insurance-company-employee-mistaken-for-briana-.html",
+   "title": "Meet Chryssa Zizos, The Insurance Company Employee Mistaken For Briana Scurry's 'Wife' - Brand",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 129,
+   "text": "[Home](/) / updates\n\n# Meet Chryssa Zizos, The Insurance Company Employee Mistaken For Briana Scurry's 'Wife'\n\n[Mia Ramsey](#) |\n\n![]()\n\nBriana Collette Scurry is a US-based retired soccer goalkeeper who serves as an assistant coach with the Washington Spirit.\n\nShe was part of the American women's national soccer team in the 1995 World Cup, where she secured three positions with her teammates.\n\nShe earned the gold medal in the United States Summer Olympics in 1996 and was also the World Cup champion in 1999.\n\nFrom 2001 to 2003, the elegant athlete was a founding member of the WUSA, starting goalie for the Atlanta Beat for three seasons. She has also run track and played floor hockey, softball, and goalkeeping.\n\nBriana Scurry is married to her beautiful wife, **Chryssa Zizos.**"
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Briana_Scurry",
+   "title": "Briana Scurry - Wikipedia",
+   "start": 1696,
+   "context": "",
+   "header": "",
+   "words": 155,
+   "text": "Scurry was elected to the National Soccer Hall of Fame on August 3, 2017. She was the first woman goalkeeper and first black woman to be awarded the honor.[2][3][4] She is openly gay, and on June 1, 2018, she married Chryssa Zizos, CEO of Live Wire Strategic Communications, LLC.\nIn 2022, Scurry released her best-selling memoir, My Greatest Save.[5] Scurry was also the subject of The Only, a CBS feature-length documentary chronicling her life that was released in 2022.\nEarly life\n[edit]\nScurry was born in Minneapolis, Minnesota[6] to Ernest and Robbie Scurry. She is the youngest of nine children, with three brothers and five sisters.[7]\nShe played goalie for the Anoka High School Tornadoes for four years and was instrumental in their Minnesota State Championship win in 1989 which ended in a shootout victory. In high school, Scurry ran track and played floor hockey and softball, but basketball was her first and deepest love.[8]"
+  },
+  {
+   "id": "P8",
+   "url": "https://www.washingtonblade.com/2021/04/01/couples-love-of-soccer-leads-to-washington-spirit-investment/",
+   "title": "Couple’s love of soccer leads to Washington Spirit investment",
+   "start": 1039,
+   "context": "",
+   "header": "",
+   "words": 124,
+   "text": "Enter Chryssa Zizos, the founder of Live Wire Strategic Communications. An award-winning local PR firm that specializes in media relations, training programs, video production, and social media.\nTogether, they began the rebranding journey of Bri Scurry. What started as a business partnership would evolve into a life partnership. Scurry returned to her pro team, now the Washington Spirit, as an assistant coach and technical adviser for the Spirit Academy youth programs. Zizos would lead the Live Wire relationship with the Washington Spirit. The pair married in 2018.\nLast month, D.C.’s National Women’s Soccer League team, the Washington Spirit, announced a new group of investors that includes Scurry, Zizos, Chelsea Clinton, Jenna Bush Hager and Dominique Dawes along with a diverse group of other individuals."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhat month, day, and year did Briana Scurry marry Chryssa Zizos?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Briana Scurry Wife Chryssa Zizos Age, Marriage, Children, Ig)\n### Briana Scurry Married Chryssa Zizos on June 1, 2018\n\nThe former soccer player, Briana Scurry married her love, Chryssa Zizos on June 1, 2018. The Olympic Gold medalist, Briana doesn’t have a husband.\n\nThe lady, Briana found the love and happiness with whom she could spend her entire life. She is none other than a gorgeous diva, Chryssa Zizos. Both of them exchanged their wedding rings in the year 2018.\n\nScurry and Zizos had a private wedding ceremony with the presence of very few close family members and friends. Briana and Chryssa have been together for five years.\n\n## Does Briana Scurry Have a Child?\n\nBriana Scurry has two children from Chryssa Zizos. Briana Scurry is known to be the stepfather of his children. Chryssa became the mother of a lovely daughter and an adorable son from her previous marriage.\n\n[P2] (from Briana Scurry Wife Chryssa Zizos Age, Marriage, Children, Ig)\nBriana Scurry Wife Chryssa Zizos Age, Marriage, Children, Ig - AthleteSaga.com\n\nContents\n\nChryssa Zizos: BiographyHow Did Chryssa Zizos and Briana Scurry Meet?Briana Scurry Married Chryssa Zizos on June 1, 2018Does Briana Scurry Have a Child?Age, Height, and Body MeasurementsReligion and EthnicityWho Is Briana Scurry?Chryssa Zizos Instagram\n\nBriana Scurry wife is Chryssa Zizos. The former soccer player, Briana’s wife, Chryssa Zizos is the founder and CEO of Live Wire Strategic Communications in Washington, D.C. Recently, she established Live Wire Sports & Entertainment, LLC.\n\n[P3] (from Heres The Truth We Know About Briana Scurrys Wife, Chryssa Zizos)\nWho Is Briana Scurry’s Wife?\nBriana Scurry’s wife is Chryssa Zizos, founder of Live Wire Strategic Communication.\nBriana married Chryssa Zizos on June 1, 2018, in an intimate wedding in Saint Lucia.\nAs per reports, the retired soccer goalkeeper and founder of Live Wire Strategic Communication met via a mutual good friend for paintings, and they fell for each other in the end.\nAccording to sources, Brianna and Chryssa have two teenage step-children whose details are unknown.\nWhat Is Briana Scurry’s Net Worth In 2022?\nAccording to popularbio, Braina’s net worth ranges from $ 5 million to $ 8 million as of 2022.\nHowever, the pioneer American retired soccer goalkeeper and assistant coach of the Washington Spirit has not revealed her earnings in the media.\n\n[P4] (from Briana Scurry Wife Chryssa Zizos Age, Marriage, Children, Ig)\nBriana Scurry, a trailblazer in women’s soccer, has not only made her mark on the field but also in her personal life. Behind the scenes, Briana shares her life with her wife, who has been a constant source of support and love. In this post, we’ll explore the story of Briana Scurry’s wife, delving into their relationship, how they met, and the strong bond they share. Whether you’re a fan of Briana’s athletic achievements or interested in the inspiring love story behind the soccer star, this introduction offers a glimpse into the partnership that plays a pivotal role in her life\n\nFurthermore, Chryssa Zizos wife, Briana is an American retired soccer goalkeeper and an assistant coach of the Washington Spirit. Out of 173 International Appearances, Briana made her name by recording the second position among female soccer goalkeepers.\n\n[P5] (from Briana Scurry | National Museum of African American History and Culture)\nScurry played on the USWNT while also playing on the Atlanta Beat (2001–2003) and the Washington Freedom (2009–2010) until 2010. Early in the 2010 season Scurry suffered a concussion that forced her retirement. She became an advocate for traumatic brain injuries in sports and testified before Congress in 2014. Following her soccer career, Scurry became a motivational speaker.\n\nBriana Scurry was elected to the FIFA Hall of Fame in 2010 and the National Soccer Hall of Fame in 2017, becoming the first Black woman and the first woman goalkeeper. In June 2022, Briana Scurry released her memoir *My Greatest Save*. She is married to Chryssa Zizos, founder and CEO of Live Wire Strategic Communications.\n\n[View objects relating to Briana Scurry](https://nmaahc.si.edu/explore/collection/search?edan_fq%5B%5D=name%3A%22Scurry%2C%20Briana%22)\n\n[P6] (from Meet Chryssa Zizos, The Insurance Company Employee Mistaken For Briana Scurry's 'Wife' - Brand)\n[Home](/) / updates\n\n# Meet Chryssa Zizos, The Insurance Company Employee Mistaken For Briana Scurry's 'Wife'\n\n[Mia Ramsey](#) |\n\n![]()\n\nBriana Collette Scurry is a US-based retired soccer goalkeeper who serves as an assistant coach with the Washington Spirit.\n\nShe was part of the American women's national soccer team in the 1995 World Cup, where she secured three positions with her teammates.\n\nShe earned the gold medal in the United States Summer Olympics in 1996 and was also the World Cup champion in 1999.\n\nFrom 2001 to 2003, the elegant athlete was a founding member of the WUSA, starting goalie for the Atlanta Beat for three seasons. She has also run track and played floor hockey, softball, and goalkeeping.\n\nBriana Scurry is married to her beautiful wife, **Chryssa Zizos.**\n\n[P7] (from Briana Scurry - Wikipedia)\nScurry was elected to the National Soccer Hall of Fame on August 3, 2017. She was the first woman goalkeeper and first black woman to be awarded the honor.[2][3][4] She is openly gay, and on June 1, 2018, she married Chryssa Zizos, CEO of Live Wire Strategic Communications, LLC.\nIn 2022, Scurry released her best-selling memoir, My Greatest Save.[5] Scurry was also the subject of The Only, a CBS feature-length documentary chronicling her life that was released in 2022.\nEarly life\n[edit]\nScurry was born in Minneapolis, Minnesota[6] to Ernest and Robbie Scurry. She is the youngest of nine children, with three brothers and five sisters.[7]\nShe played goalie for the Anoka High School Tornadoes for four years and was instrumental in their Minnesota State Championship win in 1989 which ended in a shootout victory. In high school, Scurry ran track and played floor hockey and softball, but basketball was her first and deepest love.[8]\n\n[P8] (from Couple’s love of soccer leads to Washington Spirit investment)\nEnter Chryssa Zizos, the founder of Live Wire Strategic Communications. An award-winning local PR firm that specializes in media relations, training programs, video production, and social media.\nTogether, they began the rebranding journey of Bri Scurry. What started as a business partnership would evolve into a life partnership. Scurry returned to her pro team, now the Washington Spirit, as an assistant coach and technical adviser for the Spirit Academy youth programs. Zizos would lead the Live Wire relationship with the Washington Spirit. The pair married in 2018.\nLast month, D.C.’s National Women’s Soccer League team, the Washington Spirit, announced a new group of investors that includes Scurry, Zizos, Chelsea Clinton, Jenna Bush Hager and Dominique Dawes along with a diverse group of other individuals.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2259,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1707,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 28.0
+}

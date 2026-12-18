@@ -71,7 +71,7 @@ def stating(passages: list[Passage], expected: list[str], aliases: list[str] | N
 async def dump_passages(settings, out: Path) -> int:
     from discovery_fixtures import load_fixtures, queries_for, read_pages
 
-    from retriever.evidence import hybrid_rank, select_passages, split_passages
+    from retriever.evidence import hybrid_rank, select_passages, split_passages, table_ruler
 
     records = []
     for folder in FOLDERS:
@@ -85,7 +85,8 @@ async def dump_passages(settings, out: Path) -> int:
             others = [(p, True) for p in others]
             taken = {(p.url, p.start) for p in sent}
             split = [p for d in docs for p in split_passages(d, settings.passage_words, settings.table_headers,
-                                                             settings.table_passage_words, settings.whole_page_words)]
+                                                             table_ruler(settings), settings.whole_page_words,
+                                                             settings.table_section_titles)]
             ranked = [p for p in hybrid_rank(focus, split, settings) if (p.url, p.start) not in taken]
             if len(others) < WRONG_CANDIDATES:  # then the next ones by rank that were not sent
                 others += [(p, False) for p in pick(ranked, f["expected"], f.get("aliases"))[1]]

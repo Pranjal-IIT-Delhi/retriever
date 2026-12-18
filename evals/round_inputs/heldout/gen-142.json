@@ -1,0 +1,727 @@
+{
+ "id": "gen-142",
+ "question": "Under Article 36(1) of the Rome Statute, how many judges does the International Criminal Court have?",
+ "category": "document",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Under Article 36(1) of the Rome Statute, how many judges does the International Criminal Court have?",
+  "Under Article 36(1 Rome Statute many judges International Criminal Court"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "Under Article 36(1) of the Rome Statute, how many judges does the International Criminal Court have?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.937,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "Under Article 36(1) of the Rome Statute, how many judges does the International Criminal Court have?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.218,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Under Article 36(1 Rome Statute many judges International Criminal Court",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.282,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "Under Article 36(1 Rome Statute many judges International Criminal Court",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.422,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Under Article 36(1 Rome Statute many judges International Criminal Court",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.407,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Under Article 36(1) of the Rome Statute, how many judges does the International Criminal Court have?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.734,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Under Article 36(1) of the Rome Statute, how many judges does the International Criminal Court have?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 3.0,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Under Article 36(1 Rome Statute many judges International Criminal Court",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 3.266,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "Under Article 36(1) of the Rome Statute, how many judges does the International Criminal Court have?": [
+   {
+    "rank": 1,
+    "url": "https://www.icc-cpi.int/sites/default/files/Publications/JudgesENG.pdf",
+    "title": "The Judges of the Court",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.public.law/world/rome_statute/article_36_qualifications,_nomination_and_election_of_judges",
+    "title": "Article Art. 36",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://ihl-databases.icrc.org/en/ihl-treaties/icc-statute-1998/article-36?activeTab=",
+    "title": "IHL Treaties - Statute of the International Criminal Court, 1998 - Article 36",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.ohchr.org/en/instruments-mechanisms/instruments/rome-statute-international-criminal-court",
+    "title": "Rome Statute of the International Criminal Court | OHCHR",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.icc-cpi.int/sites/default/files/2024-05/Rome-Statute-eng.pdf",
+    "title": "Rome Statute",
+    "provider": "jina"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/Rome_Statute",
+    "title": "Rome Statute",
+    "provider": "wikipedia"
+   }
+  ],
+  "Under Article 36(1 Rome Statute many judges International Criminal Court": [
+   {
+    "rank": 1,
+    "url": "https://www.public.law/world/rome_statute/article_36_qualifications,_nomination_and_election_of_judges",
+    "title": "Rome Statute article 36 – Qualifications, nomination and election of judges",
+    "provider": "tavily"
+   },
+   {
+    "rank": 2,
+    "url": "https://ihl-databases.icrc.org/en/ihl-treaties/icc-statute-1998/article-36?activeTab=",
+    "title": "IHL Treaties - Statute of the International Criminal Court, 1998 - Article 36",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://ihl-databases.icrc.org/pt/ihl-treaties/icc-statute-1998/article-36?activeTab=",
+    "title": "Rome Statute of the International Criminal Court, 17 July 1998",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.icc-cpi.int/sites/default/files/2024-05/Rome-Statute-eng.pdf",
+    "title": "Rome Statute",
+    "provider": "jina"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Rome_Statute",
+    "title": "Rome Statute",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://academic.oup.com/oxford-law-pro/book/58833/chapter/489532908",
+    "title": "Qualifications, nomination, and election of judges / Qualifications, candidature et élection des juges | The International Criminal Court: A Commentary on the Rome Statute | Oxford Law Pro | Oxford Academic",
+    "provider": "exa"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.icc-cpi.int/sites/default/files/2024-05/Rome-Statute-eng.pdf",
+   "site": "icc-cpi.int",
+   "title": "Rome Statute",
+   "verdict": "read",
+   "note": "",
+   "via": "Jina Reader",
+   "chars": 205556
+  },
+  {
+   "rank": 2,
+   "url": "https://ihl-databases.icrc.org/pt/ihl-treaties/icc-statute-1998/article-36?activeTab=",
+   "site": "ihl-databases.icrc.org",
+   "title": "Rome Statute of the International Criminal Court, 17 July 1998",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 10188
+  },
+  {
+   "rank": 3,
+   "url": "https://www.ohchr.org/en/instruments-mechanisms/instruments/rome-statute-international-criminal-court",
+   "site": "ohchr.org",
+   "title": "Rome Statute of the International Criminal Court | OHCHR",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 159550
+  },
+  {
+   "rank": 4,
+   "url": "https://www.public.law/world/rome_statute/article_36_qualifications,_nomination_and_election_of_judges",
+   "site": "public.law",
+   "title": "Rome Statute article 36 – Qualifications, nomination and election of judges",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 5897
+  },
+  {
+   "rank": 5,
+   "url": "https://en.wikipedia.org/wiki/Rome_Statute",
+   "site": "en.wikipedia.org",
+   "title": "Rome Statute",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 26490
+  },
+  {
+   "rank": 6,
+   "url": "https://ihl-databases.icrc.org/en/ihl-treaties/icc-statute-1998/article-36?activeTab=",
+   "site": "ihl-databases.icrc.org",
+   "title": "IHL Treaties - Statute of the International Criminal Court, 1998 - Article 36",
+   "verdict": "failed",
+   "note": "needs JavaScript",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://www.icc-cpi.int/sites/default/files/Publications/JudgesENG.pdf",
+   "site": "icc-cpi.int",
+   "title": "The Judges of the Court",
+   "verdict": "failed",
+   "note": "OSError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 8,
+   "url": "https://academic.oup.com/oxford-law-pro/book/58833/chapter/489532908",
+   "site": "academic.oup.com",
+   "title": "Qualifications, nomination, and election of judges / Qualifications, candidature et élection des juges | The International Criminal Court: A Commentary on the Rome Statute | Oxford Law Pro | Oxford Academic",
+   "verdict": "blocked",
+   "note": "HTTP 403",
+   "via": "",
+   "chars": 0
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://www.icc-cpi.int/sites/default/files/2024-05/Rome-Statute-eng.pdf",
+   "title": "Rome Statute",
+   "start": 75110,
+   "context": "",
+   "words": 129,
+   "text": "hearing of which has already commenced before that Chamber.28Rome Statute of the International Criminal Court\nArticle 37\nJudicial vacancies\n1. In the event of a vacancy, an election shall be held in accordance with article 36 to fill\nthe vacancy.\n2. A judge elected to fill a vacancy shall serve for the remainder of the predecessor’s term\nand, if that period is three years or less, shall be eligible for re-election for a full term\nunder article 36.\nArticle 38\nThe Presidency\n1. The President and the First and Second Vice-Presidents shall be elected by an absolute\nmajority of the judges. They shall each serve for a term of three years or until the end\nof their respective terms of office as judges, whichever expires earlier. They shall be"
+  },
+  {
+   "id": "P2",
+   "url": "https://www.icc-cpi.int/sites/default/files/2024-05/Rome-Statute-eng.pdf",
+   "title": "Rome Statute",
+   "start": 93607,
+   "context": "",
+   "words": 122,
+   "text": "1. The judges shall, in accordance with this Statute and the Rules of Procedure and\nEvidence, adopt, by an absolute majority, the Regulations of the Court necessary for\nits routine functioning.35Rome Statute of the International Criminal Court\n2. The Prosecutor and the Registrar shall be consulted in the elaboration of the\nRegulations and any amendments thereto.\n3. The Regulations and any amendments thereto shall take effect upon adoption unless\notherwise decided by the judges. Immediately upon adoption, they shall be circulated\nto States Parties for comments. If within six months there are no objections from a\nmajority of States Parties, they shall remain in force.36Rome Statute of the International Criminal Court\nPART 5.\nINVESTIGATION AND PROSECUTION\nArticle 53\nInitiation of an investigation"
+  },
+  {
+   "id": "P3",
+   "url": "https://www.public.law/world/rome_statute/article_36_qualifications,_nomination_and_election_of_judges",
+   "title": "Rome Statute article 36 – Qualifications, nomination and election of judges",
+   "start": 0,
+   "context": "",
+   "words": 147,
+   "text": "Rome Statute\nPart 4: Composition and Administration of the Court\nArticle\nArt.\n36\nQualifications, nomination and election of judges\n1.\nSubject to the provisions of paragraph 2, there shall be 18 judges of the Court.\n2.\n(a) The Presidency, acting on behalf of the Court, may propose an increase in the number of judges specified in paragraph 1, indicating the reasons why this is considered necessary and appropriate. The Registrar shall promptly circulate any such proposal to all States Parties.\n(b)\nAny such proposal shall then be considered at a meeting of the Assembly of States Parties to be convened in accordance with article 112. The proposal shall be considered adopted if approved at the meeting by a vote of two thirds of the members of the Assembly of States Parties and shall enter into force at such time as decided by the Assembly of States Parties."
+  },
+  {
+   "id": "P4",
+   "url": "https://ihl-databases.icrc.org/pt/ihl-treaties/icc-statute-1998/article-36?activeTab=",
+   "title": "Rome Statute of the International Criminal Court, 17 July 1998",
+   "start": 2585,
+   "context": "",
+   "words": 120,
+   "text": "## Citação\n\nRome Statute of the International Criminal Court, 17 July 1998\n\nSeu nome\n\nSeu endereço de e-mail\n\n- [x] Envie-me uma cópia\n\n \n\nAssunto\n\nSua mensagem era:\n\nEnviar\n\n## Citação\n\nthis_page_can_be_referenced_as icrc Base de dados, **Tratados, Estados Partes e Comentários**, Rome Statute of the International Criminal Court, 17 July 1998, Article 36 - Qualifications, nomination and election of judges, [https://ihl-databases.icrc.org/pt/ihl-treaties/icc-statute-1998/article-36?activeTab=](https://ihl-databases.icrc.org/pt/ihl-treaties/icc-statute-1998/article-36?activeTab=) (Acessado pela última vez em 10.12.2026)\n\nBack to [Rome Statute of the International Criminal Court, 17 July 1998](https://ihl-databases.icrc.org/pt/ihl-treaties/icc-statute-1998?activeTab=)\n\nO texto do instrumento legal está disponível nos seguintes idiomas\n\n# Article 36 - Qualifications, nomination and election of judges\n\nQualifications, nomination and election of judges\n\n1. Subject to the provisions of paragraph 2, there shall be 18 judges of the Court."
+  },
+  {
+   "id": "P5",
+   "url": "https://www.icc-cpi.int/sites/default/files/2024-05/Rome-Statute-eng.pdf",
+   "title": "Rome Statute",
+   "start": 88191,
+   "context": "",
+   "words": 120,
+   "text": "recommendation adopted by a two-thirds majority of the other judges;\n(b) In the case of the Prosecutor, by an absolute majority of the States Parties;\n(c) In the case of a Deputy Prosecutor, by an absolute majority of the States\nParties upon the recommendation of the Prosecutor.\n3. A decision as to the removal from office of the Registrar or Deputy Registrar shall be\nmade by an absolute majority of the judges.33Rome Statute of the International Criminal Court\n4. A judge, Prosecutor, Deputy Prosecutor, Registrar or Deputy Registrar whose conduct\nor ability to exercise the functions of the office as required by this Statute is challenged\nunder this article shall have full opportunity to present and receive evidence and to"
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Rome_Statute",
+   "title": "Rome Statute - Wikipedia",
+   "start": 9499,
+   "context": "",
+   "words": 79,
+   "text": "Jurisdiction, structure and amendment\n[edit]\nThe Rome Statute outlines the structure and areas of jurisdiction of the International Criminal Court. The Court can prosecute individuals (but not states or organizations) for four kinds of crimes: genocide, crimes against humanity, war crimes, and the crime of aggression. These crimes are detailed in Articles 6, 7, 8, and 8 bis of the Rome Statute, respectively. They must have been committed after 1 July 2002, when the Rome Statute came into effect."
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Rome_Statute",
+   "title": "Rome Statute - Wikipedia",
+   "start": 915,
+   "context": "",
+   "words": 140,
+   "text": "The Rome Statute of the International Criminal Court is the treaty that established the International Criminal Court (ICC).[5] It was adopted at a diplomatic conference in Rome, Italy on 17 July 1998[6][7] and entered into force on 1 July 2002.[2] As of January 2025, 125 states are party to the statute.[8] Among other things, it establishes court function, jurisdiction and structure.\nThe Rome Statute established four core international crimes: genocide, crimes against humanity, war crimes, and the crime of aggression. Those crimes \"shall not be subject to any statute of limitations.\"[9] Under the Rome Statute, the ICC can only investigate and prosecute the four core international crimes in situations where states are \"unable\" or \"unwilling\" to do so themselves.[10] The provisions on the crime of aggression did not take effect until after it was defined at the 2010 Kampala Conference."
+  },
+  {
+   "id": "P8",
+   "url": "https://www.public.law/world/rome_statute/article_36_qualifications,_nomination_and_election_of_judges",
+   "title": "Rome Statute article 36 – Qualifications, nomination and election of judges",
+   "start": 5379,
+   "context": "",
+   "words": 79,
+   "text": "(c)\nA judge who is selected to serve for a term of three years under subparagraph (b) shall be eligible for re-election for a full term.\n10.\nNotwithstanding paragraph 9, a judge assigned to a Trial or Appeals Chamber in accordance with article 39 shall continue in office to complete any trial or appeal the hearing of which has already commenced before that Chamber.\nSource:\nArticle 36 – Qualifications, nomination and election of judges, https://www.icc-cpi.int/Publications/Rome-Statute.pdf (accessed May 26, 2025)."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nUnder Article 36(1) of the Rome Statute, how many judges does the International Criminal Court have?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Rome Statute)\nhearing of which has already commenced before that Chamber.28Rome Statute of the International Criminal Court\nArticle 37\nJudicial vacancies\n1. In the event of a vacancy, an election shall be held in accordance with article 36 to fill\nthe vacancy.\n2. A judge elected to fill a vacancy shall serve for the remainder of the predecessor’s term\nand, if that period is three years or less, shall be eligible for re-election for a full term\nunder article 36.\nArticle 38\nThe Presidency\n1. The President and the First and Second Vice-Presidents shall be elected by an absolute\nmajority of the judges. They shall each serve for a term of three years or until the end\nof their respective terms of office as judges, whichever expires earlier. They shall be\n\n[P2] (from Rome Statute)\n1. The judges shall, in accordance with this Statute and the Rules of Procedure and\nEvidence, adopt, by an absolute majority, the Regulations of the Court necessary for\nits routine functioning.35Rome Statute of the International Criminal Court\n2. The Prosecutor and the Registrar shall be consulted in the elaboration of the\nRegulations and any amendments thereto.\n3. The Regulations and any amendments thereto shall take effect upon adoption unless\notherwise decided by the judges. Immediately upon adoption, they shall be circulated\nto States Parties for comments. If within six months there are no objections from a\nmajority of States Parties, they shall remain in force.36Rome Statute of the International Criminal Court\nPART 5.\nINVESTIGATION AND PROSECUTION\nArticle 53\nInitiation of an investigation\n\n[P3] (from Rome Statute article 36 – Qualifications, nomination and election of judges)\nRome Statute\nPart 4: Composition and Administration of the Court\nArticle\nArt.\n36\nQualifications, nomination and election of judges\n1.\nSubject to the provisions of paragraph 2, there shall be 18 judges of the Court.\n2.\n(a) The Presidency, acting on behalf of the Court, may propose an increase in the number of judges specified in paragraph 1, indicating the reasons why this is considered necessary and appropriate. The Registrar shall promptly circulate any such proposal to all States Parties.\n(b)\nAny such proposal shall then be considered at a meeting of the Assembly of States Parties to be convened in accordance with article 112. The proposal shall be considered adopted if approved at the meeting by a vote of two thirds of the members of the Assembly of States Parties and shall enter into force at such time as decided by the Assembly of States Parties.\n\n[P4] (from Rome Statute of the International Criminal Court, 17 July 1998)\n## Citação\n\nRome Statute of the International Criminal Court, 17 July 1998\n\nSeu nome\n\nSeu endereço de e-mail\n\n- [x] Envie-me uma cópia\n\n \n\nAssunto\n\nSua mensagem era:\n\nEnviar\n\n## Citação\n\nthis_page_can_be_referenced_as icrc Base de dados, **Tratados, Estados Partes e Comentários**, Rome Statute of the International Criminal Court, 17 July 1998, Article 36 - Qualifications, nomination and election of judges, [https://ihl-databases.icrc.org/pt/ihl-treaties/icc-statute-1998/article-36?activeTab=](https://ihl-databases.icrc.org/pt/ihl-treaties/icc-statute-1998/article-36?activeTab=) (Acessado pela última vez em 10.12.2026)\n\nBack to [Rome Statute of the International Criminal Court, 17 July 1998](https://ihl-databases.icrc.org/pt/ihl-treaties/icc-statute-1998?activeTab=)\n\nO texto do instrumento legal está disponível nos seguintes idiomas\n\n# Article 36 - Qualifications, nomination and election of judges\n\nQualifications, nomination and election of judges\n\n1. Subject to the provisions of paragraph 2, there shall be 18 judges of the Court.\n\n[P5] (from Rome Statute)\nrecommendation adopted by a two-thirds majority of the other judges;\n(b) In the case of the Prosecutor, by an absolute majority of the States Parties;\n(c) In the case of a Deputy Prosecutor, by an absolute majority of the States\nParties upon the recommendation of the Prosecutor.\n3. A decision as to the removal from office of the Registrar or Deputy Registrar shall be\nmade by an absolute majority of the judges.33Rome Statute of the International Criminal Court\n4. A judge, Prosecutor, Deputy Prosecutor, Registrar or Deputy Registrar whose conduct\nor ability to exercise the functions of the office as required by this Statute is challenged\nunder this article shall have full opportunity to present and receive evidence and to\n\n[P6] (from Rome Statute - Wikipedia)\nJurisdiction, structure and amendment\n[edit]\nThe Rome Statute outlines the structure and areas of jurisdiction of the International Criminal Court. The Court can prosecute individuals (but not states or organizations) for four kinds of crimes: genocide, crimes against humanity, war crimes, and the crime of aggression. These crimes are detailed in Articles 6, 7, 8, and 8 bis of the Rome Statute, respectively. They must have been committed after 1 July 2002, when the Rome Statute came into effect.\n\n[P7] (from Rome Statute - Wikipedia)\nThe Rome Statute of the International Criminal Court is the treaty that established the International Criminal Court (ICC).[5] It was adopted at a diplomatic conference in Rome, Italy on 17 July 1998[6][7] and entered into force on 1 July 2002.[2] As of January 2025, 125 states are party to the statute.[8] Among other things, it establishes court function, jurisdiction and structure.\nThe Rome Statute established four core international crimes: genocide, crimes against humanity, war crimes, and the crime of aggression. Those crimes \"shall not be subject to any statute of limitations.\"[9] Under the Rome Statute, the ICC can only investigate and prosecute the four core international crimes in situations where states are \"unable\" or \"unwilling\" to do so themselves.[10] The provisions on the crime of aggression did not take effect until after it was defined at the 2010 Kampala Conference.\n\n[P8] (from Rome Statute article 36 – Qualifications, nomination and election of judges)\n(c)\nA judge who is selected to serve for a term of three years under subparagraph (b) shall be eligible for re-election for a full term.\n10.\nNotwithstanding paragraph 9, a judge assigned to a Trial or Appeals Chamber in accordance with article 39 shall continue in office to complete any trial or appeal the hearing of which has already commenced before that Chamber.\nSource:\nArticle 36 – Qualifications, nomination and election of judges, https://www.icc-cpi.int/Publications/Rome-Statute.pdf (accessed May 26, 2025).\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2071,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1519,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 10.6
+}

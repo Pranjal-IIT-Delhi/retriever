@@ -1,0 +1,701 @@
+{
+ "id": "gen-032",
+ "question": "Which reference mineral sits at hardness 8 on the Mohs scale?",
+ "category": "near_miss",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Which reference mineral sits at hardness 8 on the Mohs scale?",
+  "reference mineral sits hardness 8 Mohs scale"
+ ],
+ "search_calls": [
+  {
+   "provider": "ddgs",
+   "query": "Which reference mineral sits at hardness 8 on the Mohs scale?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.085,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "reference mineral sits hardness 8 Mohs scale",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.26,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "reference mineral sits hardness 8 Mohs scale",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 6.333,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Which reference mineral sits at hardness 8 on the Mohs scale?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 49.818,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "ddgs": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 2,
+ "wikimedia_wait_seconds": 49.0,
+ "search_results": {
+  "reference mineral sits hardness 8 Mohs scale": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Kyawthuite",
+    "title": "Kyawthuite",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://geology.com/minerals/mohs-hardness-scale.shtml",
+    "title": "Mohs Hardness Scale: Testing the Resistance to Being Scratched",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Gypsum",
+    "title": "Gypsum",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://ediamondsanddesigns.com/blogs/all/november-birthstone-topaz",
+    "title": "November Birthstone Topaz | eDiamonds and Designs",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Sapphire",
+    "title": "Sapphire",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://pubs.usgs.gov/gip/gemstones/mineral.html",
+    "title": "Natural Gemstones - Mineral Gemstones",
+    "provider": "ddgs"
+   }
+  ],
+  "Which reference mineral sits at hardness 8 on the Mohs scale?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Kyawthuite",
+    "title": "Kyawthuite",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/Mohs_scale",
+    "title": "Mohs scale - Wikipedia",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Gypsum",
+    "title": "Gypsum",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.houseofspinel.com/journal/spinel-hardness-durability",
+    "title": "Spinel Hardness: 2026 Essential Guide for Rings",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Sapphire",
+    "title": "Sapphire",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://geology.com/minerals/mohs-hardness-scale.shtml",
+    "title": "Mohs Hardness Scale: Testing the Resistance to Being Scratched",
+    "provider": "ddgs"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.houseofspinel.com/journal/spinel-hardness-durability",
+   "site": "houseofspinel.com",
+   "title": "Spinel Hardness: 2026 Essential Guide for Rings",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 2,
+   "url": "https://ediamondsanddesigns.com/blogs/all/november-birthstone-topaz",
+   "site": "ediamondsanddesigns.com",
+   "title": "November Birthstone Topaz | eDiamonds and Designs",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 3,
+   "url": "https://en.wikipedia.org/wiki/Mohs_scale",
+   "site": "en.wikipedia.org",
+   "title": "Mohs scale - Wikipedia",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 9265
+  },
+  {
+   "rank": 4,
+   "url": "https://geology.com/minerals/mohs-hardness-scale.shtml",
+   "site": "geology.com",
+   "title": "Mohs Hardness Scale: Testing the Resistance to Being Scratched",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 5,
+   "url": "https://en.wikipedia.org/wiki/Gypsum",
+   "site": "en.wikipedia.org",
+   "title": "Gypsum",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 31688
+  },
+  {
+   "rank": 6,
+   "url": "https://en.wikipedia.org/wiki/Sapphire",
+   "site": "en.wikipedia.org",
+   "title": "Sapphire",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 53527
+  },
+  {
+   "rank": 7,
+   "url": "https://pubs.usgs.gov/gip/gemstones/mineral.html",
+   "site": "pubs.usgs.gov",
+   "title": "Natural Gemstones - Mineral Gemstones",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 8,
+   "url": "https://en.wikipedia.org/wiki/Kyawthuite",
+   "site": "en.wikipedia.org",
+   "title": "Kyawthuite",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 15451
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Mohs_scale",
+   "title": "Mohs scale - Wikipedia",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 161,
+   "text": "Mohs scale\n\nThe Mohs scale (/moʊz/ ⓘ[1] MOHZ) of mineral hardness is a qualitative ordinal scale, from 1 to 10, characterizing scratch resistance of minerals through the ability of harder material to scratch softer material.\nThe scale was introduced in 1812 by the German geologist and mineralogist Friedrich Mohs, in his book Versuch einer Elementar-Methode zur naturhistorischen Bestimmung und Erkennung der Fossilien (transl. Attempt at an Elementary Method for the Natural-Historical Determination and Recognition of Fossils);[2][3][a] it is one of several definitions of hardness in materials science, some of which are more quantitative.[4]\nThe method of comparing hardness by observing which minerals can scratch others is of great antiquity, having been mentioned by Theophrastus in his treatise On Stones, c. 300 BC, followed by Pliny the Elder in his Naturalis Historia, c. AD 77.[5][6][7] The Mohs scale is useful for identification of minerals in the field, but is not an accurate predictor of how well materials endure in an industrial setting.[8]"
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Mohs_scale",
+   "title": "Mohs scale - Wikipedia",
+   "start": 2743,
+   "context": "",
+   "header": "",
+   "words": 164,
+   "text": "- Mohs \nhardnessReference \nmineralChemical formula Absolute \nhardness[14]Example image 1 Talc Mg3Si4O10(OH)2 1  2 Gypsum CaSO4·2H2O 2  3 Calcite CaCO3 14  4 Fluorite CaF2 21  5 Apatite Ca5(PO4)3(OH,Cl,F) 48  6 Orthoclase \nfeldsparKAlSi3O8 72  7 Quartz SiO2 100  8 Topaz Al2SiO4(OH,F)2 200  9 Corundum Al2O3 400  10 Diamond C 1500 \nExamples\n[edit]\nBelow is a table of more materials by Mohs scale. Some of them have a hardness between two of the Mohs scale reference minerals. Some solid substances that are not minerals have been assigned a hardness on the Mohs scale. Hardness may be difficult to determine, or may be misleading or meaningless, if a material is a mixture of multiple substances. For example, granite has been assigned by some sources a Mohs hardness between 6 and 7, but it is a rock made of several minerals, each with its own Mohs hardness. Topaz-rich granite is mainly composed of topaz (Mohs 8), quartz (Mohs 7), orthoclase (Mohs 6), plagioclase (Mohs 6–6.5), and mica (Mohs 2–4)."
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Mohs_scale",
+   "title": "Mohs scale - Wikipedia",
+   "start": 1061,
+   "context": "",
+   "header": "",
+   "words": 121,
+   "text": "Reference minerals\n[edit]\n\nThe Mohs scale of mineral hardness is based on the ability of one natural sample of mineral to visibly scratch another mineral. Minerals are chemically pure solids found in nature. Rocks are mixtures of one or more minerals.\nDiamond was the hardest known naturally occurring mineral when the scale was designed and defines the top of the scale, arbitrarily set at 10. The hardness of a material is measured against the scale by finding the hardest material that the given material can scratch, or the softest material that can scratch the given material. For example, if some material is scratched by apatite but not by fluorite, its hardness on the Mohs scale would be between 4 and 5.[9]"
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Kyawthuite",
+   "title": "Kyawthuite - Wikipedia",
+   "start": 11,
+   "context": "Kyawthuite",
+   "header": "",
+   "words": 150,
+   "text": "| Kyawthuite |  | \n|---|---|\n|  The only known kyawthuite sample, on display at the Natural History Museum of Los Angeles County |  | \n| General |  | \n| Category | Oxide mineral | \n| Formula | BiSbO4 | \n| IMA symbol | Kyw[1] | \n| Crystal system | Monoclinic | \n| Crystal class | Prismatic (2/m) (same H-M symbol) | \n| Space group | I2/c | \n| Unit cell | a = 5.46 Å, b = 4.89 Å c = 11.85 Å, β = 101.20° (approximated); Z = 4 | \n| Identification |  | \n| Color | Reddish-orange | \n| Cleavage | Three cleavages: {001} perfect, {110} and {110} good | \n| Fracture | Conchoidal | \n| Tenacity | Brittle | \n| Mohs scale hardness | 5+1⁄2 | \n| Luster | Adamantine | \n| Streak | White | \n| Density | 8.256 g/cm³ | \n| References | [2][3] |"
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Kyawthuite",
+   "title": "Kyawthuite - Wikipedia",
+   "start": 3179,
+   "context": "",
+   "header": "",
+   "words": 175,
+   "text": "Etymology\n[edit]\nThe mineral is named after Kyaw Thu, the gemmologist who first identified it. He holds a PhD from Yangon University and works as a mineralogist, petrologist and gemmologist. He also runs the Macle Gem Trade Laboratory in Myanmar.[8][5] The name is pronounced \"cha-too-ite\".[7][better source needed ]\nDescription\n[edit]\nKyawthuite is monoclinic, with space group I2/c, and has the same structure as clinocervantite,[2] its trivalent antimony analogue.[11] It is also structurally identical to synthetic β-Sb2O4, the laboratory-made equivalent of clinocervantite.[3] Kyawthuite is the antimony analogue of clinobisvanite,[12] though Mindat notes a slight difference between their space groups.[12] Mindat also identifies it as the only approved bismuth–antimony oxide mineral.[2]\nThe faceted stone is transparent and reddish orange, with an adamantine lustre and a white streak. It has a Mohs hardness of 5+1⁄2 and is brittle, with a conchoidal fracture. Its cleavage is perfect parallel to {001} and good in two other directions. Its measured density is 8.256 g/cm3, slightly higher than the calculated value of 8.127 g/cm3—and more than eight times the density of water.[3]"
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Sapphire",
+   "title": "Sapphire - Wikipedia",
+   "start": 9,
+   "context": "Sapphire",
+   "header": "",
+   "words": 207,
+   "text": "| Sapphire |  | \n|---|---|\n|  The 423-carat (85 g) blue Logan Sapphire |  | \n| General |  | \n| Category | Oxide mineral | \n| Formula | Aluminium oxide, Al2O3 | \n| Crystal system | Trigonal | \n| Crystal class | Hexagonal scalenohedral (3m) H-M symbol: (32/m) | \n| Space group | R3c | \n| Identification |  | \n| Color | Typically blue, but varies | \n| Crystal habit | As crystals, massive and granular | \n| Twinning | Both growth twins (in various orientations) and polysynthetic glide twinning on the rhombohedron [1011 | \n| Cleavage | Poor | \n| Fracture | Conchoidal, splintery | \n| Mohs scale hardness | 9.0 | \n| Luster | Vitreous | \n| Streak | Colorless | \n| Diaphaneity | Transparent to nearly opaque | \n| Specific gravity | 3.98–4.06 | \n| Optical properties | Uniaxial (–), Abbe number 72.2 | \n| Refractive index | nω = 1.768–1.772 nε = 1.760–1.763 | \n| Birefringence | 0.008 | \n| Pleochroism | Strong | \n| Melting point | 2,030–2,050 °C | \n| Fusibility | Infusible | \n| Solubility | Insoluble | \n| Other characteristics | Coefficient of thermal expansion (5.0–6.6)×10−6/K [citation needed ] relative permittivity at 20 °C ε = 8.9–11.1 (anisotropic)[1] |"
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Gypsum",
+   "title": "Gypsum - Wikipedia",
+   "start": 1534,
+   "context": "",
+   "header": "",
+   "words": 115,
+   "text": "Gypsum is a soft sulfate mineral composed of calcium sulfate dihydrate, with the chemical formula CaSO4·2H2O.[5] It is widely mined and is used as a fertilizer and as the main constituent in many forms of plaster, drywall and blackboard or sidewalk chalk.[6][7][8][9] Gypsum also crystallizes as translucent crystals of selenite.[10] It also forms as an evaporite mineral. The Mohs scale of mineral hardness defines gypsum as hardness value 2 based on scratch hardness comparison.[10]\nFine-grained white or lightly tinted forms of gypsum known as alabaster have been used for sculpture by many cultures including Ancient Egypt, Mesopotamia, Ancient Etruscans, Ancient Rome, the Byzantine Empire, and the Nottingham alabasters of Medieval England.\nEtymology and history\n[edit]"
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Sapphire",
+   "title": "Sapphire - Wikipedia",
+   "start": 2228,
+   "context": "",
+   "header": "",
+   "words": 118,
+   "text": "Sapphire has a remarkable hardness, with a score of 9 on the Mohs scale, the third-hardest mineral after diamond at 10 and moissanite at 9.5. Non-ornamental applications include infrared optical components, high-durability windows, wristwatch crystals and movement bearings, and very thin electronic wafers, which are used as the insulating substrates of special-purpose solid-state electronics such as integrated circuits and GaN-based blue LEDs.\nNatural sapphires\n[edit]\nSapphire is one of the two gem-varieties of corundum, the other being ruby (defined as corundum in a shade of red). Although blue is the best-known sapphire color, it occurs in other colors, including gray and black, and can also be colorless. A pinkish orange variety of sapphire is called padparadscha.[citation needed ]"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhich reference mineral sits at hardness 8 on the Mohs scale?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Mohs scale - Wikipedia)\nMohs scale\n\nThe Mohs scale (/moʊz/ ⓘ[1] MOHZ) of mineral hardness is a qualitative ordinal scale, from 1 to 10, characterizing scratch resistance of minerals through the ability of harder material to scratch softer material.\nThe scale was introduced in 1812 by the German geologist and mineralogist Friedrich Mohs, in his book Versuch einer Elementar-Methode zur naturhistorischen Bestimmung und Erkennung der Fossilien (transl. Attempt at an Elementary Method for the Natural-Historical Determination and Recognition of Fossils);[2][3][a] it is one of several definitions of hardness in materials science, some of which are more quantitative.[4]\nThe method of comparing hardness by observing which minerals can scratch others is of great antiquity, having been mentioned by Theophrastus in his treatise On Stones, c. 300 BC, followed by Pliny the Elder in his Naturalis Historia, c. AD 77.[5][6][7] The Mohs scale is useful for identification of minerals in the field, but is not an accurate predictor of how well materials endure in an industrial setting.[8]\n\n[P2] (from Mohs scale - Wikipedia)\n- Mohs \nhardnessReference \nmineralChemical formula Absolute \nhardness[14]Example image 1 Talc Mg3Si4O10(OH)2 1  2 Gypsum CaSO4·2H2O 2  3 Calcite CaCO3 14  4 Fluorite CaF2 21  5 Apatite Ca5(PO4)3(OH,Cl,F) 48  6 Orthoclase \nfeldsparKAlSi3O8 72  7 Quartz SiO2 100  8 Topaz Al2SiO4(OH,F)2 200  9 Corundum Al2O3 400  10 Diamond C 1500 \nExamples\n[edit]\nBelow is a table of more materials by Mohs scale. Some of them have a hardness between two of the Mohs scale reference minerals. Some solid substances that are not minerals have been assigned a hardness on the Mohs scale. Hardness may be difficult to determine, or may be misleading or meaningless, if a material is a mixture of multiple substances. For example, granite has been assigned by some sources a Mohs hardness between 6 and 7, but it is a rock made of several minerals, each with its own Mohs hardness. Topaz-rich granite is mainly composed of topaz (Mohs 8), quartz (Mohs 7), orthoclase (Mohs 6), plagioclase (Mohs 6–6.5), and mica (Mohs 2–4).\n\n[P3] (from Mohs scale - Wikipedia)\nReference minerals\n[edit]\n\nThe Mohs scale of mineral hardness is based on the ability of one natural sample of mineral to visibly scratch another mineral. Minerals are chemically pure solids found in nature. Rocks are mixtures of one or more minerals.\nDiamond was the hardest known naturally occurring mineral when the scale was designed and defines the top of the scale, arbitrarily set at 10. The hardness of a material is measured against the scale by finding the hardest material that the given material can scratch, or the softest material that can scratch the given material. For example, if some material is scratched by apatite but not by fluorite, its hardness on the Mohs scale would be between 4 and 5.[9]\n\n[P4] (from Kyawthuite - Wikipedia; Kyawthuite)\n| Kyawthuite |  | \n|---|---|\n|  The only known kyawthuite sample, on display at the Natural History Museum of Los Angeles County |  | \n| General |  | \n| Category | Oxide mineral | \n| Formula | BiSbO4 | \n| IMA symbol | Kyw[1] | \n| Crystal system | Monoclinic | \n| Crystal class | Prismatic (2/m) (same H-M symbol) | \n| Space group | I2/c | \n| Unit cell | a = 5.46 Å, b = 4.89 Å c = 11.85 Å, β = 101.20° (approximated); Z = 4 | \n| Identification |  | \n| Color | Reddish-orange | \n| Cleavage | Three cleavages: {001} perfect, {110} and {110} good | \n| Fracture | Conchoidal | \n| Tenacity | Brittle | \n| Mohs scale hardness | 5+1⁄2 | \n| Luster | Adamantine | \n| Streak | White | \n| Density | 8.256 g/cm³ | \n| References | [2][3] |\n\n[P5] (from Kyawthuite - Wikipedia)\nEtymology\n[edit]\nThe mineral is named after Kyaw Thu, the gemmologist who first identified it. He holds a PhD from Yangon University and works as a mineralogist, petrologist and gemmologist. He also runs the Macle Gem Trade Laboratory in Myanmar.[8][5] The name is pronounced \"cha-too-ite\".[7][better source needed ]\nDescription\n[edit]\nKyawthuite is monoclinic, with space group I2/c, and has the same structure as clinocervantite,[2] its trivalent antimony analogue.[11] It is also structurally identical to synthetic β-Sb2O4, the laboratory-made equivalent of clinocervantite.[3] Kyawthuite is the antimony analogue of clinobisvanite,[12] though Mindat notes a slight difference between their space groups.[12] Mindat also identifies it as the only approved bismuth–antimony oxide mineral.[2]\nThe faceted stone is transparent and reddish orange, with an adamantine lustre and a white streak. It has a Mohs hardness of 5+1⁄2 and is brittle, with a conchoidal fracture. Its cleavage is perfect parallel to {001} and good in two other directions. Its measured density is 8.256 g/cm3, slightly higher than the calculated value of 8.127 g/cm3—and more than eight times the density of water.[3]\n\n[P6] (from Sapphire - Wikipedia; Sapphire)\n| Sapphire |  | \n|---|---|\n|  The 423-carat (85 g) blue Logan Sapphire |  | \n| General |  | \n| Category | Oxide mineral | \n| Formula | Aluminium oxide, Al2O3 | \n| Crystal system | Trigonal | \n| Crystal class | Hexagonal scalenohedral (3m) H-M symbol: (32/m) | \n| Space group | R3c | \n| Identification |  | \n| Color | Typically blue, but varies | \n| Crystal habit | As crystals, massive and granular | \n| Twinning | Both growth twins (in various orientations) and polysynthetic glide twinning on the rhombohedron [1011 | \n| Cleavage | Poor | \n| Fracture | Conchoidal, splintery | \n| Mohs scale hardness | 9.0 | \n| Luster | Vitreous | \n| Streak | Colorless | \n| Diaphaneity | Transparent to nearly opaque | \n| Specific gravity | 3.98–4.06 | \n| Optical properties | Uniaxial (–), Abbe number 72.2 | \n| Refractive index | nω = 1.768–1.772 nε = 1.760–1.763 | \n| Birefringence | 0.008 | \n| Pleochroism | Strong | \n| Melting point | 2,030–2,050 °C | \n| Fusibility | Infusible | \n| Solubility | Insoluble | \n| Other characteristics | Coefficient of thermal expansion (5.0–6.6)×10−6/K [citation needed ] relative permittivity at 20 °C ε = 8.9–11.1 (anisotropic)[1] |\n\n[P7] (from Gypsum - Wikipedia)\nGypsum is a soft sulfate mineral composed of calcium sulfate dihydrate, with the chemical formula CaSO4·2H2O.[5] It is widely mined and is used as a fertilizer and as the main constituent in many forms of plaster, drywall and blackboard or sidewalk chalk.[6][7][8][9] Gypsum also crystallizes as translucent crystals of selenite.[10] It also forms as an evaporite mineral. The Mohs scale of mineral hardness defines gypsum as hardness value 2 based on scratch hardness comparison.[10]\nFine-grained white or lightly tinted forms of gypsum known as alabaster have been used for sculpture by many cultures including Ancient Egypt, Mesopotamia, Ancient Etruscans, Ancient Rome, the Byzantine Empire, and the Nottingham alabasters of Medieval England.\nEtymology and history\n[edit]\n\n[P8] (from Sapphire - Wikipedia)\nSapphire has a remarkable hardness, with a score of 9 on the Mohs scale, the third-hardest mineral after diamond at 10 and moissanite at 9.5. Non-ornamental applications include infrared optical components, high-durability windows, wristwatch crystals and movement bearings, and very thin electronic wafers, which are used as the insulating substrates of special-purpose solid-state electronics such as integrated circuits and GaN-based blue LEDs.\nNatural sapphires\n[edit]\nSapphire is one of the two gem-varieties of corundum, the other being ruby (defined as corundum in a shade of red). Although blue is the best-known sapphire color, it occurs in other colors, including gray and black, and can also be colorless. A pinkish orange variety of sapphire is called padparadscha.[citation needed ]\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2709,
+ "input_tokens_system": 552,
+ "input_tokens_user": 2157,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 53.2
+}

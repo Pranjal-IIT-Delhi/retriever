@@ -1,0 +1,747 @@
+{
+ "id": "gen-129",
+ "question": "Why do health authorities recommend getting a flu vaccine every year rather than just once?",
+ "category": "explain",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Why do health authorities recommend getting a flu vaccine every year rather than just once?",
+  "health authorities recommend getting flu vaccine every rather just once"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "Why do health authorities recommend getting a flu vaccine every year rather than just once?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.016,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "Why do health authorities recommend getting a flu vaccine every year rather than just once?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.266,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "health authorities recommend getting flu vaccine every rather just once",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.266,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "health authorities recommend getting flu vaccine every rather just once",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.531,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "health authorities recommend getting flu vaccine every rather just once",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.641,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Why do health authorities recommend getting a flu vaccine every year rather than just once?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.688,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Why do health authorities recommend getting a flu vaccine every year rather than just once?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.032,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "health authorities recommend getting flu vaccine every rather just once",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.484,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "Why do health authorities recommend getting a flu vaccine every year rather than just once?": [
+   {
+    "rank": 1,
+    "url": "https://www.cdc.gov/flu/vaccines/keyfacts.html",
+    "title": "Key Facts About Seasonal Flu Vaccine | Influenza (Flu) | CDC",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.lung.org/blog/reasons-flu-shots",
+    "title": "7 Reasons You Need to Get a Flu Shot This Year  | American Lung Association",
+    "provider": "tavily"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.mayoclinic.org/diseases-conditions/flu/in-depth/flu-shots/art-20048000",
+    "title": "Flu shot: Your best bet for avoiding influenza",
+    "provider": "jina"
+   },
+   {
+    "rank": 4,
+    "url": "https://clinicas.org/content/shot-worth-taking-why-flu-vaccine-matters-every-year",
+    "title": "A Shot Worth Taking: Why the Flu Vaccine Matters Every Year | Clinicas",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Hong_Kong_flu",
+    "title": "Hong Kong flu",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.cdc.gov/flu/prevention/misconceptions.html?CDC_AAref_Val=https%3A%2F%2Fwww.cdc.gov%2Fflu%2Fprevent%2Fmisconceptions.htm",
+    "title": "Misconceptions About Seasonal Flu and Flu Vaccines | Influenza (Flu) | CDC",
+    "provider": "exa"
+   }
+  ],
+  "health authorities recommend getting flu vaccine every rather just once": [
+   {
+    "rank": 1,
+    "url": "https://www.who.int/europe/news-room/questions-and-answers/item/seasonal-influenza-faq",
+    "title": "Seasonal influenza",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://keystonemedical.com.sg/should-i-get-one-or-two-flu-vaccinations-a-year",
+    "title": "Should I Get One or Two Flu Vaccinations a Year? | Keystone Clinic",
+    "provider": "tavily"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.cdc.gov/flu/vaccines/keyfacts.html",
+    "title": "Key Facts About Seasonal Flu Vaccine | Influenza (Flu)",
+    "provider": "jina"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Hong_Kong_flu",
+    "title": "Hong Kong flu",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://cdc.gov/flu/prevention/misconceptions.html",
+    "title": "Misconceptions About Seasonal Flu and Flu Vaccines | Influenza (Flu) | CDC",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.rafflesmedicalgroup.com/health-resources/health-articles/why-should-i-still-take-my-flu-vaccine",
+    "title": "Why should I still take my flu vaccine? » Raffles Medical Group",
+    "provider": "tavily"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://clinicas.org/content/shot-worth-taking-why-flu-vaccine-matters-every-year",
+   "site": "clinicas.org",
+   "title": "A Shot Worth Taking: Why the Flu Vaccine Matters Every Year | Clinicas",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 3540
+  },
+  {
+   "rank": 2,
+   "url": "https://keystonemedical.com.sg/should-i-get-one-or-two-flu-vaccinations-a-year",
+   "site": "keystonemedical.com.sg",
+   "title": "Should I Get One or Two Flu Vaccinations a Year? | Keystone Clinic",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 7055
+  },
+  {
+   "rank": 3,
+   "url": "https://www.lung.org/blog/reasons-flu-shots",
+   "site": "lung.org",
+   "title": "7 Reasons You Need to Get a Flu Shot This Year  | American Lung Association",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 4522
+  },
+  {
+   "rank": 4,
+   "url": "https://cdc.gov/flu/prevention/misconceptions.html",
+   "site": "cdc.gov",
+   "title": "Misconceptions About Seasonal Flu and Flu Vaccines | Influenza (Flu) | CDC",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 9674
+  },
+  {
+   "rank": 5,
+   "url": "https://www.cdc.gov/flu/prevention/misconceptions.html?CDC_AAref_Val=https%3A%2F%2Fwww.cdc.gov%2Fflu%2Fprevent%2Fmisconceptions.htm",
+   "site": "cdc.gov",
+   "title": "Misconceptions About Seasonal Flu and Flu Vaccines | Influenza (Flu) | CDC",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 9854
+  },
+  {
+   "rank": 6,
+   "url": "https://www.mayoclinic.org/diseases-conditions/flu/in-depth/flu-shots/art-20048000",
+   "site": "mayoclinic.org",
+   "title": "Flu shot: Your best bet for avoiding influenza",
+   "verdict": "blocked",
+   "note": "HTTP 403",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/Hong_Kong_flu",
+   "site": "en.wikipedia.org",
+   "title": "Hong Kong flu",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 105316
+  },
+  {
+   "rank": 8,
+   "url": "https://www.rafflesmedicalgroup.com/health-resources/health-articles/why-should-i-still-take-my-flu-vaccine",
+   "site": "rafflesmedicalgroup.com",
+   "title": "Why should I still take my flu vaccine? » Raffles Medical Group",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 9,
+   "url": "https://www.cdc.gov/flu/vaccines/keyfacts.html",
+   "site": "cdc.gov",
+   "title": "Key Facts About Seasonal Flu Vaccine | Influenza (Flu) | CDC",
+   "verdict": "blocked",
+   "note": "HTTP 403",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 10,
+   "url": "https://www.who.int/europe/news-room/questions-and-answers/item/seasonal-influenza-faq",
+   "site": "who.int",
+   "title": "Seasonal influenza",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 6520
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://keystonemedical.com.sg/should-i-get-one-or-two-flu-vaccinations-a-year",
+   "title": "Should I Get One or Two Flu Vaccinations a Year? | Keystone Clinic",
+   "start": 1589,
+   "context": "",
+   "words": 132,
+   "text": "- Viral Mutation: Influenza viruses undergo frequent genetic changes, known as antigenic drift. This means that last year’s vaccine may not provide adequate protection against this year’s strains.\n- Waning Immunity: The immune response generated by a flu vaccine gradually decreases over time. Studies show that protection may decline within months, particularly in older adults. Because of these factors, annual vaccination is recommended to maintain optimal protection.\nIs One Flu Vaccine Enough?\nFor the majority of healthy individuals, one flu shot per year is adequate. When administered at the right time—typically before the peak flu season—it provides sufficient protection for most people. Health authorities generally recommend receiving the influenza vaccine once a year, ideally a few weeks before flu activity begins to rise. This allows the body enough time to build immunity."
+  },
+  {
+   "id": "P2",
+   "url": "https://www.who.int/europe/news-room/questions-and-answers/item/seasonal-influenza-faq",
+   "title": "Seasonal influenza",
+   "start": 3201,
+   "context": "",
+   "words": 133,
+   "text": "WHO recommends annual vaccination for those most at risk of severe disease from influenza virus infection:\n- pregnant women at any stage of pregnancy\n- children aged under 5 years\n- adults aged 65 years or over\n- those with chronic medical conditions such as asthma, heart or lung diseases, or diabetes\n- those with suppressed immune systems due to chemotherapy or conditions such as HIV\n- those with increased risk of exposure to influenza, such as health workers.\nThose at most risk of severe disease should get the vaccine every year, ideally just before the influenza season starts, as advised by local health authorities. It takes about 2 weeks after vaccination for protective antibodies against influenza to develop. However, it is never too late to be vaccinated if influenza is still widespread."
+  },
+  {
+   "id": "P3",
+   "url": "https://keystonemedical.com.sg/should-i-get-one-or-two-flu-vaccinations-a-year",
+   "title": "Should I Get One or Two Flu Vaccinations a Year? | Keystone Clinic",
+   "start": 5668,
+   "context": "",
+   "words": 144,
+   "text": "- Get vaccinated annually at the recommended time\n- Follow public health advice during flu season\n- Practice good hygiene, such as frequent handwashing\n- Avoid close contact with individuals who are sick\n- Seek medical advice if you belong to a high-risk group\nThese measures, combined with vaccination, provide the best defense against influenza.\nConclusion\nFor most people, a single flu vaccine each year is sufficient to provide protection throughout the flu season. While there are specific situations where additional doses may be considered, these are not part of routine recommendations and should only be pursued under medical guidance.\nUnderstanding your personal risk factors, timing your vaccination appropriately, and consulting a healthcare professional when needed will help ensure that you receive the right level of protection. Ultimately, staying consistent with annual vaccination remains the most effective strategy for preventing influenza and its complications."
+  },
+  {
+   "id": "P4",
+   "url": "https://keystonemedical.com.sg/should-i-get-one-or-two-flu-vaccinations-a-year",
+   "title": "Should I Get One or Two Flu Vaccinations a Year? | Keystone Clinic",
+   "start": 4011,
+   "context": "",
+   "words": 128,
+   "text": "Risks and Considerations\nReceiving more than one flu vaccine in a year is generally safe, but it is not routinely recommended without medical advice.\nSafety Profile\nThe flu vaccine has a strong safety record. Side effects are usually mild and may include soreness at the injection site, low-grade fever, or fatigue.\nOvervaccination Concerns\nWhile getting an extra dose is unlikely to cause harm, it may not provide significant additional benefit for most individuals. Therefore, decisions about multiple doses should always be guided by a healthcare professional.\nImportance of Timing\nTiming plays a critical role in maximizing the effectiveness of a flu vaccine. Getting vaccinated too early may result in reduced protection later in the season, while getting it too late may leave you vulnerable during peak transmission periods."
+  },
+  {
+   "id": "P5",
+   "url": "https://www.who.int/europe/news-room/questions-and-answers/item/seasonal-influenza-faq",
+   "title": "Seasonal influenza",
+   "start": 4006,
+   "context": "",
+   "words": 178,
+   "text": "Influenza viruses are constantly evolving, so the strains circulating in the population differ from year to year. Furthermore, the protection you get from a vaccine decreases over time. That’s why the influenza vaccine is updated every year to match the viruses expected to circulate, and why you should get vaccinated annually.\nIt is still possible for vaccinated individuals to get influenza, as the vaccine isn’t always perfectly matched to the circulating strains. However, even ‘mismatched’ vaccines have been shown to reduce disease severity and the risk of hospitalization and death from influenza infection.\nSeasonal influenza viruses evolve continuously, allowing them partially to evade immunity generated by previous infection or vaccination. Therefore, twice yearly WHO organizes consultations with experts and partners to review data generated by the WHO Global Influenza Surveillance and Response System (GISRS). WHO then makes recommendations on influenza vaccine composition for the next northern or southern hemisphere influenza seasons to best match vaccine strains to those expected to circulate. Influenza vaccines contain 3 virus strains: 1 type A(H1N1)pdm09, 1 type A(H3N2) and 1 type B virus."
+  },
+  {
+   "id": "P6",
+   "url": "https://clinicas.org/content/shot-worth-taking-why-flu-vaccine-matters-every-year",
+   "title": "User account menu",
+   "start": 0,
+   "context": "",
+   "words": 129,
+   "text": "Every year, when flu season starts, many people ask the same question: \"Do I really need a flu shot again?\"\nSome people think they did not get sick last year, so they do not need one this year. Others wonder why the flu vaccine changes every year.\nThe truth is that getting a flu shot each year is one of the best ways to protect yourself and the people around you. The Centers for Disease Control and Prevention (CDC) says that the flu causes millions of illnesses, hundreds of thousands of hospital stays, and thousands of deaths in the United States every year.\nThe Flu Is More Than a Bad Cold\nMany people think the flu is the same as a bad cold. However, it can be much worse."
+  },
+  {
+   "id": "P7",
+   "url": "https://clinicas.org/content/shot-worth-taking-why-flu-vaccine-matters-every-year",
+   "title": "User account menu",
+   "start": 681,
+   "context": "",
+   "words": 122,
+   "text": "According to the CDC, the flu can lead to serious health problems. These health problems can be anything like pneumonia, ear infections, and sinus infections. It can also make health conditions such as asthma, heart disease, and diabetes harder to manage.\nThe U.S. Department of Health and Human Services (HHS) says some people are more likely to get very sick from the flu. This includes older adults, young children, pregnant women, and people with certain health conditions.\nWhy Do You Need a Flu Shot Every Year?\nOne reason is that flu viruses change from year to year.\nThe CDC says that scientists update the flu vaccine each year to match the flu viruses that are expected to spread the most that season."
+  },
+  {
+   "id": "P8",
+   "url": "https://clinicas.org/content/shot-worth-taking-why-flu-vaccine-matters-every-year",
+   "title": "User account menu",
+   "start": 2753,
+   "context": "",
+   "words": 135,
+   "text": "Who Should Get a Flu Shot?\nThe CDC recommends a flu shot every year for everyone 6 months of age and older, with very few exceptions.\nIt is best to get vaccinated before flu season is at its peak, but it is still helpful to get a flu shot later in the season if you have not gotten one yet.\nVisit Clinicas\nA yearly flu shot is a simple step that can help protect your health. At Clinicas del Camino Real, Inc. our Primary Care team can answer your questions and help you stay up to date on recommended vaccines.\nIf you or a family member needs a flu shot, schedule an appointment with Clinicas. You can also call the Health Center closest to you to see what days they are hosting flu shot clinics."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhy do health authorities recommend getting a flu vaccine every year rather than just once?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Should I Get One or Two Flu Vaccinations a Year? | Keystone Clinic)\n- Viral Mutation: Influenza viruses undergo frequent genetic changes, known as antigenic drift. This means that last year’s vaccine may not provide adequate protection against this year’s strains.\n- Waning Immunity: The immune response generated by a flu vaccine gradually decreases over time. Studies show that protection may decline within months, particularly in older adults. Because of these factors, annual vaccination is recommended to maintain optimal protection.\nIs One Flu Vaccine Enough?\nFor the majority of healthy individuals, one flu shot per year is adequate. When administered at the right time—typically before the peak flu season—it provides sufficient protection for most people. Health authorities generally recommend receiving the influenza vaccine once a year, ideally a few weeks before flu activity begins to rise. This allows the body enough time to build immunity.\n\n[P2] (from Seasonal influenza)\nWHO recommends annual vaccination for those most at risk of severe disease from influenza virus infection:\n- pregnant women at any stage of pregnancy\n- children aged under 5 years\n- adults aged 65 years or over\n- those with chronic medical conditions such as asthma, heart or lung diseases, or diabetes\n- those with suppressed immune systems due to chemotherapy or conditions such as HIV\n- those with increased risk of exposure to influenza, such as health workers.\nThose at most risk of severe disease should get the vaccine every year, ideally just before the influenza season starts, as advised by local health authorities. It takes about 2 weeks after vaccination for protective antibodies against influenza to develop. However, it is never too late to be vaccinated if influenza is still widespread.\n\n[P3] (from Should I Get One or Two Flu Vaccinations a Year? | Keystone Clinic)\n- Get vaccinated annually at the recommended time\n- Follow public health advice during flu season\n- Practice good hygiene, such as frequent handwashing\n- Avoid close contact with individuals who are sick\n- Seek medical advice if you belong to a high-risk group\nThese measures, combined with vaccination, provide the best defense against influenza.\nConclusion\nFor most people, a single flu vaccine each year is sufficient to provide protection throughout the flu season. While there are specific situations where additional doses may be considered, these are not part of routine recommendations and should only be pursued under medical guidance.\nUnderstanding your personal risk factors, timing your vaccination appropriately, and consulting a healthcare professional when needed will help ensure that you receive the right level of protection. Ultimately, staying consistent with annual vaccination remains the most effective strategy for preventing influenza and its complications.\n\n[P4] (from Should I Get One or Two Flu Vaccinations a Year? | Keystone Clinic)\nRisks and Considerations\nReceiving more than one flu vaccine in a year is generally safe, but it is not routinely recommended without medical advice.\nSafety Profile\nThe flu vaccine has a strong safety record. Side effects are usually mild and may include soreness at the injection site, low-grade fever, or fatigue.\nOvervaccination Concerns\nWhile getting an extra dose is unlikely to cause harm, it may not provide significant additional benefit for most individuals. Therefore, decisions about multiple doses should always be guided by a healthcare professional.\nImportance of Timing\nTiming plays a critical role in maximizing the effectiveness of a flu vaccine. Getting vaccinated too early may result in reduced protection later in the season, while getting it too late may leave you vulnerable during peak transmission periods.\n\n[P5] (from Seasonal influenza)\nInfluenza viruses are constantly evolving, so the strains circulating in the population differ from year to year. Furthermore, the protection you get from a vaccine decreases over time. That’s why the influenza vaccine is updated every year to match the viruses expected to circulate, and why you should get vaccinated annually.\nIt is still possible for vaccinated individuals to get influenza, as the vaccine isn’t always perfectly matched to the circulating strains. However, even ‘mismatched’ vaccines have been shown to reduce disease severity and the risk of hospitalization and death from influenza infection.\nSeasonal influenza viruses evolve continuously, allowing them partially to evade immunity generated by previous infection or vaccination. Therefore, twice yearly WHO organizes consultations with experts and partners to review data generated by the WHO Global Influenza Surveillance and Response System (GISRS). WHO then makes recommendations on influenza vaccine composition for the next northern or southern hemisphere influenza seasons to best match vaccine strains to those expected to circulate. Influenza vaccines contain 3 virus strains: 1 type A(H1N1)pdm09, 1 type A(H3N2) and 1 type B virus.\n\n[P6] (from User account menu)\nEvery year, when flu season starts, many people ask the same question: \"Do I really need a flu shot again?\"\nSome people think they did not get sick last year, so they do not need one this year. Others wonder why the flu vaccine changes every year.\nThe truth is that getting a flu shot each year is one of the best ways to protect yourself and the people around you. The Centers for Disease Control and Prevention (CDC) says that the flu causes millions of illnesses, hundreds of thousands of hospital stays, and thousands of deaths in the United States every year.\nThe Flu Is More Than a Bad Cold\nMany people think the flu is the same as a bad cold. However, it can be much worse.\n\n[P7] (from User account menu)\nAccording to the CDC, the flu can lead to serious health problems. These health problems can be anything like pneumonia, ear infections, and sinus infections. It can also make health conditions such as asthma, heart disease, and diabetes harder to manage.\nThe U.S. Department of Health and Human Services (HHS) says some people are more likely to get very sick from the flu. This includes older adults, young children, pregnant women, and people with certain health conditions.\nWhy Do You Need a Flu Shot Every Year?\nOne reason is that flu viruses change from year to year.\nThe CDC says that scientists update the flu vaccine each year to match the flu viruses that are expected to spread the most that season.\n\n[P8] (from User account menu)\nWho Should Get a Flu Shot?\nThe CDC recommends a flu shot every year for everyone 6 months of age and older, with very few exceptions.\nIt is best to get vaccinated before flu season is at its peak, but it is still helpful to get a flu shot later in the season if you have not gotten one yet.\nVisit Clinicas\nA yearly flu shot is a simple step that can help protect your health. At Clinicas del Camino Real, Inc. our Primary Care team can answer your questions and help you stay up to date on recommended vaccines.\nIf you or a family member needs a flu shot, schedule an appointment with Clinicas. You can also call the Health Center closest to you to see what days they are hosting flu shot clinics.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 1989,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1437,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 6.5
+}

@@ -30,6 +30,15 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 # answers to the extractor at standard depth and 18 at quick (17 and 16 without it); MS MARCO MiniLM-L6
 # gained none and lost two others (2026-12-15: docs/history.md, working notes, Phase 6, step 3)
 RERANK_ONNX_MODEL = "jinaai/jina-reranker-v1-turbo-en"
+# Free search engines asked by default (ddgs_backends). Probe of 2026-12-17 (evals/probe_ddgs_engines.py,
+# 10 SimpleQA questions per engine, from a cloud container): only Yandex answered every search (6 of 10
+# with the answer in its results). Brave answered HTTP 429 to 8 or 9 of 10 (and its links came back as
+# relative "/go/v1/..." redirects, unreadable), DuckDuckGo 202, Google and Mojeek 403, Yahoo 500 to 7;
+# Bing answered without a block but searched one word of each query (dictionary pages for "many",
+# "first"), with no answer in 20 searches. ddgs's own wikipedia engine is left out: the wikipedia
+# provider (Wikipedia's API) covers it. Grokipedia's pages are in skip_domains. Engines blocked from a
+# cloud address may answer from a home one: probe there before adding them.
+DEFAULT_DDGS_BACKENDS = ("yandex",)
 RERANK_ONNX_FILE = "onnx/model_int8.onnx"
 HHEM_MODEL = "pranjal278/hhem-2.1-open-onnx@04e4b5f7de1d6275c0535a5852eacc671eb2b8d4"
 HHEM_TOKENIZER = "google/flan-t5-base@7bcac572ce56db69c1ea7c8af255c5d7c9672fc2"
@@ -136,7 +145,9 @@ class Settings(BaseSettings):
     # --- Language model (any OpenAI-compatible server: Ollama, LM Studio, vLLM, llama.cpp, OpenRouter, OpenAI) ---
     llm_base_url: str = Field(default="", description="Empty: detect a local server automatically")
     llm_api_key: str = "not-needed"
-    llm_model: str = Field(default="", description="Empty: use the first chat model the server offers")
+    llm_model: str = Field(default="", description="Empty: use the first chat model the server offers. Picked in "
+                           "the console's menu (or `retriever config set llm_model NAME`) and read from the config "
+                           "file only: RETRIEVER_LLM_MODEL in ./.env or the environment is ignored")
     llm_concurrency: int = Field(default=4, ge=1, le=64, description="Model calls allowed in flight at once")
     llm_timeout: float = Field(default=180.0, ge=5)
     llm_rate_limit_wait: float = Field(
@@ -144,13 +155,19 @@ class Settings(BaseSettings):
     )
     structured_output: Literal["auto", "json_schema", "json_object"] = "auto"
     mode: Literal["plan", "framework", "rounds"] = Field(
-        default="plan",
-        description="plan: the model plans the research and extracts facts (the default); framework "
-        "(experimental): the question is matched to a fixed template whose slots code searches for and a small "
-        "reader fills, with the model only classifying and writing; rounds (experimental, being validated): code "
+        default="rounds",
+        description="rounds (the default since 2026-12-18): code "
         "finds the passages, and one model call a round copies the quotes it relies on, writes or extends the "
         "answer, states what the question assumes and asks follow-up questions, which code researches for the "
-        "next round",
+        "next round; plan: the model plans the research and extracts facts; framework (experimental): the question "
+        "is matched to a fixed template whose slots code searches for and a small reader fills, with the model only "
+        "classifying and writing",
+    )
+    mock_llm: bool = Field(
+        default=False,
+        description="Search only: discovery and extraction run (code makes the queries, searches, reads the pages "
+        "and selects the passages, as round 1 of rounds mode does), and the model is never called. The answer "
+        "lists the passages found with their sources instead of a written answer. No model server is needed",
     )
     reader_model: str = Field(
         default="onnx-community/roberta-base-squad2-ONNX",
@@ -202,6 +219,27 @@ class Settings(BaseSettings):
         description="auto: free search (ddgs) runs beside the others only while fewer than 2 web search "
         "providers with a key (brave, searxng, exa, tavily, jina) are working, and is otherwise kept for "
         "search_fallback; always: it runs on every search",
+    )
+    web_scraping: Literal["auto", "on", "off"] = Field(
+        default="auto",
+        description="Search by scraping public result pages: free search (ddgs) and a SearXNG server. off: never; "
+        "only the search APIs with a key (brave, exa, tavily, jina) and Wikipedia's API are asked. on: free search "
+        "and SearXNG are asked first, beside Wikipedia, and the search APIs with a key only when they found nothing "
+        "or failed (the paid fallback). auto: free search runs beside the search APIs while fewer than 2 of them "
+        "work, and is otherwise kept for search_fallback (see ddgs_primary)",
+    )
+    paid_search: bool = Field(
+        default=True,
+        description="Use the search APIs that take a key and charge for it (brave, exa, tavily, jina). false: they "
+        "are never asked, even as the fallback, and the Jina Reader is used without your key (its free, slower "
+        "tier); only free search (ddgs), a SearXNG server and Wikipedia's API search",
+    )
+    ddgs_backends: list[str] = Field(
+        default_factory=lambda: list(DEFAULT_DDGS_BACKENDS),
+        description="The engines free search (ddgs) asks, each on its own and all at once, their results fused: "
+        "brave, duckduckgo, bing, google, mojeek, yahoo, yandex, startpage, wikipedia, grokipedia. An engine "
+        "that fails or blocks does not stop the others. [\"auto\"]: ddgs picks (Wikipedia and Grokipedia first, "
+        "then others, two at a time, until it has enough results)",
     )
     wikipedia_language: str = Field(default="en", description="Wikipedia edition the wikipedia provider searches")
     search_results_per_query: int = Field(default=6, ge=1, le=20)
@@ -265,6 +303,11 @@ class Settings(BaseSettings):
         default=10.0, ge=1,
         description="Reading stops after this long once at least one good page is in, without waiting for slow pages",
     )
+    extract_workers: int = Field(
+        default=-1, ge=-1, le=16,
+        description="Worker processes that turn downloaded pages into text, so pages read at once do not slow each "
+        "other down; -1 means one fewer than the CPUs, at most 4; 0 extracts in this process, one page at a time",
+    )
     page_fallbacks: list[Literal["provider", "doi", "browser", "reader", "archive"]] = Field(
         default_factory=lambda: ["provider", "doi", "browser", "reader", "archive"],
         description="Other routes to a page that is walled, failed or too short, in order, for the best-ranked "
@@ -273,6 +316,14 @@ class Settings(BaseSettings):
     )
     blocked_site_limit: int = Field(
         default=2, ge=1, le=20, description="After this many walled pages from one site, its other results are skipped"
+    )
+    # gen-066 (2026-12-17): the page with Japan's Annex B target ranked 6th of the search results, so
+    # it was not among the pages allowed the fallbacks, and its site (unfccc.int, an Imperva bot wall)
+    # served 0 characters; only the Jina Reader gets through. Round 1 is unchanged.
+    retry_failed_pages: bool = Field(
+        default=True,
+        description="A page that failed, was walled or read too short in an earlier round is tried once more, all "
+        "routes in `page_fallbacks` included whatever its rank, when a later round's search returns it again",
     )
     provider_text: Literal["fallback", "off"] = Field(
         default="fallback",
@@ -287,6 +338,11 @@ class Settings(BaseSettings):
         default="",
         description="An email or web address Wikimedia can reach you at, added to the User-Agent sent to "
         "Wikipedia and Wikidata (their robot policy asks programs for contact details)",
+    )
+    wikipedia_search_wait: float = Field(
+        default=0, ge=0, le=30,
+        description="The longest pause (HTTP 429, Retry-After) Wikipedia's search may ask for that a search waits "
+        "out; 0 goes on with the other providers' results without waiting",
     )
     wikimedia_concurrency: int = Field(
         default=2, ge=1, le=8, description="Wikipedia and Wikidata API calls allowed in flight at once"
@@ -324,19 +380,47 @@ class Settings(BaseSettings):
         default="", description="Where its tokenizer.json is; empty: the same repository or folder as the model"
     )
     rerank_candidates: int = Field(
-        default=20, ge=0, le=500,
-        description="How many of the BM25 and meaning candidates (up to 2 x bm25_candidates) the cross-encoder "
-        "scores, best first; 0: all. Fewer is faster (the time grows with the count) but can drop an answer "
-        "that BM25 and meaning ranked low",
+        default=0, ge=0, le=500,
+        description="How many of the BM25 and meaning candidates (up to 2 x bm25_candidates, plus each page's "
+        "best) the cross-encoder scores, best first; 0: all. Fewer is faster (the time grows with the count) "
+        "but drops what only one ranker listed: the fused order puts every passage both list first",
     )
-    table_passage_words: int = Field(
-        default=400, ge=0, le=5000,
-        description="A table is a passage of its own: whole up to this many words, else windows of whole rows "
-        "of about this size, each with the table's header row as context. 0: tables are split like prose",
+    rerank_every_page: bool = Field(
+        default=True,
+        description="Each page read also sends its best passage by BM25 and by meaning to the cross-encoder, "
+        "when neither top list holds it",
+    )
+    # 2026-12-17: five of six held-out facts round 1 missed (gen-027, 088, 107, 126, 134) were on pages
+    # round 1 read; ranked against the follow-up question their passages come 1st to 3rd, but a
+    # follow-up chose only from the pages its own search returned. Round 1 is unchanged.
+    rerank_earlier_pages: bool = Field(
+        default=True,
+        description="A follow-up round chooses its passages from the pages earlier rounds read as well as from "
+        "its own, against the follow-up question; passages already shown are left out",
+    )
+    # 2026-12-17, gen-066: tables were whole up to 400 words (table_passage_words), and 400 words of
+    # table run to 800 tokens or more; the cross-encoder reads 512, and Japan's row lay past them in
+    # three of the five passages that held it. Sections are now sized in the cross-encoder's tokens.
+    table_sections: bool = Field(
+        default=True,
+        description="Every table is passages of its own, never merged with the prose around it: its header (header "
+        "row, its |---| line, any title row) and the heading line above it taken off, its other rows in sections of "
+        "whole rows (one row shared between neighbours) sized so the header and the rows fit in what the "
+        "cross-encoder reads (512 tokens, less 128 for the query), counted in its own tokens; each section shows "
+        "the header above its rows. false: tables are split like prose",
+    )
+    # 2026-12-17, simpleqa-4223: the section of Wikipedia's Codd award table holding "1995 | David
+    # DeWitt" read "Recipients", "| Year | Name |" and rows of years and names; nothing named the
+    # award, and the cross-encoder scored it -1.67 (rank 14 to 17 of 19); with the page title, 2.50.
+    table_section_titles: bool = Field(
+        default=True,
+        description="The cross-encoder reads a table section with its page's title in front (table rows rarely name "
+        "their subject); sections are sized with the title counted. Only with table_sections on",
     )
     whole_page_words: int = Field(
         default=400, ge=0, le=5000,
-        description="A page of at most this many words is one passage, not split. 0: off",
+        description="A page of at most this many words is one passage, not split, unless it holds a table "
+        "(with table_sections on). 0: off",
     )
     rerank_query: Literal["joined", "question"] = Field(
         default="joined",
@@ -345,8 +429,8 @@ class Settings(BaseSettings):
     )
     table_headers: bool = Field(
         default=True,
-        description="A passage that starts inside a table or list carries the table's header row and the "
-        "heading above it, for ranking and for the extractor to read (never as quotable text)",
+        description="A passage that starts inside a list (or a table, with table_sections off) carries the heading "
+        "above it and the table's header row, for ranking and for the extractor to read (never as quotable text)",
     )
     page_rerank: Literal["onnx", "fuse", "off"] = Field(
         default="onnx",
@@ -418,7 +502,27 @@ class Settings(BaseSettings):
         return self
 
 
+# Settings picked only in the console (its menu, `set`, `retriever config set`, `retriever setup`), so they
+# live in the config file alone: RETRIEVER_LLM_MODEL in ./.env or the environment is not read, so it can't
+# quietly win over the model picked in the menu.
+CONSOLE_ONLY = ("llm_model",)
+
+
+def config_value(name: str) -> str | None:
+    """`name` as the config file has it, or None."""
+    from dotenv import dotenv_values
+
+    path = config_file()
+    if not path.exists():
+        return None
+    return dotenv_values(path, encoding="utf-8").get(f"RETRIEVER_{name.upper()}")
+
+
 def load_settings(**overrides) -> Settings:
-    """Settings from the user config file, `./.env`, `RETRIEVER_*` variables, then `overrides`."""
+    """Settings from the user config file, `./.env`, `RETRIEVER_*` variables, then `overrides`;
+    CONSOLE_ONLY settings from the config file and `overrides` only."""
     overrides = {k: v for k, v in overrides.items() if v is not None}
+    for name in CONSOLE_ONLY:
+        if name not in overrides:
+            overrides[name] = config_value(name) or Settings.model_fields[name].default
     return Settings(_env_file=(config_file(), Path(".env")), **overrides)

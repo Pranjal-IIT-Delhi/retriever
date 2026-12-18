@@ -58,7 +58,7 @@ def best_rank(order: list, answers: set) -> int | None:
 
 
 async def question_row(fixture: dict, settings, reader, cross_encoder) -> dict:
-    from retriever.evidence import passage_key, passage_text, select_passages
+    from retriever.evidence import passage_key, passage_text, scored_text, select_passages
 
     expected, aliases = fixture["expected"], fixture.get("aliases")
     focus, model_query, _hits, docs = await read_pages(fixture, queries_for(fixture, "both"), settings)
@@ -70,7 +70,7 @@ async def question_row(fixture: dict, settings, reader, cross_encoder) -> dict:
     _words, _meaning, fused = await asyncio.to_thread(ranked_lists, focus, passages, settings)
     order, _scores, seconds = reader_order(reader, fixture["question"], texts) if passages else ([], [], 0.0)
     by_reader = [keys[i] for i in order]
-    ce_scores = cross_encoder.score([(model_query, t) for t in texts]) if passages else []
+    ce_scores = cross_encoder.score([(model_query, scored_text(p)) for p in passages]) if passages else []
     by_ce = [keys[i] for i in sorted(range(len(keys)), key=lambda i: -ce_scores[i])]
     return {
         "id": fixture["id"], "passages": len(passages), "answer_passages": len(answers),

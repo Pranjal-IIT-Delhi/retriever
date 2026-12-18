@@ -1,0 +1,738 @@
+{
+ "id": "fact-boiling",
+ "question": "What is the boiling point of water at sea level in degrees Fahrenheit?",
+ "category": "fact",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "What is the boiling point of water at sea level in degrees Fahrenheit?",
+  "boiling point water sea level degrees Fahrenheit"
+ ],
+ "search_calls": [
+  {
+   "provider": "tavily",
+   "query": "boiling point water sea level degrees Fahrenheit",
+   "outcome": "HTTPStatusError",
+   "results": null,
+   "seconds": 0.437,
+   "error": "Client error '432 ' for url 'https://api.tavily.com/search'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/432"
+  },
+  {
+   "provider": "tavily",
+   "query": "What is the boiling point of water at sea level in degrees Fahrenheit?",
+   "outcome": "HTTPStatusError",
+   "results": null,
+   "seconds": 0.468,
+   "error": "Client error '432 ' for url 'https://api.tavily.com/search'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/432"
+  },
+  {
+   "provider": "exa",
+   "query": "What is the boiling point of water at sea level in degrees Fahrenheit?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.859,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "boiling point water sea level degrees Fahrenheit",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.281,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "boiling point water sea level degrees Fahrenheit",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.406,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "What is the boiling point of water at sea level in degrees Fahrenheit?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.578,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "What is the boiling point of water at sea level in degrees Fahrenheit?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 10.906,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "boiling point water sea level degrees Fahrenheit",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 17.0,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "tavily": 2,
+  "exa": 2,
+  "jina": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 12.0,
+ "search_results": {
+  "What is the boiling point of water at sea level in degrees Fahrenheit?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Boiling_point",
+    "title": "Boiling point",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://pubs.usgs.gov/gip/219/gip219.pdf",
+    "title": "gip219.pdf - Water Science School [Bookmark]",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Fahrenheit",
+    "title": "Fahrenheit",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://nchfp.uga.edu/how/can/general-information/temperatures-at-which-water-boils-at-different-elevations",
+    "title": "Temperatures at which Water Boils at Different Elevations - National Center for Home Food Preservation",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://salinity.oceansciences.org/learn-more.htm?id=13",
+    "title": "Properties of Fresh & Sea Water - NASA Salinity: Learn More (Detail)",
+    "provider": "jina"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/Celsius",
+    "title": "Celsius",
+    "provider": "wikipedia"
+   }
+  ],
+  "boiling point water sea level degrees Fahrenheit": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Boiling_point",
+    "title": "Boiling point",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://pubs.usgs.gov/gip/219/gip219.pdf",
+    "title": "gip219.pdf - Water Science School [Bookmark]",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/high-altitude-cooking",
+    "title": "High Altitude Cooking | Food Safety and Inspection Service - USDA",
+    "provider": "jina"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Fahrenheit",
+    "title": "Fahrenheit",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.nist.gov/pml/owm/si-units-temperature",
+    "title": "SI Units – Temperature | NIST",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/Celsius",
+    "title": "Celsius",
+    "provider": "wikipedia"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://en.wikipedia.org/wiki/Boiling_point",
+   "site": "en.wikipedia.org",
+   "title": "Boiling point",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 19445
+  },
+  {
+   "rank": 2,
+   "url": "https://en.wikipedia.org/wiki/Fahrenheit",
+   "site": "en.wikipedia.org",
+   "title": "Fahrenheit",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 21467
+  },
+  {
+   "rank": 3,
+   "url": "https://salinity.oceansciences.org/learn-more.htm?id=13",
+   "site": "salinity.oceansciences.org",
+   "title": "Properties of Fresh & Sea Water - NASA Salinity: Learn More (Detail)",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2930
+  },
+  {
+   "rank": 4,
+   "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/high-altitude-cooking",
+   "site": "fsis.usda.gov",
+   "title": "High Altitude Cooking | Food Safety and Inspection Service - USDA",
+   "verdict": "read",
+   "note": "",
+   "via": "Jina Reader",
+   "chars": 6543
+  },
+  {
+   "rank": 5,
+   "url": "https://en.wikipedia.org/wiki/Celsius",
+   "site": "en.wikipedia.org",
+   "title": "Celsius",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 23926
+  },
+  {
+   "rank": 6,
+   "url": "https://www.nist.gov/pml/owm/si-units-temperature",
+   "site": "nist.gov",
+   "title": "SI Units – Temperature | NIST",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 3128
+  },
+  {
+   "rank": 7,
+   "url": "https://nchfp.uga.edu/how/can/general-information/temperatures-at-which-water-boils-at-different-elevations",
+   "site": "nchfp.uga.edu",
+   "title": "Temperatures at which Water Boils at Different Elevations - National Center for Home Food Preservation",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 9221
+  },
+  {
+   "rank": 8,
+   "url": "https://pubs.usgs.gov/gip/219/gip219.pdf",
+   "site": "pubs.usgs.gov",
+   "title": "gip219.pdf - Water Science School [Bookmark]",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1054
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Fahrenheit",
+   "title": "Fahrenheit - Wikipedia",
+   "start": 468,
+   "context": "",
+   "header": "",
+   "words": 170,
+   "text": "The Fahrenheit scale (/ˈfærənhaɪt, ˈfɑːr-/) is a temperature scale based on one proposed in 1724 by Daniel Gabriel Fahrenheit (1686–1736).[1] It uses the degree Fahrenheit (symbol: °F) as the unit. Several accounts of how he originally defined his scale exist, but the original paper suggests the lower defining point, 0 °F, was established as the freezing temperature of a solution of brine made from a mixture of water, ice, and ammonium chloride (a salt).[2][3] The other limit established was his best estimate of the average human body temperature, originally set at 90 °F, then 96 °F (about 2.6 °F less than the modern value because the scale was later redefined).[2]\nFor much of the 20th century, the Fahrenheit scale was defined by two fixed points with a 180 °F separation: the temperature at which pure water freezes was defined as 32 °F and the boiling point of water was defined to be 212 °F, both at sea level and under standard atmospheric pressure. It is now formally defined using kelvins.[4][5]"
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Boiling_point",
+   "title": "Boiling point - Wikipedia",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 115,
+   "text": "Boiling point\n\nThe boiling point of a substance is the temperature at which the vapor pressure of a liquid equals the pressure surrounding the liquid[1][2] and the liquid changes into a vapor.\nThe boiling point of a liquid varies depending upon the surrounding environmental pressure. A liquid in a partial vacuum, i.e., under a lower pressure, has a lower boiling point than when that liquid is at atmospheric pressure. Because of this, water boils at 100 °C, rounded from scientific precision of 99.97 °C (211.95 °F), under standard pressure at sea level, but at 93.4 °C (200.1 °F) at 1,905 metres (6,250 ft)[3] altitude. For a given pressure, different liquids will boil at different temperatures."
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Boiling_point",
+   "title": "Boiling point - Wikipedia",
+   "start": 12394,
+   "context": "",
+   "header": "",
+   "words": 78,
+   "text": "Boiling point of water with elevation\n[edit]\nFollowing is a table of the change in the boiling point of water with elevation, at intervals of 500 meters over the range of human habitation [the Dead Sea at −430.5 metres (−1,412 ft) to La Rinconada, Peru at 5,100 m (16,700 ft)], then of 1,000 meters over the additional range of uninhabited surface elevation [up to Mount Everest at 8,849 metres (29,032 ft)], along with a similar range in Imperial."
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Celsius",
+   "title": "Celsius - Wikipedia",
+   "start": 2127,
+   "context": "",
+   "header": "",
+   "words": 145,
+   "text": "History\n[edit]\n\nIn 1742, Swedish astronomer Anders Celsius (1701–1744) created a temperature scale that was the reverse of the scale now known as \"Celsius\": 0 represented the boiling point of water, while 100 represented the freezing point of water.[5] In his paper Observations of two persistent degrees on a thermometer, he recounted his experiments showing that the melting point of ice is essentially unaffected by pressure. He also determined with remarkable precision how the boiling point of water varied as a function of atmospheric pressure. He proposed that the zero point of his temperature scale, being the boiling point, would be calibrated at the mean barometric pressure at mean sea level. This pressure is known as one standard atmosphere. The BIPM's 10th General Conference on Weights and Measures (CGPM) in 1954 defined one standard atmosphere to equal precisely 1,013,250 dynes per square centimeter (101.325 kPa).[6]"
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Fahrenheit",
+   "title": "Fahrenheit - Wikipedia",
+   "start": 7937,
+   "context": "",
+   "header": "",
+   "words": 123,
+   "text": "Fahrenheit soon after observed that water boils at about 212 degrees using this scale.[21] The use of the freezing and boiling points of water as thermometer fixed reference points became popular following the work of Anders Celsius, and these fixed points were adopted by a committee of the Royal Society led by Henry Cavendish in 1776–77.[22][23] Under this system, the Fahrenheit scale is redefined slightly so that the freezing point of water was exactly 32 °F, and the boiling point was exactly 212 °F, or 180 degrees higher. It is for this reason that normal human body temperature is approximately 98.6 °F (oral temperature) on the revised scale (whereas it was 90° on Fahrenheit's multiplication of Rømer, and 96° on his original scale).[24]"
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Fahrenheit",
+   "title": "Fahrenheit - Wikipedia",
+   "start": 2777,
+   "context": "",
+   "header": "",
+   "words": 144,
+   "text": "Historically, on the Fahrenheit scale the freezing point of water was 32 °F, and the boiling point was 212 °F (at standard atmospheric pressure). This put the boiling and freezing points of water 180 degrees apart.[11] Therefore, a degree on the Fahrenheit scale was 1⁄180 of the interval between the freezing point and the boiling point. On the Celsius scale, the freezing and boiling points of water were originally defined to be 100 degrees apart. A temperature interval of 1 °F was equal to an interval of 5⁄9 degrees Celsius. With the Fahrenheit and Celsius scales now both defined by the kelvin, this relationship was preserved, a temperature interval of 1 °F being equal to an interval of 5⁄9 K and of 5⁄9 °C. The Fahrenheit and Celsius scales intersect numerically at −40 in the respective unit (i.e., −40 °F corresponds to −40 °C)."
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Boiling_point",
+   "title": "Boiling point - Wikipedia",
+   "start": 4652,
+   "context": "",
+   "header": "",
+   "words": 135,
+   "text": "There are two conventions regarding the standard boiling point of water: The normal boiling point is commonly given as 100 °C (212 °F) (actually 99.97 °C (211.9 °F) following the thermodynamic definition of the Celsius scale based on the kelvin) at a pressure of 1 atm (101.325 kPa). The IUPAC-recommended standard boiling point of water at a standard pressure of 100 kPa (1 bar)[7] is 99.61 °C (211.3 °F).[6][8] For comparison, on top of Mount Everest, at 8,848 m (29,029 ft) elevation, the pressure is about 34 kPa (255 Torr)[9] and the boiling point of water is 71 °C (160 °F).[10] The Celsius temperature scale was defined until 1954 by two points: 0 °C being defined by the water freezing point and 100 °C being defined by the water boiling point at standard atmospheric pressure."
+  },
+  {
+   "id": "P8",
+   "url": "https://salinity.oceansciences.org/learn-more.htm?id=13",
+   "title": "NASA Salinity: Learn More (Detail)",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 134,
+   "text": "Properties of Fresh & Sea Water\n Source: NASA Aquarius\n[12-Feb-2010] Liquid water (H2O) is often perceived to be pretty ordinary as it is transparent, odorless, tasteless and ubiquitous. Water is unique in that it is the only natural substance that is found in all three states - liquid, solid (ice), and gas (steam) - at the temperatures normally found on Earth. Earth's water is constantly interacting, changing, and in movement. Water freezes at 32° Fahrenheit (F) and boils at 212°F (at sea level). In fact, water's freezing and boiling points are the baseline with which temperature is measured: 0° on the Celsius scale is water's freezing point, and 100° is water's boiling point. Water is unusual in that the solid form, ice, is less dense than the liquid form, which is why ice floats."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhat is the boiling point of water at sea level in degrees Fahrenheit?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Fahrenheit - Wikipedia)\nThe Fahrenheit scale (/ˈfærənhaɪt, ˈfɑːr-/) is a temperature scale based on one proposed in 1724 by Daniel Gabriel Fahrenheit (1686–1736).[1] It uses the degree Fahrenheit (symbol: °F) as the unit. Several accounts of how he originally defined his scale exist, but the original paper suggests the lower defining point, 0 °F, was established as the freezing temperature of a solution of brine made from a mixture of water, ice, and ammonium chloride (a salt).[2][3] The other limit established was his best estimate of the average human body temperature, originally set at 90 °F, then 96 °F (about 2.6 °F less than the modern value because the scale was later redefined).[2]\nFor much of the 20th century, the Fahrenheit scale was defined by two fixed points with a 180 °F separation: the temperature at which pure water freezes was defined as 32 °F and the boiling point of water was defined to be 212 °F, both at sea level and under standard atmospheric pressure. It is now formally defined using kelvins.[4][5]\n\n[P2] (from Boiling point - Wikipedia)\nBoiling point\n\nThe boiling point of a substance is the temperature at which the vapor pressure of a liquid equals the pressure surrounding the liquid[1][2] and the liquid changes into a vapor.\nThe boiling point of a liquid varies depending upon the surrounding environmental pressure. A liquid in a partial vacuum, i.e., under a lower pressure, has a lower boiling point than when that liquid is at atmospheric pressure. Because of this, water boils at 100 °C, rounded from scientific precision of 99.97 °C (211.95 °F), under standard pressure at sea level, but at 93.4 °C (200.1 °F) at 1,905 metres (6,250 ft)[3] altitude. For a given pressure, different liquids will boil at different temperatures.\n\n[P3] (from Boiling point - Wikipedia)\nBoiling point of water with elevation\n[edit]\nFollowing is a table of the change in the boiling point of water with elevation, at intervals of 500 meters over the range of human habitation [the Dead Sea at −430.5 metres (−1,412 ft) to La Rinconada, Peru at 5,100 m (16,700 ft)], then of 1,000 meters over the additional range of uninhabited surface elevation [up to Mount Everest at 8,849 metres (29,032 ft)], along with a similar range in Imperial.\n\n[P4] (from Celsius - Wikipedia)\nHistory\n[edit]\n\nIn 1742, Swedish astronomer Anders Celsius (1701–1744) created a temperature scale that was the reverse of the scale now known as \"Celsius\": 0 represented the boiling point of water, while 100 represented the freezing point of water.[5] In his paper Observations of two persistent degrees on a thermometer, he recounted his experiments showing that the melting point of ice is essentially unaffected by pressure. He also determined with remarkable precision how the boiling point of water varied as a function of atmospheric pressure. He proposed that the zero point of his temperature scale, being the boiling point, would be calibrated at the mean barometric pressure at mean sea level. This pressure is known as one standard atmosphere. The BIPM's 10th General Conference on Weights and Measures (CGPM) in 1954 defined one standard atmosphere to equal precisely 1,013,250 dynes per square centimeter (101.325 kPa).[6]\n\n[P5] (from Fahrenheit - Wikipedia)\nFahrenheit soon after observed that water boils at about 212 degrees using this scale.[21] The use of the freezing and boiling points of water as thermometer fixed reference points became popular following the work of Anders Celsius, and these fixed points were adopted by a committee of the Royal Society led by Henry Cavendish in 1776–77.[22][23] Under this system, the Fahrenheit scale is redefined slightly so that the freezing point of water was exactly 32 °F, and the boiling point was exactly 212 °F, or 180 degrees higher. It is for this reason that normal human body temperature is approximately 98.6 °F (oral temperature) on the revised scale (whereas it was 90° on Fahrenheit's multiplication of Rømer, and 96° on his original scale).[24]\n\n[P6] (from Fahrenheit - Wikipedia)\nHistorically, on the Fahrenheit scale the freezing point of water was 32 °F, and the boiling point was 212 °F (at standard atmospheric pressure). This put the boiling and freezing points of water 180 degrees apart.[11] Therefore, a degree on the Fahrenheit scale was 1⁄180 of the interval between the freezing point and the boiling point. On the Celsius scale, the freezing and boiling points of water were originally defined to be 100 degrees apart. A temperature interval of 1 °F was equal to an interval of 5⁄9 degrees Celsius. With the Fahrenheit and Celsius scales now both defined by the kelvin, this relationship was preserved, a temperature interval of 1 °F being equal to an interval of 5⁄9 K and of 5⁄9 °C. The Fahrenheit and Celsius scales intersect numerically at −40 in the respective unit (i.e., −40 °F corresponds to −40 °C).\n\n[P7] (from Boiling point - Wikipedia)\nThere are two conventions regarding the standard boiling point of water: The normal boiling point is commonly given as 100 °C (212 °F) (actually 99.97 °C (211.9 °F) following the thermodynamic definition of the Celsius scale based on the kelvin) at a pressure of 1 atm (101.325 kPa). The IUPAC-recommended standard boiling point of water at a standard pressure of 100 kPa (1 bar)[7] is 99.61 °C (211.3 °F).[6][8] For comparison, on top of Mount Everest, at 8,848 m (29,029 ft) elevation, the pressure is about 34 kPa (255 Torr)[9] and the boiling point of water is 71 °C (160 °F).[10] The Celsius temperature scale was defined until 1954 by two points: 0 °C being defined by the water freezing point and 100 °C being defined by the water boiling point at standard atmospheric pressure.\n\n[P8] (from NASA Salinity: Learn More (Detail))\nProperties of Fresh & Sea Water\n Source: NASA Aquarius\n[12-Feb-2010] Liquid water (H2O) is often perceived to be pretty ordinary as it is transparent, odorless, tasteless and ubiquitous. Water is unique in that it is the only natural substance that is found in all three states - liquid, solid (ice), and gas (steam) - at the temperatures normally found on Earth. Earth's water is constantly interacting, changing, and in movement. Water freezes at 32° Fahrenheit (F) and boils at 212°F (at sea level). In fact, water's freezing and boiling points are the baseline with which temperature is measured: 0° on the Celsius scale is water's freezing point, and 100° is water's boiling point. Water is unusual in that the solid form, ice, is less dense than the liquid form, which is why ice floats.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2172,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1620,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [
+  "search tavily (boiling point water sea level degrees Fahrenheit): HTTPStatusError Client error '432 ' for url 'https://api.tavily.com/search'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/432",
+  "search tavily (What is the boiling point of water at sea level in degrees F): HTTPStatusError Client error '432 ' for url 'https://api.tavily.com/search'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/432"
+ ],
+ "seconds": 26.7
+}

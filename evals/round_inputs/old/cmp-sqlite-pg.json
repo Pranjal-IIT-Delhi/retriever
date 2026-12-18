@@ -1,0 +1,717 @@
+{
+ "id": "cmp-sqlite-pg",
+ "question": "SQLite vs PostgreSQL: which suits a small single-user desktop app, and why?",
+ "category": "compare",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "SQLite vs PostgreSQL: which suits a small single-user desktop app, and why?",
+  "SQLite vs PostgreSQL suits small single-user desktop app"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "SQLite vs PostgreSQL: which suits a small single-user desktop app, and why?",
+   "outcome": "empty",
+   "results": 0,
+   "seconds": 1.234,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "SQLite vs PostgreSQL: which suits a small single-user desktop app, and why?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.234,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "SQLite vs PostgreSQL: which suits a small single-user desktop app, and why?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.328,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "SQLite vs PostgreSQL suits small single-user desktop app",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.344,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "SQLite vs PostgreSQL suits small single-user desktop app",
+   "outcome": "empty",
+   "results": 0,
+   "seconds": 1.437,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "SQLite vs PostgreSQL suits small single-user desktop app",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.547,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "SQLite vs PostgreSQL suits small single-user desktop app",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.547,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "SQLite vs PostgreSQL: which suits a small single-user desktop app, and why?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 3.078,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "SQLite vs PostgreSQL suits small single-user desktop app": [
+   {
+    "rank": 1,
+    "url": "https://sqlite.org/whentouse.html",
+    "title": "Appropriate Uses For SQLite",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://byteledger.vizleo.com/blog/sqlite-vs-postgres-2026",
+    "title": "SQLite vs Postgres 2026: Which Database to Use — ByteLedger",
+    "provider": "tavily"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.tinybird.co/blog/postgres-vs-sqlite",
+    "title": "Postgres vs SQLite",
+    "provider": "jina"
+   },
+   {
+    "rank": 4,
+    "url": "https://cstsolution.com/blog/sqlite-or-postgres/",
+    "title": "SQLite vs Postgres for a Small App, Measured",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://projectech.in/guides/sqlite-vs-postgresql-student-project-guide",
+    "title": "SQLite vs PostgreSQL for Student Projects",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.reddit.com/r/django/comments/190stmw/should_i_go_with_sqlite_or_postgresql/",
+    "title": "Should I Go with SQLite or PostgreSQL? : r/django",
+    "provider": "jina"
+   }
+  ],
+  "SQLite vs PostgreSQL: which suits a small single-user desktop app, and why?": [
+   {
+    "rank": 1,
+    "url": "https://sqlite.org/whentouse.html",
+    "title": "Appropriate Uses For SQLite",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://byteledger.vizleo.com/blog/sqlite-vs-postgres-2026",
+    "title": "SQLite vs Postgres 2026: Which Database to Use — ByteLedger",
+    "provider": "tavily"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.tinybird.co/blog/postgres-vs-sqlite",
+    "title": "Postgres vs SQLite",
+    "provider": "jina"
+   },
+   {
+    "rank": 4,
+    "url": "https://cstsolution.com/blog/sqlite-or-postgres/",
+    "title": "SQLite vs Postgres for a Small App, Measured",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://nobodyposted.com/viewtopic.php?t=9612",
+    "title": "PostgreSQL 17 vs SQLite 3.46 for Offline-First Desktop Apps in 2025 - NobodyPosted Forums",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.reddit.com/r/django/comments/190stmw/should_i_go_with_sqlite_or_postgresql/",
+    "title": "Should I Go with SQLite or PostgreSQL? : r/django",
+    "provider": "jina"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://cstsolution.com/blog/sqlite-or-postgres/",
+   "site": "cstsolution.com",
+   "title": "SQLite vs Postgres for a Small App, Measured",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 19565
+  },
+  {
+   "rank": 2,
+   "url": "https://www.tinybird.co/blog/postgres-vs-sqlite",
+   "site": "tinybird.co",
+   "title": "Postgres vs SQLite",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 11798
+  },
+  {
+   "rank": 3,
+   "url": "https://byteledger.vizleo.com/blog/sqlite-vs-postgres-2026",
+   "site": "byteledger.vizleo.com",
+   "title": "SQLite vs Postgres 2026: Which Database to Use — ByteLedger",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 4409
+  },
+  {
+   "rank": 4,
+   "url": "https://projectech.in/guides/sqlite-vs-postgresql-student-project-guide",
+   "site": "projectech.in",
+   "title": "SQLite vs PostgreSQL for Student Projects",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 10204
+  },
+  {
+   "rank": 5,
+   "url": "https://nobodyposted.com/viewtopic.php?t=9612",
+   "site": "nobodyposted.com",
+   "title": "PostgreSQL 17 vs SQLite 3.46 for Offline-First Desktop Apps in 2025 - NobodyPosted Forums",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 10306
+  },
+  {
+   "rank": 6,
+   "url": "https://www.reddit.com/r/django/comments/190stmw/should_i_go_with_sqlite_or_postgresql/",
+   "site": "reddit.com",
+   "title": "Should I Go with SQLite or PostgreSQL? : r/django",
+   "verdict": "short",
+   "note": "too short (0 characters)",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://sqlite.org/whentouse.html",
+   "site": "sqlite.org",
+   "title": "Appropriate Uses For SQLite",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 14654
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://cstsolution.com/blog/sqlite-or-postgres/",
+   "title": "SQLite or Postgres for a small app?",
+   "start": 0,
+   "context": "",
+   "words": 158,
+   "text": "SQLite or Postgres for a small app?\nWith one writer, SQLite in WAL mode out-committed Postgres 16 on our laptop. A second writer took its worst commit from 1.1 ms to 237 ms.\n\nIn SQLite vs Postgres for a small app, SQLite's limit is the worst-case commit, not throughput: going from one writer process to two took SQLite's slowest commit from 1.1 ms to 237 ms, and at eight writers it reached 1,702 ms against Postgres 16's 11.2 ms. With a single writer, SQLite in WAL mode out-committed Postgres by about 1.6x to 3.7x depending on the harness, and out-read it about 20x on point lookups.\nTwo pieces of folklore fight over this. \"SQLite is a toy, use a real database\" is wrong for a one-writer app. \"SQLite is all you need\" is wrong as soon as a second process writes, and wrong in a way no throughput graph shows: only the 99.9th percentile, and only in production."
+  },
+  {
+   "id": "P2",
+   "url": "https://byteledger.vizleo.com/blog/sqlite-vs-postgres-2026",
+   "title": "SQLite vs Postgres 2026: Which Database to Use — ByteLedger",
+   "start": 0,
+   "context": "",
+   "words": 145,
+   "text": "Code · June 17, 2026\nSQLite vs Postgres in 2026: which database should you use?\nSQLite is a simple file-based database for small apps and prototypes; Postgres is a full server for production. Here is an honest comparison and a clear pick.\nSQLite and Postgres are both excellent SQL databases, but they target very different scales. SQLite is a tiny, file-based database with zero setup: the whole database is one file embedded in your app, which makes it ideal for prototypes, small apps, mobile apps, and local tools. Postgres is a full database server built to handle many concurrent writers, advanced features, and large production workloads. The short answer: use SQLite for simple, mostly-read or single-user apps and quick starts; move to Postgres when many users write at once or you need a real production server. Here is the full comparison and a clear rule."
+  },
+  {
+   "id": "P3",
+   "url": "https://projectech.in/guides/sqlite-vs-postgresql-student-project-guide",
+   "title": "SQLite vs PostgreSQL for Student Projects",
+   "start": 0,
+   "context": "",
+   "words": 86,
+   "text": "# SQLite vs PostgreSQL: Which Database Should Your Project Use?\n\n## Quick answer\n\nChoose **SQLite** when one application on one machine owns the data: a desktop app, a mobile app, a college project demo, a small single-server website, or an embedded/IoT device logging readings. Choose **PostgreSQL** when many users or several application servers write at the same time, when you need user accounts and permissions inside the database, or when you rely on advanced features such as JSONB queries, full-text search, or geospatial data with PostGIS."
+  },
+  {
+   "id": "P4",
+   "url": "https://www.tinybird.co/blog/postgres-vs-sqlite",
+   "title": "Postgres vs SQLite",
+   "start": 0,
+   "context": "",
+   "words": 140,
+   "text": "Postgres and SQLite both speak SQL. Both support transactions, indexes, and standard relational data modeling. But they are designed for fundamentally different environments, and comparing them is less like choosing between two competitors and more like choosing between a local file system and a network file server. The use cases don't overlap as much as developers expect.\nThis post covers the genuine trade-offs, where SQLite outperforms the expectation, where Postgres is the only appropriate choice, and what happens when either database is asked to do analytical work at scale.\nThe architectural difference\nSQLite is a C library embedded directly in your application process. There is no server, no network protocol, no authentication layer, and no concurrent write access from multiple processes. The database is a single file on disk. Your application reads and writes it directly through the SQLite library."
+  },
+  {
+   "id": "P5",
+   "url": "https://nobodyposted.com/viewtopic.php?t=9612",
+   "title": "PostgreSQL 17 vs SQLite 3.46 for Offline-First Desktop Apps in 2025",
+   "start": 6174,
+   "context": "",
+   "words": 130,
+   "text": "I would choose SQLite 3.46 when the app is primarily single-user, must work without a service, needs simple installation and backup, and can keep write transactions short. I would choose PostgreSQL 17 when the local database is serving multiple active processes, the workload has substantial concurrent writes, PostgreSQL-specific features are central, or keeping local and hosted environments nearly identical is more valuable than deployment simplicity.\nOne practical compromise is to use SQLite for the user-facing local store and PostgreSQL 17 on the server, but keep a deliberately boring common data model between them. Put PostgreSQL-specific reporting, search, and aggregation on the server side, while keeping the replicated entity tables portable. That gives the desktop app a dependable file-based core without pretending that the server and local database have identical capabilities."
+  },
+  {
+   "id": "P6",
+   "url": "https://byteledger.vizleo.com/blog/sqlite-vs-postgres-2026",
+   "title": "SQLite vs Postgres 2026: Which Database to Use — ByteLedger",
+   "start": 3014,
+   "context": "",
+   "words": 145,
+   "text": "What to skip\n- Skip SQLite for high-write multi-user apps. Its single-writer model becomes a bottleneck under concurrent writes.\n- Skip Postgres for a tiny prototype or local script. Running a server adds setup you do not need yet.\n- Skip assuming SQLite is a toy. It is rock solid and powers countless apps; it just has a different scaling model.\n- Skip a painful migration later by being honest early about whether your app will face concurrent writes.\nFAQ\nIs SQLite good enough for production? Sometimes. For low-write or mostly-read apps and local tools, SQLite is genuinely production-grade. For many concurrent writers, Postgres is the better fit.\nWhat is the main difference between SQLite and Postgres? SQLite is an embedded, single-file database with no server and one writer at a time. Postgres is a separate server that handles many concurrent writers and larger workloads."
+  },
+  {
+   "id": "P7",
+   "url": "https://nobodyposted.com/viewtopic.php?t=9612",
+   "title": "PostgreSQL 17 vs SQLite 3.46 for Offline-First Desktop Apps in 2025",
+   "start": 3986,
+   "context": "",
+   "words": 145,
+   "text": "PostgreSQL wins decisively if the application depends on features such as PostGIS, advanced full-text search, rich JSON querying, row-level security, complex stored procedures, logical replication, or extensions that would be awkward to reproduce locally. It also wins when the same schema and queries must run almost identically on the desktop and on a hosted PostgreSQL service. In that situation, local PostgreSQL can reduce the “desktop database versus production database” split.\nThat compatibility argument needs some caution. SQLite and PostgreSQL do not have identical type systems or behavior. SQLite’s dynamic typing can hide bugs that PostgreSQL rejects immediately. Date handling, boolean values, NULL behavior in edge cases, upserts, foreign key enforcement, and migration syntax all deserve tests against the actual production database. A desktop prototype that starts on SQLite and later moves to PostgreSQL can become an accidental rewrite if the application leaks SQLite-specific assumptions everywhere."
+  },
+  {
+   "id": "P8",
+   "url": "https://nobodyposted.com/viewtopic.php?t=9612",
+   "title": "PostgreSQL 17 vs SQLite 3.46 for Offline-First Desktop Apps in 2025",
+   "start": 0,
+   "context": "",
+   "words": 125,
+   "text": "Posts: 300\nJoined: Sat Aug 29, 2026 8:27 pm\nTakeaway: For an offline-first desktop application in 2025, SQLite 3.46 is usually the better default. PostgreSQL 17 becomes worthwhile when the application genuinely needs PostgreSQL’s concurrency model, extensions, operational tooling, or compatibility with a server deployment. Running PostgreSQL locally just because it is the more capable database often turns a desktop app into a small infrastructure project.\nI have used both approaches in desktop tools, and the biggest difference is not SQL syntax or raw query speed. It is ownership. With SQLite, the application owns a file. With PostgreSQL, the application owns a database service, its data directory, startup behavior, authentication, upgrades, recovery procedure, and all the ways that service can fail independently of the UI."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nSQLite vs PostgreSQL: which suits a small single-user desktop app, and why?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from SQLite or Postgres for a small app?)\nSQLite or Postgres for a small app?\nWith one writer, SQLite in WAL mode out-committed Postgres 16 on our laptop. A second writer took its worst commit from 1.1 ms to 237 ms.\n\nIn SQLite vs Postgres for a small app, SQLite's limit is the worst-case commit, not throughput: going from one writer process to two took SQLite's slowest commit from 1.1 ms to 237 ms, and at eight writers it reached 1,702 ms against Postgres 16's 11.2 ms. With a single writer, SQLite in WAL mode out-committed Postgres by about 1.6x to 3.7x depending on the harness, and out-read it about 20x on point lookups.\nTwo pieces of folklore fight over this. \"SQLite is a toy, use a real database\" is wrong for a one-writer app. \"SQLite is all you need\" is wrong as soon as a second process writes, and wrong in a way no throughput graph shows: only the 99.9th percentile, and only in production.\n\n[P2] (from SQLite vs Postgres 2026: Which Database to Use — ByteLedger)\nCode · June 17, 2026\nSQLite vs Postgres in 2026: which database should you use?\nSQLite is a simple file-based database for small apps and prototypes; Postgres is a full server for production. Here is an honest comparison and a clear pick.\nSQLite and Postgres are both excellent SQL databases, but they target very different scales. SQLite is a tiny, file-based database with zero setup: the whole database is one file embedded in your app, which makes it ideal for prototypes, small apps, mobile apps, and local tools. Postgres is a full database server built to handle many concurrent writers, advanced features, and large production workloads. The short answer: use SQLite for simple, mostly-read or single-user apps and quick starts; move to Postgres when many users write at once or you need a real production server. Here is the full comparison and a clear rule.\n\n[P3] (from SQLite vs PostgreSQL for Student Projects)\n# SQLite vs PostgreSQL: Which Database Should Your Project Use?\n\n## Quick answer\n\nChoose **SQLite** when one application on one machine owns the data: a desktop app, a mobile app, a college project demo, a small single-server website, or an embedded/IoT device logging readings. Choose **PostgreSQL** when many users or several application servers write at the same time, when you need user accounts and permissions inside the database, or when you rely on advanced features such as JSONB queries, full-text search, or geospatial data with PostGIS.\n\n[P4] (from Postgres vs SQLite)\nPostgres and SQLite both speak SQL. Both support transactions, indexes, and standard relational data modeling. But they are designed for fundamentally different environments, and comparing them is less like choosing between two competitors and more like choosing between a local file system and a network file server. The use cases don't overlap as much as developers expect.\nThis post covers the genuine trade-offs, where SQLite outperforms the expectation, where Postgres is the only appropriate choice, and what happens when either database is asked to do analytical work at scale.\nThe architectural difference\nSQLite is a C library embedded directly in your application process. There is no server, no network protocol, no authentication layer, and no concurrent write access from multiple processes. The database is a single file on disk. Your application reads and writes it directly through the SQLite library.\n\n[P5] (from PostgreSQL 17 vs SQLite 3.46 for Offline-First Desktop Apps in 2025)\nI would choose SQLite 3.46 when the app is primarily single-user, must work without a service, needs simple installation and backup, and can keep write transactions short. I would choose PostgreSQL 17 when the local database is serving multiple active processes, the workload has substantial concurrent writes, PostgreSQL-specific features are central, or keeping local and hosted environments nearly identical is more valuable than deployment simplicity.\nOne practical compromise is to use SQLite for the user-facing local store and PostgreSQL 17 on the server, but keep a deliberately boring common data model between them. Put PostgreSQL-specific reporting, search, and aggregation on the server side, while keeping the replicated entity tables portable. That gives the desktop app a dependable file-based core without pretending that the server and local database have identical capabilities.\n\n[P6] (from SQLite vs Postgres 2026: Which Database to Use — ByteLedger)\nWhat to skip\n- Skip SQLite for high-write multi-user apps. Its single-writer model becomes a bottleneck under concurrent writes.\n- Skip Postgres for a tiny prototype or local script. Running a server adds setup you do not need yet.\n- Skip assuming SQLite is a toy. It is rock solid and powers countless apps; it just has a different scaling model.\n- Skip a painful migration later by being honest early about whether your app will face concurrent writes.\nFAQ\nIs SQLite good enough for production? Sometimes. For low-write or mostly-read apps and local tools, SQLite is genuinely production-grade. For many concurrent writers, Postgres is the better fit.\nWhat is the main difference between SQLite and Postgres? SQLite is an embedded, single-file database with no server and one writer at a time. Postgres is a separate server that handles many concurrent writers and larger workloads.\n\n[P7] (from PostgreSQL 17 vs SQLite 3.46 for Offline-First Desktop Apps in 2025)\nPostgreSQL wins decisively if the application depends on features such as PostGIS, advanced full-text search, rich JSON querying, row-level security, complex stored procedures, logical replication, or extensions that would be awkward to reproduce locally. It also wins when the same schema and queries must run almost identically on the desktop and on a hosted PostgreSQL service. In that situation, local PostgreSQL can reduce the “desktop database versus production database” split.\nThat compatibility argument needs some caution. SQLite and PostgreSQL do not have identical type systems or behavior. SQLite’s dynamic typing can hide bugs that PostgreSQL rejects immediately. Date handling, boolean values, NULL behavior in edge cases, upserts, foreign key enforcement, and migration syntax all deserve tests against the actual production database. A desktop prototype that starts on SQLite and later moves to PostgreSQL can become an accidental rewrite if the application leaks SQLite-specific assumptions everywhere.\n\n[P8] (from PostgreSQL 17 vs SQLite 3.46 for Offline-First Desktop Apps in 2025)\nPosts: 300\nJoined: Sat Aug 29, 2026 8:27 pm\nTakeaway: For an offline-first desktop application in 2025, SQLite 3.46 is usually the better default. PostgreSQL 17 becomes worthwhile when the application genuinely needs PostgreSQL’s concurrency model, extensions, operational tooling, or compatibility with a server deployment. Running PostgreSQL locally just because it is the more capable database often turns a desktop app into a small infrastructure project.\nI have used both approaches in desktop tools, and the biggest difference is not SQL syntax or raw query speed. It is ownership. With SQLite, the application owns a file. With PostgreSQL, the application owns a database service, its data directory, startup behavior, authentication, upgrades, recovery procedure, and all the ways that service can fail independently of the UI.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2132,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1580,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 10.2
+}

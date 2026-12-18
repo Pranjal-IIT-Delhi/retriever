@@ -1,0 +1,735 @@
+{
+ "id": "gen-110",
+ "question": "On what date was the Peace Palace in The Hague officially opened?",
+ "category": "long_tail",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "On what date was the Peace Palace in The Hague officially opened?",
+  "Peace Palace Hague officially opened"
+ ],
+ "search_calls": [
+  {
+   "provider": "exa",
+   "query": "Peace Palace Hague officially opened",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.938,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Peace Palace Hague officially opened",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.031,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "On what date was the Peace Palace in The Hague officially opened?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.047,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "On what date was the Peace Palace in The Hague officially opened?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.187,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "On what date was the Peace Palace in The Hague officially opened?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.829,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Peace Palace Hague officially opened",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.219,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "On what date was the Peace Palace in The Hague officially opened?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 9.609,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Peace Palace Hague officially opened",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 15.625,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 12.0,
+ "search_results": {
+  "On what date was the Peace Palace in The Hague officially opened?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Peace_Palace",
+    "title": "Peace Palace",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.peacepalace.org/en/organisations/carnegie-foundation/andrew-carnegie/opening-vredespaleis",
+    "title": "Opening Peace Palace - Peace Palace",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.thehague.photo/-/galleries/peace-palace",
+    "title": "Peace Palace, The Hague – Photos, Visitor Info & History",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://collecties.kb.nl/en/themes/hague/peace-palace",
+    "title": "The Peace Palace | KB national library",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://alchetron.com/Peace-Palace",
+    "title": "Peace Palace - Alchetron, The Free Social Encyclopedia",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://pca-cpa.org/en/about/the-peace-palace/",
+    "title": "The PCA's headquarters and principal hearing venue: the Peace Palace",
+    "provider": "jina"
+   }
+  ],
+  "Peace Palace Hague officially opened": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Peace_Palace",
+    "title": "Peace Palace",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.peacepalace.org/en/organisations/carnegie-foundation/andrew-carnegie/opening-vredespaleis",
+    "title": "Opening Peace Palace - Peace Palace",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.mycityhunt.co.uk/cities/den-haag-nl-10354/poi/peace-palace-47177",
+    "title": "Peace Palace (The Hague)",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://collecties.kb.nl/en/themes/hague/peace-palace",
+    "title": "The Peace Palace | KB national library",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://alchetron.com/Peace-Palace",
+    "title": "Peace Palace - Alchetron, The Free Social Encyclopedia",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/The_Hague",
+    "title": "The Hague",
+    "provider": "wikipedia"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://en.wikipedia.org/wiki/Peace_Palace",
+   "site": "en.wikipedia.org",
+   "title": "Peace Palace",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 13725
+  },
+  {
+   "rank": 2,
+   "url": "https://www.mycityhunt.co.uk/cities/den-haag-nl-10354/poi/peace-palace-47177",
+   "site": "mycityhunt.co.uk",
+   "title": "Peace Palace (The Hague)",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 6120
+  },
+  {
+   "rank": 3,
+   "url": "https://www.peacepalace.org/en/organisations/carnegie-foundation/andrew-carnegie/opening-vredespaleis",
+   "site": "peacepalace.org",
+   "title": "Opening Peace Palace - Peace Palace",
+   "verdict": "read",
+   "note": "",
+   "via": "Jina Reader",
+   "chars": 1293
+  },
+  {
+   "rank": 4,
+   "url": "https://alchetron.com/Peace-Palace",
+   "site": "alchetron.com",
+   "title": "Peace Palace - Alchetron, The Free Social Encyclopedia",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 5841
+  },
+  {
+   "rank": 5,
+   "url": "https://www.thehague.photo/-/galleries/peace-palace",
+   "site": "thehague.photo",
+   "title": "Peace Palace, The Hague – Photos, Visitor Info & History",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 8364
+  },
+  {
+   "rank": 6,
+   "url": "https://collecties.kb.nl/en/themes/hague/peace-palace",
+   "site": "collecties.kb.nl",
+   "title": "The Peace Palace | KB national library",
+   "verdict": "blocked",
+   "note": "HTTP 403",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://pca-cpa.org/en/about/the-peace-palace/",
+   "site": "pca-cpa.org",
+   "title": "The PCA's headquarters and principal hearing venue: the Peace Palace",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 3264
+  },
+  {
+   "rank": 8,
+   "url": "https://en.wikipedia.org/wiki/The_Hague",
+   "site": "en.wikipedia.org",
+   "title": "The Hague",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 58093
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Peace_Palace",
+   "title": "Peace Palace - Wikipedia",
+   "start": 803,
+   "context": "",
+   "header": "",
+   "words": 125,
+   "text": "The Peace Palace (Dutch: Vredespaleis [ˈvreːdəspaːˌlɛis]; French: Palais de la Paix) is an international courthouse in The Hague, Netherlands.[1] It houses the International Court of Justice (which is the principal judicial body of the United Nations), and the Permanent Court of Arbitration (PCA).\nThe palace officially opened on 28 August 1913; it was built to provide a courthouse for the PCA, a court created to end war by the Hague Convention of 1899.[1] In addition to its function as the headquarters of the PCA since 1913 and of the International Court of Justice since 1946, the palace continues to serve as the Courts' main hearing facilities and hosts dozens of hearings each year.\n-  Hearing in the PCA Administrative Council Chamber at the Peace Palace"
+  },
+  {
+   "id": "P2",
+   "url": "https://alchetron.com/Peace-Palace",
+   "title": "Peace Palace - Alchetron, The Free Social Encyclopedia",
+   "start": 494,
+   "context": "",
+   "header": "",
+   "words": 122,
+   "text": "Holland peace palace vredespaleis the hague hd\nThe Peace Palace (Dutch: Vredespaleis; [ˈvreːdəspaˌlɛis]) is an international law administrative building in The Hague, the Netherlands. It houses the International Court of Justice (which is the principal judicial body of the United Nations), the Permanent Court of Arbitration, the Hague Academy of International Law and the Peace Palace Library. The Palace officially opened on 28 August 1913, and was originally built to provide a home for the Permanent Court of Arbitration, a court created to end war by the Hague Convention of 1899. Andrew Dickson White, whose efforts were instrumental in creating the court, secured from his friend American steel magnate Andrew Carnegie US$1.5 million ($40,000,000, adjusted for inflation) to build the Peace Palace."
+  },
+  {
+   "id": "P3",
+   "url": "https://www.mycityhunt.co.uk/cities/den-haag-nl-10354/poi/peace-palace-47177",
+   "title": "Peace Palace (The Hague)",
+   "start": 2055,
+   "context": "",
+   "header": "",
+   "words": 117,
+   "text": "The construction of the Peace Palace began in 1907, with the first stone being laid during the second Hague Peace Conference. The building was completed in 1913 and officially opened on August 28 of that year by Queen Wilhelmina of the Netherlands, with Andrew Carnegie in attendance. The palace is constructed from millions of specially made bricks and adorned with various gifts from countries around the world, symbolizing international solidarity. These gifts include a 3,200-kilogram jasper vase from Russia, marble from Italy, a fountain from Denmark, and tapestries from Japan.\nScavenger Hunts in The Hague\nDiscover The Hague with the digital scavenger hunt from myCityHunt! Solve puzzles, master team tasks and explore The Hague with your team!"
+  },
+  {
+   "id": "P4",
+   "url": "https://www.peacepalace.org/en/organisations/carnegie-foundation/andrew-carnegie/opening-vredespaleis",
+   "title": "Opening Peace Palace - Peace Palace",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 196,
+   "text": "Go to main content\nPeace Palace\nLibrary\nThe Courts\nLogo Peace Palace\nEnglish\nSearch\nVisit the Peace Palace\nOrganisations\nAbout the Peace Palace\nNews & Events\nWebshop\nOrganisations\n > \nCarnegie Foundation\n > \nAndrew Carnegie\n > \nOpening Peace Palace\nOpening Peace Palace\n\nThe Peace Palace was opened on the 28th of August 1913 in the presence of Andrew Carnegie:\n\nYour cookie settings block this media.\nAdjust your settings to be able to use Youtube.\n\nStay informed about the latest news and updates\n\nSubscribe to our newsletter and stay up to date with all the latest news.\n\nNewsletter\nLogo\n\nDesign + Code by Eagerly\n\nVisit the Peace Palace\nVisitors Centre\nGuided Tours & Tickets\nVirtual 360° Tour\nEducation\nOrganisations\nInternational Court of Justice (ICJ)\nPermanent Court of Arbitration (PCA)\nThe Hague Academy of International Law\nCarnegie Foundation\nAbout the Peace Palace\nIntroduction Peace Palace\nArt & Interior\nBuilding and Gardens\nHistory\nNews & Events\nPress releases\nNewsletter\nRequest for recordings\nEvents\nWebshop\nContact\nDonations\nPrivacy statement\nDisclaimer\nTerms and conditions\nCopyright\nCookie preferences\nCookies & Privacy\n\nWe use cookies. Cookies are used for personalised advertising. Read more in our privacy statement.\n\nAccept all\nReject all\nManage individual preferences"
+  },
+  {
+   "id": "P5",
+   "url": "https://pca-cpa.org/en/about/the-peace-palace/",
+   "title": "The PCA's headquarters and principal hearing venue: the Peace Palace",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 121,
+   "text": "The PCA's headquarters and principal hearing venue: the Peace Palace\n\t\t\t\t\t\tBuilt between 1907 and 1913 to serve as the headquarters of the Permanent Court of Arbitration (PCA), the Peace Palace has become one of the most iconic buildings in The Hague.\n\nHistory\nBuilt between 1907 and 1913 to serve as the headquarters of the Permanent Court of Arbitration (PCA), the Peace Palace has become one of the most iconic buildings in The Hague.\nIts unique architecture and rich interiors reflect the Court's mission to facilitate the peaceful resolution of international disputes, as well as the generosity and the diverse cultural heritage of the PCA's Founding States who donated materials and artworks from across the globe to build the PCA's Peace Palace."
+  },
+  {
+   "id": "P6",
+   "url": "https://www.mycityhunt.co.uk/cities/den-haag-nl-10354/poi/peace-palace-47177",
+   "title": "Peace Palace (The Hague)",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 149,
+   "text": "The Peace Palace, known locally as the Vredespaleis, stands majestically in The Hague, Netherlands, as a beacon of international justice and diplomacy. This architectural marvel, with its grandiose towers and intricate design, is not just a beautiful building but a symbol of global peace and cooperation. The Peace Palace is the seat of several vital international institutions, including the International Court of Justice, the Permanent Court of Arbitration, and the Hague Academy of International Law.\nThe origins of the Peace Palace date back to the late 19th century, a time when the world was witnessing an arms race among European nations. In response to this growing militarization, Tsar Nicholas II of Russia called for an international peace conference in 1899, which was held in The Hague. This conference led to the establishment of the Permanent Court of Arbitration, the first global institution for the peaceful resolution of international disputes."
+  },
+  {
+   "id": "P7",
+   "url": "https://alchetron.com/Peace-Palace",
+   "title": "Peace Palace - Alchetron, The Free Social Encyclopedia",
+   "start": 1301,
+   "context": "",
+   "header": "",
+   "words": 167,
+   "text": "Contents\nThe European Heritage Label was awarded to the Peace Palace on 8 April 2014.\nPeace palace\nOccupants\nThe Peace Palace has been occupied at different times by a number of organisations:\nOther international courts in The Hague, the Iran-United States Claims Tribunal, the International Criminal Tribunal for the former Yugoslavia and the International Criminal Court are separate organizations, located elsewhere in The Hague.\nConception\nThe idea of the Palace started from a discussion in 1900 between the Russian diplomat Friedrich Martens and American diplomat White over providing a home for the Permanent Court of Arbitration (PCA). White contacted Andrew Carnegie. Carnegie had his reservations, and at first was only interested in donating money for the establishment of a library of international law. White, however, was able to convince Carnegie, and in 1903 Carnegie agreed to donate the US$1.5 million ($40,000,000, adjusted for inflation) needed to house the court as well as to endow it with a library of international law. White described his idea to Carnegie:"
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/The_Hague",
+   "title": "The Hague - Wikipedia",
+   "start": 29368,
+   "context": "",
+   "header": "",
+   "words": 206,
+   "text": "The foundation of The Hague as an \"international city of peace and justice\" started at the end of the 19th century, when the international community chose The Hague as the home of the Permanent Court of Arbitration (PCA), the world's first organisation for the settlement of international disputes, during the first global peace conference. The subsequent construction of the PCA's headquarters, the Peace Palace, between 1907 and 1913 gave this new international institution an architectural symbol worthy of its global mission. After the establishment of the League of Nations, The Hague became the seat of the Permanent Court of International Justice, which was replaced (after World War II) by the UN's International Court of Justice. The establishment of the Iran–United States Claims Tribunal (1981), the International Criminal Tribunal for the former Yugoslavia (1993), and the International Criminal Court (2002) in the city further consolidated its role as a centre for international legal arbitration. Most recently, on 1 March 2009, the Special Tribunal for Lebanon, a UN tribunal to investigate and prosecute suspects in the 2005 assassination of Lebanese Prime Minister Rafik Hariri, opened in the former headquarters of the Dutch General Intelligence and Security Service in Leidschendam, a town within the greater area of The Hague."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nOn what date was the Peace Palace in The Hague officially opened?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Peace Palace - Wikipedia)\nThe Peace Palace (Dutch: Vredespaleis [ˈvreːdəspaːˌlɛis]; French: Palais de la Paix) is an international courthouse in The Hague, Netherlands.[1] It houses the International Court of Justice (which is the principal judicial body of the United Nations), and the Permanent Court of Arbitration (PCA).\nThe palace officially opened on 28 August 1913; it was built to provide a courthouse for the PCA, a court created to end war by the Hague Convention of 1899.[1] In addition to its function as the headquarters of the PCA since 1913 and of the International Court of Justice since 1946, the palace continues to serve as the Courts' main hearing facilities and hosts dozens of hearings each year.\n-  Hearing in the PCA Administrative Council Chamber at the Peace Palace\n\n[P2] (from Peace Palace - Alchetron, The Free Social Encyclopedia)\nHolland peace palace vredespaleis the hague hd\nThe Peace Palace (Dutch: Vredespaleis; [ˈvreːdəspaˌlɛis]) is an international law administrative building in The Hague, the Netherlands. It houses the International Court of Justice (which is the principal judicial body of the United Nations), the Permanent Court of Arbitration, the Hague Academy of International Law and the Peace Palace Library. The Palace officially opened on 28 August 1913, and was originally built to provide a home for the Permanent Court of Arbitration, a court created to end war by the Hague Convention of 1899. Andrew Dickson White, whose efforts were instrumental in creating the court, secured from his friend American steel magnate Andrew Carnegie US$1.5 million ($40,000,000, adjusted for inflation) to build the Peace Palace.\n\n[P3] (from Peace Palace (The Hague))\nThe construction of the Peace Palace began in 1907, with the first stone being laid during the second Hague Peace Conference. The building was completed in 1913 and officially opened on August 28 of that year by Queen Wilhelmina of the Netherlands, with Andrew Carnegie in attendance. The palace is constructed from millions of specially made bricks and adorned with various gifts from countries around the world, symbolizing international solidarity. These gifts include a 3,200-kilogram jasper vase from Russia, marble from Italy, a fountain from Denmark, and tapestries from Japan.\nScavenger Hunts in The Hague\nDiscover The Hague with the digital scavenger hunt from myCityHunt! Solve puzzles, master team tasks and explore The Hague with your team!\n\n[P4] (from Opening Peace Palace - Peace Palace)\nGo to main content\nPeace Palace\nLibrary\nThe Courts\nLogo Peace Palace\nEnglish\nSearch\nVisit the Peace Palace\nOrganisations\nAbout the Peace Palace\nNews & Events\nWebshop\nOrganisations\n > \nCarnegie Foundation\n > \nAndrew Carnegie\n > \nOpening Peace Palace\nOpening Peace Palace\n\nThe Peace Palace was opened on the 28th of August 1913 in the presence of Andrew Carnegie:\n\nYour cookie settings block this media.\nAdjust your settings to be able to use Youtube.\n\nStay informed about the latest news and updates\n\nSubscribe to our newsletter and stay up to date with all the latest news.\n\nNewsletter\nLogo\n\nDesign + Code by Eagerly\n\nVisit the Peace Palace\nVisitors Centre\nGuided Tours & Tickets\nVirtual 360° Tour\nEducation\nOrganisations\nInternational Court of Justice (ICJ)\nPermanent Court of Arbitration (PCA)\nThe Hague Academy of International Law\nCarnegie Foundation\nAbout the Peace Palace\nIntroduction Peace Palace\nArt & Interior\nBuilding and Gardens\nHistory\nNews & Events\nPress releases\nNewsletter\nRequest for recordings\nEvents\nWebshop\nContact\nDonations\nPrivacy statement\nDisclaimer\nTerms and conditions\nCopyright\nCookie preferences\nCookies & Privacy\n\nWe use cookies. Cookies are used for personalised advertising. Read more in our privacy statement.\n\nAccept all\nReject all\nManage individual preferences\n\n[P5] (from The PCA's headquarters and principal hearing venue: the Peace Palace)\nThe PCA's headquarters and principal hearing venue: the Peace Palace\n\t\t\t\t\t\tBuilt between 1907 and 1913 to serve as the headquarters of the Permanent Court of Arbitration (PCA), the Peace Palace has become one of the most iconic buildings in The Hague.\n\nHistory\nBuilt between 1907 and 1913 to serve as the headquarters of the Permanent Court of Arbitration (PCA), the Peace Palace has become one of the most iconic buildings in The Hague.\nIts unique architecture and rich interiors reflect the Court's mission to facilitate the peaceful resolution of international disputes, as well as the generosity and the diverse cultural heritage of the PCA's Founding States who donated materials and artworks from across the globe to build the PCA's Peace Palace.\n\n[P6] (from Peace Palace (The Hague))\nThe Peace Palace, known locally as the Vredespaleis, stands majestically in The Hague, Netherlands, as a beacon of international justice and diplomacy. This architectural marvel, with its grandiose towers and intricate design, is not just a beautiful building but a symbol of global peace and cooperation. The Peace Palace is the seat of several vital international institutions, including the International Court of Justice, the Permanent Court of Arbitration, and the Hague Academy of International Law.\nThe origins of the Peace Palace date back to the late 19th century, a time when the world was witnessing an arms race among European nations. In response to this growing militarization, Tsar Nicholas II of Russia called for an international peace conference in 1899, which was held in The Hague. This conference led to the establishment of the Permanent Court of Arbitration, the first global institution for the peaceful resolution of international disputes.\n\n[P7] (from Peace Palace - Alchetron, The Free Social Encyclopedia)\nContents\nThe European Heritage Label was awarded to the Peace Palace on 8 April 2014.\nPeace palace\nOccupants\nThe Peace Palace has been occupied at different times by a number of organisations:\nOther international courts in The Hague, the Iran-United States Claims Tribunal, the International Criminal Tribunal for the former Yugoslavia and the International Criminal Court are separate organizations, located elsewhere in The Hague.\nConception\nThe idea of the Palace started from a discussion in 1900 between the Russian diplomat Friedrich Martens and American diplomat White over providing a home for the Permanent Court of Arbitration (PCA). White contacted Andrew Carnegie. Carnegie had his reservations, and at first was only interested in donating money for the establishment of a library of international law. White, however, was able to convince Carnegie, and in 1903 Carnegie agreed to donate the US$1.5 million ($40,000,000, adjusted for inflation) needed to house the court as well as to endow it with a library of international law. White described his idea to Carnegie:\n\n[P8] (from The Hague - Wikipedia)\nThe foundation of The Hague as an \"international city of peace and justice\" started at the end of the 19th century, when the international community chose The Hague as the home of the Permanent Court of Arbitration (PCA), the world's first organisation for the settlement of international disputes, during the first global peace conference. The subsequent construction of the PCA's headquarters, the Peace Palace, between 1907 and 1913 gave this new international institution an architectural symbol worthy of its global mission. After the establishment of the League of Nations, The Hague became the seat of the Permanent Court of International Justice, which was replaced (after World War II) by the UN's International Court of Justice. The establishment of the Iran–United States Claims Tribunal (1981), the International Criminal Tribunal for the former Yugoslavia (1993), and the International Criminal Court (2002) in the city further consolidated its role as a centre for international legal arbitration. Most recently, on 1 March 2009, the Special Tribunal for Lebanon, a UN tribunal to investigate and prosecute suspects in the 2005 assassination of Lebanese Prime Minister Rafik Hariri, opened in the former headquarters of the Dutch General Intelligence and Security Service in Leidschendam, a town within the greater area of The Hague.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2295,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1743,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 26.6
+}

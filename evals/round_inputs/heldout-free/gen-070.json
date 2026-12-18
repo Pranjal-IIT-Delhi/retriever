@@ -1,0 +1,701 @@
+{
+ "id": "gen-070",
+ "question": "Why do we always see the same side of the Moon from Earth?",
+ "category": "explain",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Why do we always see the same side of the Moon from Earth?",
+  "always see same side Moon Earth"
+ ],
+ "search_calls": [
+  {
+   "provider": "ddgs",
+   "query": "Why do we always see the same side of the Moon from Earth?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.907,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "always see same side Moon Earth",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.243,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "always see same side Moon Earth",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 18.68,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Why do we always see the same side of the Moon from Earth?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 38.153,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "ddgs": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 4,
+ "wikimedia_wait_seconds": 37.0,
+ "search_results": {
+  "always see same side Moon Earth": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Far_side_of_the_Moon",
+    "title": "Far side of the Moon",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.skyatnightmagazine.com/space-science/why-always-see-same-side-moon",
+    "title": "Why we always see the same side of the Moon",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Moon",
+    "title": "Moon",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.moonconnection.com/moon-same-side.phtml",
+    "title": "Why Do We Only See One Side of the Moon?",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Orbit_of_the_Moon",
+    "title": "Orbit of the Moon",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://spaceplace.nasa.gov/all-about-the-moon/en/",
+    "title": "All About the Moon | NASA Space Place – NASA Science for Kids",
+    "provider": "ddgs"
+   }
+  ],
+  "Why do we always see the same side of the Moon from Earth?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Far_side_of_the_Moon",
+    "title": "Far side of the Moon",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://physics.stackexchange.com/questions/25437/why-do-we-always-see-the-same-side-of-the-moon",
+    "title": "Why do we always see the same side of the Moon?",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Moon",
+    "title": "Moon",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.gauthmath.com/solution/1815541597745367/Why-do-we-always-see-the-same-side-of-the-Moon-from-Earth-The-Moon-doesn-t-rotat",
+    "title": "Solved: Why do we always see the same side of the Moon from...",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Orbit_of_the_Moon",
+    "title": "Orbit of the Moon",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.moonconnection.com/moon-same-side.phtml",
+    "title": "Why Do We Only See One Side of the Moon?",
+    "provider": "ddgs"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://physics.stackexchange.com/questions/25437/why-do-we-always-see-the-same-side-of-the-moon",
+   "site": "physics.stackexchange.com",
+   "title": "Why do we always see the same side of the Moon?",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 2,
+   "url": "https://www.gauthmath.com/solution/1815541597745367/Why-do-we-always-see-the-same-side-of-the-Moon-from-Earth-The-Moon-doesn-t-rotat",
+   "site": "gauthmath.com",
+   "title": "Solved: Why do we always see the same side of the Moon from...",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 3,
+   "url": "https://www.skyatnightmagazine.com/space-science/why-always-see-same-side-moon",
+   "site": "skyatnightmagazine.com",
+   "title": "Why we always see the same side of the Moon",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 4,
+   "url": "https://www.moonconnection.com/moon-same-side.phtml",
+   "site": "moonconnection.com",
+   "title": "Why Do We Only See One Side of the Moon?",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 5,
+   "url": "https://en.wikipedia.org/wiki/Moon",
+   "site": "en.wikipedia.org",
+   "title": "Moon",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 147119
+  },
+  {
+   "rank": 6,
+   "url": "https://en.wikipedia.org/wiki/Orbit_of_the_Moon",
+   "site": "en.wikipedia.org",
+   "title": "Orbit of the Moon",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 36535
+  },
+  {
+   "rank": 7,
+   "url": "https://spaceplace.nasa.gov/all-about-the-moon/en/",
+   "site": "spaceplace.nasa.gov",
+   "title": "All About the Moon | NASA Space Place – NASA Science for Kids",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 8,
+   "url": "https://en.wikipedia.org/wiki/Far_side_of_the_Moon",
+   "site": "en.wikipedia.org",
+   "title": "Far side of the Moon",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 27528
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Far_side_of_the_Moon",
+   "title": "Far side of the Moon - Wikipedia",
+   "start": 2267,
+   "context": "",
+   "header": "",
+   "words": 110,
+   "text": "Tidal forces from Earth have slowed the Moon's rotation to the point where the same side is always facing the Earth—a phenomenon called tidal locking. The other face, most of which is never visible from the Earth, is therefore called the \"far side of the Moon\". Over time, some crescent-shaped edges of the far side can be seen due to libration.[13] In total, 59 percent of the Moon's surface is visible from Earth at one time or another. Useful observation of the parts of the far side of the Moon occasionally visible from Earth is difficult because of the low viewing angle from Earth (they cannot be observed \"full on\")."
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Far_side_of_the_Moon",
+   "title": "Far side of the Moon - Wikipedia",
+   "start": 6116,
+   "context": "",
+   "header": "",
+   "words": 114,
+   "text": "The far side has more visible craters. This is thought to be a result of the effects of lunar lava flows, which cover and obscure craters, rather than a shielding effect from the Earth. NASA calculates that the Earth obscures only about 4 square degrees out of 41,000 square degrees of the sky as seen from the Moon. \"This makes the Earth negligible as a shield for the Moon [and] it is likely that each side of the Moon has received equal numbers of impacts, but the resurfacing by lava results in fewer craters visible on the near side than the far side, even though both sides have received the same number of impacts.\"[18]"
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Orbit_of_the_Moon",
+   "title": "Orbit of the Moon - Wikipedia",
+   "start": 23836,
+   "context": "",
+   "header": "",
+   "words": 215,
+   "text": "The Moon is gradually receding from Earth into a higher orbit. Evidence from tidal rhythmites indicates that the Moon's orbital distance was only about 70% of its present value 3.2 billion years ago. As a result, the synodic month was about 43% shorter in absolute duration than today. Because Earth rotated faster at the time, however, a solar day lasted only about 13 hours, so the number of solar days per month differed less from the present value.[40] Calculations suggest that this would continue for about 50 billion years.[41][42] By that time, Earth and the Moon would be in a mutual spin–orbit resonance or tidal locking, in which the Moon will orbit Earth in about 47 days (currently 27 days), and both the Moon and Earth would rotate around their axes in the same time, always facing each other with the same side. This has already happened to the Moon—the same side always faces Earth—and is also slowly happening to the Earth. However, the slowdown of Earth's rotation is not occurring fast enough for the rotation to lengthen to a month before other effects change the situation: approximately 2.3 billion years from now, the increase of the Sun's radiation will have caused Earth's oceans to evaporate,[43] removing the bulk of the tidal friction and acceleration."
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Moon",
+   "title": "Moon - Wikipedia",
+   "start": 70404,
+   "context": "",
+   "header": "",
+   "words": 38,
+   "text": "See also\n- Selenography – Study of the surface and shape of the Moon\n- Timekeeping on the Moon\n- List of proposed missions to the Moon\nExplanatory notes\n- ↑ Between 18.29° and 28.58° to Earth's equator[1]"
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Moon",
+   "title": "Moon - Wikipedia",
+   "start": 41664,
+   "context": "",
+   "header": "",
+   "words": 156,
+   "text": "Over time this tidal drag causes the Earth's rotation and the Moon's orbital period to match. During the Archean, 3.2 billion years ago, the solar day was only around 13 hours. Theoretically, in 50 billion years,[209] the Earth's rotation will slow to match the Moon's orbital period, causing the Earth to always present the same side to the Moon. Long before this would happen, however, the Sun will become a red giant, possibly engulfing the Earth and the Moon.[210][211] If the Earth–Moon system survives this engulfment, as a 2026 study suggests,[212] the drag from the solar atmosphere could cause the orbit of the Moon to decay. Once the orbit of the Moon closes to a distance of 18,470 km (11,480 mi), it will cross Earth's Roche limit and the tidal interaction with Earth would break the Moon apart. It would turn into a ring system, with most of the orbiting rings decaying and falling to Earth.[76]"
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Orbit_of_the_Moon",
+   "title": "Orbit of the Moon - Wikipedia",
+   "start": 4725,
+   "context": "",
+   "header": "",
+   "words": 143,
+   "text": "Consequently, the Moon's trajectory is always convex[11][12] (as seen when looking Sunward at the entire Sun–Earth–Moon system from a great distance outside Earth–Moon solar orbit), and is nowhere concave (from the same perspective) or looped.[13][11] That is, the region enclosed[where?] by the Moon's orbit of the Sun is a convex set.[citation needed ]\nThe Moon's and Earth's orbital paths in a heliocentric view can cross, making in a geocentric view the orbit going around Earth possible, while at the same time stay curved towards the Sun, because the interchanging of the bending of the orbits by each other's attraction is enough to make the paths cross, but too few to either bend away from the Sun.\n\n\n-  Top: A section of Earth's and Moon's trajectories around the Sun[13] over 13 days (streaks: direction of the Sun), with Earth and Moon not to scale."
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Orbit_of_the_Moon",
+   "title": "Orbit of the Moon - Wikipedia",
+   "start": 25117,
+   "context": "",
+   "header": "",
+   "words": 154,
+   "text": "Libration\n[edit]\n\nThe Moon is in synchronous rotation, meaning that it keeps the same face toward Earth at all times. This synchronous rotation is only true on average because the Moon's orbit has a definite eccentricity. As a result, the angular velocity of the Moon varies as it orbits Earth and hence is not always equal to the Moon's rotational velocity which is more constant. When the Moon is at its perigee, its orbital motion is faster than its rotation. At that time the Moon is a bit ahead in its orbit with respect to its rotation about its axis, and this creates a perspective effect which makes up to eight degrees of longitude of its eastern far side visible. Conversely, when the Moon reaches its apogee, its orbital motion is slower than its rotation, revealing eight degrees of longitude of its western far side. This is referred to as optical libration in longitude."
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Moon",
+   "title": "Moon - Wikipedia",
+   "start": 1846,
+   "context": "",
+   "header": "",
+   "words": 108,
+   "text": "The Moon is the only natural satellite of Earth. It orbits Earth in an elliptical path with distances varying between 356,400 km (221,500 mi) (perigee) to 406,700 km (252,700 mi) (apogee). It completes an orbit (lunar month) in relation to Earth and the Sun (synodically) every 29.5 days. The Moon and Earth are bound by gravitational attraction, which is stronger on the sides facing each other. The resulting tidal forces are the main driver of Earth's tides, and have pulled the Moon to always face Earth with the same near side. This tidal locking effectively synchronizes the Moon's rotation period (lunar day) to its orbital period (lunar month)."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhy do we always see the same side of the Moon from Earth?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Far side of the Moon - Wikipedia)\nTidal forces from Earth have slowed the Moon's rotation to the point where the same side is always facing the Earth—a phenomenon called tidal locking. The other face, most of which is never visible from the Earth, is therefore called the \"far side of the Moon\". Over time, some crescent-shaped edges of the far side can be seen due to libration.[13] In total, 59 percent of the Moon's surface is visible from Earth at one time or another. Useful observation of the parts of the far side of the Moon occasionally visible from Earth is difficult because of the low viewing angle from Earth (they cannot be observed \"full on\").\n\n[P2] (from Far side of the Moon - Wikipedia)\nThe far side has more visible craters. This is thought to be a result of the effects of lunar lava flows, which cover and obscure craters, rather than a shielding effect from the Earth. NASA calculates that the Earth obscures only about 4 square degrees out of 41,000 square degrees of the sky as seen from the Moon. \"This makes the Earth negligible as a shield for the Moon [and] it is likely that each side of the Moon has received equal numbers of impacts, but the resurfacing by lava results in fewer craters visible on the near side than the far side, even though both sides have received the same number of impacts.\"[18]\n\n[P3] (from Orbit of the Moon - Wikipedia)\nThe Moon is gradually receding from Earth into a higher orbit. Evidence from tidal rhythmites indicates that the Moon's orbital distance was only about 70% of its present value 3.2 billion years ago. As a result, the synodic month was about 43% shorter in absolute duration than today. Because Earth rotated faster at the time, however, a solar day lasted only about 13 hours, so the number of solar days per month differed less from the present value.[40] Calculations suggest that this would continue for about 50 billion years.[41][42] By that time, Earth and the Moon would be in a mutual spin–orbit resonance or tidal locking, in which the Moon will orbit Earth in about 47 days (currently 27 days), and both the Moon and Earth would rotate around their axes in the same time, always facing each other with the same side. This has already happened to the Moon—the same side always faces Earth—and is also slowly happening to the Earth. However, the slowdown of Earth's rotation is not occurring fast enough for the rotation to lengthen to a month before other effects change the situation: approximately 2.3 billion years from now, the increase of the Sun's radiation will have caused Earth's oceans to evaporate,[43] removing the bulk of the tidal friction and acceleration.\n\n[P4] (from Moon - Wikipedia)\nSee also\n- Selenography – Study of the surface and shape of the Moon\n- Timekeeping on the Moon\n- List of proposed missions to the Moon\nExplanatory notes\n- ↑ Between 18.29° and 28.58° to Earth's equator[1]\n\n[P5] (from Moon - Wikipedia)\nOver time this tidal drag causes the Earth's rotation and the Moon's orbital period to match. During the Archean, 3.2 billion years ago, the solar day was only around 13 hours. Theoretically, in 50 billion years,[209] the Earth's rotation will slow to match the Moon's orbital period, causing the Earth to always present the same side to the Moon. Long before this would happen, however, the Sun will become a red giant, possibly engulfing the Earth and the Moon.[210][211] If the Earth–Moon system survives this engulfment, as a 2026 study suggests,[212] the drag from the solar atmosphere could cause the orbit of the Moon to decay. Once the orbit of the Moon closes to a distance of 18,470 km (11,480 mi), it will cross Earth's Roche limit and the tidal interaction with Earth would break the Moon apart. It would turn into a ring system, with most of the orbiting rings decaying and falling to Earth.[76]\n\n[P6] (from Orbit of the Moon - Wikipedia)\nConsequently, the Moon's trajectory is always convex[11][12] (as seen when looking Sunward at the entire Sun–Earth–Moon system from a great distance outside Earth–Moon solar orbit), and is nowhere concave (from the same perspective) or looped.[13][11] That is, the region enclosed[where?] by the Moon's orbit of the Sun is a convex set.[citation needed ]\nThe Moon's and Earth's orbital paths in a heliocentric view can cross, making in a geocentric view the orbit going around Earth possible, while at the same time stay curved towards the Sun, because the interchanging of the bending of the orbits by each other's attraction is enough to make the paths cross, but too few to either bend away from the Sun.\n\n\n-  Top: A section of Earth's and Moon's trajectories around the Sun[13] over 13 days (streaks: direction of the Sun), with Earth and Moon not to scale.\n\n[P7] (from Orbit of the Moon - Wikipedia)\nLibration\n[edit]\n\nThe Moon is in synchronous rotation, meaning that it keeps the same face toward Earth at all times. This synchronous rotation is only true on average because the Moon's orbit has a definite eccentricity. As a result, the angular velocity of the Moon varies as it orbits Earth and hence is not always equal to the Moon's rotational velocity which is more constant. When the Moon is at its perigee, its orbital motion is faster than its rotation. At that time the Moon is a bit ahead in its orbit with respect to its rotation about its axis, and this creates a perspective effect which makes up to eight degrees of longitude of its eastern far side visible. Conversely, when the Moon reaches its apogee, its orbital motion is slower than its rotation, revealing eight degrees of longitude of its western far side. This is referred to as optical libration in longitude.\n\n[P8] (from Moon - Wikipedia)\nThe Moon is the only natural satellite of Earth. It orbits Earth in an elliptical path with distances varying between 356,400 km (221,500 mi) (perigee) to 406,700 km (252,700 mi) (apogee). It completes an orbit (lunar month) in relation to Earth and the Sun (synodically) every 29.5 days. The Moon and Earth are bound by gravitational attraction, which is stronger on the sides facing each other. The resulting tidal forces are the main driver of Earth's tides, and have pulled the Moon to always face Earth with the same near side. This tidal locking effectively synchronizes the Moon's rotation period (lunar day) to its orbital period (lunar month).\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2024,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1472,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 42.8
+}

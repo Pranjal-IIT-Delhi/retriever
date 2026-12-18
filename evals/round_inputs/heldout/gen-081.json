@@ -1,0 +1,727 @@
+{
+ "id": "gen-081",
+ "question": "In what year did Iceland's general assembly, the Althing, first meet at Thingvellir?",
+ "category": "long_tail",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "In what year did Iceland's general assembly, the Althing, first meet at Thingvellir?",
+  "Iceland's general assembly Althing first meet Thingvellir"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "In what year did Iceland's general assembly, the Althing, first meet at Thingvellir?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.156,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "In what year did Iceland's general assembly, the Althing, first meet at Thingvellir?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.203,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "Iceland's general assembly Althing first meet Thingvellir",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.328,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Iceland's general assembly Althing first meet Thingvellir",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.484,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Iceland's general assembly Althing first meet Thingvellir",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.125,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Iceland's general assembly Althing first meet Thingvellir",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.281,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "In what year did Iceland's general assembly, the Althing, first meet at Thingvellir?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 4.5,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "In what year did Iceland's general assembly, the Althing, first meet at Thingvellir?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 4.61,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "exa": 2,
+  "jina": 2,
+  "tavily": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "Iceland's general assembly Althing first meet Thingvellir": [
+   {
+    "rank": 1,
+    "url": "https://www.thingvellir.is/en/education/history/",
+    "title": "History - Thingvellir National Park",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://whc.unesco.org/en/list/1152/",
+    "title": "Þingvellir National Park - UNESCO World Heritage Centre",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.thingvellir.is/en/education/history/settlement-of-iceland/",
+    "title": "Settlement of Iceland - Thingvellir National Park",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.britannica.com/print/article/17702",
+    "title": "Althing | History & Facts | Britannica",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Althing",
+    "title": "Althing",
+    "provider": "jina"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/Thing_%28assembly%29",
+    "title": "Thing (assembly)",
+    "provider": "wikipedia"
+   }
+  ],
+  "In what year did Iceland's general assembly, the Althing, first meet at Thingvellir?": [
+   {
+    "rank": 1,
+    "url": "https://www.thingvellir.is/en/education/history/",
+    "title": "History - Thingvellir National Park",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://whc.unesco.org/en/list/1152/",
+    "title": "Þingvellir National Park - UNESCO World Heritage Centre",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.thingvellir.is/en/education/history/settlement-of-iceland/",
+    "title": "Settlement of Iceland - Thingvellir National Park",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://the-epoch-institute.org/encyclopedia/thingvellir",
+    "title": "Þingvellir: Site in south-western Iceland — The Epoch Institute",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Thing_%28assembly%29",
+    "title": "Thing (assembly)",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.civity.org/civity-iceland-thingvellir-or-the-assembly-field",
+    "title": "Civity Iceland: “Thingvellir” or the “Assembly Field” – Civity",
+    "provider": "tavily"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.civity.org/civity-iceland-thingvellir-or-the-assembly-field",
+   "site": "civity.org",
+   "title": "Civity Iceland: “Thingvellir” or the “Assembly Field” – Civity",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 4016
+  },
+  {
+   "rank": 2,
+   "url": "https://the-epoch-institute.org/encyclopedia/thingvellir",
+   "site": "the-epoch-institute.org",
+   "title": "Þingvellir: Site in south-western Iceland — The Epoch Institute",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 5103
+  },
+  {
+   "rank": 3,
+   "url": "https://www.britannica.com/print/article/17702",
+   "site": "britannica.com",
+   "title": "Althing | History & Facts | Britannica",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1127
+  },
+  {
+   "rank": 4,
+   "url": "https://whc.unesco.org/en/list/1152/",
+   "site": "whc.unesco.org",
+   "title": "Þingvellir National Park - UNESCO World Heritage Centre",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 11955
+  },
+  {
+   "rank": 5,
+   "url": "https://www.thingvellir.is/en/education/history/",
+   "site": "thingvellir.is",
+   "title": "History - Thingvellir National Park",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2273
+  },
+  {
+   "rank": 6,
+   "url": "https://en.wikipedia.org/wiki/Althing",
+   "site": "en.wikipedia.org",
+   "title": "Althing",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 13983
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/Thing_%28assembly%29",
+   "site": "en.wikipedia.org",
+   "title": "Thing (assembly)",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 30983
+  },
+  {
+   "rank": 8,
+   "url": "https://www.thingvellir.is/en/education/history/settlement-of-iceland/",
+   "site": "thingvellir.is",
+   "title": "Settlement of Iceland - Thingvellir National Park",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 3000
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://www.britannica.com/print/article/17702",
+   "title": "Althing | History & Facts | Britannica",
+   "start": 0,
+   "context": "",
+   "words": 146,
+   "text": "Althing\nAlthing, unicameral legislature of Iceland. Founded at Thingvellir in southwestern Iceland c. 930, the Althing is one of the oldest national parliaments in the world.\nWhile things, representative assemblies of freemen, were widespread throughout medieval Scandinavia, the Althing represented the first such body to exercise legislative power at the national level. The Althing met at Thingvellir from c. 930 to 1798, but it was abolished by decree of the Danish crown in 1800. The Althing was reconvened in Reykjavík in 1845, and it remained there, with the exception of a special session in Thingvellir that proclaimed the establishment of the Icelandic republic on June 17, 1944.\nThe Editors of Encyclopaedia Britannica  This article was most recently revised and updated by Jeff Wallenfeldt.\nCitation Information\n            Article Title:\n            Althing\n            Website Name:\n            Encyclopaedia Britannica\n        \n            Publisher:\n            Encyclopaedia Britannica, Inc.\n        \n            Date Published:\n            31 August 2026\n            Access Date:\n            December 16, 2026"
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Althing",
+   "title": "Althing - Wikipedia",
+   "start": 0,
+   "context": "",
+   "words": 117,
+   "text": "The Alþingi (Icelandic:[ˈalˌθiɲcɪ]; Icelandic for 'general meeting', anglicised as Althing or Althingi) is the national legislature of Iceland, which is also known in the English language as the Icelandic Parliament or as the Parliament of Iceland. Established in 930, it is the oldest legislature in the world.[1][2]\nThe original Althing was founded in 930 at Þingvellir ('thing fields' or 'assembly fields', anglicised as Thingvellir), about 45 kilometres (28mi) east of what later became the country's capital, Reykjavík. The present parliament building, the Alþingishús, was built in 1881 of hewn Icelandic stone.[3] The unicameral parliament has 63 members, and is elected every four years based on party-list proportional representation.[4]Þórunn Sveinbjarnardóttir became speaker of the Althing in February 2025."
+  },
+  {
+   "id": "P3",
+   "url": "https://the-epoch-institute.org/encyclopedia/thingvellir",
+   "title": "Þingvellir: Site in south-western Iceland — The Epoch Institute",
+   "start": 3534,
+   "context": "Across the Institute",
+   "words": 121,
+   "text": "- Around 930 they founded the Althing, a general assembly at Þingvellir, which gave the island a common law without a king. Icelandic Commonwealth\n- A Supreme Court was set up in 1920, and in 1930 the Althing celebrated its millennium at Þingvellir. Kingdom of Iceland\n- After a referendum in which Icelanders voted overwhelmingly to end the union with Denmark, the Kingdom of Iceland became a republic on 17 June 1944, the birthday of the independence leader Jón Sigurðsson, in a ceremony at Þingvellir. Republic of Iceland\nOn the map\nMentioned in 1 profile\nMentioned in 3 state histories\nSee also\n-  Abbasid CaliphateState\n-  Adam of BremenPerson\n-  Alcuin of YorkPerson\n-  Alfred the GreatPerson\n-  AlthingInstitution\n-  AmericasPlace"
+  },
+  {
+   "id": "P4",
+   "url": "https://whc.unesco.org/en/list/1152/",
+   "title": "Þingvellir National Park",
+   "start": 0,
+   "context": "",
+   "words": 130,
+   "text": "Þingvellir National Park\nÞingvellir National Park\nÞingvellir (Thingvellir) is the National Park where the Althing, an open-air assembly representing the whole of Iceland, was established in 930 and continued to meet until 1798. Over two weeks a year, the assembly set laws - seen as a covenant between free men - and settled disputes. The Althing has deep historical and symbolic associations for the people of Iceland. The property includes the Þingvellir National Park and the remains of the Althing itself: fragments of around 50 booths built from turf and stone. Remains from the 10th century are thought to be buried underground. The site also includes remains of agricultural use from the 18th and 19th centuries. The park shows evidence of the way the landscape was husbanded over 1,000 years."
+  },
+  {
+   "id": "P5",
+   "url": "https://the-epoch-institute.org/encyclopedia/thingvellir",
+   "title": "Þingvellir: Site in south-western Iceland — The Epoch Institute",
+   "start": 2715,
+   "context": "",
+   "words": 138,
+   "text": "The place today\nLegislation of 1928 made Þingvellir the first national park in Iceland, and the park was founded in 1930 to mark the thousandth anniversary of the Althing. It was designated a UNESCO World Heritage Site in 2004 on cultural criteria. The parliament has sat in Reykjavík since 1881. The park is part of the Golden Circle of Icelandic sights, with Gullfoss and the geysers of Haukadalur.\nThis account follows the Wikipedia article “Þingvellir” (CC BY-SA 4.0), linked under Read further below.\nAcross the Institute\n- In Iceland, which had no king, the Althing met each summer at Þingvellir from about 930, with a law-speaker who recited the law. Vikings · Society\n- At Þingvellir, the site of its ancient assembly, Iceland ended its union with the Danish crown and proclaimed a republic. 17 June in history"
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Althing",
+   "title": "Althing - Wikipedia",
+   "start": 7110,
+   "context": "",
+   "words": 81,
+   "text": "A royal decree providing for the establishment of a new Althing was issued on 8 March 1843. Elections were held the following year and the assembly finally met on 1 July 1845 in Reykjavík. Some Icelandic nationalists (the Fjölnir group) did not want Reykjavík as the location for the newly established Althing due to the perception that the city was too influenced by Danes. Jón Sigurðsson claimed that the situating of the Althing in Reykjavík would help make the city Icelandic.[12][5]"
+  },
+  {
+   "id": "P7",
+   "url": "https://the-epoch-institute.org/encyclopedia/thingvellir",
+   "title": "Þingvellir: Site in south-western Iceland — The Epoch Institute",
+   "start": 0,
+   "context": "",
+   "words": 110,
+   "text": "Place · site\nÞingvellir\nÞingvellir is a site in south-western Iceland where the Althing, the island's general assembly, met in the open air from around 930 until 1798. It lies in a rift valley marking the boundary between the North American and Eurasian plates. A national park since 1930, it became a World Heritage Site in 2004.\n\nSetting\nThe name Þingvellir comes from the Old Norse Þingvǫllr, from þing, meaning assembly, and vǫllr, meaning field: the assembly fields. A thing was a form of governing assembly found in Germanic societies. The name has the same root as Tynwald on the Isle of Man, Tingwall in Shetland and Tingvoll in Norway."
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Althing",
+   "title": "Althing - Wikipedia",
+   "start": 820,
+   "context": "",
+   "words": 121,
+   "text": "After Iceland's union with Norway in 1262, the Althing lost its legislative power,[5] which was not restored until 1904, when Iceland gained home rule from Denmark. For 641 years, the Althing did not serve as the parliament of Iceland; ultimate power rested with the Norwegian, and subsequently, Danish throne.[5] Even after Iceland's union with Norway in 1262, the Althing still held its sessions at Þingvellir until 1800, when it was discontinued. It was restored in 1845 by royal decree and moved to Reykjavík.[6] The restored unicameral legislature first came together in 1845, and after 1874 operated in two chambers with an additional third chamber taking on a greater role as the decades passed, until 1991, when Althing became once again unicameral.[7]"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nIn what year did Iceland's general assembly, the Althing, first meet at Thingvellir?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Althing | History & Facts | Britannica)\nAlthing\nAlthing, unicameral legislature of Iceland. Founded at Thingvellir in southwestern Iceland c. 930, the Althing is one of the oldest national parliaments in the world.\nWhile things, representative assemblies of freemen, were widespread throughout medieval Scandinavia, the Althing represented the first such body to exercise legislative power at the national level. The Althing met at Thingvellir from c. 930 to 1798, but it was abolished by decree of the Danish crown in 1800. The Althing was reconvened in Reykjavík in 1845, and it remained there, with the exception of a special session in Thingvellir that proclaimed the establishment of the Icelandic republic on June 17, 1944.\nThe Editors of Encyclopaedia Britannica  This article was most recently revised and updated by Jeff Wallenfeldt.\nCitation Information\n            Article Title:\n            Althing\n            Website Name:\n            Encyclopaedia Britannica\n        \n            Publisher:\n            Encyclopaedia Britannica, Inc.\n        \n            Date Published:\n            31 August 2026\n            Access Date:\n            December 16, 2026\n\n[P2] (from Althing - Wikipedia)\nThe Alþingi (Icelandic:[ˈalˌθiɲcɪ]; Icelandic for 'general meeting', anglicised as Althing or Althingi) is the national legislature of Iceland, which is also known in the English language as the Icelandic Parliament or as the Parliament of Iceland. Established in 930, it is the oldest legislature in the world.[1][2]\nThe original Althing was founded in 930 at Þingvellir ('thing fields' or 'assembly fields', anglicised as Thingvellir), about 45 kilometres (28mi) east of what later became the country's capital, Reykjavík. The present parliament building, the Alþingishús, was built in 1881 of hewn Icelandic stone.[3] The unicameral parliament has 63 members, and is elected every four years based on party-list proportional representation.[4]Þórunn Sveinbjarnardóttir became speaker of the Althing in February 2025.\n\n[P3] (from Þingvellir: Site in south-western Iceland — The Epoch Institute; Across the Institute)\n- Around 930 they founded the Althing, a general assembly at Þingvellir, which gave the island a common law without a king. Icelandic Commonwealth\n- A Supreme Court was set up in 1920, and in 1930 the Althing celebrated its millennium at Þingvellir. Kingdom of Iceland\n- After a referendum in which Icelanders voted overwhelmingly to end the union with Denmark, the Kingdom of Iceland became a republic on 17 June 1944, the birthday of the independence leader Jón Sigurðsson, in a ceremony at Þingvellir. Republic of Iceland\nOn the map\nMentioned in 1 profile\nMentioned in 3 state histories\nSee also\n-  Abbasid CaliphateState\n-  Adam of BremenPerson\n-  Alcuin of YorkPerson\n-  Alfred the GreatPerson\n-  AlthingInstitution\n-  AmericasPlace\n\n[P4] (from Þingvellir National Park)\nÞingvellir National Park\nÞingvellir National Park\nÞingvellir (Thingvellir) is the National Park where the Althing, an open-air assembly representing the whole of Iceland, was established in 930 and continued to meet until 1798. Over two weeks a year, the assembly set laws - seen as a covenant between free men - and settled disputes. The Althing has deep historical and symbolic associations for the people of Iceland. The property includes the Þingvellir National Park and the remains of the Althing itself: fragments of around 50 booths built from turf and stone. Remains from the 10th century are thought to be buried underground. The site also includes remains of agricultural use from the 18th and 19th centuries. The park shows evidence of the way the landscape was husbanded over 1,000 years.\n\n[P5] (from Þingvellir: Site in south-western Iceland — The Epoch Institute)\nThe place today\nLegislation of 1928 made Þingvellir the first national park in Iceland, and the park was founded in 1930 to mark the thousandth anniversary of the Althing. It was designated a UNESCO World Heritage Site in 2004 on cultural criteria. The parliament has sat in Reykjavík since 1881. The park is part of the Golden Circle of Icelandic sights, with Gullfoss and the geysers of Haukadalur.\nThis account follows the Wikipedia article “Þingvellir” (CC BY-SA 4.0), linked under Read further below.\nAcross the Institute\n- In Iceland, which had no king, the Althing met each summer at Þingvellir from about 930, with a law-speaker who recited the law. Vikings · Society\n- At Þingvellir, the site of its ancient assembly, Iceland ended its union with the Danish crown and proclaimed a republic. 17 June in history\n\n[P6] (from Althing - Wikipedia)\nA royal decree providing for the establishment of a new Althing was issued on 8 March 1843. Elections were held the following year and the assembly finally met on 1 July 1845 in Reykjavík. Some Icelandic nationalists (the Fjölnir group) did not want Reykjavík as the location for the newly established Althing due to the perception that the city was too influenced by Danes. Jón Sigurðsson claimed that the situating of the Althing in Reykjavík would help make the city Icelandic.[12][5]\n\n[P7] (from Þingvellir: Site in south-western Iceland — The Epoch Institute)\nPlace · site\nÞingvellir\nÞingvellir is a site in south-western Iceland where the Althing, the island's general assembly, met in the open air from around 930 until 1798. It lies in a rift valley marking the boundary between the North American and Eurasian plates. A national park since 1930, it became a World Heritage Site in 2004.\n\nSetting\nThe name Þingvellir comes from the Old Norse Þingvǫllr, from þing, meaning assembly, and vǫllr, meaning field: the assembly fields. A thing was a form of governing assembly found in Germanic societies. The name has the same root as Tynwald on the Isle of Man, Tingwall in Shetland and Tingvoll in Norway.\n\n[P8] (from Althing - Wikipedia)\nAfter Iceland's union with Norway in 1262, the Althing lost its legislative power,[5] which was not restored until 1904, when Iceland gained home rule from Denmark. For 641 years, the Althing did not serve as the parliament of Iceland; ultimate power rested with the Norwegian, and subsequently, Danish throne.[5] Even after Iceland's union with Norway in 1262, the Althing still held its sessions at Þingvellir until 1800, when it was discontinued. It was restored in 1845 by royal decree and moved to Reykjavík.[6] The restored unicameral legislature first came together in 1845, and after 1874 operated in two chambers with an additional third chamber taking on a greater role as the decades passed, until 1991, when Althing became once again unicameral.[7]\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2183,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1631,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 11.6
+}

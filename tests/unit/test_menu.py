@@ -1,0 +1,239 @@
+"""The console's arrow-key menu (menu.py): keys move a cursor, Enter opens a setting's choices and
+picks one, Tests runs a question set with the model on or off. Driven here by a list of keys."""
+
+from __future__ import annotations
+
+import io
+import os
+
+import pytest
+from rich.console import Console
+
+from retriever import menu, suites
+from retriever.menu import Menu, name_key, open_menu
+from retriever.repl import Repl
+
+
+@pytest.fixture
+def clean_env(tmp_path, monkeypatch):
+    for key in list(os.environ):
+        if key.startswith("RETRIEVER_"):
+            monkeypatch.delenv(key)
+    monkeypatch.setenv("RETRIEVER_CONFIG_DIR", str(tmp_path / "cfg"))
+    monkeypatch.chdir(tmp_path)
+    evals = tmp_path / "evals"
+    evals.mkdir()
+    (evals / "run_evals.py").write_text("", encoding="utf-8")
+    for name in ("alpha", "beta"):
+        (evals / f"{name}.jsonl").write_text('{"id": "q1", "question": "Q?"}\n' * 3, encoding="utf-8")
+    monkeypatch.setenv("RETRIEVER_EVALS_DIR", str(evals))
+    return tmp_path
+
+
+def make() -> tuple[Repl, io.StringIO]:
+    buffer = io.StringIO()
+    return Repl(Console(file=buffer, width=120, color_system=None), run_question=lambda s, q: None), buffer
+
+
+def drawn(m: Menu) -> str:
+    buffer = io.StringIO()
+    Console(file=buffer, width=120, color_system=None).print(m.view())
+    return buffer.getvalue()
+
+
+def go_to(m: Menu, key: str) -> None:
+    m.cursor = next(i for i, row in enumerate(m.rows) if row.key == key)
+
+
+def saved() -> str:
+    from retriever.config import config_file
+
+    path = config_file()
+    return path.read_text(encoding="utf-8") if path.exists() else ""
+
+
+def test_each_row_shows_its_value_and_enter_opens_its_choices_below_it(clean_env):
+    repl, _ = make()
+    m = Menu(repl)
+    view = drawn(m)
+    for label in ("search with", "llm", "model", "mode", "budget", "sources", "Tests"):
+        assert label in view
+    labels = [line[3:16].strip() for line in view.splitlines()]
+    for gone in ("search type", "mock llm", "reranker", "free engines", "web scraping", "paid search", "Back"):
+        assert gone not in labels  # gone from the menu, or internal
+    assert "rounds" in view and "web scraping, wikipedia" in view and "no search API key is set" in view
+    go_to(m, "mode")
+    m.press("enter")
+    lines = drawn(m).splitlines()
+    at = next(i for i, line in enumerate(lines) if line[3:16].strip() == "mode")
+    assert "○ plan" in lines[at + 1] and "○ framework" in lines[at + 2] and "● rounds" in lines[at + 3]
+
+
+def test_with_no_key_web_scraping_does_the_search(clean_env):
+    repl, _ = make()
+    m = Menu(repl)
+    m.press("enter")  # search with
+    assert m.open is None and "web scraping does the search" in drawn(m)
+
+
+def test_ticked_search_apis_are_the_search_and_none_ticked_is_web_scraping(clean_env, monkeypatch):
+    monkeypatch.setenv("RETRIEVER_EXA_API_KEY", "exa-key")
+    monkeypatch.setenv("RETRIEVER_TAVILY_API_KEY", "tavily-key")
+    repl, _ = make()
+    m = Menu(repl)
+    m.press("enter")
+    assert m.open == "search_with" and m.ticked == {"wikipedia", "exa", "tavily"}
+    view = drawn(m)
+    assert "[x] wikipedia" in view and "always searched" in view and "[ ] brave" in view and "no key set" in view
+    m.sub = 0
+    m.press("space")
+    assert "wikipedia" in m.ticked and "always searched" in drawn(m)  # it can't be unticked
+    m.sub = 1  # brave
+    m.press("space")
+    assert "brave" not in m.ticked  # no key: it can't be ticked
+    m.sub = 3  # tavily
+    m.press("space")
+    m.press("enter")
+    s = repl.settings
+    assert "tavily" not in s.search_providers and "exa" in s.search_providers and "wikipedia" in s.search_providers
+    assert "brave" in s.search_providers and "jina" in s.search_providers  # no key: left as they were
+    assert s.paid_search is True and s.web_scraping == "off"
+    assert "RETRIEVER_SEARCH_PROVIDERS=" in saved() and "RETRIEVER_WEB_SCRAPING=off" in saved()
+    assert "exa, wikipedia" in drawn(m) and "web scraping" not in drawn(m).split("search with")[1].splitlines()[0]
+    m.press("enter")
+    assert m.ticked == {"wikipedia", "exa"}
+    m.sub = 2  # exa off: no search API left
+    m.press("space")
+    m.press("enter")
+    assert repl.settings.paid_search is False and repl.settings.web_scraping == "on"
+    assert "web scraping, wikipedia" in drawn(m)
+    m.press("enter")
+    assert m.ticked == {"wikipedia"}
+
+
+def test_llm_is_the_model_or_mock_and_saved_at_once(clean_env):
+    repl, _ = make()
+    m = Menu(repl)
+    go_to(m, "mock_llm")
+    m.press("enter")
+    assert "● the model" in drawn(m) and "○ mock" in drawn(m)
+    m.press("down")
+    m.press("enter")
+    assert repl.settings.mock_llm is True and "RETRIEVER_MOCK_LLM=true" in saved() and repl.session == {}
+    view = drawn(m)
+    assert "mock_llm → on, saved" in view and "not used: llm is mock" in view
+
+
+def test_the_model_row_lists_the_servers_models_with_their_limits(clean_env, monkeypatch):
+    models = [("llama-3.1-8b", "131k context · 8k reply"), ("qwen-2.5-72b", "32k context")]
+    monkeypatch.setattr(menu, "fetch_models", lambda settings: ("http://localhost:8000/v1", models))
+    repl, _ = make()
+    m = Menu(repl)
+    go_to(m, "llm_model")
+    m.press("enter")
+    view = drawn(m)
+    assert m.open == "llm_model" and "llama-3.1-8b" in view and "131k context · 8k reply" in view
+    m.press("down")
+    m.press("enter")
+    assert repl.settings.llm_model == "qwen-2.5-72b" and repl.settings.llm_base_url == "http://localhost:8000/v1"
+    assert "RETRIEVER_LLM_MODEL=qwen-2.5-72b" in saved()
+    assert "32k context" in drawn(m)
+
+
+def test_the_model_row_says_so_when_no_list_comes(clean_env, monkeypatch):
+    monkeypatch.setattr(menu, "fetch_models", lambda settings: ("https://api.example.com/v1", None))
+    repl, _ = make()
+    m = Menu(repl)
+    go_to(m, "llm_model")
+    m.press("enter")
+    assert m.open is None and "Could not list the models at https://api.example.com/v1" in drawn(m)
+
+
+def test_a_long_list_scrolls(clean_env, monkeypatch):
+    models = [(f"model-{i:02}", "") for i in range(30)]
+    monkeypatch.setattr(menu, "fetch_models", lambda settings: ("http://x/v1", models))
+    repl, _ = make()
+    m = Menu(repl)
+    go_to(m, "llm_model")
+    m.press("enter")
+    m.sub = 20
+    view = drawn(m)
+    assert "model-20" in view and "model-00" not in view and "more" in view
+
+
+def test_esc_closes_the_choices_without_a_change_then_leaves_the_menu(clean_env):
+    repl, _ = make()
+    m = Menu(repl)
+    go_to(m, "mode")
+    for key in ("enter", "up", "esc"):
+        m.press(key)
+    assert repl.settings.mode == "rounds" and m.open is None and not m.done and saved() == ""
+    m.press("esc")
+    assert m.done and m.outcome is None
+
+
+def test_tests_lists_the_sets_and_runs_one_with_the_settings_above(clean_env, monkeypatch):
+    runs = []
+    monkeypatch.setattr(suites, "run_set", lambda out, settings, name, limit: runs.append((name, limit,
+                                                                                          settings.mock_llm)))
+    repl, _ = make()
+    m = open_menu(repl, keys=iter(["up", "enter"]))  # up from search with wraps to Tests
+    assert m.open == "tests" and "alpha" in drawn(m) and "beta" in drawn(m) and "llm" not in drawn(m).split("Tests")[1]
+    for key in ("up", "right", "right", "down", "down", "enter"):  # 5 each, beta
+        m.press(key)
+    assert m.done and m.outcome == ("run", "beta", 5, True)
+    repl.run_set(*m.outcome[1:])
+    assert runs == [("beta", 5, False)]
+    repl.keep({"mock_llm": True})  # llm: mock, so the run is search only
+    m = open_menu(repl, keys=iter(["up", "enter", "enter"]))
+    assert m.outcome == ("run", "alpha", None, False)
+
+
+def test_an_empty_line_opens_the_menu_in_a_terminal(clean_env, monkeypatch):
+    opened = []
+    real = menu.open_menu
+
+    def fake_open(repl, start=None):
+        opened.append(start)
+        return real(repl, keys=iter(["enter"] if start else ["down", "enter", "down", "enter", "esc"]),
+                    start=start)
+
+    monkeypatch.setattr(menu, "open_menu", fake_open)
+    runs = []
+    monkeypatch.setattr(suites, "run_set", lambda out, settings, name, limit: runs.append((name, limit)))
+    repl, out = make()
+    repl.handle("")
+    assert opened == [] and out.getvalue() == ""  # not a terminal: an empty line does nothing
+    repl.interactive = True
+    repl.handle("")  # llm: the model -> mock, saved
+    assert opened == [None] and repl.settings.mock_llm is True and "RETRIEVER_MOCK_LLM=true" in saved()
+    repl.handle("test")  # opens on Tests at the first set; Enter runs it
+    assert opened == [None, "tests"] and runs and runs[0][0] == "alpha"
+
+
+def test_guide_prints_the_commands_where_there_is_no_terminal(clean_env):
+    repl, out = make()
+    repl.handle("guide")
+    assert "Your settings" in out.getvalue() and "Change them" in out.getvalue()
+
+
+@pytest.mark.parametrize(("sent", "key"), [("\x1b[A", "up"), ("\x1b[B", "down"), ("\x1bOC", "right"), ("\x1b", "esc"),
+                                           ("\r", "enter"), (" ", "space"), ("\x03", "ctrl-c"), ("Q", "q")])
+def test_keys_are_named_from_what_the_terminal_sends(sent, key):
+    assert name_key(sent) == key
+
+
+def test_windows_keys_come_from_msvcrt(monkeypatch):
+    sent = iter(["\xe0", "P", "\x00", "H", "\r", "\x1b", " "])
+    monkeypatch.setitem(__import__("sys").modules, "msvcrt", type("M", (), {"getwch": staticmethod(lambda: next(sent))}))
+    keys = menu.windows_keys()
+    assert [next(keys) for _ in range(5)] == ["down", "up", "enter", "esc", "space"]
+
+
+def test_ctrl_c_leaves_the_menu_not_the_console(clean_env):
+    def keys():
+        yield "down"
+        raise KeyboardInterrupt
+
+    repl, _ = make()
+    assert open_menu(repl, keys=keys()).done

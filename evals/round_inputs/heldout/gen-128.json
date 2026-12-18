@@ -1,0 +1,717 @@
+{
+ "id": "gen-128",
+ "question": "In which city was the creator of the Linux kernel born?",
+ "category": "multi_hop",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "In which city was the creator of the Linux kernel born?",
+  "city creator Linux kernel born"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "In which city was the creator of the Linux kernel born?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.875,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "city creator Linux kernel born",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.265,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "In which city was the creator of the Linux kernel born?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.296,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "city creator Linux kernel born",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.375,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "city creator Linux kernel born",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.36,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "In which city was the creator of the Linux kernel born?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.64,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "In which city was the creator of the Linux kernel born?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.921,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "city creator Linux kernel born",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.968,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "In which city was the creator of the Linux kernel born?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Linus_Torvalds",
+    "title": "Linus Torvalds",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://lemelson.mit.edu/resources/linus-torvalds",
+    "title": "Linus Torvalds | Lemelson",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://computerhistory.org/profile/linus-torvalds",
+    "title": "Linus Torvalds - CHM",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://humansofhistory.com/person/linus-torvalds",
+    "title": "Linus Torvalds (born 1969) Biography: Creator of Linux",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Linux",
+    "title": "Linux",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://computerhistory.org/profile/linus-torvalds/?alias=bio&person=linus-torvalds",
+    "title": "Linus Torvalds",
+    "provider": "exa"
+   }
+  ],
+  "city creator Linux kernel born": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Linus_Torvalds",
+    "title": "Linus Torvalds",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://lemelson.mit.edu/resources/linus-torvalds",
+    "title": "Linus Torvalds | Lemelson",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://humansofhistory.com/person/linus-torvalds",
+    "title": "Linus Torvalds (born 1969) Biography: Creator of Linux",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Linux",
+    "title": "Linux",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://computerhistory.org/profile/linus-torvalds/?alias=bio&person=linus-torvalds",
+    "title": "Linus Torvalds",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://morebiography.com/scientists/linus-torvalds-linux-kernel-creator",
+    "title": "Biography of Linus Torvalds: The Linux Kernel Creator - MoreBiography",
+    "provider": "tavily"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://morebiography.com/scientists/linus-torvalds-linux-kernel-creator",
+   "site": "morebiography.com",
+   "title": "Biography of Linus Torvalds: The Linux Kernel Creator - MoreBiography",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 8203
+  },
+  {
+   "rank": 2,
+   "url": "https://humansofhistory.com/person/linus-torvalds",
+   "site": "humansofhistory.com",
+   "title": "Linus Torvalds (born 1969) Biography: Creator of Linux",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 13115
+  },
+  {
+   "rank": 3,
+   "url": "https://computerhistory.org/profile/linus-torvalds",
+   "site": "computerhistory.org",
+   "title": "Linus Torvalds - CHM",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1894
+  },
+  {
+   "rank": 4,
+   "url": "https://computerhistory.org/profile/linus-torvalds/?alias=bio&person=linus-torvalds",
+   "site": "computerhistory.org",
+   "title": "Linus Torvalds",
+   "verdict": "duplicate",
+   "note": "same page as https://computerhistory.org/profile/linus-torvalds",
+   "via": "",
+   "chars": 1894
+  },
+  {
+   "rank": 5,
+   "url": "https://en.wikipedia.org/wiki/Linux",
+   "site": "en.wikipedia.org",
+   "title": "Linux",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 74101
+  },
+  {
+   "rank": 6,
+   "url": "https://lemelson.mit.edu/resources/linus-torvalds",
+   "site": "lemelson.mit.edu",
+   "title": "Linus Torvalds | Lemelson",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2654
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/Linus_Torvalds",
+   "site": "en.wikipedia.org",
+   "title": "Linus Torvalds",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 31800
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://computerhistory.org/profile/linus-torvalds",
+   "title": "Linus Torvalds",
+   "start": 0,
+   "context": "",
+   "words": 302,
+   "text": "Linus Torvalds\n2008 Fellow\nFor the creation of the Linux kernel and the management of open source development of the widely used Linux operating system\n\"Talk is cheap. Show me the code.\"\n— Linus Torvalds\nLinus Torvalds created the Linux kernel and oversaw open source development of the widely-used Linux operating system. Torvalds was born on December 28, 1969, in Helsinki, Finland. Torvalds enrolled at the University of Helsinki in 1988, graduating with a master's degree in computer science. His MSc thesis was titled Linux: A Portable Operating System.\nAn avid computer programmer, Linus authored many gaming applications in his early years. After purchasing a personal computer with an Intel 386 CPU, he began using Minix, an Unix-inspired operating system created by Andrew Tannenbaum for use as a teaching tool. Torvalds started work on a new kernel, later to be named \"Linux\", in the fall of 1991 and after forming a team of volunteers to work on this new kernel, released V1.0 in the spring of 1994.\nIn 1996, Torvalds accepted an invitation to visit the California headquarters of Transmeta, a startup company in the first stages of designing an energy saving central processing unit (CPU). Torvalds then accepted a position at Transmeta and moved to California with his family. Along with his work for Transmeta, Torvalds continued to oversee kernel development for Linux.\nIn 2003, Torvalds left Transmeta to focus exclusively on the Linux kernel, backed by the Open Source Development Labs (OSDL), a consortium formed by high-tech companies, which included IBM, Hewlett-Packard, Intel, AMD, RedHat, Novell and many others. The purpose of the consortium was to promote Linux development. OSDL merged with The Free Standards Group in January 2007 to become The Linux Foundation. Torvalds remains the ultimate authority on what new code is incorporated into the standard Linux kernel."
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Linus_Torvalds",
+   "title": "Linus Torvalds - Wikipedia",
+   "start": 439,
+   "context": "",
+   "words": 99,
+   "text": "Linus Benedict Torvalds[a] (born 28 December 1969) is a Finnish and American software engineer who is the creator and lead developer of the Linux kernel since 1991. He also created the distributed version control system Git.\nTorvalds was one of the recipients of the 2012 Millennium Technology Prize \"in recognition of his creation of a new open source operating system for computers leading to the widely used Linux kernel\".[4] He is also the recipient of the 2014 IEEE Computer Society Computer Pioneer Award[5] and the 2018 IEEE Masaru Ibuka Consumer Electronics Award.[6]\nLife and career\n[edit]\nEarly years\n[edit]"
+  },
+  {
+   "id": "P3",
+   "url": "https://humansofhistory.com/person/linus-torvalds",
+   "title": "Linus Torvalds (born 1969) Biography: Creator of Linux",
+   "start": 0,
+   "context": "",
+   "words": 147,
+   "text": "from the archive · Contemporary era\nLinus Torvalds\nb. December 28, 1969 · programmer · software developer · writer\n5 min read · 5 sources\nKept by The Keeper · written from cited sources · AI-assisted draft, not yet human-reviewed · How records are made\nLinus Torvalds is a Finnish-American software engineer best known as the creator of the Linux kernel, the open-source operating system core that now runs most of the world's servers, smartphones, and supercomputers [1]. Born in Helsinki in 1969, he wrote the first version of Linux as a university student and released it freely, inviting programmers everywhere to help build it [2]. He later created Git, the version-control system used by software teams worldwide, and remains the final authority on changes accepted into the Linux kernel [4]. Anyone asking who Linus Torvalds was is really asking how one hobby project reshaped modern computing."
+  },
+  {
+   "id": "P4",
+   "url": "https://humansofhistory.com/person/linus-torvalds",
+   "title": "Linus Torvalds (born 1969) Biography: Creator of Linux",
+   "start": 902,
+   "context": "",
+   "words": 167,
+   "text": "the listening room\nThree whole lives free with an account. Then the Circle, £29.99 a year, about 8p a night, or £4.99 a month.\nfrom the recordWhat is Linus Torvalds famous for? He is famous for creating the Linux kernel in 1991, the open-source software core that now runs most servers, Android phones, and supercomputers worldwide.\nrecord of facts\n- Born\n- December 28, 1969, Helsinki\n- Nationality\n- United States, Finland\n- Known as\n- programmer, software developer, writer, inventor\n- Archive ref\n- Q34253\nEarly Life\nLinus Benedict Torvalds was born on December 28, 1969, in Helsinki, Finland, to Nils Torvalds and Anna Torvalds, both journalists in a Swedish-speaking Finnish family [1]. His grandfather was a poet, and journalism ran through much of the household, but Linus gravitated toward mathematics and machines rather than words. He has three siblings, Sara, Leo, and Christopher Torvalds, and an additional brother, Alexander, and the family's intellectual atmosphere left him more drawn to logic puzzles than to newsrooms [2]."
+  },
+  {
+   "id": "P5",
+   "url": "https://lemelson.mit.edu/resources/linus-torvalds",
+   "title": "Linus Torvalds",
+   "start": 0,
+   "context": "",
+   "words": 160,
+   "text": "Linus Torvalds\nLinus Torvalds, creator of the Linux Operating System, was born December 28, 1969 in Helsinki, Finland. His grandfather had a Commodore VIC-20 that he had the opportunity to work with; by age ten he was already dabbling in programming. He enrolled at the University of Helsinki in 1989, and in 1990 he took his first C programming class.\nIn 1991, Torvalds decided that his new MS-DOS-driven PC needed an alternative operating system. He had enough programming know-how under his belt to assume that he could achieve this himself. His goal was to create a UNIX-like operating system he could use at home. Using the Marice J. Bach book “Design of the Unix Operating System” as a guide, he set out to create the system, working long, hard hours until, at age 22, he completed a rough version. He called his system “Linux,” a combination of UNIX and his name, and posted the source code free on the Internet."
+  },
+  {
+   "id": "P6",
+   "url": "https://humansofhistory.com/person/linus-torvalds",
+   "title": "Linus Torvalds (born 1969) Biography: Creator of Linux",
+   "start": 10026,
+   "context": "",
+   "words": 137,
+   "text": "Family & Connections\nPeople recorded alongside Linus Torvalds in the ledgers of the archive.\n- Parents\n- Nils Torvalds, Anna Torvalds\n- Spouses\n- Tove Torvalds\n- Children\n- Patricia Miranda Torvalds, Daniela Yolanda Torvalds, Celeste Amanda Torvalds\n- Siblings\n- Leo Torvalds, Christopher Torvalds, Alexander Torvalds, Sara Torvalds\nQuestions & Answers\n- When was Linus Torvalds born?\n- Linus Torvalds was born on December 28, 1969, in Helsinki, Finland. He grew up there and later studied computer science at the University of Helsinki before moving to the United States.\n- What is Linus Torvalds famous for?\n- He is famous for creating the Linux kernel in 1991, the open-source software core that now runs most servers, Android phones, and supercomputers worldwide. He is also known for creating Git, the widely used version-control system for software development."
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Linux",
+   "title": "Linux - Wikipedia",
+   "start": 2550,
+   "context": "",
+   "words": 150,
+   "text": "The Linux kernel was created by Linus Torvalds, following the lack of a working kernel for GNU, a Unix-compatible operating system made entirely of free software that had been in development since 1983 by the GNU Project, led by Richard Stallman. A working Unix system called Minix was later released but its license was not entirely free at the time[26] and it was made for education purposes. The first entirely free Unix for personal computers, 386BSD, did not appear until 1992, by which time Torvalds had already built and publicly released the first version of the Linux kernel on the Internet.[27] Like GNU and 386BSD, Linux did not have any Unix code, being a fresh re-implementation, and therefore avoided legal issues from AT&T.[28] Linux distributions became popular in the 1990s and made Unix technologies accessible to home users on personal computers whereas previously it had been confined to sophisticated workstations.[29]"
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Linus_Torvalds",
+   "title": "Linus Torvalds - Wikipedia",
+   "start": 23825,
+   "context": "References",
+   "words": 149,
+   "text": "- ↑ \"Lennart Poettering: Open Source Community \"Quite A Sick Place To Be In\"\". Slashdot. 6 October 2014. Archived from the original on 24 September 2015. Retrieved 8 November 2015.\n- ↑ Gold, Jon (5 October 2015). \"Linux kernel dev Sarah Sharp quits, citing 'brutal' communications style\". Network World. Archived from the original on 7 December 2023. Retrieved 8 November 2015.\n- ↑ \"Linux 4.19-rc4 released, an apology, and a maintainership note\". 16 September 2018. Archived from the original on 18 September 2018. Retrieved 18 September 2018.\n- ↑ Corbet, Jonathan (18 September 2018). \"Code, conflict, and conduct\". LWN.net. Archived from the original on 19 September 2018. Retrieved 19 September 2018.\n- ↑ Cohen, Noam (19 September 2018). \"After Years of Abusive E-mails, the Creator of Linux Steps Aside\". The New Yorker. New York City. ISSN 0028-792X. Archived from the original on 20 February 2020. Retrieved 20 September 2018."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nIn which city was the creator of the Linux kernel born?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Linus Torvalds)\nLinus Torvalds\n2008 Fellow\nFor the creation of the Linux kernel and the management of open source development of the widely used Linux operating system\n\"Talk is cheap. Show me the code.\"\n— Linus Torvalds\nLinus Torvalds created the Linux kernel and oversaw open source development of the widely-used Linux operating system. Torvalds was born on December 28, 1969, in Helsinki, Finland. Torvalds enrolled at the University of Helsinki in 1988, graduating with a master's degree in computer science. His MSc thesis was titled Linux: A Portable Operating System.\nAn avid computer programmer, Linus authored many gaming applications in his early years. After purchasing a personal computer with an Intel 386 CPU, he began using Minix, an Unix-inspired operating system created by Andrew Tannenbaum for use as a teaching tool. Torvalds started work on a new kernel, later to be named \"Linux\", in the fall of 1991 and after forming a team of volunteers to work on this new kernel, released V1.0 in the spring of 1994.\nIn 1996, Torvalds accepted an invitation to visit the California headquarters of Transmeta, a startup company in the first stages of designing an energy saving central processing unit (CPU). Torvalds then accepted a position at Transmeta and moved to California with his family. Along with his work for Transmeta, Torvalds continued to oversee kernel development for Linux.\nIn 2003, Torvalds left Transmeta to focus exclusively on the Linux kernel, backed by the Open Source Development Labs (OSDL), a consortium formed by high-tech companies, which included IBM, Hewlett-Packard, Intel, AMD, RedHat, Novell and many others. The purpose of the consortium was to promote Linux development. OSDL merged with The Free Standards Group in January 2007 to become The Linux Foundation. Torvalds remains the ultimate authority on what new code is incorporated into the standard Linux kernel.\n\n[P2] (from Linus Torvalds - Wikipedia)\nLinus Benedict Torvalds[a] (born 28 December 1969) is a Finnish and American software engineer who is the creator and lead developer of the Linux kernel since 1991. He also created the distributed version control system Git.\nTorvalds was one of the recipients of the 2012 Millennium Technology Prize \"in recognition of his creation of a new open source operating system for computers leading to the widely used Linux kernel\".[4] He is also the recipient of the 2014 IEEE Computer Society Computer Pioneer Award[5] and the 2018 IEEE Masaru Ibuka Consumer Electronics Award.[6]\nLife and career\n[edit]\nEarly years\n[edit]\n\n[P3] (from Linus Torvalds (born 1969) Biography: Creator of Linux)\nfrom the archive · Contemporary era\nLinus Torvalds\nb. December 28, 1969 · programmer · software developer · writer\n5 min read · 5 sources\nKept by The Keeper · written from cited sources · AI-assisted draft, not yet human-reviewed · How records are made\nLinus Torvalds is a Finnish-American software engineer best known as the creator of the Linux kernel, the open-source operating system core that now runs most of the world's servers, smartphones, and supercomputers [1]. Born in Helsinki in 1969, he wrote the first version of Linux as a university student and released it freely, inviting programmers everywhere to help build it [2]. He later created Git, the version-control system used by software teams worldwide, and remains the final authority on changes accepted into the Linux kernel [4]. Anyone asking who Linus Torvalds was is really asking how one hobby project reshaped modern computing.\n\n[P4] (from Linus Torvalds (born 1969) Biography: Creator of Linux)\nthe listening room\nThree whole lives free with an account. Then the Circle, £29.99 a year, about 8p a night, or £4.99 a month.\nfrom the recordWhat is Linus Torvalds famous for? He is famous for creating the Linux kernel in 1991, the open-source software core that now runs most servers, Android phones, and supercomputers worldwide.\nrecord of facts\n- Born\n- December 28, 1969, Helsinki\n- Nationality\n- United States, Finland\n- Known as\n- programmer, software developer, writer, inventor\n- Archive ref\n- Q34253\nEarly Life\nLinus Benedict Torvalds was born on December 28, 1969, in Helsinki, Finland, to Nils Torvalds and Anna Torvalds, both journalists in a Swedish-speaking Finnish family [1]. His grandfather was a poet, and journalism ran through much of the household, but Linus gravitated toward mathematics and machines rather than words. He has three siblings, Sara, Leo, and Christopher Torvalds, and an additional brother, Alexander, and the family's intellectual atmosphere left him more drawn to logic puzzles than to newsrooms [2].\n\n[P5] (from Linus Torvalds)\nLinus Torvalds\nLinus Torvalds, creator of the Linux Operating System, was born December 28, 1969 in Helsinki, Finland. His grandfather had a Commodore VIC-20 that he had the opportunity to work with; by age ten he was already dabbling in programming. He enrolled at the University of Helsinki in 1989, and in 1990 he took his first C programming class.\nIn 1991, Torvalds decided that his new MS-DOS-driven PC needed an alternative operating system. He had enough programming know-how under his belt to assume that he could achieve this himself. His goal was to create a UNIX-like operating system he could use at home. Using the Marice J. Bach book “Design of the Unix Operating System” as a guide, he set out to create the system, working long, hard hours until, at age 22, he completed a rough version. He called his system “Linux,” a combination of UNIX and his name, and posted the source code free on the Internet.\n\n[P6] (from Linus Torvalds (born 1969) Biography: Creator of Linux)\nFamily & Connections\nPeople recorded alongside Linus Torvalds in the ledgers of the archive.\n- Parents\n- Nils Torvalds, Anna Torvalds\n- Spouses\n- Tove Torvalds\n- Children\n- Patricia Miranda Torvalds, Daniela Yolanda Torvalds, Celeste Amanda Torvalds\n- Siblings\n- Leo Torvalds, Christopher Torvalds, Alexander Torvalds, Sara Torvalds\nQuestions & Answers\n- When was Linus Torvalds born?\n- Linus Torvalds was born on December 28, 1969, in Helsinki, Finland. He grew up there and later studied computer science at the University of Helsinki before moving to the United States.\n- What is Linus Torvalds famous for?\n- He is famous for creating the Linux kernel in 1991, the open-source software core that now runs most servers, Android phones, and supercomputers worldwide. He is also known for creating Git, the widely used version-control system for software development.\n\n[P7] (from Linux - Wikipedia)\nThe Linux kernel was created by Linus Torvalds, following the lack of a working kernel for GNU, a Unix-compatible operating system made entirely of free software that had been in development since 1983 by the GNU Project, led by Richard Stallman. A working Unix system called Minix was later released but its license was not entirely free at the time[26] and it was made for education purposes. The first entirely free Unix for personal computers, 386BSD, did not appear until 1992, by which time Torvalds had already built and publicly released the first version of the Linux kernel on the Internet.[27] Like GNU and 386BSD, Linux did not have any Unix code, being a fresh re-implementation, and therefore avoided legal issues from AT&T.[28] Linux distributions became popular in the 1990s and made Unix technologies accessible to home users on personal computers whereas previously it had been confined to sophisticated workstations.[29]\n\n[P8] (from Linus Torvalds - Wikipedia; References)\n- ↑ \"Lennart Poettering: Open Source Community \"Quite A Sick Place To Be In\"\". Slashdot. 6 October 2014. Archived from the original on 24 September 2015. Retrieved 8 November 2015.\n- ↑ Gold, Jon (5 October 2015). \"Linux kernel dev Sarah Sharp quits, citing 'brutal' communications style\". Network World. Archived from the original on 7 December 2023. Retrieved 8 November 2015.\n- ↑ \"Linux 4.19-rc4 released, an apology, and a maintainership note\". 16 September 2018. Archived from the original on 18 September 2018. Retrieved 18 September 2018.\n- ↑ Corbet, Jonathan (18 September 2018). \"Code, conflict, and conduct\". LWN.net. Archived from the original on 19 September 2018. Retrieved 19 September 2018.\n- ↑ Cohen, Noam (19 September 2018). \"After Years of Abusive E-mails, the Creator of Linux Steps Aside\". The New Yorker. New York City. ISSN 0028-792X. Archived from the original on 20 February 2020. Retrieved 20 September 2018.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2599,
+ "input_tokens_system": 552,
+ "input_tokens_user": 2047,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 7.0
+}

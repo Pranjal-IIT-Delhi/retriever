@@ -1,0 +1,701 @@
+{
+ "id": "gen-120",
+ "question": "In what year was construction of Bangladesh's National Parliament House (Jatiya Sangsad Bhaban), designed by Louis Kahn, completed?",
+ "category": "long_tail",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "In what year was construction of Bangladesh's National Parliament House (Jatiya Sangsad Bhaban), designed by Louis Kahn, completed?",
+  "construction Bangladesh's National Parliament House Jatiya Sangsad Bhaban designed Louis Kahn completed"
+ ],
+ "search_calls": [
+  {
+   "provider": "ddgs",
+   "query": "construction Bangladesh's National Parliament House Jatiya Sangsad Bhaban designed Louis Kahn completed",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.139,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "In what year was construction of Bangladesh's National Parliament House (Jatiya Sangsad Bhaban), designed by Louis Kahn, completed?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.168,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "construction Bangladesh's National Parliament House Jatiya Sangsad Bhaban designed Louis Kahn completed",
+   "outcome": "results",
+   "results": 5,
+   "seconds": 6.439,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "In what year was construction of Bangladesh's National Parliament House (Jatiya Sangsad Bhaban), designed by Louis Kahn, completed?",
+   "outcome": "results",
+   "results": 5,
+   "seconds": 46.828,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "ddgs": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 2,
+ "wikimedia_wait_seconds": 46.0,
+ "search_results": {
+  "construction Bangladesh's National Parliament House Jatiya Sangsad Bhaban designed Louis Kahn completed": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Jatiya_Sangsad_Bhaban",
+    "title": "Jatiya Sangsad Bhaban",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/Louis_Kahn",
+    "title": "Louis Kahn",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.tripadvisor.com/ShowUserReviews-g293936-d556530-r1026177254-National_Parliament_House-Dhaka_City_Dhaka_Division.html",
+    "title": "Not allowed to visit if you are a foreigner - Review of National...",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Tourism_in_Bangladesh",
+    "title": "Tourism in Bangladesh",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.mamholidaysltd.com/dhaka-attractions/national-parliament-house-jatiya-sangsad-bhaban",
+    "title": "Mam Holidays: National Parliament House (Jatiya Sangsad...)",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/Farmgate_Foot_Over_Bridge",
+    "title": "Farmgate Foot Over Bridge",
+    "provider": "wikipedia"
+   }
+  ],
+  "In what year was construction of Bangladesh's National Parliament House (Jatiya Sangsad Bhaban), designed by Louis Kahn, completed?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Jatiya_Sangsad_Bhaban",
+    "title": "Jatiya Sangsad Bhaban",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.tripadvisor.ca/ShowUserReviews-g293936-d556530-r1067027185-National_Parliament_House-Dhaka_City_Dhaka_Division.html",
+    "title": "modernist architecture. - National Parliament House... - Tripadvisor",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Louis_Kahn",
+    "title": "Louis Kahn",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.architectmagazine.com/design/dhaka-a-continual-implosion_o/",
+    "title": "Dhaka: A Continual Implosion | Architect Magazine",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Tourism_in_Bangladesh",
+    "title": "Tourism in Bangladesh",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.mamholidaysltd.com/dhaka-attractions/national-parliament-house-jatiya-sangsad-bhaban",
+    "title": "Mam Holidays: National Parliament House (Jatiya Sangsad...)",
+    "provider": "ddgs"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.architectmagazine.com/design/dhaka-a-continual-implosion_o/",
+   "site": "architectmagazine.com",
+   "title": "Dhaka: A Continual Implosion | Architect Magazine",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 2,
+   "url": "https://en.wikipedia.org/wiki/Louis_Kahn",
+   "site": "en.wikipedia.org",
+   "title": "Louis Kahn",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 29250
+  },
+  {
+   "rank": 3,
+   "url": "https://en.wikipedia.org/wiki/Tourism_in_Bangladesh",
+   "site": "en.wikipedia.org",
+   "title": "Tourism in Bangladesh",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 38562
+  },
+  {
+   "rank": 4,
+   "url": "https://en.wikipedia.org/wiki/Jatiya_Sangsad_Bhaban",
+   "site": "en.wikipedia.org",
+   "title": "Jatiya Sangsad Bhaban",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 15590
+  },
+  {
+   "rank": 5,
+   "url": "https://www.mamholidaysltd.com/dhaka-attractions/national-parliament-house-jatiya-sangsad-bhaban",
+   "site": "mamholidaysltd.com",
+   "title": "Mam Holidays: National Parliament House (Jatiya Sangsad...)",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 6,
+   "url": "https://www.tripadvisor.ca/ShowUserReviews-g293936-d556530-r1067027185-National_Parliament_House-Dhaka_City_Dhaka_Division.html",
+   "site": "tripadvisor.ca",
+   "title": "modernist architecture. - National Parliament House... - Tripadvisor",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://www.tripadvisor.com/ShowUserReviews-g293936-d556530-r1026177254-National_Parliament_House-Dhaka_City_Dhaka_Division.html",
+   "site": "tripadvisor.com",
+   "title": "Not allowed to visit if you are a foreigner - Review of National...",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 8,
+   "url": "https://en.wikipedia.org/wiki/Farmgate_Foot_Over_Bridge",
+   "site": "en.wikipedia.org",
+   "title": "Farmgate Foot Over Bridge",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2915
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Jatiya_Sangsad_Bhaban",
+   "title": "Jatiya Sangsad Bhaban - Wikipedia",
+   "start": 2334,
+   "context": "",
+   "header": "",
+   "words": 116,
+   "text": "Since the building construction was halted during the war, the constituent assembly of Bangladesh governed through what is now the Old Sangsad Bhaban.[4] In 1974, three years after the independence of Bangladesh, the third Mujib ministry decided to continue construction without changing the original design.[2] Kahn died when the project was approximately three-quarters completed and it continued under David Wisdom, who worked for Kahn. It was completed on 28 January 1982.[3] It took total of ৳1,332.13 million to complete the parliament complex.[5]\nCurrent developments\n[edit]\n\nDuring the third Khaleda ministry, the government communicated plans to construct residences for the Speaker and Deputy Speaker. According to some prominent architects, no such plan existed in the original design.[6]"
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Louis_Kahn",
+   "title": "Louis Kahn - Wikipedia",
+   "start": 11495,
+   "context": "",
+   "header": "",
+   "words": 129,
+   "text": "- Jatiya Sangsad Bhaban (National Assembly Building) in Dhaka, East Pakistan (now Bangladesh) was Kahn's last project, developed 1962 to 1974. Kahn got the design contract with the help of Muzharul Islam, one of his students at Yale University, who worked with him on the project. The Bangladeshi Parliament building is the centerpiece of the national capital complex designed by Kahn, which includes hostels, dining halls, and a hospital. According to Robert McCarter, author of Louis I. Kahn, \"it is one of the twentieth century's greatest architectural monuments, and is without question Kahn's magnum opus.\"[31]\nTimeline of works\n[edit]\n\n\nAll dates refer to the year project commenced\n- 1935 – Jersey Homesteads Cooperative Development, Hightstown, New Jersey\n- 1940 – Jesse Oser House, 628 Stetson Road, Elkins Park, Pennsylvania"
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Jatiya_Sangsad_Bhaban",
+   "title": "Jatiya Sangsad Bhaban - Wikipedia",
+   "start": 751,
+   "context": "",
+   "header": "",
+   "words": 126,
+   "text": "The Jatiya Sangsad Bhaban[a] is the Parliament house of Bangladesh, located at Sher-e-Bangla Nagar in Dhaka. Initially designed for the Parliament of Pakistan by architect Louis Kahn, the complex is one of the largest legislative complexes in the world, covering 840,000 m2 (210 acres).[1]\nHistory\n[edit]\nEstablishment\n[edit]\n\nIn 1959, commander-in-chief Ayub Khan seized power in Pakistan through a military coup and imposed martial law. Aware of the economic, social and political disparity between the two administrative units of Pakistan, East and West, Khan declared Dhaka, the provincial capital of East Pakistan, the country's second capital and decided to build one of the buildings of National Assembly of Pakistan in the city. He believed constructing a modern legislative complex would placate the people of East Pakistan."
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Tourism_in_Bangladesh",
+   "title": "Tourism in Bangladesh - Wikipedia",
+   "start": 14144,
+   "context": "",
+   "header": "",
+   "words": 125,
+   "text": "Jatiyo Smriti Soudho\n[edit]\nJatiyo Sriti Shoudho or National Martyrs' Memorial is the national monument of Bangladesh is the symbol in the memory of the valour and the sacrifice of all those who gave their lives in the Bangladesh Liberation War of 1971.\nJatiya Sangshad\n[edit]\nJatiyo Sangsad Bhaban (National Parliament) building was created by American architect Louis Kahn. Construction was started in 1961 and completed on 28 January 1982 with the total cost was about 32 million dollars. It is situated at Shre-e-Bangla Nagar in Dhaka. Jatiyo Sangsad Bhaban was used for the first time on 15 February 1982 as the venue for the eighth (last) session of the second parliament of Bangladesh. Since then, it has been used for the Bangladesh National Assembly."
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Jatiya_Sangsad_Bhaban",
+   "title": "Jatiya Sangsad Bhaban - Wikipedia",
+   "start": 14139,
+   "context": "References",
+   "header": "",
+   "words": 120,
+   "text": "- ↑ \"The Grand Architecture of Jatiyo Sangsad Bhaban – Bangladesh Blog – By Bangladesh Channel\". bangladesh.com. Archived from the original on 30 April 2012. Retrieved 18 April 2012.\n- ↑ Source: Louis I. Kahn. from Heinz Ronner, with Sharad Jhaveri and Alessandro Vasella Louis I. Kahn: Complete Works 1935–74. pp 236, 238.\n- ↑ James-Chakraborty, Kathleen (2014). \"Reinforced concrete in Louis Kahn's National Assembly, Dhaka: Modernity and modernism in Bangladeshi architecture\". Frontiers of Architectural Research. 3 (2): 81–88. doi:10.1016/j.foar.2014.01.003.\n- 1 2 3 4 \"History and Building\". Bangladesh Parliament. Archived from the original on 22 May 2016. Retrieved 15 May 2016.\n- ↑ McCarter, Robert (2005). Louis I. Kahn. London: Phaidon Press. p. 258,270. ISBN 0-7148-4045-9.\nFootnotes\n[edit]\nCitations"
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Farmgate_Foot_Over_Bridge",
+   "title": "Farmgate Foot Over Bridge - Wikipedia",
+   "start": 274,
+   "context": "",
+   "header": "",
+   "words": 156,
+   "text": "The Farmgate Foot Overbridge is a pedestrian overpass located in Farmgate, Dhaka, the capital of Bangladesh.[1] It was constructed to facilitate pedestrian movement across one of the busiest intersections in the city, the Farmgate roundabout. Every day, many pedestrians use this bridge.[2]\nHistory\n[edit]\nThe construction of the foot overbridge began in May 2022. It was built at a cost of approximately 200 million BDT, funded by the Bangladesh Bridge Authority.[3][4] The bridge was inaugurated on October 15, 2023, by the Minister of Home Affairs, Asaduzzaman Khan. Also present at the event were the Mayor of Dhaka North City Corporation, Atiqul Islam, and chief executive officer Selim Reza.[5]\nDesign\n[edit]\nThe foot overbridge was designed to resemble the Jatiya Sangsad Bhaban (National Parliament House). Farmgate marks the beginning of the master plan of Sher-e-Bangla Nagar, designed by architect Louis Kahn. Inspired by his architectural style, the design of the foot overbridge reflects elements of his work.[6]"
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Tourism_in_Bangladesh",
+   "title": "Tourism in Bangladesh - Wikipedia",
+   "start": 24792,
+   "context": "Modern",
+   "header": "",
+   "words": 122,
+   "text": "- Jatiyo Sangshad Bhaban Parliamentary Building of Bangladesh, located in Dhaka. It was created by architect Louis Kahn and is one of the largest legislative complexes in the world. It houses all parliamentary activities of Bangladesh.\n- Taj Mahal Bangladesh is a Bangladeshi architecture inspired from original Taj Mahal.\nHistoric monuments\n[edit]\n- Greek Memorial is an ancient monument, built in around AD 1900, looks like ancient Greek temples, a small yellow structure on land owned by the Greek Community, which flourished in Dhaka in the 19th century.\n- National Martyrs' Memorial is the national monument for the Bangladesh Liberation War of 1971\n- Martyred Intellectuals Memorial is a memorial built in memory of the martyred intellectuals of the Bangladesh Liberation War."
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Louis_Kahn",
+   "title": "Louis Kahn - Wikipedia",
+   "start": 13999,
+   "context": "All dates refer to the year project commenced",
+   "header": "",
+   "words": 123,
+   "text": "- 1961 – Philadelphia's Mikveh Israel, Philadelphia, Pennsylvania (unbuilt)\n- 1961 – Indian Institute of Management, Ahmedabad, India\n- 1962 – Jatiya Sangsad Bhaban, the National Assembly Building of Bangladesh, Dhaka, Bangladesh\n- 1963 – President's Estate, Islamabad, Pakistan (unbuilt)\n- 1965 – Phillips Exeter Academy Library, Front Street, Exeter, New Hampshire\n- 1965 – Phillips Exeter Academy Dining Hall, Elm Street, Exeter, New Hampshire\n- 1966 – Kimbell Art Museum, 3333 Camp Bowie Boulevard, Fort Worth, Texas\n- 1966 – Olivetti-Underwood Factory, Valley Road, Harrisburg, Pennsylvania\n- 1966 – Temple Beth El of Northern Westchester, Chappaqua, New York\n- 1968 – Hurva Synagogue, Jerusalem, Israel (unbuilt)\n- 1969 – Yale Center for British Art, Yale University, 1080 Chapel Street, New Haven, Connecticut"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nIn what year was construction of Bangladesh's National Parliament House (Jatiya Sangsad Bhaban), designed by Louis Kahn, completed?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Jatiya Sangsad Bhaban - Wikipedia)\nSince the building construction was halted during the war, the constituent assembly of Bangladesh governed through what is now the Old Sangsad Bhaban.[4] In 1974, three years after the independence of Bangladesh, the third Mujib ministry decided to continue construction without changing the original design.[2] Kahn died when the project was approximately three-quarters completed and it continued under David Wisdom, who worked for Kahn. It was completed on 28 January 1982.[3] It took total of ৳1,332.13 million to complete the parliament complex.[5]\nCurrent developments\n[edit]\n\nDuring the third Khaleda ministry, the government communicated plans to construct residences for the Speaker and Deputy Speaker. According to some prominent architects, no such plan existed in the original design.[6]\n\n[P2] (from Louis Kahn - Wikipedia)\n- Jatiya Sangsad Bhaban (National Assembly Building) in Dhaka, East Pakistan (now Bangladesh) was Kahn's last project, developed 1962 to 1974. Kahn got the design contract with the help of Muzharul Islam, one of his students at Yale University, who worked with him on the project. The Bangladeshi Parliament building is the centerpiece of the national capital complex designed by Kahn, which includes hostels, dining halls, and a hospital. According to Robert McCarter, author of Louis I. Kahn, \"it is one of the twentieth century's greatest architectural monuments, and is without question Kahn's magnum opus.\"[31]\nTimeline of works\n[edit]\n\n\nAll dates refer to the year project commenced\n- 1935 – Jersey Homesteads Cooperative Development, Hightstown, New Jersey\n- 1940 – Jesse Oser House, 628 Stetson Road, Elkins Park, Pennsylvania\n\n[P3] (from Jatiya Sangsad Bhaban - Wikipedia)\nThe Jatiya Sangsad Bhaban[a] is the Parliament house of Bangladesh, located at Sher-e-Bangla Nagar in Dhaka. Initially designed for the Parliament of Pakistan by architect Louis Kahn, the complex is one of the largest legislative complexes in the world, covering 840,000 m2 (210 acres).[1]\nHistory\n[edit]\nEstablishment\n[edit]\n\nIn 1959, commander-in-chief Ayub Khan seized power in Pakistan through a military coup and imposed martial law. Aware of the economic, social and political disparity between the two administrative units of Pakistan, East and West, Khan declared Dhaka, the provincial capital of East Pakistan, the country's second capital and decided to build one of the buildings of National Assembly of Pakistan in the city. He believed constructing a modern legislative complex would placate the people of East Pakistan.\n\n[P4] (from Tourism in Bangladesh - Wikipedia)\nJatiyo Smriti Soudho\n[edit]\nJatiyo Sriti Shoudho or National Martyrs' Memorial is the national monument of Bangladesh is the symbol in the memory of the valour and the sacrifice of all those who gave their lives in the Bangladesh Liberation War of 1971.\nJatiya Sangshad\n[edit]\nJatiyo Sangsad Bhaban (National Parliament) building was created by American architect Louis Kahn. Construction was started in 1961 and completed on 28 January 1982 with the total cost was about 32 million dollars. It is situated at Shre-e-Bangla Nagar in Dhaka. Jatiyo Sangsad Bhaban was used for the first time on 15 February 1982 as the venue for the eighth (last) session of the second parliament of Bangladesh. Since then, it has been used for the Bangladesh National Assembly.\n\n[P5] (from Jatiya Sangsad Bhaban - Wikipedia; References)\n- ↑ \"The Grand Architecture of Jatiyo Sangsad Bhaban – Bangladesh Blog – By Bangladesh Channel\". bangladesh.com. Archived from the original on 30 April 2012. Retrieved 18 April 2012.\n- ↑ Source: Louis I. Kahn. from Heinz Ronner, with Sharad Jhaveri and Alessandro Vasella Louis I. Kahn: Complete Works 1935–74. pp 236, 238.\n- ↑ James-Chakraborty, Kathleen (2014). \"Reinforced concrete in Louis Kahn's National Assembly, Dhaka: Modernity and modernism in Bangladeshi architecture\". Frontiers of Architectural Research. 3 (2): 81–88. doi:10.1016/j.foar.2014.01.003.\n- 1 2 3 4 \"History and Building\". Bangladesh Parliament. Archived from the original on 22 May 2016. Retrieved 15 May 2016.\n- ↑ McCarter, Robert (2005). Louis I. Kahn. London: Phaidon Press. p. 258,270. ISBN 0-7148-4045-9.\nFootnotes\n[edit]\nCitations\n\n[P6] (from Farmgate Foot Over Bridge - Wikipedia)\nThe Farmgate Foot Overbridge is a pedestrian overpass located in Farmgate, Dhaka, the capital of Bangladesh.[1] It was constructed to facilitate pedestrian movement across one of the busiest intersections in the city, the Farmgate roundabout. Every day, many pedestrians use this bridge.[2]\nHistory\n[edit]\nThe construction of the foot overbridge began in May 2022. It was built at a cost of approximately 200 million BDT, funded by the Bangladesh Bridge Authority.[3][4] The bridge was inaugurated on October 15, 2023, by the Minister of Home Affairs, Asaduzzaman Khan. Also present at the event were the Mayor of Dhaka North City Corporation, Atiqul Islam, and chief executive officer Selim Reza.[5]\nDesign\n[edit]\nThe foot overbridge was designed to resemble the Jatiya Sangsad Bhaban (National Parliament House). Farmgate marks the beginning of the master plan of Sher-e-Bangla Nagar, designed by architect Louis Kahn. Inspired by his architectural style, the design of the foot overbridge reflects elements of his work.[6]\n\n[P7] (from Tourism in Bangladesh - Wikipedia; Modern)\n- Jatiyo Sangshad Bhaban Parliamentary Building of Bangladesh, located in Dhaka. It was created by architect Louis Kahn and is one of the largest legislative complexes in the world. It houses all parliamentary activities of Bangladesh.\n- Taj Mahal Bangladesh is a Bangladeshi architecture inspired from original Taj Mahal.\nHistoric monuments\n[edit]\n- Greek Memorial is an ancient monument, built in around AD 1900, looks like ancient Greek temples, a small yellow structure on land owned by the Greek Community, which flourished in Dhaka in the 19th century.\n- National Martyrs' Memorial is the national monument for the Bangladesh Liberation War of 1971\n- Martyred Intellectuals Memorial is a memorial built in memory of the martyred intellectuals of the Bangladesh Liberation War.\n\n[P8] (from Louis Kahn - Wikipedia; All dates refer to the year project commenced)\n- 1961 – Philadelphia's Mikveh Israel, Philadelphia, Pennsylvania (unbuilt)\n- 1961 – Indian Institute of Management, Ahmedabad, India\n- 1962 – Jatiya Sangsad Bhaban, the National Assembly Building of Bangladesh, Dhaka, Bangladesh\n- 1963 – President's Estate, Islamabad, Pakistan (unbuilt)\n- 1965 – Phillips Exeter Academy Library, Front Street, Exeter, New Hampshire\n- 1965 – Phillips Exeter Academy Dining Hall, Elm Street, Exeter, New Hampshire\n- 1966 – Kimbell Art Museum, 3333 Camp Bowie Boulevard, Fort Worth, Texas\n- 1966 – Olivetti-Underwood Factory, Valley Road, Harrisburg, Pennsylvania\n- 1966 – Temple Beth El of Northern Westchester, Chappaqua, New York\n- 1968 – Hurva Synagogue, Jerusalem, Israel (unbuilt)\n- 1969 – Yale Center for British Art, Yale University, 1080 Chapel Street, New Haven, Connecticut\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2317,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1765,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 49.8
+}

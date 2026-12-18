@@ -218,6 +218,24 @@ def test_batches_group_pairs_of_similar_length_and_keep_the_scores_in_order():
     assert model.score([]) == [] and len(session.feeds) == 2
 
 
+class BatchScaledSession(FakeSession):
+    """Like a dynamically quantized model: a pair's score depends on the largest count in its batch."""
+
+    def run(self, _outputs, feed):
+        self.feeds.append(feed)
+        hits = (feed["input_ids"] == 8).sum(axis=1).astype(np.float32)
+        return [(hits / (1 + hits.max()))[:, None]]
+
+
+def test_by_default_a_score_does_not_depend_on_the_other_pairs():
+    pairs = [("who", "khokhar"), ("who", "khokhar " * 9), ("who", "rain")]
+    together = CrossEncoder(BatchScaledSession(), tiny_tokenizer()).score(pairs)
+    alone = [CrossEncoder(BatchScaledSession(), tiny_tokenizer()).score([pair])[0] for pair in pairs]
+    assert together == alone
+    batched = CrossEncoder(BatchScaledSession(), tiny_tokenizer(), batch=3).score(pairs)
+    assert batched[0] != alone[0]  # what one batch of all three did
+
+
 def test_padding_does_not_change_a_score():
     tok = tiny_tokenizer()
     alone = CrossEncoder(FakeSession(), tok).score([("who", "khokhar")])
@@ -240,3 +258,50 @@ async def test_page_rerank_orders_the_results_even_when_all_of_them_are_tried(se
     chosen = await search.pick_pages("who", [hits(9, answer_at=8)], settings, limit=10)
     assert len(chosen) == 9 and chosen[0].title == "Page 8"
     assert len(keyword_model.pairs) == 9
+
+
+async def test_by_default_the_cross_encoder_scores_every_candidate(settings, keyword_model):
+    """2026-12-16, cmp-lfp-nmc: the fused order puts every passage both rankers list first, so a cut to
+    the best 20 never let the cross-encoder hear the passage with both chemistries' cycle counts
+    (24th of 35) or the one only BM25 listed (energy density, 27th)."""
+    assert settings.rerank_candidates == 0
+    s = settings.model_copy(update={"rerank": "onnx"})
+    passages = [Passage(url=f"u{i}", text=t, start=0)
+                for i, t in enumerate(["rain"] * 25 + ["khokhar khokhar khokhar"])]
+    ranked = await evidence.rerank("who", passages, s)
+    assert ranked[0].url == "u25"  # last of 26 candidates, scored and first
+
+
+# --- counting what the cross-encoder reads (table sections, gen-066, 2026-12-17) ---------------
+
+
+def test_the_token_counter_counts_past_the_limit_while_the_model_still_cuts():
+    model = CrossEncoder(FakeSession(), tiny_tokenizer(), max_tokens=8)
+    text = " ".join(["khokhar"] * 20)
+    assert model.counter.count(text) == 20  # no special tokens, no truncation
+    assert model.counter.count("") == 0
+    assert len(model.tokenizer.encode("who", text).ids) == 8  # the model itself still reads 8
+    assert model.counter.cut("who the name rain", 2) == "who the" and model.counter.cut("who", 5) == "who"
+    assert model.counter.cut("who the", 0) == ""
+
+
+def test_the_estimate_counts_words_and_marks():
+    from retriever.cross_encoder import TokenEstimate
+
+    ruler = TokenEstimate()
+    assert ruler.count("| 13 | Mohammad Nawaz Khokhar | 1993–1996 |") == 11
+    assert ruler.cut("| 13 | Mohammad Nawaz", 3) == "| 13 |" and ruler.cut("a b", 9) == "a b" and ruler.cut("a", 0) == ""
+
+
+def test_tables_are_measured_with_the_cross_encoders_tokenizer_when_it_reranks(settings, monkeypatch):
+    from retriever.cross_encoder import TokenEstimate
+
+    model = CrossEncoder(FakeSession(), tiny_tokenizer())
+    monkeypatch.setattr(evidence, "load_cross_encoder", lambda *a: model)
+    assert isinstance(evidence.table_ruler(settings), TokenEstimate)  # rerank off: an estimate
+    settings.rerank = "onnx"
+    assert evidence.table_ruler(settings) is model.counter
+    monkeypatch.setattr(evidence, "load_cross_encoder", lambda *a: None)
+    assert isinstance(evidence.table_ruler(settings), TokenEstimate)  # the model would not load
+    settings.table_sections = False
+    assert evidence.table_ruler(settings) is None  # tables split like prose

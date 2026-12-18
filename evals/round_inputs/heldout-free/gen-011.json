@@ -1,0 +1,711 @@
+{
+ "id": "gen-011",
+ "question": "In what year was the foundation stone of the Kiel Canal laid?",
+ "category": "long_tail",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "In what year was the foundation stone of the Kiel Canal laid?",
+  "foundation stone Kiel Canal laid"
+ ],
+ "search_calls": [
+  {
+   "provider": "ddgs",
+   "query": "foundation stone Kiel Canal laid",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.06,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "In what year was the foundation stone of the Kiel Canal laid?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.305,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "foundation stone Kiel Canal laid",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 54.693,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "In what year was the foundation stone of the Kiel Canal laid?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 110.168,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "ddgs": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 10,
+ "wikimedia_wait_seconds": 109.0,
+ "search_results": {
+  "foundation stone Kiel Canal laid": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/St_Mark%27s_Campanile",
+    "title": "St Mark's Campanile",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.kiel-canal.de/history/",
+    "title": "History – UCA",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Ezekiel",
+    "title": "Ezekiel",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.alamy.com/stock-photo/kiel-canal-germany.html?blackwhite=1",
+    "title": "Kiel canal germany Black and White Stock Photos & Images - Alamy",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Maritime_timeline",
+    "title": "Maritime timeline",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.ebay.com/itm/403870381904",
+    "title": "Основа камень Кильский канал немецкая гравюра 1895... | eBay",
+    "provider": "ddgs"
+   }
+  ],
+  "In what year was the foundation stone of the Kiel Canal laid?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/St_Mark%27s_Campanile",
+    "title": "St Mark's Campanile",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.kiel-canal.de/history/",
+    "title": "History – UCA",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Ezekiel",
+    "title": "Ezekiel",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.boote-magazin.de/en/travel-and-charter/charter/special-lighthouses-kiel-holtenau-a-monument-to-the-canal-and-the-emperor/",
+    "title": "Special lighthouses: Kiel-Holtenau – a monument to the canal and the...",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/History_of_the_Jews_in_Kingston_upon_Hull",
+    "title": "History of the Jews in Kingston upon Hull",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.whatsoninkiel.com/leuchtturm-kiel-holtenau/",
+    "title": "Leuchtturm Kiel-Holtenau in Kiel",
+    "provider": "ddgs"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.kiel-canal.de/history/",
+   "site": "kiel-canal.de",
+   "title": "History – UCA",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 2,
+   "url": "https://www.whatsoninkiel.com/leuchtturm-kiel-holtenau/",
+   "site": "whatsoninkiel.com",
+   "title": "Leuchtturm Kiel-Holtenau in Kiel",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 3,
+   "url": "https://www.ebay.com/itm/403870381904",
+   "site": "ebay.com",
+   "title": "Основа камень Кильский канал немецкая гравюра 1895... | eBay",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 4,
+   "url": "https://www.boote-magazin.de/en/travel-and-charter/charter/special-lighthouses-kiel-holtenau-a-monument-to-the-canal-and-the-emperor/",
+   "site": "boote-magazin.de",
+   "title": "Special lighthouses: Kiel-Holtenau – a monument to the canal and the...",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 5,
+   "url": "https://en.wikipedia.org/wiki/Maritime_timeline",
+   "site": "en.wikipedia.org",
+   "title": "Maritime timeline",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 18708
+  },
+  {
+   "rank": 6,
+   "url": "https://en.wikipedia.org/wiki/History_of_the_Jews_in_Kingston_upon_Hull",
+   "site": "en.wikipedia.org",
+   "title": "History of the Jews in Kingston upon Hull",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 131178
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/St_Mark%27s_Campanile",
+   "site": "en.wikipedia.org",
+   "title": "St Mark's Campanile",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 60694
+  },
+  {
+   "rank": 8,
+   "url": "https://en.wikipedia.org/wiki/Ezekiel",
+   "site": "en.wikipedia.org",
+   "title": "Ezekiel",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 16625
+  },
+  {
+   "rank": 9,
+   "url": "https://www.alamy.com/stock-photo/kiel-canal-germany.html?blackwhite=1",
+   "site": "alamy.com",
+   "title": "Kiel canal germany Black and White Stock Photos & Images - Alamy",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Ezekiel",
+   "title": "Ezekiel - Wikipedia",
+   "start": 2107,
+   "context": "",
+   "header": "",
+   "words": 118,
+   "text": "According to Ezekiel 1:1 and 3:15, Ezekiel and his wife lived during the Babylonian captivity on the banks of the Kebar Canal in Tel Abib near Nippur[a] with other exiles from the Kingdom of Judah. There is no mention of him having children.\nChronology\n[edit]\nIn the text, the \"thirtieth year\" is identified as the fifth year of the exile of Jeconiah, King of Judah, by the Neo-Babylonian Empire beginning in 597 BC (though the kingdom was allowed to continue under Zedekiah);[7] this dates Ezekiel's vision to 593 BC. The last recorded prophecy of Ezekiel dates to April 571 BC, sixteen years after the destruction of Jerusalem in 587 BC.[8][9] Thus, Ezekiel's prophecies occurred over about 22 years.[10]"
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/History_of_the_Jews_in_Kingston_upon_Hull",
+   "title": "History of the Jews in Kingston upon Hull - Wikipedia",
+   "start": 11407,
+   "context": "",
+   "header": "",
+   "words": 138,
+   "text": "Larger vessels on the Baltic traversed the dangerous Kattegat,[164] until in 1895 the Kiel Canal opened,[166] before the journey onward to Hull (or Grimsby, or Goole).[167][160][34] Carrying a little kosher food, such as herring with stale bread, migrants embarked onto cargo or cattle boats, for several cramped nights on straw pallets, wood boards or rolling decks, sometimes in befouled and unsafe conditions.[168][169][164][142][170][171] One gale in 1845 claimed 26 ships off Holland,[172] whilst the crew of a Hull-bound cargo steamer, having survived overnight lashed to the rigging, realized the deaths of all 16 passengers.[170] They were Polish Jews \"chiefly in needy circumstances,\" mostly travelling jewelers and families. Amongst the bodies was a mother and five children, and a man reportedly stood upright, holding an open prayer book in his extended hand.[170][172] Death and disease amongst the migrants was common.[171]"
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Maritime_timeline",
+   "title": "Maritime timeline - Wikipedia",
+   "start": 9708,
+   "context": "Rise of steamboats and motorships",
+   "header": "",
+   "words": 121,
+   "text": "- 1880: The American passenger steamship Columbia becomes the first outside usage of Thomas Edison's incandescent light bulb.[26][27][28][29]\n- 1881: SS Aberdeen, the first ship successfully powered by a triple expansion steam engine, making steam competitive with sail on all routes\n- 1893: The Corinth Canal opens.\n- 1894: The Turbinia, the world's first turbine-powered ship, is launched.\n- 1895: The Kiel Canal opens.\nDiesel\n[edit]\n- 1903: The Vandal, the world's first diesel-electric ship, is launched.\n- 1906\n  - Roald Amundsen conquers the Northwest Passage on the Gjøa.\n  - HMS Dreadnought launched, commencing the era of battleships.\n- 1912: The Titanic sinks in the North Atlantic. The wreck could not be discovered until 1985.\n- 1914: The Panama Canal opens."
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/St_Mark%27s_Campanile",
+   "title": "St Mark's Campanile - Wikipedia",
+   "start": 30656,
+   "context": "",
+   "header": "",
+   "words": 166,
+   "text": "The ceremony to mark the commencement of the actual reconstruction took place on 25 April 1903, St Mark's feast day, with the blessing by the Patriarch of Venice Giuseppe Sarto, later Pope Pius X, and the laying of the cornerstone by Prince Vittorio Emanuele, the count of Turin, as the King's representative.[114] For the first two years, work consisted in preparing the foundation which was extended outward by 3 metres (9.8 ft) on all sides. This was accomplished by driving in 3076 larch piles, roughly 3.8 metres (12 ft) in length and 21 centimetres (8.3 in) in diameter.[115] Eight layers of Istrian stone blocks were then placed on top to create the new foundation. This was completed in October 1905.[116] The first of the 1,203,000 bricks used for the new tower was laid in a second ceremony on 1 April 1906.[117] To facilitate construction, a mobile scaffold was conceived. It surrounded the tower on all sides and was raised as work progressed by extending the braces.[118]"
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/St_Mark%27s_Campanile",
+   "title": "St Mark's Campanile - Wikipedia",
+   "start": 36253,
+   "context": "",
+   "header": "",
+   "words": 147,
+   "text": "At the time of the reconstruction, the original foundation was extended from approximately 220 square metres (2,400 ft2) to 410 square metres (4,400 ft2) with the objective of distributing the weight of the bell tower on a larger base and reducing the load from 9 kilograms (20 lb) to 4 kilograms (8.8 lb) per 1 square centimetre (0.16 in2). This was done by driving additional piles into the clay. Three layers of oak planks were then laid on top of the piles followed by multiple layers of Istrian stone blocks. However, the old and the new foundations were not successfully fused into a unified whole, and they began to subside at different rates. As a result, cracks in the new tower were already visible in 1914 and multiplied over time. A monitoring system, installed in 1995, revealed that the tower was leaning by 7 centimetres (2.8 in).[130]"
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/St_Mark%27s_Campanile",
+   "title": "St Mark's Campanile - Wikipedia",
+   "start": 4037,
+   "context": "",
+   "header": "",
+   "words": 153,
+   "text": "Construction\n[edit]\nTower\n[edit]\nThe defensive system begun under Pietro Tribuno was likely provisional, and construction may have been limited to the reinforcement of pre-existing structures.[10] Medieval chronicles suggest that the laying of the foundation for the tower continued during the reigns of his immediate successors, Orso II Participazio (in office 912–932) and Pietro II Candiano (in office 932–939). Delays were likely due to the difficulty in developing suitable construction techniques as well as locating and importing building materials.[12][13][note 5] Some of the early bricks dated from the late Roman Empire and were salvaged from ruins on the mainland.[14] For the foundation, alder piles, roughly 1.5 metres (4.9 ft) in length and 26 centimetres (10 in) in diameter, were driven into a dense layer of clay located around 5 metres (16 ft) below the surface.[15][16] The piles were topped with two layers of oak planking on which multiple layers of stone were laid.[14]"
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Maritime_timeline",
+   "title": "Maritime timeline - Wikipedia",
+   "start": 2657,
+   "context": "Antiquity",
+   "header": "",
+   "words": 136,
+   "text": "- Around 600 BC: According to Herodotus, Necho II sends Phoenician expedition to circumnavigate Africa.\n- 6th century BC: Canal of the Pharaohs is built in Egypt.\n- 542 BC: First written record of a trireme.\n- 5th century BC: Hanno the Navigator explores the coast of West Africa.\n- 480 BC: Battle of Salamis, arguably the largest naval battle in ancient times.\n- 256 BC: Battle of Cape Ecnomus, one of Ancient Rome's first major naval victories over Carthage during the First Punic War\n- 247 BC: Lighthouse of Alexandria completed.\n- 214 BC: Lingqu Canal built.\n- 31 BC: Battle of Actium decides the Final War of the Roman Republic.\n- 50 AD: Austronesians reach and colonize Madagascar from Borneo, crossing the entirety of the Indian Ocean. There is evidence of multiple back-and-forth crossings.[12][13]"
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Ezekiel",
+   "title": "Ezekiel - Wikipedia",
+   "start": 5270,
+   "context": "",
+   "header": "",
+   "words": 161,
+   "text": "When they went out from before Ezekiel, the Holy One blessed be He revealed Himself and said: 'Ezekiel, what do you think, that I will not stand by them? I will certainly stand by them.' That is what is written: \"So said the Lord God: Concerning this too, I will acquiesce to the house of Israel\" (Ezekiel 36:37). 'But leave them and do not say anything to them. I will leave them to proceed unsuspecting.'[21]\nChristian tradition\n[edit]\n\nEzekiel’s “renewed covenant “ with Israel promises to “remove your hearts of stone and put in a heart of flesh so you can follow my statutes” (EZ 37:21-27). This is quoted by the apostle Paul in his second letter to the Corinthians (3:3). Ezekiel’s visions of the 4 living creatures (EZ chapter 1), the battle against Gog of Magog (EZ chapters 38-39) and his vision of a river flowing from the temple EZ 47:1-12) are quoted and reinterpreted in Revelation (4:6, 20:7, 22:1)."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nIn what year was the foundation stone of the Kiel Canal laid?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Ezekiel - Wikipedia)\nAccording to Ezekiel 1:1 and 3:15, Ezekiel and his wife lived during the Babylonian captivity on the banks of the Kebar Canal in Tel Abib near Nippur[a] with other exiles from the Kingdom of Judah. There is no mention of him having children.\nChronology\n[edit]\nIn the text, the \"thirtieth year\" is identified as the fifth year of the exile of Jeconiah, King of Judah, by the Neo-Babylonian Empire beginning in 597 BC (though the kingdom was allowed to continue under Zedekiah);[7] this dates Ezekiel's vision to 593 BC. The last recorded prophecy of Ezekiel dates to April 571 BC, sixteen years after the destruction of Jerusalem in 587 BC.[8][9] Thus, Ezekiel's prophecies occurred over about 22 years.[10]\n\n[P2] (from History of the Jews in Kingston upon Hull - Wikipedia)\nLarger vessels on the Baltic traversed the dangerous Kattegat,[164] until in 1895 the Kiel Canal opened,[166] before the journey onward to Hull (or Grimsby, or Goole).[167][160][34] Carrying a little kosher food, such as herring with stale bread, migrants embarked onto cargo or cattle boats, for several cramped nights on straw pallets, wood boards or rolling decks, sometimes in befouled and unsafe conditions.[168][169][164][142][170][171] One gale in 1845 claimed 26 ships off Holland,[172] whilst the crew of a Hull-bound cargo steamer, having survived overnight lashed to the rigging, realized the deaths of all 16 passengers.[170] They were Polish Jews \"chiefly in needy circumstances,\" mostly travelling jewelers and families. Amongst the bodies was a mother and five children, and a man reportedly stood upright, holding an open prayer book in his extended hand.[170][172] Death and disease amongst the migrants was common.[171]\n\n[P3] (from Maritime timeline - Wikipedia; Rise of steamboats and motorships)\n- 1880: The American passenger steamship Columbia becomes the first outside usage of Thomas Edison's incandescent light bulb.[26][27][28][29]\n- 1881: SS Aberdeen, the first ship successfully powered by a triple expansion steam engine, making steam competitive with sail on all routes\n- 1893: The Corinth Canal opens.\n- 1894: The Turbinia, the world's first turbine-powered ship, is launched.\n- 1895: The Kiel Canal opens.\nDiesel\n[edit]\n- 1903: The Vandal, the world's first diesel-electric ship, is launched.\n- 1906\n  - Roald Amundsen conquers the Northwest Passage on the Gjøa.\n  - HMS Dreadnought launched, commencing the era of battleships.\n- 1912: The Titanic sinks in the North Atlantic. The wreck could not be discovered until 1985.\n- 1914: The Panama Canal opens.\n\n[P4] (from St Mark's Campanile - Wikipedia)\nThe ceremony to mark the commencement of the actual reconstruction took place on 25 April 1903, St Mark's feast day, with the blessing by the Patriarch of Venice Giuseppe Sarto, later Pope Pius X, and the laying of the cornerstone by Prince Vittorio Emanuele, the count of Turin, as the King's representative.[114] For the first two years, work consisted in preparing the foundation which was extended outward by 3 metres (9.8 ft) on all sides. This was accomplished by driving in 3076 larch piles, roughly 3.8 metres (12 ft) in length and 21 centimetres (8.3 in) in diameter.[115] Eight layers of Istrian stone blocks were then placed on top to create the new foundation. This was completed in October 1905.[116] The first of the 1,203,000 bricks used for the new tower was laid in a second ceremony on 1 April 1906.[117] To facilitate construction, a mobile scaffold was conceived. It surrounded the tower on all sides and was raised as work progressed by extending the braces.[118]\n\n[P5] (from St Mark's Campanile - Wikipedia)\nAt the time of the reconstruction, the original foundation was extended from approximately 220 square metres (2,400 ft2) to 410 square metres (4,400 ft2) with the objective of distributing the weight of the bell tower on a larger base and reducing the load from 9 kilograms (20 lb) to 4 kilograms (8.8 lb) per 1 square centimetre (0.16 in2). This was done by driving additional piles into the clay. Three layers of oak planks were then laid on top of the piles followed by multiple layers of Istrian stone blocks. However, the old and the new foundations were not successfully fused into a unified whole, and they began to subside at different rates. As a result, cracks in the new tower were already visible in 1914 and multiplied over time. A monitoring system, installed in 1995, revealed that the tower was leaning by 7 centimetres (2.8 in).[130]\n\n[P6] (from St Mark's Campanile - Wikipedia)\nConstruction\n[edit]\nTower\n[edit]\nThe defensive system begun under Pietro Tribuno was likely provisional, and construction may have been limited to the reinforcement of pre-existing structures.[10] Medieval chronicles suggest that the laying of the foundation for the tower continued during the reigns of his immediate successors, Orso II Participazio (in office 912–932) and Pietro II Candiano (in office 932–939). Delays were likely due to the difficulty in developing suitable construction techniques as well as locating and importing building materials.[12][13][note 5] Some of the early bricks dated from the late Roman Empire and were salvaged from ruins on the mainland.[14] For the foundation, alder piles, roughly 1.5 metres (4.9 ft) in length and 26 centimetres (10 in) in diameter, were driven into a dense layer of clay located around 5 metres (16 ft) below the surface.[15][16] The piles were topped with two layers of oak planking on which multiple layers of stone were laid.[14]\n\n[P7] (from Maritime timeline - Wikipedia; Antiquity)\n- Around 600 BC: According to Herodotus, Necho II sends Phoenician expedition to circumnavigate Africa.\n- 6th century BC: Canal of the Pharaohs is built in Egypt.\n- 542 BC: First written record of a trireme.\n- 5th century BC: Hanno the Navigator explores the coast of West Africa.\n- 480 BC: Battle of Salamis, arguably the largest naval battle in ancient times.\n- 256 BC: Battle of Cape Ecnomus, one of Ancient Rome's first major naval victories over Carthage during the First Punic War\n- 247 BC: Lighthouse of Alexandria completed.\n- 214 BC: Lingqu Canal built.\n- 31 BC: Battle of Actium decides the Final War of the Roman Republic.\n- 50 AD: Austronesians reach and colonize Madagascar from Borneo, crossing the entirety of the Indian Ocean. There is evidence of multiple back-and-forth crossings.[12][13]\n\n[P8] (from Ezekiel - Wikipedia)\nWhen they went out from before Ezekiel, the Holy One blessed be He revealed Himself and said: 'Ezekiel, what do you think, that I will not stand by them? I will certainly stand by them.' That is what is written: \"So said the Lord God: Concerning this too, I will acquiesce to the house of Israel\" (Ezekiel 36:37). 'But leave them and do not say anything to them. I will leave them to proceed unsuspecting.'[21]\nChristian tradition\n[edit]\n\nEzekiel’s “renewed covenant “ with Israel promises to “remove your hearts of stone and put in a heart of flesh so you can follow my statutes” (EZ 37:21-27). This is quoted by the apostle Paul in his second letter to the Corinthians (3:3). Ezekiel’s visions of the 4 living creatures (EZ chapter 1), the battle against Gog of Magog (EZ chapters 38-39) and his vision of a river flowing from the temple EZ 47:1-12) are quoted and reinterpreted in Revelation (4:6, 20:7, 22:1).\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2405,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1853,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 115.2
+}

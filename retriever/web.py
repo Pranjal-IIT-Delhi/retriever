@@ -20,7 +20,7 @@ from .checklist import summary as checklist_summary
 from .config import load_settings
 from .endpoint import NoModelServer
 from .pipeline import ResearchPipeline
-from .render import render_html
+from .render import render_html, render_passages_html
 
 PAGE = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -227,8 +227,11 @@ class _Handler(BaseHTTPRequestHandler):
         try:
             settings = self.server.settings_factory(budget)
             report = asyncio.run(ResearchPipeline(settings, on_event=on_event).run(question))
-            body = render_html(report.question, report.draft, {c.id: c for c in report.claims}, report.findings,
-                               report.stats, report.notices)
+            if settings.mock_llm:
+                body = render_passages_html(report.question, report.passages, report.stats)
+            else:
+                body = render_html(report.question, report.draft, {c.id: c for c in report.claims},
+                                   report.findings, report.stats, report.notices)
             items = [i.model_dump() for i in report.checklist]
             self._event("answer", {"html": body, "markdown": report.markdown, "checklist": items,
                                    "checklist_summary": checklist_summary(report.checklist)})

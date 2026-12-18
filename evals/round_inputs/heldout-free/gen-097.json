@@ -1,0 +1,721 @@
+{
+ "id": "gen-097",
+ "question": "Why do we add an extra day to the calendar in leap years, and why is 1900 not a leap year?",
+ "category": "explain",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Why do we add an extra day to the calendar in leap years, and why is 1900 not a leap year?",
+  "add extra calendar leap years 1900 not leap"
+ ],
+ "search_calls": [
+  {
+   "provider": "ddgs",
+   "query": "add extra calendar leap years 1900 not leap",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.124,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "Why do we add an extra day to the calendar in leap years, and why is 1900 not a leap year?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.241,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Why do we add an extra day to the calendar in leap years, and why is 1900 not a leap year?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 36.709,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "add extra calendar leap years 1900 not leap",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 42.682,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "ddgs": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 6,
+ "wikimedia_wait_seconds": 42.0,
+ "search_results": {
+  "Why do we add an extra day to the calendar in leap years, and why is 1900 not a leap year?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Leap_year",
+    "title": "Leap year",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://pittsford.macaronikid.com/articles/65cf2232e7c7b30506a9f99b/the-lowdown-on-leap-year-why-do-we-add-that-extra-day",
+    "title": "The Lowdown On Leap Year: Why Do We Add That Extra Day?",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Century_leap_year",
+    "title": "Century leap year",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://tukuk.org/blog/leap-years-and-leap-seconds-explained",
+    "title": "Leap Years and Leap Seconds: Why the Calendar... — Tukuk-OS",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Leap_second",
+    "title": "Leap second",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.npr.org/2024/02/26/1232986212/leap-day-explained",
+    "title": "How does leap day work? Your every-four-years refresher : NPR",
+    "provider": "ddgs"
+   }
+  ],
+  "add extra calendar leap years 1900 not leap": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Century_leap_year",
+    "title": "Century leap year",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://miniwebtool.com/when-is-leap-year/",
+    "title": "When is Leap Year? - Free Check Any Year, Plus the Last and Next",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Leap_year",
+    "title": "Leap year",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.mathsisfun.com/leap-years.html",
+    "title": "Leap Years | Math is Fun",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Hebrew_calendar",
+    "title": "Hebrew calendar",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://timesofmalta.com/article/1900-not-leap.157490",
+    "title": "1900 not leap",
+    "provider": "ddgs"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://pittsford.macaronikid.com/articles/65cf2232e7c7b30506a9f99b/the-lowdown-on-leap-year-why-do-we-add-that-extra-day",
+   "site": "pittsford.macaronikid.com",
+   "title": "The Lowdown On Leap Year: Why Do We Add That Extra Day?",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 2,
+   "url": "https://tukuk.org/blog/leap-years-and-leap-seconds-explained",
+   "site": "tukuk.org",
+   "title": "Leap Years and Leap Seconds: Why the Calendar... — Tukuk-OS",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 3,
+   "url": "https://miniwebtool.com/when-is-leap-year/",
+   "site": "miniwebtool.com",
+   "title": "When is Leap Year? - Free Check Any Year, Plus the Last and Next",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 4,
+   "url": "https://www.npr.org/2024/02/26/1232986212/leap-day-explained",
+   "site": "npr.org",
+   "title": "How does leap day work? Your every-four-years refresher : NPR",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 5,
+   "url": "https://en.wikipedia.org/wiki/Leap_year",
+   "site": "en.wikipedia.org",
+   "title": "Leap year",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 35458
+  },
+  {
+   "rank": 6,
+   "url": "https://timesofmalta.com/article/1900-not-leap.157490",
+   "site": "timesofmalta.com",
+   "title": "1900 not leap",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/Century_leap_year",
+   "site": "en.wikipedia.org",
+   "title": "Century leap year",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2943
+  },
+  {
+   "rank": 8,
+   "url": "https://en.wikipedia.org/wiki/Hebrew_calendar",
+   "site": "en.wikipedia.org",
+   "title": "Hebrew calendar",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 87465
+  },
+  {
+   "rank": 9,
+   "url": "https://en.wikipedia.org/wiki/Leap_second",
+   "site": "en.wikipedia.org",
+   "title": "Leap second",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 57409
+  },
+  {
+   "rank": 10,
+   "url": "https://www.mathsisfun.com/leap-years.html",
+   "site": "mathsisfun.com",
+   "title": "Leap Years | Math is Fun",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Leap_year",
+   "title": "Leap year - Wikipedia",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 128,
+   "text": "Leap year\nA leap year (also known as an intercalary year or bissextile year[a]) is a calendar year that contains an additional day (or, in the case of a lunisolar calendar, a month) compared to a common year. The 366th day (or 13th month) is added to keep the calendar year synchronised with the astronomical year or seasonal year.[1] Since astronomical events and seasons do not repeat in a whole number of days, calendars that have a constant number of days each year will unavoidably drift over time with respect to the seasons. By inserting an additional day—a leap day—or an additional month—a leap month—into some years but not others, the drift between a civilisation's dating system and the physical properties of the Solar System can be avoided."
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Century_leap_year",
+   "title": "Century leap year - Wikipedia",
+   "start": 518,
+   "context": "",
+   "header": "",
+   "words": 186,
+   "text": "Like all leap years, it has an extra day in February for a total of 366 days instead of 365. In the obsolete Julian calendar, all years that were divisible by 4, including end-of-century years, were considered leap years. The Julian rule, however, adds too many leap days (about three extra leap days in 400 years), which resulted in the calendar drifting gradually with respect to the astronomical seasons. To remedy this, Pope Gregory XIII introduced in 1582 a slightly modified version of the Julian calendar, the Gregorian calendar, where century years are leap years only if they are divisible by 400. This eliminates three of the four end-of-century years in a 400-year period. For example, the years 1600, 2000, 2400, and 2800 are century leap years since those numbers are evenly divisible by 400, while 1700, 1800, 1900, 2100, 2200, 2300, 2500, 2600, 2700, 2900, and 3000 are common years despite being evenly divisible by 4. This scheme brings the average length of the calendar year significantly closer to the astronomical length of the year, nearly eliminating the drift of the calendar against the seasons."
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Leap_year",
+   "title": "Leap year - Wikipedia",
+   "start": 755,
+   "context": "",
+   "header": "",
+   "words": 129,
+   "text": "An astronomical year lasts slightly less than 3651⁄4 days. The historic Julian calendar has three common years of 365 days followed by a leap year of 366 days, by extending February to 29 days rather than the common 28. The Gregorian calendar, the world's most widely used civil calendar, makes a further adjustment for the small error in the Julian algorithm; this extra leap day occurs in each year that is a multiple of 4, except for years evenly divisible by 100 but not by 400. Thus 1600, 2000 and 2400 are leap years, but 1700, 1800, 1900, 2100, 2200, and 2300 are not. In the Solar Hijri and Bahá'í calendars, a leap day is added whenever needed to ensure that the following year begins on the March equinox."
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Leap_year",
+   "title": "Leap year - Wikipedia",
+   "start": 1900,
+   "context": "",
+   "header": "",
+   "words": 165,
+   "text": "The term leap year probably comes from the fact that a fixed date in the Gregorian calendar normally advances one day of the week from one year to the next, but the day of the week in the 12 months following the leap day (from 1 March through 28 February of the following year) will advance two days due to the extra day, thus leaping over one day in the week.[2][3] For example, since 1 March was a Friday in 2024, a Saturday in 2025, and a Sunday in 2026, and will be a Monday in 2027, the date will then \"leap\" over Tuesday to fall on a Wednesday in 2028.\nFrom 1972 to 2016, the length of a day was also occasionally corrected by inserting a leap second into Coordinated Universal Time (UTC) because of variations in Earth's rotation period. Unlike leap days, leap seconds were not introduced on a regular schedule because variations in the length of the day were not entirely predictable."
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Century_leap_year",
+   "title": "Century leap year - Wikipedia",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 90,
+   "text": "Century leap year\n\nA century leap year is a leap year in the Gregorian calendar that is evenly divisible by 400.[2] This means that the other three century years are not leap years, making them an exception to the usual rule that a leap year is one that is evenly divisible by four (the Julian calendar does not have this exception). More specifically, the years 1600 and 2000 were century leap years while (where the Gregorian rule was observed) 1700, 1800 and 1900 were century common years.\nGregorian reform\n[edit]"
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Hebrew_calendar",
+   "title": "Hebrew calendar - Wikipedia",
+   "start": 20600,
+   "context": "",
+   "header": "",
+   "words": 64,
+   "text": "[edit]\nBesides the adding of leap months, the year length is sometimes adjusted by adding one day to the month of Marcheshvan, or removing one day from the month of Kislev. Because each calendar year begins with Rosh Hashanah, adjusting the year length is equivalent to moving the day of the next Rosh Hashanah. Several rules are used to determine when this is performed."
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Leap_second",
+   "title": "Leap second - Wikipedia",
+   "start": 1111,
+   "context": "",
+   "header": "",
+   "words": 88,
+   "text": "Because the Earth's rotational speed varies in response to climatic and geological events,[3] UTC leap seconds were irregularly spaced and not precisely predictable. The decision to insert a leap second was made by the International Earth Rotation and Reference Systems Service (IERS), typically about six months in advance, to ensure that the difference between UTC and UT1 did not exceed the ±0.9 seconds variance threshold.[4] All were positive leap seconds, adding a second to a UTC day; while a negative leap second was theoretically possible, none ever occurred."
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Century_leap_year",
+   "title": "Century leap year - Wikipedia",
+   "start": 2352,
+   "context": "References",
+   "header": "",
+   "words": 98,
+   "text": "- ↑ \"Introduction to Calendars\". United States Naval Observatory. n.d. Retrieved 9 May 2022. Every year that is exactly divisible by four is a leap year, except for years that are exactly divisible by 100, but these centurial years are leap years if they are exactly divisible by 400. For example, the years 1700, 1800, and 1900 are not leap years, but the year 2000 is.\nExternal links\n[edit]\n- An Introduction to Calendars courtesy of the United States Naval Observatory Archived 2019-06-13 at the Wayback Machine\n- Frequently Asked Questions about Calendars\n- History of Gregorian Calendar"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhy do we add an extra day to the calendar in leap years, and why is 1900 not a leap year?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Leap year - Wikipedia)\nLeap year\nA leap year (also known as an intercalary year or bissextile year[a]) is a calendar year that contains an additional day (or, in the case of a lunisolar calendar, a month) compared to a common year. The 366th day (or 13th month) is added to keep the calendar year synchronised with the astronomical year or seasonal year.[1] Since astronomical events and seasons do not repeat in a whole number of days, calendars that have a constant number of days each year will unavoidably drift over time with respect to the seasons. By inserting an additional day—a leap day—or an additional month—a leap month—into some years but not others, the drift between a civilisation's dating system and the physical properties of the Solar System can be avoided.\n\n[P2] (from Century leap year - Wikipedia)\nLike all leap years, it has an extra day in February for a total of 366 days instead of 365. In the obsolete Julian calendar, all years that were divisible by 4, including end-of-century years, were considered leap years. The Julian rule, however, adds too many leap days (about three extra leap days in 400 years), which resulted in the calendar drifting gradually with respect to the astronomical seasons. To remedy this, Pope Gregory XIII introduced in 1582 a slightly modified version of the Julian calendar, the Gregorian calendar, where century years are leap years only if they are divisible by 400. This eliminates three of the four end-of-century years in a 400-year period. For example, the years 1600, 2000, 2400, and 2800 are century leap years since those numbers are evenly divisible by 400, while 1700, 1800, 1900, 2100, 2200, 2300, 2500, 2600, 2700, 2900, and 3000 are common years despite being evenly divisible by 4. This scheme brings the average length of the calendar year significantly closer to the astronomical length of the year, nearly eliminating the drift of the calendar against the seasons.\n\n[P3] (from Leap year - Wikipedia)\nAn astronomical year lasts slightly less than 3651⁄4 days. The historic Julian calendar has three common years of 365 days followed by a leap year of 366 days, by extending February to 29 days rather than the common 28. The Gregorian calendar, the world's most widely used civil calendar, makes a further adjustment for the small error in the Julian algorithm; this extra leap day occurs in each year that is a multiple of 4, except for years evenly divisible by 100 but not by 400. Thus 1600, 2000 and 2400 are leap years, but 1700, 1800, 1900, 2100, 2200, and 2300 are not. In the Solar Hijri and Bahá'í calendars, a leap day is added whenever needed to ensure that the following year begins on the March equinox.\n\n[P4] (from Leap year - Wikipedia)\nThe term leap year probably comes from the fact that a fixed date in the Gregorian calendar normally advances one day of the week from one year to the next, but the day of the week in the 12 months following the leap day (from 1 March through 28 February of the following year) will advance two days due to the extra day, thus leaping over one day in the week.[2][3] For example, since 1 March was a Friday in 2024, a Saturday in 2025, and a Sunday in 2026, and will be a Monday in 2027, the date will then \"leap\" over Tuesday to fall on a Wednesday in 2028.\nFrom 1972 to 2016, the length of a day was also occasionally corrected by inserting a leap second into Coordinated Universal Time (UTC) because of variations in Earth's rotation period. Unlike leap days, leap seconds were not introduced on a regular schedule because variations in the length of the day were not entirely predictable.\n\n[P5] (from Century leap year - Wikipedia)\nCentury leap year\n\nA century leap year is a leap year in the Gregorian calendar that is evenly divisible by 400.[2] This means that the other three century years are not leap years, making them an exception to the usual rule that a leap year is one that is evenly divisible by four (the Julian calendar does not have this exception). More specifically, the years 1600 and 2000 were century leap years while (where the Gregorian rule was observed) 1700, 1800 and 1900 were century common years.\nGregorian reform\n[edit]\n\n[P6] (from Hebrew calendar - Wikipedia)\n[edit]\nBesides the adding of leap months, the year length is sometimes adjusted by adding one day to the month of Marcheshvan, or removing one day from the month of Kislev. Because each calendar year begins with Rosh Hashanah, adjusting the year length is equivalent to moving the day of the next Rosh Hashanah. Several rules are used to determine when this is performed.\n\n[P7] (from Leap second - Wikipedia)\nBecause the Earth's rotational speed varies in response to climatic and geological events,[3] UTC leap seconds were irregularly spaced and not precisely predictable. The decision to insert a leap second was made by the International Earth Rotation and Reference Systems Service (IERS), typically about six months in advance, to ensure that the difference between UTC and UT1 did not exceed the ±0.9 seconds variance threshold.[4] All were positive leap seconds, adding a second to a UTC day; while a negative leap second was theoretically possible, none ever occurred.\n\n[P8] (from Century leap year - Wikipedia; References)\n- ↑ \"Introduction to Calendars\". United States Naval Observatory. n.d. Retrieved 9 May 2022. Every year that is exactly divisible by four is a leap year, except for years that are exactly divisible by 100, but these centurial years are leap years if they are exactly divisible by 400. For example, the years 1700, 1800, and 1900 are not leap years, but the year 2000 is.\nExternal links\n[edit]\n- An Introduction to Calendars courtesy of the United States Naval Observatory Archived 2019-06-13 at the Wayback Machine\n- Frequently Asked Questions about Calendars\n- History of Gregorian Calendar\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 1955,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1403,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 46.7
+}

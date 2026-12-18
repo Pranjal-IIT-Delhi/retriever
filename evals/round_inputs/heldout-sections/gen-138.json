@@ -1,0 +1,758 @@
+{
+ "id": "gen-138",
+ "question": "On what date was the world's first human-to-human heart transplant performed at Groote Schuur Hospital in Cape Town?",
+ "category": "long_tail",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "On what date was the world's first human-to-human heart transplant performed at Groote Schuur Hospital in Cape Town?",
+  "world's first human-to-human heart transplant performed Groote Schuur Hospital Cape Town"
+ ],
+ "search_calls": [
+  {
+   "provider": "jina",
+   "query": "world's first human-to-human heart transplant performed Groote Schuur Hospital Cape Town",
+   "outcome": "HTTPStatusError",
+   "results": null,
+   "seconds": 0.906,
+   "error": "Client error '402 Payment Required' for url 'https://s.jina.ai/?q=world%27s+first+human-to-human+heart+transplant+performed+Groote+Schuur+Hospital+Cape+Town'\nFor more information check: https://develo"
+  },
+  {
+   "provider": "jina",
+   "query": "On what date was the world's first human-to-human heart transplant performed at Groote Schuur Hospital in Cape Town?",
+   "outcome": "HTTPStatusError",
+   "results": null,
+   "seconds": 0.922,
+   "error": "Client error '402 Payment Required' for url 'https://s.jina.ai/?q=On+what+date+was+the+world%27s+first+human-to-human+heart+transplant+performed+at+Groote+Schuur+Hospital+in+Cape+Town%3F'\nFor more inf"
+  },
+  {
+   "provider": "exa",
+   "query": "On what date was the world's first human-to-human heart transplant performed at Groote Schuur Hospital in Cape Town?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.219,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "world's first human-to-human heart transplant performed Groote Schuur Hospital Cape Town",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.422,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "world's first human-to-human heart transplant performed Groote Schuur Hospital Cape Town",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.797,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "On what date was the world's first human-to-human heart transplant performed at Groote Schuur Hospital in Cape Town?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.937,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "On what date was the world's first human-to-human heart transplant performed at Groote Schuur Hospital in Cape Town?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 8.312,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "world's first human-to-human heart transplant performed Groote Schuur Hospital Cape Town",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 15.781,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "jina": 2,
+  "exa": 2,
+  "tavily": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 12.0,
+ "search_results": {
+  "On what date was the world's first human-to-human heart transplant performed at Groote Schuur Hospital in Cape Town?": [
+   {
+    "rank": 1,
+    "url": "https://health.uct.ac.za/cardiothoracic-surgery/historical/first-human-heart-transplant",
+    "title": "World's First Human Heart Transplant | Chris Barnard Division of Cardiothoracic Surgery",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://streamlinefeed.co.ke/history/dr-christiaan-barnard-s-1967-world-first-human-to-human-heart-transplant",
+    "title": "First Human Heart Transplant 1967: Dr. Christiaan Barnard | Historical Events | Streamline",
+    "provider": "tavily"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Heart_transplantation",
+    "title": "Heart transplantation",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://health.uct.ac.za/cardiothoracic-surgery/articles/2017-02-13-50th-anniversary-first-human-heart-transplant",
+    "title": "50th Anniversary of the First Human Heart Transplant | Chris Barnard Division of Cardiothoracic Surgery",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://biologyinsights.com/when-was-the-first-successful-heart-transplant",
+    "title": "When Was the First Successful Heart Transplant? - Biology Insights",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/Heart",
+    "title": "Heart",
+    "provider": "wikipedia"
+   }
+  ],
+  "world's first human-to-human heart transplant performed Groote Schuur Hospital Cape Town": [
+   {
+    "rank": 1,
+    "url": "https://sahistory.org.za/dated-event/dr-chris-barnard-performs-worlds-first-human-heart-transplant-0",
+    "title": "Dr Chris Barnard performs the world's first human heart transplant | South African History Online",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.scielo.org.za/j/samj/a/sDvFGK4HgYNNgL5btDSWrqL/?lang=en",
+    "title": "South Africa - The world's first human-to-human heart transplant at Groote Schuur Hospital: 50 years later The world's first human-to-human heart transplant at Groote Schuur Hospital: 50 years later",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://health.uct.ac.za/cardiothoracic-surgery/historical/first-human-heart-transplant",
+    "title": "World's First Human Heart Transplant | Chris Barnard Division of Cardiothoracic Surgery",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4200566",
+    "title": "The first human heart transplant and further advances in cardiac transplantation at Groote Schuur Hospital and the University of Cape Town",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Heart_transplantation",
+    "title": "Heart transplantation",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4200566",
+    "title": "The first human heart transplant and further advances in cardiac transplantation at Groote Schuur Hospital and the University of Cape Town",
+    "provider": "tavily"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://en.wikipedia.org/wiki/Heart",
+   "site": "en.wikipedia.org",
+   "title": "Heart",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 109048
+  },
+  {
+   "rank": 2,
+   "url": "https://www.scielo.org.za/j/samj/a/sDvFGK4HgYNNgL5btDSWrqL/?lang=en",
+   "site": "scielo.org.za",
+   "title": "South Africa - The world's first human-to-human heart transplant at Groote Schuur Hospital: 50 years later The world's first human-to-human heart transplant at Groote Schuur Hospital: 50 years later",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 7821
+  },
+  {
+   "rank": 3,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4200566",
+   "site": "pmc.ncbi.nlm.nih.gov",
+   "title": "The first human heart transplant and further advances in cardiac transplantation at Groote Schuur Hospital and the University of Cape Town",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 29392
+  },
+  {
+   "rank": 4,
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4200566",
+   "site": "ncbi.nlm.nih.gov",
+   "title": "The first human heart transplant and further advances in cardiac transplantation at Groote Schuur Hospital and the University of Cape Town",
+   "verdict": "duplicate",
+   "note": "same page as https://pmc.ncbi.nlm.nih.gov/articles/PMC4200566",
+   "via": "",
+   "chars": 29392
+  },
+  {
+   "rank": 5,
+   "url": "https://streamlinefeed.co.ke/history/dr-christiaan-barnard-s-1967-world-first-human-to-human-heart-transplant",
+   "site": "streamlinefeed.co.ke",
+   "title": "First Human Heart Transplant 1967: Dr. Christiaan Barnard | Historical Events | Streamline",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 6011
+  },
+  {
+   "rank": 6,
+   "url": "https://health.uct.ac.za/cardiothoracic-surgery/articles/2017-02-13-50th-anniversary-first-human-heart-transplant",
+   "site": "health.uct.ac.za",
+   "title": "50th Anniversary of the First Human Heart Transplant | Chris Barnard Division of Cardiothoracic Surgery",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 448
+  },
+  {
+   "rank": 7,
+   "url": "https://sahistory.org.za/dated-event/dr-chris-barnard-performs-worlds-first-human-heart-transplant-0",
+   "site": "sahistory.org.za",
+   "title": "Dr Chris Barnard performs the world's first human heart transplant | South African History Online",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1537
+  },
+  {
+   "rank": 8,
+   "url": "https://en.wikipedia.org/wiki/Heart_transplantation",
+   "site": "en.wikipedia.org",
+   "title": "Heart transplantation",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 23598
+  },
+  {
+   "rank": 9,
+   "url": "https://biologyinsights.com/when-was-the-first-successful-heart-transplant",
+   "site": "biologyinsights.com",
+   "title": "When Was the First Successful Heart Transplant? - Biology Insights",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 15038
+  },
+  {
+   "rank": 10,
+   "url": "https://health.uct.ac.za/cardiothoracic-surgery/historical/first-human-heart-transplant",
+   "site": "health.uct.ac.za",
+   "title": "World's First Human Heart Transplant | Chris Barnard Division of Cardiothoracic Surgery",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 4628
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://www.scielo.org.za/j/samj/a/sDvFGK4HgYNNgL5btDSWrqL/?lang=en",
+   "title": "The world's first human-to-human heart transplant at Groote Schuur Hospital: 50 years later",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 146,
+   "text": "The world's first human-to-human heart transplant at Groote Schuur Hospital: 50 years later\nFifty years ago, on 3 December 1967, the world's first human-to-human heart transplant was performed by Dr Christiaan Barnard at Groote Schuur Hospital in Cape Town. This was, and probably will remain, the most publicised medical event of all time, making headlines in nearly every international newspaper, magazine and tabloid within days of the event. The idea of transplanting a heart from one human to another captured the minds and imaginations of the public like no other medical event before or since. The only other iconic event in that era that was equally well publicised was man's first landing on the moon 18 months later.\nThis medical breakthrough was published in the SAMJ 3 weeks later, towards the end of December 1967, and is one of the most cited articles in this journal."
+  },
+  {
+   "id": "P2",
+   "url": "https://sahistory.org.za/dated-event/dr-chris-barnard-performs-worlds-first-human-heart-transplant-0",
+   "title": "Dr Chris Barnard performs the world's first human heart transplant",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 251,
+   "text": "On 3 December 1967, South African doctor, Dr Christiaan (Chris) Barnard, performed the world's first human to human heart transplant at Groote Schuur Hospital, Cape Town. This extraordinary event which pushed the boundaries of science into the dawn of a new medical epoch took place inside Charles Saint Theatre at Groote Schuur Hospital. After a decade of heart surgery, Barnard and his gifted cardiothoracic team of thirty (which included his brother Marius), were well equipped to perform the nine hour long operation.\nThe recipient was Louis Washkansky, a fifty three year old grocer with a debilitating heart condition. Washkansky received the heart of Denise Darvall, a young woman who was run over by a car on 2 December and had been declared brain dead after suffering serious brain damage. Her father, Edward Darvall agreed to the donation of his daughter's heart and kidneys. The operation started shortly after midnight on a Saturday night and was completed the next morning just before 6 a.m. when the new heart in the chest of Louis Washkansky was electrically shocked into action. After regaining consciousness he was able to talk and on occasion, to walk but his condition deteriorated and died of pneumonia eighteen days after the heart transplant.\nGroote Schuur Hospital has set up the 'Heart of Cape Town Museum' which honours those who played a leading role in the surgical feat. Theatres A and B are the orginal theatres and have been recreated to display an authentic representation of the ground breaking operation."
+  },
+  {
+   "id": "P3",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4200566",
+   "title": "The first human heart transplant and further advances in cardiac transplantation at Groote Schuur Hospital and the University of Cape Town",
+   "start": 1909,
+   "context": "",
+   "header": "",
+   "words": 88,
+   "text": "Christiaan Barnard with his team, performed the world’s first human-to-human heart transplant operation on 3 December 1967. It was a major historical event and a significant breakthrough for medical science. The article describing this remarkable achievement, titled ‘A human cardiac transplant: an interim report of a successful operation performed at Groote Schuur Hospital, Cape Town’ was published just three weeks after the event in a special edition of the South African Medical Journal.1 This must rank as one of the most rapidly published medical reports of all time."
+  },
+  {
+   "id": "P4",
+   "url": "https://health.uct.ac.za/cardiothoracic-surgery/articles/2017-02-13-50th-anniversary-first-human-heart-transplant",
+   "title": "50th Anniversary of the First Human Heart Transplant",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 68,
+   "text": "50th Anniversary of the First Human Heart Transplant\n \n \nOn December 3, 1967, Professor Christiaan (Chris) Barnard performed the World's first human heart transplant at Groote Schuur Hospital. That procedure, described by Barnard as \"not that great an event - certainly not in the history of medicine\" continues to attract public and professional interest half a century later. Read more about that historic event and the planned anniversary event."
+  },
+  {
+   "id": "P5",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4200566",
+   "title": "The first human heart transplant and further advances in cardiac transplantation at Groote Schuur Hospital and the University of Cape Town",
+   "start": 3238,
+   "context": "",
+   "header": "",
+   "words": 120,
+   "text": "Christiaan Barnard.\nFig. 2.\n\nGroote Schuur at the time of the first transplant.\nThe first transplant\nOn the night of 2/3 December 1967, Barnard performed the world’s first human-to-human orthotopic heart transplant in his patient, Louis Washkansky. Today, when heart transplantation has become a relatively routine and commonplace procedure, one may be inclined to underestimate Barnard’s immense courage in undertaking this first operation. Washkansky, a 53-year-old man with severe coronary insufficiency, was far from an ideal recipient by today’s standards, being a diabetic and a smoker with peripheral vascular disease. Furthermore, his massive dependent oedema had required drainage by needles placed into the subcutaneous tissues of the lower legs, and these puncture sites and accompanying stasis ulcers had become infected."
+  },
+  {
+   "id": "P6",
+   "url": "https://biologyinsights.com/when-was-the-first-successful-heart-transplant",
+   "title": "When Was the First Successful Heart Transplant?",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 177,
+   "text": "Christiaan Barnard performed the first human-to-human heart transplant on December 3, 1967, at Groote Schuur Hospital in Cape Town, South Africa. The recipient, Louis Washkansky, survived 18 days before dying of pneumonia, raising an immediate question that still echoes in transplant medicine: what counts as “successful”? The operation itself was a technical triumph, but keeping a patient alive long afterward required breakthroughs in immunology and intensive care that were still years away.\nWhat Happened on December 3, 1967\nWashkansky was a 54-year-old grocer with end-stage heart failure. His donor was Denise Darvall, a 25-year-old woman fatally injured in a car accident. Barnard and a team of about 30 medical staff worked through the night, removing Darvall’s heart and transplanting it into Washkansky’s chest. The new heart began beating on its own, and Washkansky initially recovered well enough to sit up in bed and talk to visitors. Within days, though, infection set in. The drugs used to prevent his immune system from attacking the donor heart also left him defenseless against pneumonia, and he died on December 21."
+  },
+  {
+   "id": "P7",
+   "url": "https://health.uct.ac.za/cardiothoracic-surgery/historical/first-human-heart-transplant",
+   "title": "World's First Human Heart Transplant | University of Cape Town",
+   "start": 3585,
+   "context": "",
+   "header": "",
+   "words": 165,
+   "text": "Apart from these people there were still others who supported the project in the background in many different ways. The separate links in the historical chain had all been forged and shortly after midnight on that Saturday surgery began. Just before 6 a.m. on Sunday 3 December 1967 a new heart in the chest of Dr Louis Washkansky was electrically shocked into action.\n \nThe first human heart transplant in the world had been performed in Groote Schuur Hospital.\nThis event focused international attention on Groote Schuur Hospital and created a world-awareness of the expertise and abilities of its staff. Professor Barnard, without doubt, had the appropriate training, the background in research, and the necessary surgical skills to perform this remarkable feat. He also had the farsightedness and courage to take the medical, ethical and legal risk involved in performing a heart transplant. However, it must be remembered that this transplant could never have occurred without the skill and support of the many other disciplines involved."
+  },
+  {
+   "id": "P8",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4200566",
+   "title": "The first human heart transplant and further advances in cardiac transplantation at Groote Schuur Hospital and the University of Cape Town",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 168,
+   "text": "Summary\nSummary\nChristiaan (Chris) Barnard was born in 1922 and qualified in medicine at the University of Cape Town in 1946. Following surgical training in South Africa and the USA, Barnard established a successful open-heart surgery programme at Groote Schuur Hospital and the University of Cape Town in 1958. In 1967, he led the team that performed the world’s first human-to-human heart transplant. The article describing this remarkable achievement was published in the South African Medical Journal just three weeks after the event and is one of the most cited articles in the cardiovascular field. In the lay media as well, this first transplant remains the most publicised event in world medical history.\nAlthough the first heart transplant patient survived only 18 days, four of Groote Schuur Hospital’s first 10 patients survived for more than one year, two living for 13 and 23 years, respectively. This relative success amid many failures worldwide did much to generate guarded optimism that heart transplantation would eventually become a viable therapeutic option."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nOn what date was the world's first human-to-human heart transplant performed at Groote Schuur Hospital in Cape Town?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from The world's first human-to-human heart transplant at Groote Schuur Hospital: 50 years later)\nThe world's first human-to-human heart transplant at Groote Schuur Hospital: 50 years later\nFifty years ago, on 3 December 1967, the world's first human-to-human heart transplant was performed by Dr Christiaan Barnard at Groote Schuur Hospital in Cape Town. This was, and probably will remain, the most publicised medical event of all time, making headlines in nearly every international newspaper, magazine and tabloid within days of the event. The idea of transplanting a heart from one human to another captured the minds and imaginations of the public like no other medical event before or since. The only other iconic event in that era that was equally well publicised was man's first landing on the moon 18 months later.\nThis medical breakthrough was published in the SAMJ 3 weeks later, towards the end of December 1967, and is one of the most cited articles in this journal.\n\n[P2] (from Dr Chris Barnard performs the world's first human heart transplant)\nOn 3 December 1967, South African doctor, Dr Christiaan (Chris) Barnard, performed the world's first human to human heart transplant at Groote Schuur Hospital, Cape Town. This extraordinary event which pushed the boundaries of science into the dawn of a new medical epoch took place inside Charles Saint Theatre at Groote Schuur Hospital. After a decade of heart surgery, Barnard and his gifted cardiothoracic team of thirty (which included his brother Marius), were well equipped to perform the nine hour long operation.\nThe recipient was Louis Washkansky, a fifty three year old grocer with a debilitating heart condition. Washkansky received the heart of Denise Darvall, a young woman who was run over by a car on 2 December and had been declared brain dead after suffering serious brain damage. Her father, Edward Darvall agreed to the donation of his daughter's heart and kidneys. The operation started shortly after midnight on a Saturday night and was completed the next morning just before 6 a.m. when the new heart in the chest of Louis Washkansky was electrically shocked into action. After regaining consciousness he was able to talk and on occasion, to walk but his condition deteriorated and died of pneumonia eighteen days after the heart transplant.\nGroote Schuur Hospital has set up the 'Heart of Cape Town Museum' which honours those who played a leading role in the surgical feat. Theatres A and B are the orginal theatres and have been recreated to display an authentic representation of the ground breaking operation.\n\n[P3] (from The first human heart transplant and further advances in cardiac transplantation at Groote Schuur Hospital and the University of Cape Town)\nChristiaan Barnard with his team, performed the world’s first human-to-human heart transplant operation on 3 December 1967. It was a major historical event and a significant breakthrough for medical science. The article describing this remarkable achievement, titled ‘A human cardiac transplant: an interim report of a successful operation performed at Groote Schuur Hospital, Cape Town’ was published just three weeks after the event in a special edition of the South African Medical Journal.1 This must rank as one of the most rapidly published medical reports of all time.\n\n[P4] (from 50th Anniversary of the First Human Heart Transplant)\n50th Anniversary of the First Human Heart Transplant\n \n \nOn December 3, 1967, Professor Christiaan (Chris) Barnard performed the World's first human heart transplant at Groote Schuur Hospital. That procedure, described by Barnard as \"not that great an event - certainly not in the history of medicine\" continues to attract public and professional interest half a century later. Read more about that historic event and the planned anniversary event.\n\n[P5] (from The first human heart transplant and further advances in cardiac transplantation at Groote Schuur Hospital and the University of Cape Town)\nChristiaan Barnard.\nFig. 2.\n\nGroote Schuur at the time of the first transplant.\nThe first transplant\nOn the night of 2/3 December 1967, Barnard performed the world’s first human-to-human orthotopic heart transplant in his patient, Louis Washkansky. Today, when heart transplantation has become a relatively routine and commonplace procedure, one may be inclined to underestimate Barnard’s immense courage in undertaking this first operation. Washkansky, a 53-year-old man with severe coronary insufficiency, was far from an ideal recipient by today’s standards, being a diabetic and a smoker with peripheral vascular disease. Furthermore, his massive dependent oedema had required drainage by needles placed into the subcutaneous tissues of the lower legs, and these puncture sites and accompanying stasis ulcers had become infected.\n\n[P6] (from When Was the First Successful Heart Transplant?)\nChristiaan Barnard performed the first human-to-human heart transplant on December 3, 1967, at Groote Schuur Hospital in Cape Town, South Africa. The recipient, Louis Washkansky, survived 18 days before dying of pneumonia, raising an immediate question that still echoes in transplant medicine: what counts as “successful”? The operation itself was a technical triumph, but keeping a patient alive long afterward required breakthroughs in immunology and intensive care that were still years away.\nWhat Happened on December 3, 1967\nWashkansky was a 54-year-old grocer with end-stage heart failure. His donor was Denise Darvall, a 25-year-old woman fatally injured in a car accident. Barnard and a team of about 30 medical staff worked through the night, removing Darvall’s heart and transplanting it into Washkansky’s chest. The new heart began beating on its own, and Washkansky initially recovered well enough to sit up in bed and talk to visitors. Within days, though, infection set in. The drugs used to prevent his immune system from attacking the donor heart also left him defenseless against pneumonia, and he died on December 21.\n\n[P7] (from World's First Human Heart Transplant | University of Cape Town)\nApart from these people there were still others who supported the project in the background in many different ways. The separate links in the historical chain had all been forged and shortly after midnight on that Saturday surgery began. Just before 6 a.m. on Sunday 3 December 1967 a new heart in the chest of Dr Louis Washkansky was electrically shocked into action.\n \nThe first human heart transplant in the world had been performed in Groote Schuur Hospital.\nThis event focused international attention on Groote Schuur Hospital and created a world-awareness of the expertise and abilities of its staff. Professor Barnard, without doubt, had the appropriate training, the background in research, and the necessary surgical skills to perform this remarkable feat. He also had the farsightedness and courage to take the medical, ethical and legal risk involved in performing a heart transplant. However, it must be remembered that this transplant could never have occurred without the skill and support of the many other disciplines involved.\n\n[P8] (from The first human heart transplant and further advances in cardiac transplantation at Groote Schuur Hospital and the University of Cape Town)\nSummary\nSummary\nChristiaan (Chris) Barnard was born in 1922 and qualified in medicine at the University of Cape Town in 1946. Following surgical training in South Africa and the USA, Barnard established a successful open-heart surgery programme at Groote Schuur Hospital and the University of Cape Town in 1958. In 1967, he led the team that performed the world’s first human-to-human heart transplant. The article describing this remarkable achievement was published in the South African Medical Journal just three weeks after the event and is one of the most cited articles in the cardiovascular field. In the lay media as well, this first transplant remains the most publicised event in world medical history.\nAlthough the first heart transplant patient survived only 18 days, four of Groote Schuur Hospital’s first 10 patients survived for more than one year, two living for 13 and 23 years, respectively. This relative success amid many failures worldwide did much to generate guarded optimism that heart transplantation would eventually become a viable therapeutic option.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2298,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1746,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [
+  "search jina (world's first human-to-human heart transplant performed Groo): HTTPStatusError Client error '402 Payment Required' for url 'https://s.jina.ai/?q=world%27s+first+human-to-human+heart+transplant+performed+Groote+Schuur+Hospital+Cape+Town'\nFor more information check: https://develo",
+  "search jina (On what date was the world's first human-to-human heart tran): HTTPStatusError Client error '402 Payment Required' for url 'https://s.jina.ai/?q=On+what+date+was+the+world%27s+first+human-to-human+heart+transplant+performed+at+Groote+Schuur+Hospital+in+Cape+Town%3F'\nFor more inf"
+ ],
+ "seconds": 25.6
+}

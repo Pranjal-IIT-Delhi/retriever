@@ -1,0 +1,701 @@
+{
+ "id": "gen-072",
+ "question": "What is the standard UTC offset of the time zone used in Kathmandu?",
+ "category": "table",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "What is the standard UTC offset of the time zone used in Kathmandu?",
+  "standard UTC offset time zone used Kathmandu"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "What is the standard UTC offset of the time zone used in Kathmandu?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.357,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "standard UTC offset time zone used Kathmandu",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.306,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "What is the standard UTC offset of the time zone used in Kathmandu?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.367,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "standard UTC offset time zone used Kathmandu",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 50.748,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "ddgs": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 1,
+ "wikimedia_wait_seconds": 50.0,
+ "search_results": {
+  "What is the standard UTC offset of the time zone used in Kathmandu?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/List_of_UTC_offsets",
+    "title": "List of UTC offsets",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.timeanddate.com/time/zone/nepal/kathmandu",
+    "title": "Time Zone & Clock Changes in Kathmandu, Nepal",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Time_zone",
+    "title": "Time zone",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://devbox.tools/utils/current-time/kathmandu/",
+    "title": "Current Local Time in Kathmandu – Find Out the Current Time",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/List_of_tz_database_time_zones",
+    "title": "List of tz database time zones",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://advanceyourcareer.domainacademy.edu.mt/time-zone-in-kathmandu",
+    "title": "What Time Is It in Kathmandu? The Definitive Guide to Nepal’s Time...",
+    "provider": "ddgs"
+   }
+  ],
+  "standard UTC offset time zone used Kathmandu": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/List_of_UTC_offsets",
+    "title": "List of UTC offsets",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://globaltimeatlas.com/city/kathmandu/",
+    "title": "Time in Kathmandu, Nepal Now (GMT+5:45)... | GlobalTimeAtlas",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Time_zone",
+    "title": "Time zone",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://advanceyourcareer.domainacademy.edu.mt/time-zone-in-kathmandu",
+    "title": "What Time Is It in Kathmandu? The Definitive Guide to Nepal’s Time...",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/List_of_tz_database_time_zones",
+    "title": "List of tz database time zones",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://exactclock.app/en/kathmandu/",
+    "title": "Time in Kathmandu Now – Exact Local Time | ExactClock",
+    "provider": "ddgs"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://advanceyourcareer.domainacademy.edu.mt/time-zone-in-kathmandu",
+   "site": "advanceyourcareer.domainacademy.edu.mt",
+   "title": "What Time Is It in Kathmandu? The Definitive Guide to Nepal’s Time...",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 2,
+   "url": "https://www.timeanddate.com/time/zone/nepal/kathmandu",
+   "site": "timeanddate.com",
+   "title": "Time Zone & Clock Changes in Kathmandu, Nepal",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 3,
+   "url": "https://globaltimeatlas.com/city/kathmandu/",
+   "site": "globaltimeatlas.com",
+   "title": "Time in Kathmandu, Nepal Now (GMT+5:45)... | GlobalTimeAtlas",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 4,
+   "url": "https://en.wikipedia.org/wiki/Time_zone",
+   "site": "en.wikipedia.org",
+   "title": "Time zone",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 45452
+  },
+  {
+   "rank": 5,
+   "url": "https://exactclock.app/en/kathmandu/",
+   "site": "exactclock.app",
+   "title": "Time in Kathmandu Now – Exact Local Time | ExactClock",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 6,
+   "url": "https://en.wikipedia.org/wiki/List_of_tz_database_time_zones",
+   "site": "en.wikipedia.org",
+   "title": "List of tz database time zones",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 4155
+  },
+  {
+   "rank": 7,
+   "url": "https://devbox.tools/utils/current-time/kathmandu/",
+   "site": "devbox.tools",
+   "title": "Current Local Time in Kathmandu – Find Out the Current Time",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 8,
+   "url": "https://en.wikipedia.org/wiki/List_of_UTC_offsets",
+   "site": "en.wikipedia.org",
+   "title": "List of UTC offsets",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 23879
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/List_of_UTC_offsets",
+   "title": "List of UTC offsets - Wikipedia",
+   "start": 1081,
+   "context": "",
+   "header": "",
+   "words": 115,
+   "text": "In the section names, the letter after the offset is that used in nautical time, with which the UTC offset section overlaps at least partially. Nautical time strictly partitions the globe at 15 degrees, whereas UTC offsets can deviate, for instance according to borders. If present, a dagger (†) indicates the usage of a nautical time zone letter outside of the standard geographic definition of that time zone.\nSome zones that are north/south of each other in the mid-Pacific differ by 24 hours in time – they have the same time of day but dates that are one day apart. The two extreme time zones on Earth (both in the mid-Pacific) differ by 26 hours."
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Time_zone",
+   "title": "Time zone - Wikipedia",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 131,
+   "text": "Time zone\n\nA time zone is an area which observes a uniform standard time for legal, commercial, and social purposes. Time zones tend to follow the boundaries between countries and their subdivisions instead of strictly following longitude, because it is convenient for areas in frequent communication to keep the same time.\nEach time zone is defined by a standard offset from Coordinated Universal Time (UTC). The offsets range from UTC−12:00 to UTC+14:00, and are usually a whole number of hours, but a few zones are offset by an additional 30 or 45 minutes, such as in India and Nepal. Some areas in a time zone may use a different offset for part of the year, typically one hour ahead during spring and summer, a practice known as daylight saving time (DST)."
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Time_zone",
+   "title": "Time zone - Wikipedia",
+   "start": 7298,
+   "context": "",
+   "header": "",
+   "words": 111,
+   "text": "By about 1900, almost all inhabited places on Earth had adopted a standard time zone, but only some of them used an hourly offset from GMT. Many applied the time at a local astronomical observatory to an entire country, without any reference to GMT. It took many decades before all time zones were based on some standard offset from GMT or Coordinated Universal Time (UTC). By 1929, the majority of countries had adopted hourly time zones, though some countries such as Iran, India, Myanmar, and parts of Australia had time zones with a 30-minute offset. Nepal was the last country to adopt a standard offset, shifting slightly to UTC+05:45 in 1986.[20]"
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Time_zone",
+   "title": "Time zone - Wikipedia",
+   "start": 11135,
+   "context": "",
+   "header": "",
+   "words": 73,
+   "text": "These calculations become more complicated near the time switch to or from daylight saving time, as the UTC offset for the area becomes a function of UTC time.\nThe time differences may also result in different dates. For example, when it is 22:00 on Monday in Egypt (UTC+02:00), it is 01:00 on Tuesday in Pakistan (UTC+05:00).\nThe table \"Time of day by zone\" gives an overview on the time relations between different zones."
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/List_of_tz_database_time_zones",
+   "title": "List of tz database time zones - Wikipedia",
+   "start": 779,
+   "context": "",
+   "header": "",
+   "words": 127,
+   "text": "The offsets from UTC are based on the current or upcoming database rules. This table does not attempt to document any of the historical data which resides in the database.\nIn Ireland, what Irish law designates as \"standard time\" is observed during the summer, with clocks turned one hour ahead of UTC.[3][4] The SDT column shows the offset from UTC during the winter, even in Ireland, where that is referred to as \"winter time\", and the DST column shows the offset from UTC during the summer, even in Ireland, where that is referred to as \"standard time\".\nTime zone abbreviations\n[edit]\nTime zone abbreviations for both Standard Time and Daylight Saving Time are shown exactly as they appear in the database.  See strftime and its %Z field."
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/List_of_tz_database_time_zones",
+   "title": "List of tz database time zones - Wikipedia",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 139,
+   "text": "List of tz database time zones\n\nThis is a list of time zones from release 2026f of the tz database.[2]\nLegend\n[edit]\nType\n[edit]\n- Canonical – The primary, preferred zone name.\n- Link – An alternative name (alias) which links to a canonical zone.\n- Link†\n– A standard Link (as above). The dagger symbol (†) signifies that the zone was canonical in a previous version of the database. Historical data for such zones is still preserved in the source code, but it is not included when compiling the database with standard options.\nUTC offset\n[edit]\nOffsets of Standard Time (SDT) and Daylight Saving Time (DST) from UTC are noted in hours and minutes.\nFor zones in which Daylight Saving is not observed, the DST offset shown in this table is a simple duplication of the SDT offset."
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/List_of_UTC_offsets",
+   "title": "List of UTC offsets - Wikipedia",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 167,
+   "text": "List of UTC offsets\nThis is a list of the UTC time offsets, showing the difference in hours and minutes from Coordinated Universal Time (UTC), from the westernmost (−12:00) to the easternmost (+14:00). It includes countries and regions that observe them during standard time or year-round.\nThe main purpose of this page is to list the current standard time offsets of different countries, territories and regions. Information on daylight saving time or historical changes in offsets can be found in the individual offset articles (e.g. UTC+01:00) or the country-specific time articles (e.g. Time in Vatican).\nPlaces that observe daylight saving time (DST) during their respective summer periods are listed only once, at the offset for their winter (usually known as \"standard\") period; see their individual articles for more information. A source for detailed DST and historical information is the tz database. Note that there are many instances of unofficial observation of a different offset (and/or DST) than expected by areas close to borders, usually for economic reasons.[1]"
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/List_of_UTC_offsets",
+   "title": "List of UTC offsets - Wikipedia",
+   "start": 1740,
+   "context": "",
+   "header": "",
+   "words": 150,
+   "text": "In the following list, only the rightmost indent of a group of locations is meant to indicate the area observing the offset; the places above and to the left are meant solely to indicate the area's parent administrative divisions. For example, the entry of Eucla explains that Eucla observes the specified time offset, and the state (Western Australia) and country (Australia) are shown only for reference and are not meant to be wholly included as observing that offset.\nThe purpose of the \"principal cities\" list at the top of some of the time zone entries is to give a brief list of major cities. These should be limited to a maximum of one city per country (within each zone), and not all countries in a zone need to have a city listed. Similarly, time zones need not have any cities listed if there are no major cities in that offset."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhat is the standard UTC offset of the time zone used in Kathmandu?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from List of UTC offsets - Wikipedia)\nIn the section names, the letter after the offset is that used in nautical time, with which the UTC offset section overlaps at least partially. Nautical time strictly partitions the globe at 15 degrees, whereas UTC offsets can deviate, for instance according to borders. If present, a dagger (†) indicates the usage of a nautical time zone letter outside of the standard geographic definition of that time zone.\nSome zones that are north/south of each other in the mid-Pacific differ by 24 hours in time – they have the same time of day but dates that are one day apart. The two extreme time zones on Earth (both in the mid-Pacific) differ by 26 hours.\n\n[P2] (from Time zone - Wikipedia)\nTime zone\n\nA time zone is an area which observes a uniform standard time for legal, commercial, and social purposes. Time zones tend to follow the boundaries between countries and their subdivisions instead of strictly following longitude, because it is convenient for areas in frequent communication to keep the same time.\nEach time zone is defined by a standard offset from Coordinated Universal Time (UTC). The offsets range from UTC−12:00 to UTC+14:00, and are usually a whole number of hours, but a few zones are offset by an additional 30 or 45 minutes, such as in India and Nepal. Some areas in a time zone may use a different offset for part of the year, typically one hour ahead during spring and summer, a practice known as daylight saving time (DST).\n\n[P3] (from Time zone - Wikipedia)\nBy about 1900, almost all inhabited places on Earth had adopted a standard time zone, but only some of them used an hourly offset from GMT. Many applied the time at a local astronomical observatory to an entire country, without any reference to GMT. It took many decades before all time zones were based on some standard offset from GMT or Coordinated Universal Time (UTC). By 1929, the majority of countries had adopted hourly time zones, though some countries such as Iran, India, Myanmar, and parts of Australia had time zones with a 30-minute offset. Nepal was the last country to adopt a standard offset, shifting slightly to UTC+05:45 in 1986.[20]\n\n[P4] (from Time zone - Wikipedia)\nThese calculations become more complicated near the time switch to or from daylight saving time, as the UTC offset for the area becomes a function of UTC time.\nThe time differences may also result in different dates. For example, when it is 22:00 on Monday in Egypt (UTC+02:00), it is 01:00 on Tuesday in Pakistan (UTC+05:00).\nThe table \"Time of day by zone\" gives an overview on the time relations between different zones.\n\n[P5] (from List of tz database time zones - Wikipedia)\nThe offsets from UTC are based on the current or upcoming database rules. This table does not attempt to document any of the historical data which resides in the database.\nIn Ireland, what Irish law designates as \"standard time\" is observed during the summer, with clocks turned one hour ahead of UTC.[3][4] The SDT column shows the offset from UTC during the winter, even in Ireland, where that is referred to as \"winter time\", and the DST column shows the offset from UTC during the summer, even in Ireland, where that is referred to as \"standard time\".\nTime zone abbreviations\n[edit]\nTime zone abbreviations for both Standard Time and Daylight Saving Time are shown exactly as they appear in the database.  See strftime and its %Z field.\n\n[P6] (from List of tz database time zones - Wikipedia)\nList of tz database time zones\n\nThis is a list of time zones from release 2026f of the tz database.[2]\nLegend\n[edit]\nType\n[edit]\n- Canonical – The primary, preferred zone name.\n- Link – An alternative name (alias) which links to a canonical zone.\n- Link†\n– A standard Link (as above). The dagger symbol (†) signifies that the zone was canonical in a previous version of the database. Historical data for such zones is still preserved in the source code, but it is not included when compiling the database with standard options.\nUTC offset\n[edit]\nOffsets of Standard Time (SDT) and Daylight Saving Time (DST) from UTC are noted in hours and minutes.\nFor zones in which Daylight Saving is not observed, the DST offset shown in this table is a simple duplication of the SDT offset.\n\n[P7] (from List of UTC offsets - Wikipedia)\nList of UTC offsets\nThis is a list of the UTC time offsets, showing the difference in hours and minutes from Coordinated Universal Time (UTC), from the westernmost (−12:00) to the easternmost (+14:00). It includes countries and regions that observe them during standard time or year-round.\nThe main purpose of this page is to list the current standard time offsets of different countries, territories and regions. Information on daylight saving time or historical changes in offsets can be found in the individual offset articles (e.g. UTC+01:00) or the country-specific time articles (e.g. Time in Vatican).\nPlaces that observe daylight saving time (DST) during their respective summer periods are listed only once, at the offset for their winter (usually known as \"standard\") period; see their individual articles for more information. A source for detailed DST and historical information is the tz database. Note that there are many instances of unofficial observation of a different offset (and/or DST) than expected by areas close to borders, usually for economic reasons.[1]\n\n[P8] (from List of UTC offsets - Wikipedia)\nIn the following list, only the rightmost indent of a group of locations is meant to indicate the area observing the offset; the places above and to the left are meant solely to indicate the area's parent administrative divisions. For example, the entry of Eucla explains that Eucla observes the specified time offset, and the state (Western Australia) and country (Australia) are shown only for reference and are not meant to be wholly included as observing that offset.\nThe purpose of the \"principal cities\" list at the top of some of the time zone entries is to give a brief list of major cities. These should be limited to a maximum of one city per country (within each zone), and not all countries in a zone need to have a city listed. Similarly, time zones need not have any cities listed if there are no major cities in that offset.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 1946,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1394,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 55.4
+}

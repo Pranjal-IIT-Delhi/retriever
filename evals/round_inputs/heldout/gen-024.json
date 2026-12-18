@@ -1,0 +1,747 @@
+{
+ "id": "gen-024",
+ "question": "Why did the Aral Sea shrink so dramatically in the second half of the 20th century?",
+ "category": "explain",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Why did the Aral Sea shrink so dramatically in the second half of the 20th century?",
+  "Aral Sea shrink so dramatically second half 20th century"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "Aral Sea shrink so dramatically second half 20th century",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.953,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "Aral Sea shrink so dramatically second half 20th century",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.094,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Aral Sea shrink so dramatically second half 20th century",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.235,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "Why did the Aral Sea shrink so dramatically in the second half of the 20th century?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.375,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Why did the Aral Sea shrink so dramatically in the second half of the 20th century?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.453,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Why did the Aral Sea shrink so dramatically in the second half of the 20th century?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.61,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Aral Sea shrink so dramatically second half 20th century",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 3.063,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Why did the Aral Sea shrink so dramatically in the second half of the 20th century?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 3.313,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "Aral Sea shrink so dramatically second half 20th century": [
+   {
+    "rank": 1,
+    "url": "https://kids.britannica.com/students/article/Aral-Sea/272930",
+    "title": "Aral Sea\n                    \n                \n                - Students | Britannica Kids | Homework Help",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.britannica.com/science/Why-did-the-Aral-Sea-lose-much-of-its-water-during-the-second-half-of-the-20th-century",
+    "title": "Why did the Aral Sea lose much of its water during the second half ...",
+    "provider": "jina"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.un.org/en/chronicle/article/dry-tears-aral",
+    "title": "Dry Tears of the Aral",
+    "provider": "jina"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Aral_Sea",
+    "title": "Aral Sea",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://science.nasa.gov/svs/shrinking-aral-sea-101/",
+    "title": "Shrinking Aral Sea - NASA Science",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.newworldencyclopedia.org/entry/Aral_Sea",
+    "title": "Aral Sea - New World Encyclopedia",
+    "provider": "tavily"
+   }
+  ],
+  "Why did the Aral Sea shrink so dramatically in the second half of the 20th century?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Aral_Sea",
+    "title": "Aral Sea",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.cawater-info.net/bk/water_land_resources_use/english/english_ver/pdf/benduhn-renard.pdf",
+    "title": "doi:10.1016/j.jmarsys.2003.12.007",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.britannica.com/science/Why-did-the-Aral-Sea-lose-much-of-its-water-during-the-second-half-of-the-20th-century",
+    "title": "Why did the Aral Sea lose much of its water during the second half of the 20th century? | Britannica",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://science.nasa.gov/earth/earth-observatory/world-of-change/aral-sea/",
+    "title": "World of Change: Shrinking Aral Sea",
+    "provider": "jina"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.cawater-info.net/bk/water_land_resources_use/english/english_ver/pdf/micklin.pdf",
+    "title": "THE FUTURE OF THE ARAL SEA: IS THE GLASS HALF FULL OR HALF EMPTY",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.britannica.com/place/How-did-evaporation-contribute-to-the-shrinking-of-the-Aral-Sea",
+    "title": "How did evaporation contribute to the shrinking of the Aral Sea? | Britannica",
+    "provider": "tavily"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.britannica.com/science/Why-did-the-Aral-Sea-lose-much-of-its-water-during-the-second-half-of-the-20th-century",
+   "site": "britannica.com",
+   "title": "Why did the Aral Sea lose much of its water during the second half ...",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1186
+  },
+  {
+   "rank": 2,
+   "url": "https://www.newworldencyclopedia.org/entry/Aral_Sea",
+   "site": "newworldencyclopedia.org",
+   "title": "Aral Sea - New World Encyclopedia",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 18357
+  },
+  {
+   "rank": 3,
+   "url": "https://www.britannica.com/place/How-did-evaporation-contribute-to-the-shrinking-of-the-Aral-Sea",
+   "site": "britannica.com",
+   "title": "How did evaporation contribute to the shrinking of the Aral Sea? | Britannica",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 890
+  },
+  {
+   "rank": 4,
+   "url": "https://en.wikipedia.org/wiki/Aral_Sea",
+   "site": "en.wikipedia.org",
+   "title": "Aral Sea",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 62036
+  },
+  {
+   "rank": 5,
+   "url": "https://kids.britannica.com/students/article/Aral-Sea/272930",
+   "site": "kids.britannica.com",
+   "title": "Aral Sea\n                    \n                \n                - Students | Britannica Kids | Homework Help",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 4013
+  },
+  {
+   "rank": 6,
+   "url": "https://science.nasa.gov/earth/earth-observatory/world-of-change/aral-sea/",
+   "site": "science.nasa.gov",
+   "title": "World of Change: Shrinking Aral Sea",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2920
+  },
+  {
+   "rank": 7,
+   "url": "https://science.nasa.gov/svs/shrinking-aral-sea-101/",
+   "site": "science.nasa.gov",
+   "title": "Shrinking Aral Sea - NASA Science",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1264
+  },
+  {
+   "rank": 8,
+   "url": "https://www.cawater-info.net/bk/water_land_resources_use/english/english_ver/pdf/benduhn-renard.pdf",
+   "site": "cawater-info.net",
+   "title": "doi:10.1016/j.jmarsys.2003.12.007",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 9,
+   "url": "https://www.un.org/en/chronicle/article/dry-tears-aral",
+   "site": "un.org",
+   "title": "Dry Tears of the Aral",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 16241
+  },
+  {
+   "rank": 10,
+   "url": "https://www.cawater-info.net/bk/water_land_resources_use/english/english_ver/pdf/micklin.pdf",
+   "site": "cawater-info.net",
+   "title": "THE FUTURE OF THE ARAL SEA: IS THE GLASS HALF FULL OR HALF EMPTY",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://www.newworldencyclopedia.org/entry/Aral_Sea",
+   "title": "Aral Sea",
+   "start": 3704,
+   "context": "",
+   "words": 140,
+   "text": "The second half of the twentieth century brought an incredible degree of shrinkage to the Sea due to diversion of its river sources for agricultural irrigation. Nearly half of the lake's volume had been lost by 1980. The Syr Darya and Amu Darya Rivers, the Aral's main sources of water, became empty riverbeds during the summer months. The drastic depletion caused salt and mineral content to rise dramatically, making it unfit for drinking. Fish began to die off causing the fishing industry to be all but destroyed. The shrinkage also drew the lake's shores in miles from its once lively ports.\nEcological problems\n \n \nThe ecological catastrophe that has become the Aral Sea stemmed from years of mismanagement and neglect. Without thought for the future, excessive diversion occurred of the Amu Darya and Syr Darya rivers for irrigation, shrinking it dramatically."
+  },
+  {
+   "id": "P2",
+   "url": "https://www.britannica.com/science/Why-did-the-Aral-Sea-lose-much-of-its-water-during-the-second-half-of-the-20th-century",
+   "title": "Why did the Aral Sea lose much of its water during the second half of the 20th century? | Britannica",
+   "start": 0,
+   "context": "",
+   "words": 185,
+   "text": "Why did the Aral Sea lose much of its water during the second half of the 20th century?\n \nThe Aral Sea lost the vast majority of its water during the second half of the 20th century primarily due to the systematic diversion of its two main water sources, the Syr Darya and the Amu Darya rivers.12\nBeginning in the 1960s, the Soviet government diverted these rivers to provide irrigation for large-scale agricultural projects in Central Asia, such as converting arid lands into farmlands. As these rivers were redirected, the volume of water reaching the Aral Sea dropped drastically, causing the lake to shrink rapidly due to evaporation.231\nThis ecological disaster resulted in severe consequences, including:\n* Increased Salinity: The concentration of salt and minerals rose significantly, destroying the local fishing industry and killing off native fish populations.12\n* Toxic Pollution: The exposed seabed became a source of wind-blown dust contaminated with pesticides and fertilizers, which caused widespread health issues for the local population.123\n* Climatic Changes: The loss of such a large body of water led to more extreme seasonal temperature variations in the region.23"
+  },
+  {
+   "id": "P3",
+   "url": "https://www.britannica.com/place/How-did-evaporation-contribute-to-the-shrinking-of-the-Aral-Sea",
+   "title": "How did evaporation contribute to the shrinking of the Aral Sea? | Britannica",
+   "start": 0,
+   "context": "",
+   "words": 139,
+   "text": "How did evaporation contribute to the shrinking of the Aral Sea?\n \nUntil the 1960s, the Aral Sea maintained a stable water level because the volume of water provided by the Syr Darya and Amu Darya rivers was roughly equal to the amount lost through evaporation.12\nHowever, beginning in the second half of the 20th century, the Soviet Union diverted these primary river sources for large-scale agricultural irrigation. As these rivers were redirected, the inflow of water to the lake dropped drastically, often reaching negligible levels by the 21st century.123\nBecause the lake was no longer being replenished by river flow, the ongoing natural process of evaporation caused the sea to shrink rapidly. With the water balance disrupted, the lake’s volume and surface area declined significantly, leading to the fragmentation of the sea and severe environmental consequences for the region.12"
+  },
+  {
+   "id": "P4",
+   "url": "https://kids.britannica.com/students/article/Aral-Sea/272930",
+   "title": "Aral Sea - Students | Britannica Kids | Homework Help",
+   "start": 1676,
+   "context": "",
+   "words": 135,
+   "text": "[NASA](https://kids.britannica.com/students/article/Aral-Sea/272930/media?assemblyId=239845)\n\n[© Igor Bekirov/Fotolia](https://kids.britannica.com/students/article/Aral-Sea/272930/media?assemblyId=239843)\n\nThe problems caused by shrinkage of the Aral Sea ranged from economic to ecological. The most devastating consequences were its effects on the region’s human population. The drying up of the lake caused salt concentrations of the remaining water to rise drastically. The higher salt levels killed off the once-abundant supplies of freshwater fishes and devastated the regional fishing industry. The salt left behind on the dried seabed included residues of toxic pesticides used for decades in local farming. The salt and residues became airborne as dust storms blew the [pollutants](https://kids.britannica.com/students/article/water-pollution/598794) as far away as the [Himalayas](https://kids.britannica.com/students/article/Himalayas/274884). The shrinkage of the Aral’s surface area affected regional climate as well. Annual precipitation, already low, dropped even more. Winters became longer and colder, and summers hotter and shorter, which affected the growing season."
+  },
+  {
+   "id": "P5",
+   "url": "https://science.nasa.gov/earth/earth-observatory/world-of-change/aral-sea/",
+   "title": "World of Change: Shrinking Aral Sea - NASA Science",
+   "start": 0,
+   "context": "",
+   "words": 168,
+   "text": "World of Change: Shrinking Aral Sea\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nIn the 1960s, the Soviet Union undertook a major water diversion project on the arid plains of Kazakhstan, Uzbekistan, and Turkmenistan. The region’s two major rivers, fed by snowmelt and precipitation in faraway mountains, were used to transform the desert into farms for cotton and other crops. Before the project, the Syr Darya and the Amu Darya rivers flowed down from the mountains, cut northwest through the Kyzylkum Desert, and finally pooled together in the lowest part of the basin. The lake they made, the Aral Sea, was once the fourth largest in the world.\nAlthough irrigation made the desert bloom, it devastated the Aral Sea. This series of images from the Moderate Resolution Imaging Spectroradiometer (MODIS) on NASA’s Terra satellite documents the changes. At the start of the series in 2000, the lake was already a fraction of its 1960 extent (yellow line). The North Aral Sea (sometimes called the Small Aral Sea) had separated from the South (Large) Aral Sea."
+  },
+  {
+   "id": "P6",
+   "url": "https://www.newworldencyclopedia.org/entry/Aral_Sea",
+   "title": "Aral Sea",
+   "start": 10975,
+   "context": "",
+   "words": 92,
+   "text": "In 2004, the Aral Sea's surface area was only 17,160 km2 (6,630 sq mi), 25 percent of its original size, and a nearly fivefold increase in salinity had killed most of its natural flora and fauna. By 2007, the sea's area had further shrunk to 10 percent of its original size. The decline of the North Aral has now been partially reversed following construction of a dam), but the remnants of the South Aral continue to disappear and its drastic shrinkage has created the Aralkum, a desert on the former lake bed."
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Aral_Sea",
+   "title": "Aral Sea - Wikipedia",
+   "start": 545,
+   "context": "",
+   "words": 96,
+   "text": "The Aral Sea[a] was an endorheic salt lake lying between Kazakhstan to its north and Uzbekistan to its south, which began shrinking in the 1950s and had largely dried up into desert by 2007. It was in the Aktobe and Kyzylorda regions of Kazakhstan and the Karakalpakstan autonomous region of Uzbekistan. The name roughly translates from Mongolic and Turkic languages to \"Sea of Islands\", a reference to the large number of islands (over 1,100) that once dotted its waters. The Aral Sea drainage basin encompasses Uzbekistan and parts of Afghanistan, Iran, Kazakhstan, Kyrgyzstan, Tajikistan, and Turkmenistan.[1]"
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Aral_Sea",
+   "title": "Aral Sea - Wikipedia",
+   "start": 44473,
+   "context": "References",
+   "words": 120,
+   "text": "- ↑ \"Aral Sea | Definition of Aral Sea in English by Lexico Dictionaries\". Archived from the original on 31 January 2018.\n- 1 2 Philip Micklin; Nikolay V. Aladin (March 2008). \"Reclaiming the Aral Sea\". Scientific American. Retrieved 17 May 2008.\n- ↑ \"Satellite image, August 16, 2009 (click on \"2009\" and later links)\". 24 September 2014.\n- ↑ Liston, Enjoli (1 October 2014). \"Satellite images show Aral Sea basin 'completely dried'\". The Guardian. London: Guardian News and Media Limited. Retrieved 1 October 2014.\n- ↑ Rosenberg, Matt (8 December 2022). \"Why Is the Aral Sea Shrinking?\". ThoughtCo. Archived from the original on 29 June 2022. Retrieved 19 September 2022.\n- ↑ Stephen M Bland. \"Central Asia Caucasus\". stephenmbland.com."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhy did the Aral Sea shrink so dramatically in the second half of the 20th century?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Aral Sea)\nThe second half of the twentieth century brought an incredible degree of shrinkage to the Sea due to diversion of its river sources for agricultural irrigation. Nearly half of the lake's volume had been lost by 1980. The Syr Darya and Amu Darya Rivers, the Aral's main sources of water, became empty riverbeds during the summer months. The drastic depletion caused salt and mineral content to rise dramatically, making it unfit for drinking. Fish began to die off causing the fishing industry to be all but destroyed. The shrinkage also drew the lake's shores in miles from its once lively ports.\nEcological problems\n \n \nThe ecological catastrophe that has become the Aral Sea stemmed from years of mismanagement and neglect. Without thought for the future, excessive diversion occurred of the Amu Darya and Syr Darya rivers for irrigation, shrinking it dramatically.\n\n[P2] (from Why did the Aral Sea lose much of its water during the second half of the 20th century? | Britannica)\nWhy did the Aral Sea lose much of its water during the second half of the 20th century?\n \nThe Aral Sea lost the vast majority of its water during the second half of the 20th century primarily due to the systematic diversion of its two main water sources, the Syr Darya and the Amu Darya rivers.12\nBeginning in the 1960s, the Soviet government diverted these rivers to provide irrigation for large-scale agricultural projects in Central Asia, such as converting arid lands into farmlands. As these rivers were redirected, the volume of water reaching the Aral Sea dropped drastically, causing the lake to shrink rapidly due to evaporation.231\nThis ecological disaster resulted in severe consequences, including:\n* Increased Salinity: The concentration of salt and minerals rose significantly, destroying the local fishing industry and killing off native fish populations.12\n* Toxic Pollution: The exposed seabed became a source of wind-blown dust contaminated with pesticides and fertilizers, which caused widespread health issues for the local population.123\n* Climatic Changes: The loss of such a large body of water led to more extreme seasonal temperature variations in the region.23\n\n[P3] (from How did evaporation contribute to the shrinking of the Aral Sea? | Britannica)\nHow did evaporation contribute to the shrinking of the Aral Sea?\n \nUntil the 1960s, the Aral Sea maintained a stable water level because the volume of water provided by the Syr Darya and Amu Darya rivers was roughly equal to the amount lost through evaporation.12\nHowever, beginning in the second half of the 20th century, the Soviet Union diverted these primary river sources for large-scale agricultural irrigation. As these rivers were redirected, the inflow of water to the lake dropped drastically, often reaching negligible levels by the 21st century.123\nBecause the lake was no longer being replenished by river flow, the ongoing natural process of evaporation caused the sea to shrink rapidly. With the water balance disrupted, the lake’s volume and surface area declined significantly, leading to the fragmentation of the sea and severe environmental consequences for the region.12\n\n[P4] (from Aral Sea - Students | Britannica Kids | Homework Help)\n[NASA](https://kids.britannica.com/students/article/Aral-Sea/272930/media?assemblyId=239845)\n\n[© Igor Bekirov/Fotolia](https://kids.britannica.com/students/article/Aral-Sea/272930/media?assemblyId=239843)\n\nThe problems caused by shrinkage of the Aral Sea ranged from economic to ecological. The most devastating consequences were its effects on the region’s human population. The drying up of the lake caused salt concentrations of the remaining water to rise drastically. The higher salt levels killed off the once-abundant supplies of freshwater fishes and devastated the regional fishing industry. The salt left behind on the dried seabed included residues of toxic pesticides used for decades in local farming. The salt and residues became airborne as dust storms blew the [pollutants](https://kids.britannica.com/students/article/water-pollution/598794) as far away as the [Himalayas](https://kids.britannica.com/students/article/Himalayas/274884). The shrinkage of the Aral’s surface area affected regional climate as well. Annual precipitation, already low, dropped even more. Winters became longer and colder, and summers hotter and shorter, which affected the growing season.\n\n[P5] (from World of Change: Shrinking Aral Sea - NASA Science)\nWorld of Change: Shrinking Aral Sea\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nIn the 1960s, the Soviet Union undertook a major water diversion project on the arid plains of Kazakhstan, Uzbekistan, and Turkmenistan. The region’s two major rivers, fed by snowmelt and precipitation in faraway mountains, were used to transform the desert into farms for cotton and other crops. Before the project, the Syr Darya and the Amu Darya rivers flowed down from the mountains, cut northwest through the Kyzylkum Desert, and finally pooled together in the lowest part of the basin. The lake they made, the Aral Sea, was once the fourth largest in the world.\nAlthough irrigation made the desert bloom, it devastated the Aral Sea. This series of images from the Moderate Resolution Imaging Spectroradiometer (MODIS) on NASA’s Terra satellite documents the changes. At the start of the series in 2000, the lake was already a fraction of its 1960 extent (yellow line). The North Aral Sea (sometimes called the Small Aral Sea) had separated from the South (Large) Aral Sea.\n\n[P6] (from Aral Sea)\nIn 2004, the Aral Sea's surface area was only 17,160 km2 (6,630 sq mi), 25 percent of its original size, and a nearly fivefold increase in salinity had killed most of its natural flora and fauna. By 2007, the sea's area had further shrunk to 10 percent of its original size. The decline of the North Aral has now been partially reversed following construction of a dam), but the remnants of the South Aral continue to disappear and its drastic shrinkage has created the Aralkum, a desert on the former lake bed.\n\n[P7] (from Aral Sea - Wikipedia)\nThe Aral Sea[a] was an endorheic salt lake lying between Kazakhstan to its north and Uzbekistan to its south, which began shrinking in the 1950s and had largely dried up into desert by 2007. It was in the Aktobe and Kyzylorda regions of Kazakhstan and the Karakalpakstan autonomous region of Uzbekistan. The name roughly translates from Mongolic and Turkic languages to \"Sea of Islands\", a reference to the large number of islands (over 1,100) that once dotted its waters. The Aral Sea drainage basin encompasses Uzbekistan and parts of Afghanistan, Iran, Kazakhstan, Kyrgyzstan, Tajikistan, and Turkmenistan.[1]\n\n[P8] (from Aral Sea - Wikipedia; References)\n- ↑ \"Aral Sea | Definition of Aral Sea in English by Lexico Dictionaries\". Archived from the original on 31 January 2018.\n- 1 2 Philip Micklin; Nikolay V. Aladin (March 2008). \"Reclaiming the Aral Sea\". Scientific American. Retrieved 17 May 2008.\n- ↑ \"Satellite image, August 16, 2009 (click on \"2009\" and later links)\". 24 September 2014.\n- ↑ Liston, Enjoli (1 October 2014). \"Satellite images show Aral Sea basin 'completely dried'\". The Guardian. London: Guardian News and Media Limited. Retrieved 1 October 2014.\n- ↑ Rosenberg, Matt (8 December 2022). \"Why Is the Aral Sea Shrinking?\". ThoughtCo. Archived from the original on 29 June 2022. Retrieved 19 September 2022.\n- ↑ Stephen M Bland. \"Central Asia Caucasus\". stephenmbland.com.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2291,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1739,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 8.4
+}

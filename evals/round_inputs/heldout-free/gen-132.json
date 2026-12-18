@@ -1,0 +1,711 @@
+{
+ "id": "gen-132",
+ "question": "Which SI prefix stands for a factor of 10 to the power of minus 18?",
+ "category": "table",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Which SI prefix stands for a factor of 10 to the power of minus 18?",
+  "SI prefix stands factor 10 power minus 18"
+ ],
+ "search_calls": [
+  {
+   "provider": "ddgs",
+   "query": "SI prefix stands factor 10 power minus 18",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.211,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "Which SI prefix stands for a factor of 10 to the power of minus 18?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.219,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "SI prefix stands factor 10 power minus 18",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 18.616,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Which SI prefix stands for a factor of 10 to the power of minus 18?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 48.318,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "ddgs": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 4,
+ "wikimedia_wait_seconds": 47.0,
+ "search_results": {
+  "SI prefix stands factor 10 power minus 18": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Sumerian_language",
+    "title": "Sumerian language",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.calculator.net/scientific-notation-calculator.html",
+    "title": "Scientific Notation Calculator",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/List_of_x86_instructions",
+    "title": "List of x86 instructions",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.mathway.com/Algebra",
+    "title": "Mathway | Algebra Problem Solver",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/List_of_mnemonics",
+    "title": "List of mnemonics",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/Names_of_large_numbers",
+    "title": "Names of large numbers - Wikipedia",
+    "provider": "ddgs"
+   }
+  ],
+  "Which SI prefix stands for a factor of 10 to the power of minus 18?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Sumerian_language",
+    "title": "Sumerian language",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://usma.org/si-prefixes-and-their-etymologies",
+    "title": "SI prefixes and their etymologies – US Metric Association",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/List_of_x86_instructions",
+    "title": "List of x86 instructions",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-7-rules-and-style-conventions-expressing-values",
+    "title": "NIST Guide to the SI, Chapter 7: Rules and Style Conventions... | NIST",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/List_of_mnemonics",
+    "title": "List of mnemonics",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://d15gdne58bo42a.cloudfront.net/typography/inch-to-centimeter.htm",
+    "title": "Convert Inch to Centimeter",
+    "provider": "ddgs"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://d15gdne58bo42a.cloudfront.net/typography/inch-to-centimeter.htm",
+   "site": "d15gdne58bo42a.cloudfront.net",
+   "title": "Convert Inch to Centimeter",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 2,
+   "url": "https://en.wikipedia.org/wiki/Names_of_large_numbers",
+   "site": "en.wikipedia.org",
+   "title": "Names of large numbers - Wikipedia",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 28431
+  },
+  {
+   "rank": 3,
+   "url": "https://usma.org/si-prefixes-and-their-etymologies",
+   "site": "usma.org",
+   "title": "SI prefixes and their etymologies – US Metric Association",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 4,
+   "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-7-rules-and-style-conventions-expressing-values",
+   "site": "nist.gov",
+   "title": "NIST Guide to the SI, Chapter 7: Rules and Style Conventions... | NIST",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 5,
+   "url": "https://en.wikipedia.org/wiki/List_of_x86_instructions",
+   "site": "en.wikipedia.org",
+   "title": "List of x86 instructions",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 208111
+  },
+  {
+   "rank": 6,
+   "url": "https://www.calculator.net/scientific-notation-calculator.html",
+   "site": "calculator.net",
+   "title": "Scientific Notation Calculator",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/List_of_mnemonics",
+   "site": "en.wikipedia.org",
+   "title": "List of mnemonics",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 33610
+  },
+  {
+   "rank": 8,
+   "url": "https://en.wikipedia.org/wiki/Sumerian_language",
+   "site": "en.wikipedia.org",
+   "title": "Sumerian language",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 213685
+  },
+  {
+   "rank": 9,
+   "url": "https://www.mathway.com/Algebra",
+   "site": "mathway.com",
+   "title": "Mathway | Algebra Problem Solver",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Names_of_large_numbers",
+   "title": "Names of large numbers - Wikipedia",
+   "start": 891,
+   "context": "",
+   "header": "",
+   "words": 127,
+   "text": "Names of numbers above a trillion are rarely used in practice; such large numbers have practical usage primarily in the scientific domain, where powers of ten are expressed as 10 with a numeric superscript, and in the case of hyperinflation. However, these somewhat rare names are considered acceptable for approximate statements. For example, the statement \"There are approximately 7.1 octillion atoms in an adult human body\" is understood to be in short scale of the table below (and is only accurate if referring to short scale rather than long scale).\nThe Indian numbering system uses the named numbers common between the long and short scales up to ten thousand. For larger values, it includes named numbers at each multiple of 100, including lakh (105) and crore (107).[1]"
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Names_of_large_numbers",
+   "title": "Names of large numbers - Wikipedia",
+   "start": 7199,
+   "context": "",
+   "header": "",
+   "words": 82,
+   "text": "When a number represents a quantity rather than a count, SI prefixes can be used—thus \"femtosecond\", not \"one quadrillionth of a second\"—although often powers of ten are used instead of some of the very high and very low prefixes. In some cases, specialized units are used, such as the astronomer's parsec and light year or the particle physicist's barn.\nLarge numbers have an intellectual fascination and are of mathematical interest, and giving them names is a way to conceptualize and understand them."
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Names_of_large_numbers",
+   "title": "Names of large numbers - Wikipedia",
+   "start": 6404,
+   "context": "",
+   "header": "",
+   "words": 128,
+   "text": "Names of larger numbers, however, have a tenuous, artificial existence, rarely found outside definitions, lists, and discussions of how large numbers are named. Even well-established names like sextillion are rarely used, since in the context of science, including astronomy, where such large numbers often occur, they are nearly always written using scientific notation. In this notation, powers of ten are expressed as 10 with a numeric superscript, e.g. \"The X-ray emission of the radio galaxy is 1.3×1045 joules.\" When a number such as 1045 needs to be referred to in words, it is simply read out as \"ten to the forty-fifth\" or \"ten to the forty-five\". This is easier to say and less ambiguous than \"quattuordecillion\", which means something different in the long scale and the short scale."
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Sumerian_language",
+   "title": "Sumerian language - Wikipedia",
+   "start": 87613,
+   "context": "Differences and combinations between dimensional prefixes and noun case markers",
+   "header": "",
+   "words": 98,
+   "text": "- The directive may be replaced by the dative when its slot is occupied by the locative or when it would have had animate reference, but there is a preceding prefix, which makes any further prefixes with animate reference illicit.[373][374]\nAt the systemic level, there are some asymmetries between the nominal case markers and the verbal dimensional prefixes: they partly make different distinctions, and the nominal case marking is influenced by animacy. Because of these mismatches, different meanings are expressed by combinations of matching or non-matching noun cases and verb prefixes.[370] The combinations may be summarized as follows:[375][376][189][377]"
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/List_of_mnemonics",
+   "title": "List of mnemonics - Wikipedia",
+   "start": 4121,
+   "context": "Engineering",
+   "header": "",
+   "words": 128,
+   "text": "- A mnemonic to remember which way to turn common (right-hand thread) screws and nuts, including light bulbs, is \"Righty-tighty, Lefty-loosey\"; another is \"Right on, Left off\".[8]: 165\n- For the OSI Network Layer model Please Do Not Throw Sausage Pizza Away correspond to the Physical, Datalink, Network, Transport, Session, Presentation and Application layers.\n- For power in watts: Twinkle twinkle little star, Power equals I (current) squared R (resistance).\n- \"ELI the ICE man\": E leads the I in an inductor, I leads the E in a capacitor. Useful in power factor correction.\nGeography\n[edit]\n- Both names of the northern major circles of latitude (the Arctic Circle and Tropic of Cancer) have six letters; both southern ones (the Antarctic Circle and Tropic of Capricorn) have nine."
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Sumerian_language",
+   "title": "Sumerian language - Wikipedia",
+   "start": 86584,
+   "context": "Differences and combinations between dimensional prefixes and noun case markers",
+   "header": "",
+   "words": 173,
+   "text": "- The use of dimensional prefixes is sometimes more closely connected to special meanings of specific verbs and to lexical idiosyncrasies. For instance, the verb 𒇯𒁺 ed3 has the meaning \"go up\" with the directive prefix, but \"go down\" with the ablative one, the verb 𒉚 sa10 means \"sell\" with the ablative prefix and \"buy\" with the terminative, the verb 𒌓𒁺 ed2 \"leave, go out\" always has the ablative prefix, and the phrasal verb 𒅗 ... 𒄄 inim ... gi4 \"answer\" (lit. 'return a word') always includes the locative.[347] In general, verbs having a place-related meaning such as 𒁄 bala \"cross\", 𒅅 g̃al2 \"be (somewhere), 𒃻 g̃ar \"put\", 𒁺 gub \"stand\", 𒆭 kur9 \"enter\", 𒋛 sig9 \"put\" and 𒆪 tuš \"sit\" generally occur with a dimensional prefix specifying a location.[348] Thus, a verb may, albeit rarely, contain a dimensional prefix that simply modifies its meaning and has no reference. In such cases, it has no preceding pronominal prefix, even if it is the first dimensional prefix: e.g. 𒁀𒊏𒀭𒉚 ba-ra-an-sa10 {ba-ta-n-sa} \"he sold it\".[345]"
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/List_of_mnemonics",
+   "title": "List of mnemonics - Wikipedia",
+   "start": 15677,
+   "context": "",
+   "header": "",
+   "words": 121,
+   "text": "Other mnemonics that have been used for this include:\nSome Old Hippie Caught Another Hippie Tripping On Acid.\nShips Of Holland Call At Harwich To Obtain Apples.\nSighs Of Happiness Come After Having Tankards Of Ale.\nSome Old Hen Caught Another Hen Taking Off Alone.\nSilly Old Hitler Can't Advance His Troops On Africa.\nTopology\n[edit]\nMnemonics for Euler's characteristic are \"fav.me\", for \"F add V, minus E\", and \"veryfun\".[38]\nCalculus\n[edit]\nThe mnemonic \"LIATE\" is commonly used to determine which functions are to be chosen as u and d v in integration by parts.\n- Logarithmic functions\n- Inverse trigonometric functions\n- Algebraic functions\n- Trigonometric functions\n- Exponential functions\nMedicine\n[edit]\n- To remember the signs of a stroke:"
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Sumerian_language",
+   "title": "Sumerian language - Wikipedia",
+   "start": 79206,
+   "context": "",
+   "header": "",
+   "words": 58,
+   "text": "Although a conjugation prefix is almost always present, Sumerian until the Old Babylonian period allows a finite verb to begin directly with the locative prefix -/ni/-, the second person singular dative -/r-a/-, or the second person directive -/r-i/- (see below), because the prefixes i3-/e- and a- are apparently elided in front of them.[341]\nPronominal and dimensional prefixes\n[edit]"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhich SI prefix stands for a factor of 10 to the power of minus 18?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Names of large numbers - Wikipedia)\nNames of numbers above a trillion are rarely used in practice; such large numbers have practical usage primarily in the scientific domain, where powers of ten are expressed as 10 with a numeric superscript, and in the case of hyperinflation. However, these somewhat rare names are considered acceptable for approximate statements. For example, the statement \"There are approximately 7.1 octillion atoms in an adult human body\" is understood to be in short scale of the table below (and is only accurate if referring to short scale rather than long scale).\nThe Indian numbering system uses the named numbers common between the long and short scales up to ten thousand. For larger values, it includes named numbers at each multiple of 100, including lakh (105) and crore (107).[1]\n\n[P2] (from Names of large numbers - Wikipedia)\nWhen a number represents a quantity rather than a count, SI prefixes can be used—thus \"femtosecond\", not \"one quadrillionth of a second\"—although often powers of ten are used instead of some of the very high and very low prefixes. In some cases, specialized units are used, such as the astronomer's parsec and light year or the particle physicist's barn.\nLarge numbers have an intellectual fascination and are of mathematical interest, and giving them names is a way to conceptualize and understand them.\n\n[P3] (from Names of large numbers - Wikipedia)\nNames of larger numbers, however, have a tenuous, artificial existence, rarely found outside definitions, lists, and discussions of how large numbers are named. Even well-established names like sextillion are rarely used, since in the context of science, including astronomy, where such large numbers often occur, they are nearly always written using scientific notation. In this notation, powers of ten are expressed as 10 with a numeric superscript, e.g. \"The X-ray emission of the radio galaxy is 1.3×1045 joules.\" When a number such as 1045 needs to be referred to in words, it is simply read out as \"ten to the forty-fifth\" or \"ten to the forty-five\". This is easier to say and less ambiguous than \"quattuordecillion\", which means something different in the long scale and the short scale.\n\n[P4] (from Sumerian language - Wikipedia; Differences and combinations between dimensional prefixes and noun case markers)\n- The directive may be replaced by the dative when its slot is occupied by the locative or when it would have had animate reference, but there is a preceding prefix, which makes any further prefixes with animate reference illicit.[373][374]\nAt the systemic level, there are some asymmetries between the nominal case markers and the verbal dimensional prefixes: they partly make different distinctions, and the nominal case marking is influenced by animacy. Because of these mismatches, different meanings are expressed by combinations of matching or non-matching noun cases and verb prefixes.[370] The combinations may be summarized as follows:[375][376][189][377]\n\n[P5] (from List of mnemonics - Wikipedia; Engineering)\n- A mnemonic to remember which way to turn common (right-hand thread) screws and nuts, including light bulbs, is \"Righty-tighty, Lefty-loosey\"; another is \"Right on, Left off\".[8]: 165\n- For the OSI Network Layer model Please Do Not Throw Sausage Pizza Away correspond to the Physical, Datalink, Network, Transport, Session, Presentation and Application layers.\n- For power in watts: Twinkle twinkle little star, Power equals I (current) squared R (resistance).\n- \"ELI the ICE man\": E leads the I in an inductor, I leads the E in a capacitor. Useful in power factor correction.\nGeography\n[edit]\n- Both names of the northern major circles of latitude (the Arctic Circle and Tropic of Cancer) have six letters; both southern ones (the Antarctic Circle and Tropic of Capricorn) have nine.\n\n[P6] (from Sumerian language - Wikipedia; Differences and combinations between dimensional prefixes and noun case markers)\n- The use of dimensional prefixes is sometimes more closely connected to special meanings of specific verbs and to lexical idiosyncrasies. For instance, the verb 𒇯𒁺 ed3 has the meaning \"go up\" with the directive prefix, but \"go down\" with the ablative one, the verb 𒉚 sa10 means \"sell\" with the ablative prefix and \"buy\" with the terminative, the verb 𒌓𒁺 ed2 \"leave, go out\" always has the ablative prefix, and the phrasal verb 𒅗 ... 𒄄 inim ... gi4 \"answer\" (lit. 'return a word') always includes the locative.[347] In general, verbs having a place-related meaning such as 𒁄 bala \"cross\", 𒅅 g̃al2 \"be (somewhere), 𒃻 g̃ar \"put\", 𒁺 gub \"stand\", 𒆭 kur9 \"enter\", 𒋛 sig9 \"put\" and 𒆪 tuš \"sit\" generally occur with a dimensional prefix specifying a location.[348] Thus, a verb may, albeit rarely, contain a dimensional prefix that simply modifies its meaning and has no reference. In such cases, it has no preceding pronominal prefix, even if it is the first dimensional prefix: e.g. 𒁀𒊏𒀭𒉚 ba-ra-an-sa10 {ba-ta-n-sa} \"he sold it\".[345]\n\n[P7] (from List of mnemonics - Wikipedia)\nOther mnemonics that have been used for this include:\nSome Old Hippie Caught Another Hippie Tripping On Acid.\nShips Of Holland Call At Harwich To Obtain Apples.\nSighs Of Happiness Come After Having Tankards Of Ale.\nSome Old Hen Caught Another Hen Taking Off Alone.\nSilly Old Hitler Can't Advance His Troops On Africa.\nTopology\n[edit]\nMnemonics for Euler's characteristic are \"fav.me\", for \"F add V, minus E\", and \"veryfun\".[38]\nCalculus\n[edit]\nThe mnemonic \"LIATE\" is commonly used to determine which functions are to be chosen as u and d v in integration by parts.\n- Logarithmic functions\n- Inverse trigonometric functions\n- Algebraic functions\n- Trigonometric functions\n- Exponential functions\nMedicine\n[edit]\n- To remember the signs of a stroke:\n\n[P8] (from Sumerian language - Wikipedia)\nAlthough a conjugation prefix is almost always present, Sumerian until the Old Babylonian period allows a finite verb to begin directly with the locative prefix -/ni/-, the second person singular dative -/r-a/-, or the second person directive -/r-i/- (see below), because the prefixes i3-/e- and a- are apparently elided in front of them.[341]\nPronominal and dimensional prefixes\n[edit]\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2089,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1537,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 56.6
+}

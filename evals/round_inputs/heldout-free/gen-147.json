@@ -1,0 +1,701 @@
+{
+ "id": "gen-147",
+ "question": "On what date was Brasília inaugurated as the new capital of Brazil?",
+ "category": "non_english_source",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "On what date was Brasília inaugurated as the new capital of Brazil?",
+  "Brasília inaugurated new capital Brazil"
+ ],
+ "search_calls": [
+  {
+   "provider": "ddgs",
+   "query": "On what date was Brasília inaugurated as the new capital of Brazil?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.132,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "Brasília inaugurated new capital Brazil",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.236,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Brasília inaugurated new capital Brazil",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 18.683,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "On what date was Brasília inaugurated as the new capital of Brazil?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 51.2,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "ddgs": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 4,
+ "wikimedia_wait_seconds": 50.0,
+ "search_results": {
+  "Brasília inaugurated new capital Brazil": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Bras%C3%ADlia",
+    "title": "Brasília",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/Juscelino_Kubitschek",
+    "title": "Juscelino Kubitschek - Wikipedia",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Brazilian_presidential_inauguration",
+    "title": "Brazilian presidential inauguration",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://pagesofhistory.org/Today-in-History/articles/1960-brasília-inaugurated-as-brazils-capital.html",
+    "title": "From Blueprint to Reality: The Inauguration of Brasília",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Capitals_of_Brazil",
+    "title": "Capitals of Brazil",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://parametric-architecture.com/9-new-capital-cities-across-the-world/",
+    "title": "9 New Capital Cities Across the World That Turned Empty Land Into...",
+    "provider": "ddgs"
+   }
+  ],
+  "On what date was Brasília inaugurated as the new capital of Brazil?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Bras%C3%ADlia",
+    "title": "Brasília",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://pagesofhistory.org/Today-in-History/articles/1960-brasília-inaugurated-as-brazils-capital.html",
+    "title": "From Blueprint to Reality: The Inauguration of Brasília",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Brazilian_presidential_inauguration",
+    "title": "Brazilian presidential inauguration",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Juscelino_Kubitschek",
+    "title": "Juscelino Kubitschek - Wikipedia",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/History_of_Bras%C3%ADlia",
+    "title": "History of Brasília",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://the-epoch-institute.org/encyclopedia/brasilia",
+    "title": "Brasília: Capital of Brazil — The Epoch Institute",
+    "provider": "ddgs"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://the-epoch-institute.org/encyclopedia/brasilia",
+   "site": "the-epoch-institute.org",
+   "title": "Brasília: Capital of Brazil — The Epoch Institute",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 2,
+   "url": "https://pagesofhistory.org/Today-in-History/articles/1960-brasília-inaugurated-as-brazils-capital.html",
+   "site": "pagesofhistory.org",
+   "title": "From Blueprint to Reality: The Inauguration of Brasília",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 3,
+   "url": "https://en.wikipedia.org/wiki/Capitals_of_Brazil",
+   "site": "en.wikipedia.org",
+   "title": "Capitals of Brazil",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2504
+  },
+  {
+   "rank": 4,
+   "url": "https://en.wikipedia.org/wiki/Brazilian_presidential_inauguration",
+   "site": "en.wikipedia.org",
+   "title": "Brazilian presidential inauguration",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 14826
+  },
+  {
+   "rank": 5,
+   "url": "https://parametric-architecture.com/9-new-capital-cities-across-the-world/",
+   "site": "parametric-architecture.com",
+   "title": "9 New Capital Cities Across the World That Turned Empty Land Into...",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 6,
+   "url": "https://en.wikipedia.org/wiki/Bras%C3%ADlia",
+   "site": "en.wikipedia.org",
+   "title": "Brasília",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 67885
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/History_of_Bras%C3%ADlia",
+   "site": "en.wikipedia.org",
+   "title": "History of Brasília",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 14818
+  },
+  {
+   "rank": 8,
+   "url": "https://en.wikipedia.org/wiki/Juscelino_Kubitschek",
+   "site": "en.wikipedia.org",
+   "title": "Juscelino Kubitschek - Wikipedia",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 21011
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/History_of_Bras%C3%ADlia",
+   "title": "History of Brasília - Wikipedia",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 113,
+   "text": "History of Brasília\nBrasília, the capital city of Brazil located in the nation's Federal District, has a history beginning in the colonial era and interactions with the native inhabitants of the area.[1] The first propositions of relocating Brazil's capital began in the late 18th century, and after various plans and attempts at settlement, the city was inaugurated on 21 April 1960 following a nearly four-year construction period.[2][3] Since its inauguration, the city has faced economic, social and political challenges and has seen vast population growth and spreading urbanisation.[4] Since the end of the 20th century, however, Brasília has become an important cultural hub through contributions of music, art and literature.[5]\nEarly history\n[edit]"
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/History_of_Bras%C3%ADlia",
+   "title": "History of Brasília - Wikipedia",
+   "start": 2270,
+   "context": "",
+   "header": "",
+   "words": 109,
+   "text": "In 1822, the Brazilian statesman José Bonifácio de Andrada e Silva wrote the \"Memoir on the Necessity and Means of Building a New Capital in the Interior of Brazil\", which became the first official plan for Brasília as the nation's new capital city.[3] In the document, Bonifácio suggested creating the capital in the Brazilian state of Goias at a latitude of approximately 15 degrees.[2] Despite the similarity of these preliminary plans to the current location of the settlement, Bonifácio faced exile and his plans did not progress. This characterised many of the plans for the site of a new capital that were proposed during Brazil's period as an Empire.[8][2]"
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Bras%C3%ADlia",
+   "title": "Brasília - Wikipedia",
+   "start": 1433,
+   "context": "",
+   "header": "",
+   "words": 79,
+   "text": "Brasília (/brəˈzɪliə/ brə-ZIL-ee-ə;[3][4] Brazilian Portuguese: [bɾaˈziliɐ, bɾaˈziljɐ] ⓘ) is the capital city of Brazil and the Federal District. Located in the Brazilian Highlands in the country's Central-West region, it was founded by President Juscelino Kubitschek on 21 April 1960, to replace Rio de Janeiro as the national capital. Brasília is Brazil's third-most populous city after São Paulo and Rio de Janeiro, with a population of 2.8 million.[5] Among major Latin American cities, it has the highest GDP per capita.[6]"
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Capitals_of_Brazil",
+   "title": "Capitals of Brazil - Wikipedia",
+   "start": 1089,
+   "context": "",
+   "header": "",
+   "words": 121,
+   "text": "In the 1950s plans were considered for moving the federal capital from the east coast to the interior; the interior was sparsely populated and it was hoped that moving the capital to the region would help populate the area. The new capital, Brasília, was inaugurated as the federal capital on 21 April 1960 after being purpose built for US$1.5 billion 1954 (US$17.2 billion 2023).\nNational capitals of Brazil\n[edit]\n- São Salvador da Bahia de Todos os Santos (1534–1763)\n  - Salvador (1572–1578/1581) – capital city of the State of Maranhão\n  - Salvador (1621–1640) – capital city of the State of Bahia under the Iberian Union\n- São Sebastião do Rio de Janeiro (1572–1578/1581) – capital city of the State of Brazil"
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Juscelino_Kubitschek",
+   "title": "Juscelino Kubitschek - Wikipedia",
+   "start": 11699,
+   "context": "",
+   "header": "",
+   "words": 140,
+   "text": "The work, led by urban planner Lúcio Costa, architect Oscar Niemeyer and landscape designer Roberto Burle Marx, started in February 1957. More than 200 machines were put to work and 30,000 workers came from every part of the country, though most from the northeast. The construction went on day and night to meet the objective of finishing Brasília by 21 April 1960, in a homage to the Inconfidência Mineira and Rome's founding. A completely new capital city, its streets, government palaces, infrastructure, living facilities, etc., suddenly emerged in the middle of a savanna in just 41 months, and before the target date. As soon as it was inaugurated, Brasília was considered a masterpiece of urbanism and modern architecture.\nBrasília plays a strategic role in integrating Brazil's farthest regions, bringing development to unpopulated areas and guaranteeing Brazil's cultural and territorial unity."
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Brazilian_presidential_inauguration",
+   "title": "Brazilian presidential inauguration - Wikipedia",
+   "start": 1142,
+   "context": "",
+   "header": "",
+   "words": 147,
+   "text": "The ordinary inauguration date has changed over time: 15 November in the First Republic, 31 January from 1946 to 1961, 15 March from 1967 to 1990, and 1 January from 1995 to 2023. Constitutional Amendment No. 111 of 2021 moved the date to 5 January of the year following the election, effective from the inaugurations of 2027.[3] Inaugurations outside the ordinary date occur in cases of succession or vacancy, such as resignation, death or removal of the incumbent.\nThe first presidential inauguration of the Republic was that of Deodoro da Fonseca on 26 February 1891 in Rio de Janeiro, then the capital. Since the transfer of the capital to Brasília, inaugurations have been held there; the first in the new capital was that of Jânio Quadros on 31 January 1961. The most recent ordinary inauguration was that of Luiz Inácio Lula da Silva on 1 January 2023."
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Capitals_of_Brazil",
+   "title": "Capitals of Brazil - Wikipedia",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 175,
+   "text": "Capitals of Brazil\nThe current capital of Brazil, since its construction in 1960, is Brasília. Rio de Janeiro was the country's capital between 1763 and 1960. The city of Salvador served as the seat for the Portuguese colonial administration in Brazil for its first two centuries and is usually called the \"first capital of Brazil.\"[1]\nHistory\n[edit]\nSalvador was established in 1549 by the first Governor-General of Portuguese South America shortly after colonization began. The city became the seat of the first Catholic bishopric of Brazil in 1552 and is still the center of Brazilian Catholicism. In the 17th century, Rio de Janeiro became a far more practical export port than Salvador, and the colonial administration was moved in 1763.[2] In 1808 the Portuguese royal family and most of the aristocracy in the Portuguese capital Lisbon fled Portugal ahead of Napoleon's invasion. The Portuguese capital was temporarily transferred from Europe to Rio de Janeiro. The city remained the capital after the independence of Brazil in 1822 and after the abolition of the monarchy in 1889."
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/History_of_Bras%C3%ADlia",
+   "title": "History of Brasília - Wikipedia",
+   "start": 4380,
+   "context": "",
+   "header": "",
+   "words": 147,
+   "text": "Lúcio Costa became the lead urban planner in 1957 with a successful pilot plan.[3] He worked alongside Oscar Niemeyer, a colleague who was approved of by President Kubitschek, and Roberto Burle Marx, a landscape designer.[11][3] The first building commissioned and completed was the Alvorada Palace, the official residence for the President of Brazil, which was followed by other key administrative buildings.[3] Following this, construction expanded to include public offices, airports and a vast series of road networks connecting Brasília to other provincial capitals around the nation, along which infrastructure including motels and warehouses were established.[2] The designs within Brasília followed a modernist and futurist architectural style, for which Niemeyer was particularly known, and its residential areas were designed to accommodate 500,000 citizens, a goal that was reached by 1970.[11][4] The construction period ultimately lasted 41 months, from 1956 to April 21, 1960, the date of Brasília's inauguration.[4]"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nOn what date was Brasília inaugurated as the new capital of Brazil?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from History of Brasília - Wikipedia)\nHistory of Brasília\nBrasília, the capital city of Brazil located in the nation's Federal District, has a history beginning in the colonial era and interactions with the native inhabitants of the area.[1] The first propositions of relocating Brazil's capital began in the late 18th century, and after various plans and attempts at settlement, the city was inaugurated on 21 April 1960 following a nearly four-year construction period.[2][3] Since its inauguration, the city has faced economic, social and political challenges and has seen vast population growth and spreading urbanisation.[4] Since the end of the 20th century, however, Brasília has become an important cultural hub through contributions of music, art and literature.[5]\nEarly history\n[edit]\n\n[P2] (from History of Brasília - Wikipedia)\nIn 1822, the Brazilian statesman José Bonifácio de Andrada e Silva wrote the \"Memoir on the Necessity and Means of Building a New Capital in the Interior of Brazil\", which became the first official plan for Brasília as the nation's new capital city.[3] In the document, Bonifácio suggested creating the capital in the Brazilian state of Goias at a latitude of approximately 15 degrees.[2] Despite the similarity of these preliminary plans to the current location of the settlement, Bonifácio faced exile and his plans did not progress. This characterised many of the plans for the site of a new capital that were proposed during Brazil's period as an Empire.[8][2]\n\n[P3] (from Brasília - Wikipedia)\nBrasília (/brəˈzɪliə/ brə-ZIL-ee-ə;[3][4] Brazilian Portuguese: [bɾaˈziliɐ, bɾaˈziljɐ] ⓘ) is the capital city of Brazil and the Federal District. Located in the Brazilian Highlands in the country's Central-West region, it was founded by President Juscelino Kubitschek on 21 April 1960, to replace Rio de Janeiro as the national capital. Brasília is Brazil's third-most populous city after São Paulo and Rio de Janeiro, with a population of 2.8 million.[5] Among major Latin American cities, it has the highest GDP per capita.[6]\n\n[P4] (from Capitals of Brazil - Wikipedia)\nIn the 1950s plans were considered for moving the federal capital from the east coast to the interior; the interior was sparsely populated and it was hoped that moving the capital to the region would help populate the area. The new capital, Brasília, was inaugurated as the federal capital on 21 April 1960 after being purpose built for US$1.5 billion 1954 (US$17.2 billion 2023).\nNational capitals of Brazil\n[edit]\n- São Salvador da Bahia de Todos os Santos (1534–1763)\n  - Salvador (1572–1578/1581) – capital city of the State of Maranhão\n  - Salvador (1621–1640) – capital city of the State of Bahia under the Iberian Union\n- São Sebastião do Rio de Janeiro (1572–1578/1581) – capital city of the State of Brazil\n\n[P5] (from Juscelino Kubitschek - Wikipedia)\nThe work, led by urban planner Lúcio Costa, architect Oscar Niemeyer and landscape designer Roberto Burle Marx, started in February 1957. More than 200 machines were put to work and 30,000 workers came from every part of the country, though most from the northeast. The construction went on day and night to meet the objective of finishing Brasília by 21 April 1960, in a homage to the Inconfidência Mineira and Rome's founding. A completely new capital city, its streets, government palaces, infrastructure, living facilities, etc., suddenly emerged in the middle of a savanna in just 41 months, and before the target date. As soon as it was inaugurated, Brasília was considered a masterpiece of urbanism and modern architecture.\nBrasília plays a strategic role in integrating Brazil's farthest regions, bringing development to unpopulated areas and guaranteeing Brazil's cultural and territorial unity.\n\n[P6] (from Brazilian presidential inauguration - Wikipedia)\nThe ordinary inauguration date has changed over time: 15 November in the First Republic, 31 January from 1946 to 1961, 15 March from 1967 to 1990, and 1 January from 1995 to 2023. Constitutional Amendment No. 111 of 2021 moved the date to 5 January of the year following the election, effective from the inaugurations of 2027.[3] Inaugurations outside the ordinary date occur in cases of succession or vacancy, such as resignation, death or removal of the incumbent.\nThe first presidential inauguration of the Republic was that of Deodoro da Fonseca on 26 February 1891 in Rio de Janeiro, then the capital. Since the transfer of the capital to Brasília, inaugurations have been held there; the first in the new capital was that of Jânio Quadros on 31 January 1961. The most recent ordinary inauguration was that of Luiz Inácio Lula da Silva on 1 January 2023.\n\n[P7] (from Capitals of Brazil - Wikipedia)\nCapitals of Brazil\nThe current capital of Brazil, since its construction in 1960, is Brasília. Rio de Janeiro was the country's capital between 1763 and 1960. The city of Salvador served as the seat for the Portuguese colonial administration in Brazil for its first two centuries and is usually called the \"first capital of Brazil.\"[1]\nHistory\n[edit]\nSalvador was established in 1549 by the first Governor-General of Portuguese South America shortly after colonization began. The city became the seat of the first Catholic bishopric of Brazil in 1552 and is still the center of Brazilian Catholicism. In the 17th century, Rio de Janeiro became a far more practical export port than Salvador, and the colonial administration was moved in 1763.[2] In 1808 the Portuguese royal family and most of the aristocracy in the Portuguese capital Lisbon fled Portugal ahead of Napoleon's invasion. The Portuguese capital was temporarily transferred from Europe to Rio de Janeiro. The city remained the capital after the independence of Brazil in 1822 and after the abolition of the monarchy in 1889.\n\n[P8] (from History of Brasília - Wikipedia)\nLúcio Costa became the lead urban planner in 1957 with a successful pilot plan.[3] He worked alongside Oscar Niemeyer, a colleague who was approved of by President Kubitschek, and Roberto Burle Marx, a landscape designer.[11][3] The first building commissioned and completed was the Alvorada Palace, the official residence for the President of Brazil, which was followed by other key administrative buildings.[3] Following this, construction expanded to include public offices, airports and a vast series of road networks connecting Brasília to other provincial capitals around the nation, along which infrastructure including motels and warehouses were established.[2] The designs within Brasília followed a modernist and futurist architectural style, for which Niemeyer was particularly known, and its residential areas were designed to accommodate 500,000 citizens, a goal that was reached by 1970.[11][4] The construction period ultimately lasted 41 months, from 1956 to April 21, 1960, the date of Brasília's inauguration.[4]\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2140,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1588,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 54.2
+}

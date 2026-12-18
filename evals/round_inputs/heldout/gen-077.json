@@ -1,0 +1,737 @@
+{
+ "id": "gen-077",
+ "question": "At exactly which spot in Vienna's St. Marx Cemetery is Wolfgang Amadeus Mozart's body buried?",
+ "category": "unanswerable",
+ "as_of": "2026-12-15",
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "At exactly which spot in Vienna's St. Marx Cemetery is Wolfgang Amadeus Mozart's body buried?",
+  "spot Vienna's St Marx Cemetery Wolfgang Amadeus Mozart's body buried"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "At exactly which spot in Vienna's St. Marx Cemetery is Wolfgang Amadeus Mozart's body buried?",
+   "outcome": "results",
+   "results": 3,
+   "seconds": 0.875,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "spot Vienna's St Marx Cemetery Wolfgang Amadeus Mozart's body buried",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.891,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "At exactly which spot in Vienna's St. Marx Cemetery is Wolfgang Amadeus Mozart's body buried?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.063,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "spot Vienna's St Marx Cemetery Wolfgang Amadeus Mozart's body buried",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.282,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "spot Vienna's St Marx Cemetery Wolfgang Amadeus Mozart's body buried",
+   "outcome": "results",
+   "results": 3,
+   "seconds": 1.313,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "At exactly which spot in Vienna's St. Marx Cemetery is Wolfgang Amadeus Mozart's body buried?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.828,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "spot Vienna's St Marx Cemetery Wolfgang Amadeus Mozart's body buried",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 3.875,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "At exactly which spot in Vienna's St. Marx Cemetery is Wolfgang Amadeus Mozart's body buried?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 4.438,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "spot Vienna's St Marx Cemetery Wolfgang Amadeus Mozart's body buried": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/St._Marx_Cemetery",
+    "title": "St. Marx Cemetery",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.wien.info/en/see-do/sights-from-a-to-z/cemetery-st-marx-342450",
+    "title": "Cemetery of St. Marx - vienna.info",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "http://info.wien.at/en/see-do/sights-from-a-to-z/cemetery-st-marx-342450",
+    "title": "Cemetery of St. Marx - vienna.info",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.wien.gv.at/en/leisure/sankt-marx-cemetery",
+    "title": "St. Marx Cemetery Park with Mozart's grave - City of Vienna",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://orte-der-erinnerung.com/en/friedhoefe/friedhof-st-marx-wien",
+    "title": "St. Marx Cemetery, Vienna: Biedermeier and Mozart's grave",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/Vienna",
+    "title": "Vienna",
+    "provider": "wikipedia"
+   }
+  ],
+  "At exactly which spot in Vienna's St. Marx Cemetery is Wolfgang Amadeus Mozart's body buried?": [
+   {
+    "rank": 1,
+    "url": "https://www.wien.info/en/see-do/sights-from-a-to-z/cemetery-st-marx-342450",
+    "title": "Cemetery of St. Marx - vienna.info",
+    "provider": "tavily"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.wien.gv.at/en/leisure/sankt-marx-cemetery",
+    "title": "St. Marx Cemetery Park with Mozart's grave - City of Vienna",
+    "provider": "jina"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/St._Marx_Cemetery",
+    "title": "St. Marx Cemetery",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.visitingvienna.com/footsteps/mozarts-grave/",
+    "title": "Mozart's grave in Vienna",
+    "provider": "jina"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.thoughtco.com/where-was-mozart-buried-1221267",
+    "title": "Why Mozart Wasn't Buried in a Pauper's Grave",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.geschichtewiki.wien.gv.at/Mozart-Grab",
+    "title": "Mozart-Grab",
+    "provider": "exa"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "http://info.wien.at/en/see-do/sights-from-a-to-z/cemetery-st-marx-342450",
+   "site": "info.wien.at",
+   "title": "Cemetery of St. Marx - vienna.info",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1624
+  },
+  {
+   "rank": 2,
+   "url": "https://www.wien.info/en/see-do/sights-from-a-to-z/cemetery-st-marx-342450",
+   "site": "wien.info",
+   "title": "Cemetery of St. Marx - vienna.info",
+   "verdict": "duplicate",
+   "note": "same page as http://info.wien.at/en/see-do/sights-from-a-to-z/cemetery-st-marx-342450",
+   "via": "",
+   "chars": 1624
+  },
+  {
+   "rank": 3,
+   "url": "https://orte-der-erinnerung.com/en/friedhoefe/friedhof-st-marx-wien",
+   "site": "orte-der-erinnerung.com",
+   "title": "St. Marx Cemetery, Vienna: Biedermeier and Mozart's grave",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2386
+  },
+  {
+   "rank": 4,
+   "url": "https://www.wien.gv.at/en/leisure/sankt-marx-cemetery",
+   "site": "wien.gv.at",
+   "title": "St. Marx Cemetery Park with Mozart's grave - City of Vienna",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2640
+  },
+  {
+   "rank": 5,
+   "url": "https://en.wikipedia.org/wiki/Vienna",
+   "site": "en.wikipedia.org",
+   "title": "Vienna",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 112903
+  },
+  {
+   "rank": 6,
+   "url": "https://en.wikipedia.org/wiki/St._Marx_Cemetery",
+   "site": "en.wikipedia.org",
+   "title": "St. Marx Cemetery",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2501
+  },
+  {
+   "rank": 7,
+   "url": "https://www.visitingvienna.com/footsteps/mozarts-grave/",
+   "site": "visitingvienna.com",
+   "title": "Mozart's grave in Vienna",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 5490
+  },
+  {
+   "rank": 8,
+   "url": "https://www.thoughtco.com/where-was-mozart-buried-1221267",
+   "site": "thoughtco.com",
+   "title": "Why Mozart Wasn't Buried in a Pauper's Grave",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 3752
+  },
+  {
+   "rank": 9,
+   "url": "https://www.geschichtewiki.wien.gv.at/Mozart-Grab",
+   "site": "geschichtewiki.wien.gv.at",
+   "title": "Mozart-Grab",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2556
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "http://info.wien.at/en/see-do/sights-from-a-to-z/cemetery-st-marx-342450",
+   "title": "Cemetery of St. Marx",
+   "start": 0,
+   "context": "",
+   "words": 271,
+   "text": "Cemetery of St. Marx\nAncient gravestones, impressive mausoleums and lush vegetation provide a spectacular backdrop, especially in April and May when the lilacs are in bloom: the Cemetery of St. Marx is a place with a unique atmosphere. It is located in Vienna’s 3rd district and is best reached by streetcar line 71.\nMozart’s resting place\nThis last remaining Biedermeier cemetery in Vienna gained great fame as the burial place of Wolfgang Amadeus Mozart. He was buried here on December 6, 1791. The exact location is no longer known. Today, a monument to the genius composer stands where the spot is thought to be. Mozart’s original grave was reinterred at the end of the 19th century and is now located in Vienna’s Central Cemetery.\nSanctuary of the European hamster\nThis Viennese cemetery also has a few other special attractions. Nobody has actually been buried here in the last 150 years. When the Central Cemetery was opened in the 1870s, the Cemetery of St. Marx lost its original purpose, making it a veritable time capsule. The gravestones from the Biedermeier period give a vivid impression of the funerary culture of the time. Many of the epitaphs seem almost bizarre from today’s perspective. Even more remarkable is the animal activity in the former cemetery: the site is one of the last refuges of the critically endangered European hamster, which happily goes about its business here.\n- Leberstraße 6-8, 1030 Wien\n- www.wien.gv.at\nOpening times\n- October - March daily, 06:30 - 18:30\n- April - September daily, 06:30 - 20:00\nAccessibility\nDoor 76 cm wide\nAssistance dogs allowed\nGravel path to Mozart's tomb."
+  },
+  {
+   "id": "P2",
+   "url": "https://www.wien.gv.at/en/leisure/sankt-marx-cemetery",
+   "title": "St. Marx Cemetery Park with Mozart's grave",
+   "start": 1746,
+   "context": "",
+   "words": 155,
+   "text": "Mozart's grave\n\nMozart's Grave\nWolfgang Amadeus Mozart died in 1791 and was buried in a pauper's grave in the St. Marx Communal Cemetery. For many years the location of Mozart's remains was unknown until 1855 when it is believed the grave was discovered. In 1859 Hanns Gasser built a monument there. This was later transferred to the group of honorary graves for musicians at Vienna's Central Cemetery. The empty space was adorned with a stone slab with Mozart's name and the years of his birth and death.\nLater a \"Mourning Genius\", a new stone tablet and a column were added. The sculptor Florian Josephu-Drouot is responsible for the present appearance of Mozart’s grave as he restored it in 1950. The graves of Mozart’s family are spread over the whole of Europe. His father and widow can be found in Salzburg, his mother in Paris, his son Wolfgang in Karlsbad, and son Karl Thomas in Milan."
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/St._Marx_Cemetery",
+   "title": "St. Marx Cemetery - Wikipedia",
+   "start": 0,
+   "context": "",
+   "words": 426,
+   "text": "St. Marx Cemetery\n| Sankt Marxer Friedhof |  | \n|---|---|\n|  The memorial of Wolfgang Amadeus Mozart |  | \n|  Interactive map of Sankt Marxer Friedhof |  | \n| Details |  | \n| Established | 1784 | \n| Location |  | \n| Country | Austria | \n| Type | Public (closed) | \n| Size | ? | \n| No. of graves | ? | \nSt. Marx Cemetery (Sankt Marxer Friedhof) is a cemetery in the Landstraße district of Vienna, used from 1784 until 1874. It contains the unmarked grave of the composer Wolfgang Amadeus Mozart.\nHistory\n[edit]\nThe cemetery was named after a nearby almshouse whose chapel had been consecrated to St Mark. It opened in 1784 following a decree by Emperor Joseph II that forbade further burials in cemeteries within the outer walls of the city of Vienna. He also ordered that bodies should be buried in unmarked graves, without coffins or embalming. This regulation however never came into effect in Vienna, because the government of the city denied its approval because the populace did not want to be reminded of the mass graves of plague times. There were no mass graves in late 18th-century Vienna.[1]\nThus the common assumption that Mozart's grave was unmarked because he was too poor is false. His burial in 1791 after a funeral in the Stephansdom simply followed the regulations of the day.\nNotable interments\n[edit]\nIt includes the graves of:\nMozart\n[edit]\nThe most famous person to be buried in the St. Marx Cemetery is Wolfgang Amadeus Mozart. Later attempts to locate his grave all failed, including a search by his widow, 17 years after Mozart's death, and by Vincent Novello in 1829. In 1855 a gravestone was erected at what was presumed to be the correct spot. Later the stone was transferred to a group of famous musicians' graves at Zentralfriedhof. At St. Marx Cemetery, a worker replaced the gravestone with a memorial tablet, which was again expanded by several contributors. The memorial known today was refurbished by Viennese sculptor Florian Josephu-Drouot in 1950.\nAfter closing\n[edit]\n\nOver the years, the rest of the cemetery decayed. In the 20th century it was restored, put under historic preservation status, and opened to the public in 1937.\nSee also\n[edit]\nReferences\n[edit]\n- ↑ Michael Lorenz: Mozart and the Myth of Reusable Coffins, Vienna 2013\nExternal links\n[edit]\n\n- Der Wiener Friedhof von St. Marx\n- The St. Marx Cemetery is being restored (in German)\n- How to get there (Vienna government site in German)\n- Mozart‘s grave https://www.youtube.com/watch?v=j2nNvx1ZPNI"
+  },
+  {
+   "id": "P4",
+   "url": "https://www.visitingvienna.com/footsteps/mozarts-grave/",
+   "title": "Mozart’s grave",
+   "start": 0,
+   "context": "",
+   "words": 130,
+   "text": "Contrary to popular belief, the location of Mozart’s grave in Vienna is not such a mystery after all. Sort of.\n- Mozart was buried in the St. Marx cemetery (now a public park)\n- A memorial gravestone marks the grave’s most likely site\n- Easily found once inside the park\n- The composer is almost certainly no longer in it\n- Book a Mozart concert* for Vienna\n- See also:\nWhere was Mozart buried?\n\n(City councillor, Mr Mailath-Pokorny, at the newly-restored Mozart grave in St. Marx. Photo © PID / Georg Oberweger)\nMozart died on December 5th, 1791. As one newspaper of the time described it (my translation):\nAll of Vienna, and along with this imperial city all of the musical world, mourns the untimely loss of this immortal man."
+  },
+  {
+   "id": "P5",
+   "url": "https://www.thoughtco.com/where-was-mozart-buried-1221267",
+   "title": "Why Mozart Wasn't Buried in a Pauper's Grave",
+   "start": 0,
+   "context": "",
+   "words": 175,
+   "text": ":max_bytes(150000):strip_icc():focal(849x0:851x2)/Mozart-Siblings-and-family-573f941b3df78c6bb0314f39.jpg>) \nWikimedia Commons\n- Mozart was buried in Vienna's St. Marx Cemetery, but his exact grave location is unknown today.\n- Mozart's grave was part of a customary burial practice for middle-class individuals, not a pauper's grave.\n- The misunderstanding about Mozart's burial began due to funeral norms and was furthered by his widow's actions.\nEveryone knows child prodigy and all time musical great Mozart burned brightly, died young, and was poor enough to be buried in a pauper's grave, right? This ending shows up in many places. Unfortunately, there's a problem—this isn't true. Mozart is buried somewhere in Vienna's St. Marx cemetery, and the exact location is unknown; the current monument and \"grave\" are the results of an educated guess. The circumstances of the composer's burial, and the lack of any definite grave, has led to great confusion, including the common belief that Mozart was dumped into a mass grave for paupers. This view stems from a misinterpretation of funerary practices in eighteenth-century Vienna, which doesn't sound terribly interesting but does explain the myth."
+  },
+  {
+   "id": "P6",
+   "url": "https://orte-der-erinnerung.com/en/friedhoefe/friedhof-st-marx-wien",
+   "title": "St. Marx Cemetery",
+   "start": 0,
+   "context": "",
+   "words": 393,
+   "text": "Austria · Vienna · 15 pictures\nSt. Marx Cemetery\nFriedhof St. Marx\n-  Path between headstones in woodland\n-  Headstones of varied form among leaves\n-  Angel behind headstones in the thicket\n-  Kneeling angel at a broken stele\n-  Cross inscribed Unvergesslich\n-  Angel figure on a tall plinth\n-  Mother-and-child relief in a pointed arch\n-  Mourning figure in the undergrowth\n-  Leaning headstones in a clearing\n-  Fallen tablet inscribed Wiedersehen\n-  Decaying tombs under ivy\n-  Sculpture on a plinth in shrubs\n-  Urn on a tomb base\n-  Figure group beneath overgrown branches\n-  Kneeling angel above the shrubs\nAbout this place\nThe cemetery is first recorded in the death register of the parish of Maria Geburt on 17 May 1784. It came about through the reforms of Joseph II, which ended burials inside the city. Regular interments stopped when the Central Cemetery opened on 1 November 1874. The grounds were then left to themselves for decades and became overgrown. After restoration under the architect Anton Waldhauser, they reopened as cemetery and park on 22 October 1937.\nToday some 5,600 gravestones on about 5.5 hectares are protected as monuments. They show the Empire, Neoclassical and Historicist styles, and many inscriptions list occupational titles of the Biedermeier era. The main paths follow an axial plan, and lilac hedges alternate with monuments, flowering in April and May.\nMozart died on 5 December 1791 and was laid in a simple grave. The exact spot is unknown; the present marker was restored in 1950 by Florian Josephu-Drouot. The composer Johann Georg Albrechtsberger, the publisher Anton Diabelli and the sewing machine inventor Josef Madersperger are also buried here. The cemetery now belongs to Vienna's public parks, and the City of Vienna website gives current visiting information.\nFrequently asked questions\nWhere is St. Marx Cemetery?\nSt. Marx Cemetery is at Leberstraße 6–8 in Vienna's 3rd district, Landstraße. It is open to the public as a city park.\nIs Mozart buried in St. Marx Cemetery?\nMozart was buried in a simple grave at St. Marx in 1791. The exact spot is unknown, and the present monument marks the traditional site.\nWhy is St. Marx called a Biedermeier cemetery?\nThe cemetery closed to burials in 1874, so almost all surviving gravestones date from the Biedermeier period. It has therefore kept the character of a Biedermeier cemetery."
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Vienna",
+   "title": "Vienna - Wikipedia",
+   "start": 66172,
+   "context": "",
+   "words": 140,
+   "text": "St. Marx Cemetery, now closed, is the final resting place of Wolfgang Amadeus Mozart. Other notable cemeteries include those in Grinzing and Hietzing, as well as the Jewish Cemetery in Roßau.\nRivers\nDanube\n\nVienna is the largest city on the Danube, which flows from the north and exits to the southeast.\n\nUntil 1870, the Danube in Vienna remained unregulated, with the river flowing through multiple branching side arms, making the area highly susceptible to flooding. The first major Danube regulation project involved cutting a new, straight main channel to improve flood control and navigation. As part of the project, the arm that ran closer to the city centre was preserved and is now known as the Donaukanal (Danube Canal). Additionally, another former arm north of the river was transformed into an oxbow lake, today called the Alte Donau (Old Danube).[133]"
+  },
+  {
+   "id": "P8",
+   "url": "https://www.visitingvienna.com/footsteps/mozarts-grave/",
+   "title": "Mozart’s grave",
+   "start": 2352,
+   "context": "",
+   "words": 134,
+   "text": "Which means if you see something looking like Mozart’s grave in the Zentralfriedhof, it’s just a monument and NOT the actual grave.\nMeanwhile, back in St.Marx, a large stone slab eventually marked the grave’s location. Subsequent years saw the addition of further adornments that included a stone angel and column.\nThe current display results from restoration efforts in 1950, which repaired damage caused by WWII bombing (a not uncommon problem for Vienna’s historical sites), and further restoration in 2016.\n\n(Mozart’s grave as pictured on a postcard from around 1905; produced by Verlag Reinhold Entzmann & Sohn; Wien Museum Inv.-Nr. 189939; excerpt reproduced with permission under the terms of the CC0 licence)\nBurials at St. Marx ended in the 1870s, but the cemetery remains in good condition and serves as a rather wonderful public park."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nAt exactly which spot in Vienna's St. Marx Cemetery is Wolfgang Amadeus Mozart's body buried?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Cemetery of St. Marx)\nCemetery of St. Marx\nAncient gravestones, impressive mausoleums and lush vegetation provide a spectacular backdrop, especially in April and May when the lilacs are in bloom: the Cemetery of St. Marx is a place with a unique atmosphere. It is located in Vienna’s 3rd district and is best reached by streetcar line 71.\nMozart’s resting place\nThis last remaining Biedermeier cemetery in Vienna gained great fame as the burial place of Wolfgang Amadeus Mozart. He was buried here on December 6, 1791. The exact location is no longer known. Today, a monument to the genius composer stands where the spot is thought to be. Mozart’s original grave was reinterred at the end of the 19th century and is now located in Vienna’s Central Cemetery.\nSanctuary of the European hamster\nThis Viennese cemetery also has a few other special attractions. Nobody has actually been buried here in the last 150 years. When the Central Cemetery was opened in the 1870s, the Cemetery of St. Marx lost its original purpose, making it a veritable time capsule. The gravestones from the Biedermeier period give a vivid impression of the funerary culture of the time. Many of the epitaphs seem almost bizarre from today’s perspective. Even more remarkable is the animal activity in the former cemetery: the site is one of the last refuges of the critically endangered European hamster, which happily goes about its business here.\n- Leberstraße 6-8, 1030 Wien\n- www.wien.gv.at\nOpening times\n- October - March daily, 06:30 - 18:30\n- April - September daily, 06:30 - 20:00\nAccessibility\nDoor 76 cm wide\nAssistance dogs allowed\nGravel path to Mozart's tomb.\n\n[P2] (from St. Marx Cemetery Park with Mozart's grave)\nMozart's grave\n\nMozart's Grave\nWolfgang Amadeus Mozart died in 1791 and was buried in a pauper's grave in the St. Marx Communal Cemetery. For many years the location of Mozart's remains was unknown until 1855 when it is believed the grave was discovered. In 1859 Hanns Gasser built a monument there. This was later transferred to the group of honorary graves for musicians at Vienna's Central Cemetery. The empty space was adorned with a stone slab with Mozart's name and the years of his birth and death.\nLater a \"Mourning Genius\", a new stone tablet and a column were added. The sculptor Florian Josephu-Drouot is responsible for the present appearance of Mozart’s grave as he restored it in 1950. The graves of Mozart’s family are spread over the whole of Europe. His father and widow can be found in Salzburg, his mother in Paris, his son Wolfgang in Karlsbad, and son Karl Thomas in Milan.\n\n[P3] (from St. Marx Cemetery - Wikipedia)\nSt. Marx Cemetery\n| Sankt Marxer Friedhof |  | \n|---|---|\n|  The memorial of Wolfgang Amadeus Mozart |  | \n|  Interactive map of Sankt Marxer Friedhof |  | \n| Details |  | \n| Established | 1784 | \n| Location |  | \n| Country | Austria | \n| Type | Public (closed) | \n| Size | ? | \n| No. of graves | ? | \nSt. Marx Cemetery (Sankt Marxer Friedhof) is a cemetery in the Landstraße district of Vienna, used from 1784 until 1874. It contains the unmarked grave of the composer Wolfgang Amadeus Mozart.\nHistory\n[edit]\nThe cemetery was named after a nearby almshouse whose chapel had been consecrated to St Mark. It opened in 1784 following a decree by Emperor Joseph II that forbade further burials in cemeteries within the outer walls of the city of Vienna. He also ordered that bodies should be buried in unmarked graves, without coffins or embalming. This regulation however never came into effect in Vienna, because the government of the city denied its approval because the populace did not want to be reminded of the mass graves of plague times. There were no mass graves in late 18th-century Vienna.[1]\nThus the common assumption that Mozart's grave was unmarked because he was too poor is false. His burial in 1791 after a funeral in the Stephansdom simply followed the regulations of the day.\nNotable interments\n[edit]\nIt includes the graves of:\nMozart\n[edit]\nThe most famous person to be buried in the St. Marx Cemetery is Wolfgang Amadeus Mozart. Later attempts to locate his grave all failed, including a search by his widow, 17 years after Mozart's death, and by Vincent Novello in 1829. In 1855 a gravestone was erected at what was presumed to be the correct spot. Later the stone was transferred to a group of famous musicians' graves at Zentralfriedhof. At St. Marx Cemetery, a worker replaced the gravestone with a memorial tablet, which was again expanded by several contributors. The memorial known today was refurbished by Viennese sculptor Florian Josephu-Drouot in 1950.\nAfter closing\n[edit]\n\nOver the years, the rest of the cemetery decayed. In the 20th century it was restored, put under historic preservation status, and opened to the public in 1937.\nSee also\n[edit]\nReferences\n[edit]\n- ↑ Michael Lorenz: Mozart and the Myth of Reusable Coffins, Vienna 2013\nExternal links\n[edit]\n\n- Der Wiener Friedhof von St. Marx\n- The St. Marx Cemetery is being restored (in German)\n- How to get there (Vienna government site in German)\n- Mozart‘s grave https://www.youtube.com/watch?v=j2nNvx1ZPNI\n\n[P4] (from Mozart’s grave)\nContrary to popular belief, the location of Mozart’s grave in Vienna is not such a mystery after all. Sort of.\n- Mozart was buried in the St. Marx cemetery (now a public park)\n- A memorial gravestone marks the grave’s most likely site\n- Easily found once inside the park\n- The composer is almost certainly no longer in it\n- Book a Mozart concert* for Vienna\n- See also:\nWhere was Mozart buried?\n\n(City councillor, Mr Mailath-Pokorny, at the newly-restored Mozart grave in St. Marx. Photo © PID / Georg Oberweger)\nMozart died on December 5th, 1791. As one newspaper of the time described it (my translation):\nAll of Vienna, and along with this imperial city all of the musical world, mourns the untimely loss of this immortal man.\n\n[P5] (from Why Mozart Wasn't Buried in a Pauper's Grave)\n:max_bytes(150000):strip_icc():focal(849x0:851x2)/Mozart-Siblings-and-family-573f941b3df78c6bb0314f39.jpg>) \nWikimedia Commons\n- Mozart was buried in Vienna's St. Marx Cemetery, but his exact grave location is unknown today.\n- Mozart's grave was part of a customary burial practice for middle-class individuals, not a pauper's grave.\n- The misunderstanding about Mozart's burial began due to funeral norms and was furthered by his widow's actions.\nEveryone knows child prodigy and all time musical great Mozart burned brightly, died young, and was poor enough to be buried in a pauper's grave, right? This ending shows up in many places. Unfortunately, there's a problem—this isn't true. Mozart is buried somewhere in Vienna's St. Marx cemetery, and the exact location is unknown; the current monument and \"grave\" are the results of an educated guess. The circumstances of the composer's burial, and the lack of any definite grave, has led to great confusion, including the common belief that Mozart was dumped into a mass grave for paupers. This view stems from a misinterpretation of funerary practices in eighteenth-century Vienna, which doesn't sound terribly interesting but does explain the myth.\n\n[P6] (from St. Marx Cemetery)\nAustria · Vienna · 15 pictures\nSt. Marx Cemetery\nFriedhof St. Marx\n-  Path between headstones in woodland\n-  Headstones of varied form among leaves\n-  Angel behind headstones in the thicket\n-  Kneeling angel at a broken stele\n-  Cross inscribed Unvergesslich\n-  Angel figure on a tall plinth\n-  Mother-and-child relief in a pointed arch\n-  Mourning figure in the undergrowth\n-  Leaning headstones in a clearing\n-  Fallen tablet inscribed Wiedersehen\n-  Decaying tombs under ivy\n-  Sculpture on a plinth in shrubs\n-  Urn on a tomb base\n-  Figure group beneath overgrown branches\n-  Kneeling angel above the shrubs\nAbout this place\nThe cemetery is first recorded in the death register of the parish of Maria Geburt on 17 May 1784. It came about through the reforms of Joseph II, which ended burials inside the city. Regular interments stopped when the Central Cemetery opened on 1 November 1874. The grounds were then left to themselves for decades and became overgrown. After restoration under the architect Anton Waldhauser, they reopened as cemetery and park on 22 October 1937.\nToday some 5,600 gravestones on about 5.5 hectares are protected as monuments. They show the Empire, Neoclassical and Historicist styles, and many inscriptions list occupational titles of the Biedermeier era. The main paths follow an axial plan, and lilac hedges alternate with monuments, flowering in April and May.\nMozart died on 5 December 1791 and was laid in a simple grave. The exact spot is unknown; the present marker was restored in 1950 by Florian Josephu-Drouot. The composer Johann Georg Albrechtsberger, the publisher Anton Diabelli and the sewing machine inventor Josef Madersperger are also buried here. The cemetery now belongs to Vienna's public parks, and the City of Vienna website gives current visiting information.\nFrequently asked questions\nWhere is St. Marx Cemetery?\nSt. Marx Cemetery is at Leberstraße 6–8 in Vienna's 3rd district, Landstraße. It is open to the public as a city park.\nIs Mozart buried in St. Marx Cemetery?\nMozart was buried in a simple grave at St. Marx in 1791. The exact spot is unknown, and the present monument marks the traditional site.\nWhy is St. Marx called a Biedermeier cemetery?\nThe cemetery closed to burials in 1874, so almost all surviving gravestones date from the Biedermeier period. It has therefore kept the character of a Biedermeier cemetery.\n\n[P7] (from Vienna - Wikipedia)\nSt. Marx Cemetery, now closed, is the final resting place of Wolfgang Amadeus Mozart. Other notable cemeteries include those in Grinzing and Hietzing, as well as the Jewish Cemetery in Roßau.\nRivers\nDanube\n\nVienna is the largest city on the Danube, which flows from the north and exits to the southeast.\n\nUntil 1870, the Danube in Vienna remained unregulated, with the river flowing through multiple branching side arms, making the area highly susceptible to flooding. The first major Danube regulation project involved cutting a new, straight main channel to improve flood control and navigation. As part of the project, the arm that ran closer to the city centre was preserved and is now known as the Donaukanal (Danube Canal). Additionally, another former arm north of the river was transformed into an oxbow lake, today called the Alte Donau (Old Danube).[133]\n\n[P8] (from Mozart’s grave)\nWhich means if you see something looking like Mozart’s grave in the Zentralfriedhof, it’s just a monument and NOT the actual grave.\nMeanwhile, back in St.Marx, a large stone slab eventually marked the grave’s location. Subsequent years saw the addition of further adornments that included a stone angel and column.\nThe current display results from restoration efforts in 1950, which repaired damage caused by WWII bombing (a not uncommon problem for Vienna’s historical sites), and further restoration in 2016.\n\n(Mozart’s grave as pictured on a postcard from around 1905; produced by Verlag Reinhold Entzmann & Sohn; Wien Museum Inv.-Nr. 189939; excerpt reproduced with permission under the terms of the CC0 licence)\nBurials at St. Marx ended in the 1870s, but the cemetery remains in good condition and serves as a rather wonderful public park.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 3283,
+ "input_tokens_system": 552,
+ "input_tokens_user": 2731,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 11.6
+}

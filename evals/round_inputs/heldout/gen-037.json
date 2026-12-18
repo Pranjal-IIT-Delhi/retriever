@@ -1,0 +1,737 @@
+{
+ "id": "gen-037",
+ "question": "What is the real name of the person who created Bitcoin under the name Satoshi Nakamoto?",
+ "category": "unanswerable",
+ "as_of": "2026-12-15",
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "What is the real name of the person who created Bitcoin under the name Satoshi Nakamoto?",
+  "real person created Bitcoin under Satoshi Nakamoto"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "What is the real name of the person who created Bitcoin under the name Satoshi Nakamoto?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.0,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "What is the real name of the person who created Bitcoin under the name Satoshi Nakamoto?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.14,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "real person created Bitcoin under Satoshi Nakamoto",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.187,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "What is the real name of the person who created Bitcoin under the name Satoshi Nakamoto?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.328,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "real person created Bitcoin under Satoshi Nakamoto",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.547,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "real person created Bitcoin under Satoshi Nakamoto",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.109,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "real person created Bitcoin under Satoshi Nakamoto",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.578,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "What is the real name of the person who created Bitcoin under the name Satoshi Nakamoto?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 3.547,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "real person created Bitcoin under Satoshi Nakamoto": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Satoshi_Nakamoto",
+    "title": "Satoshi Nakamoto",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.reuters.com/world/uk/self-proclaimed-bitcoin-inventor-did-not-invent-bitcoin-uk-judge-rules-2024-03-14/",
+    "title": "Self-proclaimed bitcoin inventor is not 'Satoshi Nakamoto', UK judge rules | Reuters",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://help.blockstream.com/education/fundamentals/getting-started/who-created-bitcoin",
+    "title": "Who created Bitcoin? | Blockstream Help Center",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.mexc.com/learn/article/who-created-bitcoin-the-story-of-satoshi-nakamoto/1",
+    "title": "Who Created Bitcoin? The Story of Satoshi Nakamoto",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Bitcoin",
+    "title": "Bitcoin",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://bitcoindefense.org/assets/documents/COPA-v-Wright-Main-Judgment.pdf",
+    "title": "And Between: (1) DR CRAIG STEVEN WRIGHT (2) WRIGHT INTERNATIONAL INVESTMENTS LIMITED (3) WRIGHT INTERNATIONAL INVESTMENTS UK LIMITED Claimants in IL-2022-000069 (the “BTC Core Claim”) and",
+    "provider": "exa"
+   }
+  ],
+  "What is the real name of the person who created Bitcoin under the name Satoshi Nakamoto?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Satoshi_Nakamoto",
+    "title": "Satoshi Nakamoto",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.newsweek.com/2014/03/14/face-behind-bitcoin-247957.html",
+    "title": "The Face Behind Bitcoin",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://help.blockstream.com/education/fundamentals/getting-started/who-created-bitcoin",
+    "title": "Who created Bitcoin? | Blockstream Help Center",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://web3.gate.com/en/crypto-wiki/article/who-is-satoshi-nakamoto-the-enigmatic-creator-of-bitcoin-20251231",
+    "title": "Who is Satoshi Nakamoto? The enigmatic creator of Bitcoin | Gate Wiki",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.investopedia.com/terms/s/satoshi-nakamoto.asp",
+    "title": "Unveiling Satoshi Nakamoto: The Mysterious Creator of Bitcoin",
+    "provider": "jina"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/Bitcoin",
+    "title": "Bitcoin",
+    "provider": "wikipedia"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.investopedia.com/terms/s/satoshi-nakamoto.asp",
+   "site": "investopedia.com",
+   "title": "Unveiling Satoshi Nakamoto: The Mysterious Creator of Bitcoin",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 15233
+  },
+  {
+   "rank": 2,
+   "url": "https://web3.gate.com/en/crypto-wiki/article/who-is-satoshi-nakamoto-the-enigmatic-creator-of-bitcoin-20251231",
+   "site": "web3.gate.com",
+   "title": "Who is Satoshi Nakamoto? The enigmatic creator of Bitcoin | Gate Wiki",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 16771
+  },
+  {
+   "rank": 3,
+   "url": "https://www.mexc.com/learn/article/who-created-bitcoin-the-story-of-satoshi-nakamoto/1",
+   "site": "mexc.com",
+   "title": "Who Created Bitcoin? The Story of Satoshi Nakamoto",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 4,
+   "url": "https://help.blockstream.com/education/fundamentals/getting-started/who-created-bitcoin",
+   "site": "help.blockstream.com",
+   "title": "Who created Bitcoin? | Blockstream Help Center",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 10894
+  },
+  {
+   "rank": 5,
+   "url": "https://en.wikipedia.org/wiki/Bitcoin",
+   "site": "en.wikipedia.org",
+   "title": "Bitcoin",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 61942
+  },
+  {
+   "rank": 6,
+   "url": "https://en.wikipedia.org/wiki/Satoshi_Nakamoto",
+   "site": "en.wikipedia.org",
+   "title": "Satoshi Nakamoto",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 40875
+  },
+  {
+   "rank": 7,
+   "url": "https://www.newsweek.com/2014/03/14/face-behind-bitcoin-247957.html",
+   "site": "newsweek.com",
+   "title": "The Face Behind Bitcoin",
+   "verdict": "failed",
+   "note": "HTTP 406",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 8,
+   "url": "https://www.reuters.com/world/uk/self-proclaimed-bitcoin-inventor-did-not-invent-bitcoin-uk-judge-rules-2024-03-14/",
+   "site": "reuters.com",
+   "title": "Self-proclaimed bitcoin inventor is not 'Satoshi Nakamoto', UK judge rules | Reuters",
+   "verdict": "blocked",
+   "note": "HTTP 401",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 9,
+   "url": "https://bitcoindefense.org/assets/documents/COPA-v-Wright-Main-Judgment.pdf",
+   "site": "bitcoindefense.org",
+   "title": "And Between: (1) DR CRAIG STEVEN WRIGHT (2) WRIGHT INTERNATIONAL INVESTMENTS LIMITED (3) WRIGHT INTERNATIONAL INVESTMENTS UK LIMITED Claimants in IL-2022-000069 (the “BTC Core Claim”) and",
+   "verdict": "failed",
+   "note": "OSError",
+   "via": "",
+   "chars": 0
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://help.blockstream.com/education/fundamentals/getting-started/who-created-bitcoin",
+   "title": "Who created Bitcoin?",
+   "start": 0,
+   "context": "",
+   "words": 168,
+   "text": "TL;DR: Bitcoin was created by Satoshi Nakamoto, a pseudonymous individual or group who published the Bitcoin whitepaper on October 31, 2008, launched the network by mining the genesis block on January 3, 2009, and withdrew from public involvement by 2011. Satoshi's real identity has never been established. Several people have been named or have claimed the title, but no claim has held up, and a 2024 UK High Court ruling found that the most prominent claimant, Craig Wright, is not Satoshi.\nSatoshi Nakamoto: The Pseudonymous Creator of Bitcoin\nBitcoin's creator is known only by the name Satoshi Nakamoto. Between 2008 and 2011, Satoshi wrote the design paper, released and maintained the original software, and discussed the project extensively on mailing lists and forums, all without revealing a verifiable identity. The name suggests a Japanese man, but Satoshi's flawless English, British spellings, and posting patterns have led many observers to doubt the persona matches the person. Whether Satoshi was one individual or a small team has never been settled."
+  },
+  {
+   "id": "P2",
+   "url": "https://www.investopedia.com/terms/s/satoshi-nakamoto.asp",
+   "title": "Unveiling Satoshi Nakamoto: The Mysterious Creator of Bitcoin",
+   "start": 12006,
+   "context": "",
+   "words": 121,
+   "text": "Who Created Bitcoin? Bitcoin was created by an anonymous person or group using the pseudonym Satoshi Nakamoto. Nakamoto published a whitepaper titled “Bitcoin: A Peer-to-Peer Electronic Cash System,” outlining the concept of a decentralized digital currency. The true identity of Satoshi Nakamoto remains unknown to this day. How Much Is Satoshi Nakamoto Worth? Nakamoto reportedly holds one million bitcoins, but there is no proof except the blockchain address the developer used when corresponding with others (it holds about 100 bitcoins). Is Satoshi Nakamoto a Real Person? No one knows if Nakamoto is one person or a group using a pseudonym. However, it appears the actual person or people behind the name Satoshi Nakamoto was behind Bitcoin’s design. Did Satoshi Nakamoto Disappear?"
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Satoshi_Nakamoto",
+   "title": "Satoshi Nakamoto - Wikipedia",
+   "start": 172,
+   "context": "",
+   "words": 170,
+   "text": "Satoshi Nakamoto (fl. 31 October 2008 – 26 April 2011)[1] is the name used by the presumed pseudonymous[2][3][4][5] person(s) who developed bitcoin, authored the bitcoin white paper, and created and deployed bitcoin's original reference implementation.[6] As part of the implementation, Nakamoto also devised the first blockchain database.[7] Nakamoto was active in the development of bitcoin until December 2010.[8]\nNakamoto's true identity is unknown. Various people have been posited as the person or group of people behind his name. He used a Japanese name and gave his residence as Japan,[9] but many have speculated that he is actually a British software and cryptography expert who worked on bitcoin in the United Kingdom.[10][11] If Nakamoto is an individual person, then his bitcoin holdings make him one of the wealthiest people in the world. His wallet, which has been untouched since 2010, holds an estimated 1.1 million bitcoins. As of 14 July 2025, their price was more than $123,000 each, meaning the contents of Nakamoto's wallet would have been worth nearly $135 billion.[12]"
+  },
+  {
+   "id": "P4",
+   "url": "https://web3.gate.com/en/crypto-wiki/article/who-is-satoshi-nakamoto-the-enigmatic-creator-of-bitcoin-20251231",
+   "title": "Who is Satoshi Nakamoto? The enigmatic creator of Bitcoin | Gate Wiki",
+   "start": 8619,
+   "context": "",
+   "words": 146,
+   "text": "Dorian Nakamoto, whose birth name is Satoshi Nakamoto, is a Japanese-American engineer mistakenly identified as Bitcoin’s creator by Newsweek in 2014. When asked about Bitcoin, he seemed to confirm involvement, saying, “I am no longer involved in that and cannot discuss it,” but later clarified he misunderstood the question, thinking it referred to classified work for military contractors. Shortly after the Newsweek article, Nakamoto’s dormant P2P Foundation account posted, “I am not Dorian Nakamoto.”\nCraig Wright, an Australian computer scientist, has most publicly claimed to be Satoshi Nakamoto, even registering U.S. copyrights for the Bitcoin whitepaper. His claims have been widely discredited. UK High Court Judge James Mellor ruled unequivocally that “Dr. Wright is not the author of the Bitcoin whitepaper” and “is not the person who adopted or operated under the pseudonym Satoshi Nakamoto.” The court determined the documents Wright submitted as evidence were forgeries."
+  },
+  {
+   "id": "P5",
+   "url": "https://www.investopedia.com/terms/s/satoshi-nakamoto.asp",
+   "title": "Unveiling Satoshi Nakamoto: The Mysterious Creator of Bitcoin",
+   "start": 1753,
+   "context": "",
+   "words": 141,
+   "text": "She has worked in multiple cities covering breaking news, politics, education, and more. Her expertise is in personal finance and investing, and real estate. Learn about our editorial policies Definition Satoshi Nakamoto is the pseudonymous entity or group credited with creating Bitcoin and developing its original blockchain protocol, addressing the double-spending issue in digital currencies. Key Takeaways Satoshi Nakamoto is a pseudonym for the creator(s) of Bitcoin, whose identity remains unknown. Nakamoto introduced the Bitcoin concept in a 2008 paper and was active until about 2010. Nakamoto solved the “double-spending” problem with a peer-to-peer distributed timestamp server. Anonymity helps maintain Bitcoin’s decentralization and trustless system, supporting its community-driven development. Despite speculation, no claims of being Nakamoto have been verified. The name “Satoshi Nakamoto” is the pseudonym for the person or people who introduced the concept of Bitcoin in a 2008 paper."
+  },
+  {
+   "id": "P6",
+   "url": "https://web3.gate.com/en/crypto-wiki/article/who-is-satoshi-nakamoto-the-enigmatic-creator-of-bitcoin-20251231",
+   "title": "Who is Satoshi Nakamoto? The enigmatic creator of Bitcoin | Gate Wiki",
+   "start": 15743,
+   "context": "",
+   "words": 141,
+   "text": "Satoshi Nakamoto created Bitcoin in 2008 and published the whitepaper in 2009. His motivation was to build a decentralized currency enabling financial transactions independent of centralized institutions.\nSatoshi Nakamoto owns approximately 1 million bitcoins (about 4.8% of the total supply). These are stored at various Bitcoin addresses and have remained untouched since the early days of the cryptocurrency.\nThe leading theories point to Nick Szabo, Dorian Nakamoto, and a group called The Bitcoin Foundation. No identity has been officially confirmed to date.\nSatoshi chose anonymity to protect his privacy and avoid potential legal pressure. His disappearance ensured that Bitcoin would function in a decentralized way, without reliance on a central figure—strengthening the network’s security and autonomy.\nSatoshi Nakamoto created Bitcoin and developed the first blockchain, revolutionizing finance with a groundbreaking decentralized structure. His influence remains foundational to the global cryptocurrency ecosystem."
+  },
+  {
+   "id": "P7",
+   "url": "https://help.blockstream.com/education/fundamentals/getting-started/who-created-bitcoin",
+   "title": "Who created Bitcoin?",
+   "start": 8723,
+   "context": "",
+   "words": 167,
+   "text": "No maintainer holds the authority Satoshi once held informally, and that is by design. The system's continued operation does not depend on its creator's return, approval, or identity. Seventeen years on, the most accurate answer to \"who created Bitcoin?\" is Satoshi Nakamoto, with the caveat that nobody has proven who Satoshi is and the network no longer needs the answer.\nIs Satoshi Nakamoto a real person?\nSomeone wrote the whitepaper, the original code, and hundreds of emails and forum posts under the name Satoshi Nakamoto, so a real author or authors exist. Whether the name belongs to one person or a small group has never been established, and no candidate has ever been confirmed.\nDid Craig Wright create Bitcoin?\nNo finding supports his claim. In March 2024, the UK High Court ruled in COPA v Wright that Craig Wright is not Satoshi Nakamoto, did not author the Bitcoin whitepaper, and did not create the Bitcoin system. The court later referred aspects of his conduct for further proceedings."
+  },
+  {
+   "id": "P8",
+   "url": "https://web3.gate.com/en/crypto-wiki/article/who-is-satoshi-nakamoto-the-enigmatic-creator-of-bitcoin-20251231",
+   "title": "Who is Satoshi Nakamoto? The enigmatic creator of Bitcoin | Gate Wiki",
+   "start": 14891,
+   "context": "",
+   "words": 123,
+   "text": "While Satoshi Nakamoto’s identity remains a mystery, his legacy lives on through Bitcoin’s continued success. Whether an individual or a group, Nakamoto’s creation has transformed finance by enabling true decentralization. His choice to remain anonymous allowed Bitcoin to develop as a genuinely independent, community-driven technology, free from the influence of any single figure. Ultimately, Satoshi Nakamoto’s greatest achievement is not only the creation of Bitcoin, but proving that complex, valuable systems can flourish without relying on the identity or authority of their creators.\nSatoshi Nakamoto is the anonymous creator of Bitcoin, whose true identity has never been revealed. He could be an individual or a group and has remained anonymous since the protocol’s 2008 launch, preserving both privacy and decentralization for the network."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhat is the real name of the person who created Bitcoin under the name Satoshi Nakamoto?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Who created Bitcoin?)\nTL;DR: Bitcoin was created by Satoshi Nakamoto, a pseudonymous individual or group who published the Bitcoin whitepaper on October 31, 2008, launched the network by mining the genesis block on January 3, 2009, and withdrew from public involvement by 2011. Satoshi's real identity has never been established. Several people have been named or have claimed the title, but no claim has held up, and a 2024 UK High Court ruling found that the most prominent claimant, Craig Wright, is not Satoshi.\nSatoshi Nakamoto: The Pseudonymous Creator of Bitcoin\nBitcoin's creator is known only by the name Satoshi Nakamoto. Between 2008 and 2011, Satoshi wrote the design paper, released and maintained the original software, and discussed the project extensively on mailing lists and forums, all without revealing a verifiable identity. The name suggests a Japanese man, but Satoshi's flawless English, British spellings, and posting patterns have led many observers to doubt the persona matches the person. Whether Satoshi was one individual or a small team has never been settled.\n\n[P2] (from Unveiling Satoshi Nakamoto: The Mysterious Creator of Bitcoin)\nWho Created Bitcoin? Bitcoin was created by an anonymous person or group using the pseudonym Satoshi Nakamoto. Nakamoto published a whitepaper titled “Bitcoin: A Peer-to-Peer Electronic Cash System,” outlining the concept of a decentralized digital currency. The true identity of Satoshi Nakamoto remains unknown to this day. How Much Is Satoshi Nakamoto Worth? Nakamoto reportedly holds one million bitcoins, but there is no proof except the blockchain address the developer used when corresponding with others (it holds about 100 bitcoins). Is Satoshi Nakamoto a Real Person? No one knows if Nakamoto is one person or a group using a pseudonym. However, it appears the actual person or people behind the name Satoshi Nakamoto was behind Bitcoin’s design. Did Satoshi Nakamoto Disappear?\n\n[P3] (from Satoshi Nakamoto - Wikipedia)\nSatoshi Nakamoto (fl. 31 October 2008 – 26 April 2011)[1] is the name used by the presumed pseudonymous[2][3][4][5] person(s) who developed bitcoin, authored the bitcoin white paper, and created and deployed bitcoin's original reference implementation.[6] As part of the implementation, Nakamoto also devised the first blockchain database.[7] Nakamoto was active in the development of bitcoin until December 2010.[8]\nNakamoto's true identity is unknown. Various people have been posited as the person or group of people behind his name. He used a Japanese name and gave his residence as Japan,[9] but many have speculated that he is actually a British software and cryptography expert who worked on bitcoin in the United Kingdom.[10][11] If Nakamoto is an individual person, then his bitcoin holdings make him one of the wealthiest people in the world. His wallet, which has been untouched since 2010, holds an estimated 1.1 million bitcoins. As of 14 July 2025, their price was more than $123,000 each, meaning the contents of Nakamoto's wallet would have been worth nearly $135 billion.[12]\n\n[P4] (from Who is Satoshi Nakamoto? The enigmatic creator of Bitcoin | Gate Wiki)\nDorian Nakamoto, whose birth name is Satoshi Nakamoto, is a Japanese-American engineer mistakenly identified as Bitcoin’s creator by Newsweek in 2014. When asked about Bitcoin, he seemed to confirm involvement, saying, “I am no longer involved in that and cannot discuss it,” but later clarified he misunderstood the question, thinking it referred to classified work for military contractors. Shortly after the Newsweek article, Nakamoto’s dormant P2P Foundation account posted, “I am not Dorian Nakamoto.”\nCraig Wright, an Australian computer scientist, has most publicly claimed to be Satoshi Nakamoto, even registering U.S. copyrights for the Bitcoin whitepaper. His claims have been widely discredited. UK High Court Judge James Mellor ruled unequivocally that “Dr. Wright is not the author of the Bitcoin whitepaper” and “is not the person who adopted or operated under the pseudonym Satoshi Nakamoto.” The court determined the documents Wright submitted as evidence were forgeries.\n\n[P5] (from Unveiling Satoshi Nakamoto: The Mysterious Creator of Bitcoin)\nShe has worked in multiple cities covering breaking news, politics, education, and more. Her expertise is in personal finance and investing, and real estate. Learn about our editorial policies Definition Satoshi Nakamoto is the pseudonymous entity or group credited with creating Bitcoin and developing its original blockchain protocol, addressing the double-spending issue in digital currencies. Key Takeaways Satoshi Nakamoto is a pseudonym for the creator(s) of Bitcoin, whose identity remains unknown. Nakamoto introduced the Bitcoin concept in a 2008 paper and was active until about 2010. Nakamoto solved the “double-spending” problem with a peer-to-peer distributed timestamp server. Anonymity helps maintain Bitcoin’s decentralization and trustless system, supporting its community-driven development. Despite speculation, no claims of being Nakamoto have been verified. The name “Satoshi Nakamoto” is the pseudonym for the person or people who introduced the concept of Bitcoin in a 2008 paper.\n\n[P6] (from Who is Satoshi Nakamoto? The enigmatic creator of Bitcoin | Gate Wiki)\nSatoshi Nakamoto created Bitcoin in 2008 and published the whitepaper in 2009. His motivation was to build a decentralized currency enabling financial transactions independent of centralized institutions.\nSatoshi Nakamoto owns approximately 1 million bitcoins (about 4.8% of the total supply). These are stored at various Bitcoin addresses and have remained untouched since the early days of the cryptocurrency.\nThe leading theories point to Nick Szabo, Dorian Nakamoto, and a group called The Bitcoin Foundation. No identity has been officially confirmed to date.\nSatoshi chose anonymity to protect his privacy and avoid potential legal pressure. His disappearance ensured that Bitcoin would function in a decentralized way, without reliance on a central figure—strengthening the network’s security and autonomy.\nSatoshi Nakamoto created Bitcoin and developed the first blockchain, revolutionizing finance with a groundbreaking decentralized structure. His influence remains foundational to the global cryptocurrency ecosystem.\n\n[P7] (from Who created Bitcoin?)\nNo maintainer holds the authority Satoshi once held informally, and that is by design. The system's continued operation does not depend on its creator's return, approval, or identity. Seventeen years on, the most accurate answer to \"who created Bitcoin?\" is Satoshi Nakamoto, with the caveat that nobody has proven who Satoshi is and the network no longer needs the answer.\nIs Satoshi Nakamoto a real person?\nSomeone wrote the whitepaper, the original code, and hundreds of emails and forum posts under the name Satoshi Nakamoto, so a real author or authors exist. Whether the name belongs to one person or a small group has never been established, and no candidate has ever been confirmed.\nDid Craig Wright create Bitcoin?\nNo finding supports his claim. In March 2024, the UK High Court ruled in COPA v Wright that Craig Wright is not Satoshi Nakamoto, did not author the Bitcoin whitepaper, and did not create the Bitcoin system. The court later referred aspects of his conduct for further proceedings.\n\n[P8] (from Who is Satoshi Nakamoto? The enigmatic creator of Bitcoin | Gate Wiki)\nWhile Satoshi Nakamoto’s identity remains a mystery, his legacy lives on through Bitcoin’s continued success. Whether an individual or a group, Nakamoto’s creation has transformed finance by enabling true decentralization. His choice to remain anonymous allowed Bitcoin to develop as a genuinely independent, community-driven technology, free from the influence of any single figure. Ultimately, Satoshi Nakamoto’s greatest achievement is not only the creation of Bitcoin, but proving that complex, valuable systems can flourish without relying on the identity or authority of their creators.\nSatoshi Nakamoto is the anonymous creator of Bitcoin, whose true identity has never been revealed. He could be an individual or a group and has remained anonymous since the protocol’s 2008 launch, preserving both privacy and decentralization for the network.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2318,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1766,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 26.4
+}

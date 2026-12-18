@@ -23,12 +23,22 @@ def fake():
         yield services
 
 
-def run(fake: FakeServices, home, *args: str) -> subprocess.CompletedProcess:
+def pick_model(config_dir) -> None:
+    """The model is read from the config file only, as the console's menu saves it."""
+    config_dir.mkdir(parents=True, exist_ok=True)
+    path = config_dir / "config.env"
+    text = path.read_text(encoding="utf-8") if path.exists() else ""
+    if "RETRIEVER_LLM_MODEL=" not in text:
+        path.write_text(text + "RETRIEVER_LLM_MODEL=fake-model\n", encoding="utf-8")
+
+
+def run(fake: FakeServices, home, *args: str, mode: str | None = "plan") -> subprocess.CompletedProcess:
+    pick_model(home / "config")
     env = {k: v for k, v in os.environ.items() if not k.startswith("RETRIEVER_")}
     env.update({
         "RETRIEVER_CONFIG_DIR": str(home / "config"),
         "RETRIEVER_LLM_BASE_URL": f"{fake.base}/v1",
-        "RETRIEVER_LLM_MODEL": "fake-model",
+        "RETRIEVER_MODE": "plan",  # these tests drive the plan path; test_rounds_is_the_default runs rounds
         "RETRIEVER_LLM_API_KEY": "not-needed",
         "RETRIEVER_SEARCH_PROVIDERS": '["searxng"]',
         "RETRIEVER_SEARCH_FALLBACK": "[]",  # no real search engine from the tests
@@ -39,6 +49,8 @@ def run(fake: FakeServices, home, *args: str) -> subprocess.CompletedProcess:
         "no_proxy": "127.0.0.1,localhost",
         "PYTHONIOENCODING": "utf-8",
     })
+    if mode is None:  # no RETRIEVER_MODE at all: the built-in default
+        env.pop("RETRIEVER_MODE")
     return subprocess.run([sys.executable, "-m", "retriever", *args], cwd=home, env=env, capture_output=True, check=False,
                           text=True, encoding="utf-8", timeout=120)
 
@@ -71,6 +83,16 @@ def test_a_web_question_is_answered_with_a_checked_citation(fake, tmp_path):
     assert fake.calls[:2] == ["Plan", "ClaimExtraction"] and fake.calls[-1] == "AnswerDraft"  # nothing after writing
 
 
+def test_rounds_is_the_default(fake, tmp_path):
+    """With no mode set, a question runs rounds mode: one RoundReply call, no plan."""
+    done = run(fake, tmp_path, "-b", "small", "--no-clarify", "-q", "--json", "How tall is the Eiffel Tower?", mode=None)
+    assert done.returncode == 0, done.stderr
+    report = json.loads(done.stdout)
+    assert "RoundReply" in fake.calls and "Plan" not in fake.calls
+    assert "330 metres tall" in report["markdown"]
+    assert [c["url"] for c in report["claims"]] == [f"{fake.base}/eiffel"]
+
+
 def test_folders_are_added_searched_without_the_web_and_removed(fake, tmp_path):
     notes = tmp_path / "notes"
     notes.mkdir()
@@ -97,3 +119,36 @@ def test_in_auto_mode_a_question_the_files_answer_does_not_read_web_pages(fake, 
     report = ask(fake, tmp_path, "When is our visit to the Eiffel Tower booked?", "--folder", str(notes))
     assert [c["url"].split(":")[0] for c in report["claims"]] == ["file"]
     assert not any(path.startswith("/eiffel") for path in fake.web)  # the scout may search; no page is read
+
+
+def test_the_console_changes_a_setting_then_answers_with_it(fake, tmp_path):
+    """`retriever` with no question, its lines piped in: two settings, a question, save, quit."""
+    pick_model(tmp_path / "config")
+    env = {k: v for k, v in os.environ.items() if not k.startswith("RETRIEVER_")}
+    env.update({
+        "RETRIEVER_CONFIG_DIR": str(tmp_path / "config"),
+        "RETRIEVER_LLM_BASE_URL": f"{fake.base}/v1",
+        "RETRIEVER_MODE": "plan",  # these tests drive the plan path; test_rounds_is_the_default runs rounds
+        "RETRIEVER_SEARCH_PROVIDERS": '["searxng"]',
+        "RETRIEVER_SEARCH_FALLBACK": "[]",
+        "RETRIEVER_SEARXNG_URL": fake.base,
+        "RETRIEVER_HHEM_MODEL": "",
+        "NO_PROXY": "127.0.0.1,localhost",
+        "no_proxy": "127.0.0.1,localhost",
+        "PYTHONIOENCODING": "utf-8",
+    })
+    lines = "scraping on\nbudget small\nHow tall is the Eiffel Tower?\nsave\nquit\n"
+    done = subprocess.run([sys.executable, "-m", "retriever", "--no-clarify", "-q"], cwd=tmp_path, env=env,
+                          input=lines, capture_output=True, check=False, text=True, encoding="utf-8", timeout=120)
+    assert done.returncode == 0, done.stderr
+    assert "web_scraping → on" in done.stdout and "330 metres tall" in done.stdout
+    saved = (tmp_path / "config" / "config.env").read_text(encoding="utf-8")
+    assert "RETRIEVER_WEB_SCRAPING=on" in saved and "RETRIEVER_BUDGET=small" in saved
+
+
+def test_config_set_writes_the_config_file(fake, tmp_path):
+    done = run(fake, tmp_path, "config", "set", "web_scraping", "off")
+    assert done.returncode == 0, done.stderr
+    assert "RETRIEVER_WEB_SCRAPING=off" in (tmp_path / "config" / "config.env").read_text(encoding="utf-8")
+    done = run(fake, tmp_path, "config", "get", "web_scraping")
+    assert "web_scraping = off" in done.stdout and "config file" in done.stdout

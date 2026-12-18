@@ -1,0 +1,717 @@
+{
+ "id": "gen-122",
+ "question": "According to Article VI of the 1959 Antarctic Treaty, the treaty applies to the area south of which line of latitude?",
+ "category": "document",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "According to Article VI of the 1959 Antarctic Treaty, the treaty applies to the area south of which line of latitude?",
+  "According Article VI 1959 Antarctic Treaty treaty applies area south line latitude"
+ ],
+ "search_calls": [
+  {
+   "provider": "exa",
+   "query": "According to Article VI of the 1959 Antarctic Treaty, the treaty applies to the area south of which line of latitude?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.047,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "According Article VI 1959 Antarctic Treaty treaty applies area south line latitude",
+   "outcome": "results",
+   "results": 2,
+   "seconds": 1.172,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "According Article VI 1959 Antarctic Treaty treaty applies area south line latitude",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.265,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "According to Article VI of the 1959 Antarctic Treaty, the treaty applies to the area south of which line of latitude?",
+   "outcome": "results",
+   "results": 2,
+   "seconds": 1.812,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "According Article VI 1959 Antarctic Treaty treaty applies area south line latitude",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.5,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "According to Article VI of the 1959 Antarctic Treaty, the treaty applies to the area south of which line of latitude?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.64,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "According to Article VI of the 1959 Antarctic Treaty, the treaty applies to the area south of which line of latitude?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.812,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "According Article VI 1959 Antarctic Treaty treaty applies area south line latitude",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 4.515,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "exa": 2,
+  "wikipedia": 2,
+  "tavily": 2,
+  "jina": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "According to Article VI of the 1959 Antarctic Treaty, the treaty applies to the area south of which line of latitude?": [
+   {
+    "rank": 1,
+    "url": "https://2009-2017.state.gov/t/avc/trty/193967.htm",
+    "title": "Antarctic Treaty",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://1997-2001.state.gov/global/oes/oceans/antarctic_treaty_1959.html",
+    "title": "1959 Antarctic Treaty text",
+    "provider": "tavily"
+   },
+   {
+    "rank": 3,
+    "url": "https://birdlandgov.com/diplomacy/antarctic-treaty",
+    "title": "The Antarctic Treaty (1959) | Birdland",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.ats.aq/e/antarctictreaty.html",
+    "title": "The Antarctic Treaty was signed in ...",
+    "provider": "jina"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Greenland",
+    "title": "Greenland",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.legislation.gov.uk/ukpga/1967/65/schedule/1/crossheading/6/enacted",
+    "title": "Antarctic Treaty Act 1967",
+    "provider": "exa"
+   }
+  ],
+  "According Article VI 1959 Antarctic Treaty treaty applies area south line latitude": [
+   {
+    "rank": 1,
+    "url": "https://2009-2017.state.gov/t/avc/trty/193967.htm",
+    "title": "Antarctic Treaty - U.S. Department of State",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://avalon.law.yale.edu/20th_century/usmu013.asp",
+    "title": "The Avalon Project : The Antartic Treaty, December 1, 1959",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://birdlandgov.com/diplomacy/antarctic-treaty",
+    "title": "The Antarctic Treaty (1959) | Birdland",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Greenland",
+    "title": "Greenland",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://1997-2001.state.gov/global/oes/oceans/antarctic_treaty_1959.html",
+    "title": "1959 Antarctic Treaty text",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.ats.aq/e/antarctictreaty.html",
+    "title": "The Antarctic Treaty was signed in ...",
+    "provider": "jina"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://1997-2001.state.gov/global/oes/oceans/antarctic_treaty_1959.html",
+   "site": "1997-2001.state.gov",
+   "title": "1959 Antarctic Treaty text",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 15324
+  },
+  {
+   "rank": 2,
+   "url": "https://birdlandgov.com/diplomacy/antarctic-treaty",
+   "site": "birdlandgov.com",
+   "title": "The Antarctic Treaty (1959) | Birdland",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 3300
+  },
+  {
+   "rank": 3,
+   "url": "https://www.ats.aq/e/antarctictreaty.html",
+   "site": "ats.aq",
+   "title": "The Antarctic Treaty was signed in ...",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1692
+  },
+  {
+   "rank": 4,
+   "url": "https://2009-2017.state.gov/t/avc/trty/193967.htm",
+   "site": "2009-2017.state.gov",
+   "title": "Antarctic Treaty",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 21633
+  },
+  {
+   "rank": 5,
+   "url": "https://www.legislation.gov.uk/ukpga/1967/65/schedule/1/crossheading/6/enacted",
+   "site": "legislation.gov.uk",
+   "title": "Antarctic Treaty Act 1967",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 586
+  },
+  {
+   "rank": 6,
+   "url": "https://avalon.law.yale.edu/20th_century/usmu013.asp",
+   "site": "avalon.law.yale.edu",
+   "title": "The Avalon Project : The Antartic Treaty, December 1, 1959",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/Greenland",
+   "site": "en.wikipedia.org",
+   "title": "Greenland",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://birdlandgov.com/diplomacy/antarctic-treaty",
+   "title": "The Antarctic Treaty (1959)",
+   "start": 0,
+   "context": "",
+   "words": 133,
+   "text": "The Antarctic Treaty (1959)\nThe foundational international agreement that designates Antarctica for peaceful purposes and scientific cooperation. The legal bedrock upon which Birdland's sovereignty framework operates.\nApplicable Regions\nThe Antarctic Treaty, signed on 1 December 1959 and entering into force on 23 June 1961, is the foundational international agreement governing the continent of Birdland and its surrounding region. It is the legal bedrock upon which the nation's sovereignty framework operates.\nSummary\nThe Antarctic Treaty was the first arms control agreement established during the Cold War. It set aside the entire continent south of 60 degrees South latitude as a zone devoted exclusively to peaceful purposes and scientific research. The treaty froze all existing territorial claims and prohibited new ones -- a provision that Birdland interprets as protecting its pre-human sovereignty from external challenge."
+  },
+  {
+   "id": "P2",
+   "url": "https://2009-2017.state.gov/t/avc/trty/193967.htm",
+   "title": "Antarctic Treaty",
+   "start": 10883,
+   "context": "",
+   "words": 157,
+   "text": "Article VI\nThe provisions of the present treaty shall apply to the area south of 60o South Latitude, including all ice shelves, but nothing in the present treaty shall prejudice or in any way affect the rights, or the exercise of the rights, of any State under international law with regard to the high seas within that area.\nArticle VII\n1. In order to promote the objectives and ensure the observance of the provisions of the present treaty, each Contracting Party whose representatives are entitled to participate in the meetings referred to in Article IX of the treaty shall have the right to designate observers to carry out any inspection provided for by the present Article. Observers shall be nationals of the Contracting Parties which designate them. The names of observers shall be communicated to every other Contracting Party having the right to designate observers, and like notice shall be given of the termination of their appointment."
+  },
+  {
+   "id": "P3",
+   "url": "https://1997-2001.state.gov/global/oes/oceans/antarctic_treaty_1959.html",
+   "title": "1959 Antarctic Treaty text",
+   "start": 4284,
+   "context": "",
+   "words": 120,
+   "text": "Contracting Parties whose representatives are entitled to participate \nin the meetings provided for under Article IX are parties, the rules \nestablished under such agreements shall apply in Antarctica.\nArticle VI\nThe provisions of the present Treaty shall apply to the area south of \n60° South Latitude, including all ice shelves, but nothing in the \npresent Treaty shall prejudice or in any way affect the rights, or the \nexercise of the rights, of any State under international law with \nregard to the high seas within that area.\nArticle VII\n1.  In order to promote the objectives and ensure the observance of the \nprovisions of the present Treaty, each Contracting Party whose \nrepresentatives are entitled to participate in the meetings referred to"
+  },
+  {
+   "id": "P4",
+   "url": "https://1997-2001.state.gov/global/oes/oceans/antarctic_treaty_1959.html",
+   "title": "1959 Antarctic Treaty text",
+   "start": 6621,
+   "context": "",
+   "words": 120,
+   "text": "introduced by it into Antarctica subject to the conditions prescribed \nin paragraph 2 of Article I of the present Treaty.\nArticle VIII\n1.  In order to facilitate the exercise of their functions under the \npresent Treaty, and without prejudice to the respective positions of \nthe Contracting Parties relating to jurisdiction over all other persons \nin Antarctica, observers designated under paragraph 1 of Article VII \nand scientific personnel exchanged under sub-paragraph 1(b) of Article \nIII of the Treaty, and members of the staffs accompanying any such \npersons, shall be subject only to the jurisdiction of the Contracting \nParty of which they are nationals in respect of all acts or omissions \noccurring while they are in Antarctica for the purpose of exercising"
+  },
+  {
+   "id": "P5",
+   "url": "https://2009-2017.state.gov/t/avc/trty/193967.htm",
+   "title": "Antarctic Treaty",
+   "start": 13737,
+   "context": "",
+   "words": 138,
+   "text": "Without prejudice to the provisions of paragraph 1 of this Article, and pending the adoption of measures in pursuance of subparagraph 1(e) of Article IX, the Contracting Parties concerned in any case of dispute with regard to the exercise of jurisdiction in Antarctica shall immediately consult together with a view to reaching a mutually acceptable solution.\nArticle IX\n1. Representatives of the Contracting Parties named in the preamble to the present treaty shall meet at the City of Canberra within two months after the date of entry into force of the treaty, and thereafter at suitable intervals and places, for the purpose of exchanging information, consulting together on matters of common interest pertaining to Antarctica, and formulating and considering, and recommending to their Governments, measures in furtherance of the principles and objectives of the treaty, including measures regarding:"
+  },
+  {
+   "id": "P6",
+   "url": "https://1997-2001.state.gov/global/oes/oceans/antarctic_treaty_1959.html",
+   "title": "1959 Antarctic Treaty text",
+   "start": 0,
+   "context": "",
+   "words": 129,
+   "text": "Text of the Antarctic Treaty, 1959\nBureau of Oceans and International Environmental and Scientific Affairs\nU.S. Department of State\n \nThe Governments of Argentina, Australia, Belgium, Chile, the French \nRepublic, Japan, New Zealand, Norway, the Union of South Africa, the \nUnion of Soviet Socialist Republics, the United Kingdom of Great \nBritain and Northern Ireland, and the United States of America,\n   Recognizing that it is in the interest of all mankind that \nAntarctica shall continue for ever to be used exclusively for peaceful \npurposes and shall not become the scene or object of international \ndiscord;\n   Acknowledging the substantial contributions to scientific knowledge \nresulting from international cooperation in scientific investigation in \nAntarctica;\n   Convinced that the establishment of a firm foundation for the \ncontinuation and development of such cooperation on the basis of"
+  },
+  {
+   "id": "P7",
+   "url": "https://birdlandgov.com/diplomacy/antarctic-treaty",
+   "title": "The Antarctic Treaty (1959)",
+   "start": 1800,
+   "context": "",
+   "words": 137,
+   "text": "Birdland's Position: Birdland's sovereignty pre-dates all human territorial claims and therefore is not subject to the freeze provisions of Article IV. The Guins government considers this article to protect Birdland from human encroachment rather than to constrain Birdland's own sovereignty.\nArticle V -- Nuclear Prohibition\nNuclear explosions and the disposal of radioactive waste are prohibited in the Antarctic Treaty area.\nArticle VI -- Area of Application\nThe Treaty applies to the area south of 60 degrees South latitude, including all ice shelves.\nArticle VII -- Inspection Rights\nTreaty parties have the right to inspect all stations, installations, and equipment in Antarctica to ensure compliance.\nArticle IX -- Consultative Meetings\nContracting Parties shall meet at suitable intervals to exchange information, consult on matters of common interest, and recommend measures to further the principles and objectives of the Treaty."
+  },
+  {
+   "id": "P8",
+   "url": "https://2009-2017.state.gov/t/avc/trty/193967.htm",
+   "title": "Antarctic Treaty",
+   "start": 0,
+   "context": "",
+   "words": 128,
+   "text": "Antarctic Treaty\nSigned at Washington December 1, 1959\nEntered into force June 23, 1961\nThe Antarctic Treaty, the earliest of the post-World War II arms limitation agreements, has significance both in itself and as a precedent. It demilitarized the Antarctic Continent and provided for its cooperative exploration and future use. It has been cited as an example of nations exercising foresight and working in concert to prevent conflict before it develops. Based on the premise that to exclude armaments is easier than to eliminate or control them once they have been introduced, the treaty served as a model, in its approach and even in its specific provisions, for later \"non-armament\" treaties -- the treaties that excluded nuclear weapons from outer space, from Latin America, and from the seabed."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nAccording to Article VI of the 1959 Antarctic Treaty, the treaty applies to the area south of which line of latitude?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from The Antarctic Treaty (1959))\nThe Antarctic Treaty (1959)\nThe foundational international agreement that designates Antarctica for peaceful purposes and scientific cooperation. The legal bedrock upon which Birdland's sovereignty framework operates.\nApplicable Regions\nThe Antarctic Treaty, signed on 1 December 1959 and entering into force on 23 June 1961, is the foundational international agreement governing the continent of Birdland and its surrounding region. It is the legal bedrock upon which the nation's sovereignty framework operates.\nSummary\nThe Antarctic Treaty was the first arms control agreement established during the Cold War. It set aside the entire continent south of 60 degrees South latitude as a zone devoted exclusively to peaceful purposes and scientific research. The treaty froze all existing territorial claims and prohibited new ones -- a provision that Birdland interprets as protecting its pre-human sovereignty from external challenge.\n\n[P2] (from Antarctic Treaty)\nArticle VI\nThe provisions of the present treaty shall apply to the area south of 60o South Latitude, including all ice shelves, but nothing in the present treaty shall prejudice or in any way affect the rights, or the exercise of the rights, of any State under international law with regard to the high seas within that area.\nArticle VII\n1. In order to promote the objectives and ensure the observance of the provisions of the present treaty, each Contracting Party whose representatives are entitled to participate in the meetings referred to in Article IX of the treaty shall have the right to designate observers to carry out any inspection provided for by the present Article. Observers shall be nationals of the Contracting Parties which designate them. The names of observers shall be communicated to every other Contracting Party having the right to designate observers, and like notice shall be given of the termination of their appointment.\n\n[P3] (from 1959 Antarctic Treaty text)\nContracting Parties whose representatives are entitled to participate \nin the meetings provided for under Article IX are parties, the rules \nestablished under such agreements shall apply in Antarctica.\nArticle VI\nThe provisions of the present Treaty shall apply to the area south of \n60° South Latitude, including all ice shelves, but nothing in the \npresent Treaty shall prejudice or in any way affect the rights, or the \nexercise of the rights, of any State under international law with \nregard to the high seas within that area.\nArticle VII\n1.  In order to promote the objectives and ensure the observance of the \nprovisions of the present Treaty, each Contracting Party whose \nrepresentatives are entitled to participate in the meetings referred to\n\n[P4] (from 1959 Antarctic Treaty text)\nintroduced by it into Antarctica subject to the conditions prescribed \nin paragraph 2 of Article I of the present Treaty.\nArticle VIII\n1.  In order to facilitate the exercise of their functions under the \npresent Treaty, and without prejudice to the respective positions of \nthe Contracting Parties relating to jurisdiction over all other persons \nin Antarctica, observers designated under paragraph 1 of Article VII \nand scientific personnel exchanged under sub-paragraph 1(b) of Article \nIII of the Treaty, and members of the staffs accompanying any such \npersons, shall be subject only to the jurisdiction of the Contracting \nParty of which they are nationals in respect of all acts or omissions \noccurring while they are in Antarctica for the purpose of exercising\n\n[P5] (from Antarctic Treaty)\nWithout prejudice to the provisions of paragraph 1 of this Article, and pending the adoption of measures in pursuance of subparagraph 1(e) of Article IX, the Contracting Parties concerned in any case of dispute with regard to the exercise of jurisdiction in Antarctica shall immediately consult together with a view to reaching a mutually acceptable solution.\nArticle IX\n1. Representatives of the Contracting Parties named in the preamble to the present treaty shall meet at the City of Canberra within two months after the date of entry into force of the treaty, and thereafter at suitable intervals and places, for the purpose of exchanging information, consulting together on matters of common interest pertaining to Antarctica, and formulating and considering, and recommending to their Governments, measures in furtherance of the principles and objectives of the treaty, including measures regarding:\n\n[P6] (from 1959 Antarctic Treaty text)\nText of the Antarctic Treaty, 1959\nBureau of Oceans and International Environmental and Scientific Affairs\nU.S. Department of State\n \nThe Governments of Argentina, Australia, Belgium, Chile, the French \nRepublic, Japan, New Zealand, Norway, the Union of South Africa, the \nUnion of Soviet Socialist Republics, the United Kingdom of Great \nBritain and Northern Ireland, and the United States of America,\n   Recognizing that it is in the interest of all mankind that \nAntarctica shall continue for ever to be used exclusively for peaceful \npurposes and shall not become the scene or object of international \ndiscord;\n   Acknowledging the substantial contributions to scientific knowledge \nresulting from international cooperation in scientific investigation in \nAntarctica;\n   Convinced that the establishment of a firm foundation for the \ncontinuation and development of such cooperation on the basis of\n\n[P7] (from The Antarctic Treaty (1959))\nBirdland's Position: Birdland's sovereignty pre-dates all human territorial claims and therefore is not subject to the freeze provisions of Article IV. The Guins government considers this article to protect Birdland from human encroachment rather than to constrain Birdland's own sovereignty.\nArticle V -- Nuclear Prohibition\nNuclear explosions and the disposal of radioactive waste are prohibited in the Antarctic Treaty area.\nArticle VI -- Area of Application\nThe Treaty applies to the area south of 60 degrees South latitude, including all ice shelves.\nArticle VII -- Inspection Rights\nTreaty parties have the right to inspect all stations, installations, and equipment in Antarctica to ensure compliance.\nArticle IX -- Consultative Meetings\nContracting Parties shall meet at suitable intervals to exchange information, consult on matters of common interest, and recommend measures to further the principles and objectives of the Treaty.\n\n[P8] (from Antarctic Treaty)\nAntarctic Treaty\nSigned at Washington December 1, 1959\nEntered into force June 23, 1961\nThe Antarctic Treaty, the earliest of the post-World War II arms limitation agreements, has significance both in itself and as a precedent. It demilitarized the Antarctic Continent and provided for its cooperative exploration and future use. It has been cited as an example of nations exercising foresight and working in concert to prevent conflict before it develops. Based on the premise that to exclude armaments is easier than to eliminate or control them once they have been introduced, the treaty served as a model, in its approach and even in its specific provisions, for later \"non-armament\" treaties -- the treaties that excluded nuclear weapons from outer space, from Latin America, and from the seabed.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 1999,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1447,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 8.7
+}

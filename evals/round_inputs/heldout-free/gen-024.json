@@ -1,0 +1,276 @@
+{
+ "id": "gen-024",
+ "question": "Why did the Aral Sea shrink so dramatically in the second half of the 20th century?",
+ "category": "explain",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 0,
+ "queries": [
+  "Why did the Aral Sea shrink so dramatically in the second half of the 20th century?",
+  "Aral Sea shrink so dramatically second half 20th century"
+ ],
+ "search_calls": [
+  {
+   "provider": "ddgs",
+   "query": "Aral Sea shrink so dramatically second half 20th century",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.262,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "Why did the Aral Sea shrink so dramatically in the second half of the 20th century?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.303,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Why did the Aral Sea shrink so dramatically in the second half of the 20th century?",
+   "outcome": "HTTPStatusError",
+   "results": null,
+   "seconds": 84.527,
+   "error": "Client error '429 Too Many Requests' for url 'https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=Aral+Sea+shrink+so+dramatically+second+half+20th+century&srlimit=6&format=json&utf8=1"
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Aral Sea shrink so dramatically second half 20th century",
+   "outcome": "HTTPStatusError",
+   "results": null,
+   "seconds": 90.52,
+   "error": "Client error '429 Too Many Requests' for url 'https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=Aral+Sea+shrink+so+dramatically+second+half+20th+century&srlimit=6&format=json&utf8=1"
+  }
+ ],
+ "search_calls_by_provider": {
+  "ddgs": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 16,
+ "wikimedia_wait_seconds": 90.0,
+ "search_results": {
+  "Why did the Aral Sea shrink so dramatically in the second half of the 20th century?": [
+   {
+    "rank": 1,
+    "url": "https://www.britannica.com/place/Aral-Sea",
+    "title": "Aral Sea | Description, History, Map, Shrinking, & Facts | Britannica",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 2,
+    "url": "https://science.nasa.gov/earth/earth-observatory/world-of-change/aral-sea/",
+    "title": "World of Change: Shrinking Aral Sea - NASA Science",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://apps.npr.org/aral-sea-shrinking-map/",
+    "title": "Central Asia’s Ticking Time Bomb: Water : NPR",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.movingpolygons.com/blog/aral-sea-disappearance-map-1960-2026",
+    "title": "Aral Sea Shrinking Map, 1960–2026 | Moving Polygons",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.un.org/en/chronicle/article/dry-tears-aral",
+    "title": "Dry Tears of the Aral | United Nations",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.fergana.ru/articles/140914/",
+    "title": "When Sea Becomes Fact of the Past",
+    "provider": "ddgs"
+   }
+  ],
+  "Aral Sea shrink so dramatically second half 20th century": [
+   {
+    "rank": 1,
+    "url": "https://www.columbia.edu/~tmt2120/introduction.htm",
+    "title": "In the last 60+ years the Aral Sea has suffered irreparable damage...",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.britannica.com/list/7-lakes-that-are-drying-up",
+    "title": "6 Lakes That Are Drying Up: Stories & History | Britannica | Britannica",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://brainly.com/question/31920363",
+    "title": "[FREE] What has caused the Aral Sea to shrink dramatically over the...",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.researchgate.net/figure/The-flow-trends-of-rivers-in-the-Aral-Sea-for-the-second-half-of-the-twentieth-century_fig1_229647678",
+    "title": "Figure 2: The flow trends of rivers in the Aral Sea for the second half...",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://eijournal.com/slider-images/the-shrinking-aral-sea",
+    "title": "The Shrinking Aral Sea",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 6,
+    "url": "https://kun.uz/en/news/2024/08/01/aral-sea-tragedy-causes-impacts-and-possible-solutions",
+    "title": "Aral Sea tragedy: Causes, impacts, and possible solutions — Kun.uz",
+    "provider": "ddgs"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://brainly.com/question/31920363",
+   "site": "brainly.com",
+   "title": "[FREE] What has caused the Aral Sea to shrink dramatically over the...",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 2,
+   "url": "https://www.britannica.com/place/Aral-Sea",
+   "site": "britannica.com",
+   "title": "Aral Sea | Description, History, Map, Shrinking, & Facts | Britannica",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 3,
+   "url": "https://en.fergana.ru/articles/140914/",
+   "site": "en.fergana.ru",
+   "title": "When Sea Becomes Fact of the Past",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 4,
+   "url": "https://kun.uz/en/news/2024/08/01/aral-sea-tragedy-causes-impacts-and-possible-solutions",
+   "site": "kun.uz",
+   "title": "Aral Sea tragedy: Causes, impacts, and possible solutions — Kun.uz",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 5,
+   "url": "https://www.researchgate.net/figure/The-flow-trends-of-rivers-in-the-Aral-Sea-for-the-second-half-of-the-twentieth-century_fig1_229647678",
+   "site": "researchgate.net",
+   "title": "Figure 2: The flow trends of rivers in the Aral Sea for the second half...",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 6,
+   "url": "https://eijournal.com/slider-images/the-shrinking-aral-sea",
+   "site": "eijournal.com",
+   "title": "The Shrinking Aral Sea",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://www.movingpolygons.com/blog/aral-sea-disappearance-map-1960-2026",
+   "site": "movingpolygons.com",
+   "title": "Aral Sea Shrinking Map, 1960–2026 | Moving Polygons",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 8,
+   "url": "https://science.nasa.gov/earth/earth-observatory/world-of-change/aral-sea/",
+   "site": "science.nasa.gov",
+   "title": "World of Change: Shrinking Aral Sea - NASA Science",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 9,
+   "url": "https://apps.npr.org/aral-sea-shrinking-map/",
+   "site": "apps.npr.org",
+   "title": "Central Asia’s Ticking Time Bomb: Water : NPR",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 10,
+   "url": "https://www.columbia.edu/~tmt2120/introduction.htm",
+   "site": "columbia.edu",
+   "title": "In the last 60+ years the Aral Sea has suffered irreparable damage...",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 11,
+   "url": "https://www.un.org/en/chronicle/article/dry-tears-aral",
+   "site": "un.org",
+   "title": "Dry Tears of the Aral | United Nations",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 12,
+   "url": "https://www.britannica.com/list/7-lakes-that-are-drying-up",
+   "site": "britannica.com",
+   "title": "6 Lakes That Are Drying Up: Stories & History | Britannica | Britannica",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  }
+ ],
+ "not_picked": [],
+ "passages": [],
+ "finding": {
+  "status": "no_pages",
+  "note": "no page could be read"
+ },
+ "prompt": {
+  "system": "",
+  "user": ""
+ },
+ "request": {},
+ "input_tokens": 0,
+ "input_tokens_system": 0,
+ "input_tokens_user": 0,
+ "schema_tokens": 0,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [
+  "search wikipedia (Why did the Aral Sea shrink so dramatically in the second ha): HTTPStatusError Client error '429 Too Many Requests' for url 'https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=Aral+Sea+shrink+so+dramatically+second+half+20th+century&srlimit=6&format=json&utf8=1",
+  "search wikipedia (Aral Sea shrink so dramatically second half 20th century): HTTPStatusError Client error '429 Too Many Requests' for url 'https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=Aral+Sea+shrink+so+dramatically+second+half+20th+century&srlimit=6&format=json&utf8=1"
+ ],
+ "seconds": 91.1
+}

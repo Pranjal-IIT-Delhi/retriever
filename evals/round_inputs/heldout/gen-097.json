@@ -1,0 +1,737 @@
+{
+ "id": "gen-097",
+ "question": "Why do we add an extra day to the calendar in leap years, and why is 1900 not a leap year?",
+ "category": "explain",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Why do we add an extra day to the calendar in leap years, and why is 1900 not a leap year?",
+  "add extra calendar leap years 1900 not leap"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "Why do we add an extra day to the calendar in leap years, and why is 1900 not a leap year?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.86,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "Why do we add an extra day to the calendar in leap years, and why is 1900 not a leap year?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.922,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "add extra calendar leap years 1900 not leap",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.219,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "add extra calendar leap years 1900 not leap",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.407,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Why do we add an extra day to the calendar in leap years, and why is 1900 not a leap year?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.157,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Why do we add an extra day to the calendar in leap years, and why is 1900 not a leap year?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.36,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "add extra calendar leap years 1900 not leap",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.453,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "add extra calendar leap years 1900 not leap",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.657,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "Why do we add an extra day to the calendar in leap years, and why is 1900 not a leap year?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Leap_year",
+    "title": "Leap year",
+    "provider": "tavily"
+   },
+   {
+    "rank": 2,
+    "url": "https://airandspace.si.edu/stories/editorial/science-leap-year",
+    "title": "The Science of Leap Year | National Air and Space Museum",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://aa.usno.navy.mil/faq/leap_years",
+    "title": "Leap Years",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.britannica.com/science/Why-were-1700-1800-and-1900-not-leap-years-in-the-Gregorian-calendar",
+    "title": "Why were 1700, 1800, and 1900 not leap years in the Gregorian calendar? | Britannica",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.reddit.com/r/explainlikeimfive/comments/1jxcsca/eli5why_are_the_centuries_that_are_not_divisible/",
+    "title": "ELI5:Why are the centuries that are not divisible by 400 not leap years?",
+    "provider": "jina"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/Century_leap_year",
+    "title": "Century leap year",
+    "provider": "wikipedia"
+   }
+  ],
+  "add extra calendar leap years 1900 not leap": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Leap_year",
+    "title": "Leap year",
+    "provider": "tavily"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.quora.com/Why-are-years-such-as-1700-1800-1900-not-leap-years-even-though-they-are-divisible-by-4-but-1600-and-2000-are",
+    "title": "Why are years such as 1700, 1800, 1900 not leap years, even though they are divisible by 4, but 1600 and 2000 are? - Quora",
+    "provider": "tavily"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.timeanddate.com/date/leapyear.html",
+    "title": "Leap Years (Is 2027 a Leap Year?)",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://aa.usno.navy.mil/faq/leap_years",
+    "title": "Leap Years",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.britannica.com/science/Why-were-1700-1800-and-1900-not-leap-years-in-the-Gregorian-calendar",
+    "title": "Why were 1700, 1800, and 1900 not leap years in the Gregorian calendar? | Britannica",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.reddit.com/r/todayilearned/comments/1ep3xwe/til_that_leap_year_is_skipped_on_years_divisible/",
+    "title": "TIL that leap year is skipped on years divisible by 100 unless the year is also divisible by 400.",
+    "provider": "jina"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.quora.com/Why-are-years-such-as-1700-1800-1900-not-leap-years-even-though-they-are-divisible-by-4-but-1600-and-2000-are",
+   "site": "quora.com",
+   "title": "Why are years such as 1700, 1800, 1900 not leap years, even though they are divisible by 4, but 1600 and 2000 are? - Quora",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 10217
+  },
+  {
+   "rank": 2,
+   "url": "https://www.britannica.com/science/Why-were-1700-1800-and-1900-not-leap-years-in-the-Gregorian-calendar",
+   "site": "britannica.com",
+   "title": "Why were 1700, 1800, and 1900 not leap years in the Gregorian calendar? | Britannica",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 867
+  },
+  {
+   "rank": 3,
+   "url": "https://en.wikipedia.org/wiki/Leap_year",
+   "site": "en.wikipedia.org",
+   "title": "Leap year",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 35458
+  },
+  {
+   "rank": 4,
+   "url": "https://www.timeanddate.com/date/leapyear.html",
+   "site": "timeanddate.com",
+   "title": "Leap Years (Is 2027 a Leap Year?)",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 6882
+  },
+  {
+   "rank": 5,
+   "url": "https://aa.usno.navy.mil/faq/leap_years",
+   "site": "aa.usno.navy.mil",
+   "title": "Leap Years",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2147
+  },
+  {
+   "rank": 6,
+   "url": "https://www.reddit.com/r/explainlikeimfive/comments/1jxcsca/eli5why_are_the_centuries_that_are_not_divisible/",
+   "site": "reddit.com",
+   "title": "ELI5:Why are the centuries that are not divisible by 400 not leap years?",
+   "verdict": "short",
+   "note": "too short (0 characters)",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://airandspace.si.edu/stories/editorial/science-leap-year",
+   "site": "airandspace.si.edu",
+   "title": "The Science of Leap Year | National Air and Space Museum",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 3139
+  },
+  {
+   "rank": 8,
+   "url": "https://en.wikipedia.org/wiki/Century_leap_year",
+   "site": "en.wikipedia.org",
+   "title": "Century leap year",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2943
+  },
+  {
+   "rank": 9,
+   "url": "https://www.reddit.com/r/todayilearned/comments/1ep3xwe/til_that_leap_year_is_skipped_on_years_divisible/",
+   "site": "reddit.com",
+   "title": "TIL that leap year is skipped on years divisible by 100 unless the year is also divisible by 400.",
+   "verdict": "short",
+   "note": "too short (0 characters)",
+   "via": "",
+   "chars": 0
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://www.quora.com/Why-are-years-such-as-1700-1800-1900-not-leap-years-even-though-they-are-divisible-by-4-but-1600-and-2000-are",
+   "title": "Why are years such as 1700, 1800, 1900 not leap years, even though they are divisible by 4, but 1600 and 2000 are? - Quora",
+   "start": 7673,
+   "context": "",
+   "words": 114,
+   "text": "* To compensate for this, instead of complication the new year day with 6 additional hours, it was decided in the Julian calender in 1582 to add an extra day every four years ( one fourth of a day for four years makes one full day)\n* The compensation was still not perfect in such a way that this led to over compensation. This over compensation was calculated in way that every 100 years, there was an additional day added because of the leap year. To prevent this over compensation, every 100th year is not a leap year even though It is divisible by 4. So 1900, 1800 and 1700 were not leap years."
+  },
+  {
+   "id": "P2",
+   "url": "https://www.britannica.com/science/Why-were-1700-1800-and-1900-not-leap-years-in-the-Gregorian-calendar",
+   "title": "Why were 1700, 1800, and 1900 not leap years in the Gregorian calendar? | Britannica",
+   "start": 0,
+   "context": "",
+   "words": 141,
+   "text": "Why were 1700, 1800, and 1900 not leap years in the Gregorian calendar?\n \nThe Julian calendar assumed a solar year of 365.25 days, which is slightly longer than the actual tropical solar year of approximately 365.242 days. This discrepancy caused the calendar to drift by roughly one day per century, leading to a significant misalignment with the seasons over time.123\nTo correct this, the Gregorian calendar introduced a more precise rule for leap years. While most years divisible by 4 are leap years, century years (those ending in 00) are only considered leap years if they are exactly divisible by 400.123\nBecause 1700, 1800, and 1900 are not divisible by 400, they are designated as common years rather than leap years. This adjustment effectively drops three leap days every 400 years, ensuring the calendar remains closely synchronized with the solar year.13"
+  },
+  {
+   "id": "P3",
+   "url": "https://airandspace.si.edu/stories/editorial/science-leap-year",
+   "title": "The Science of Leap Year",
+   "start": 1129,
+   "context": "",
+   "words": 150,
+   "text": "By adding an extra day every four years, our calendar years stay adjusted to the sidereal year, but that’s not quite right either.\nSome simple math will show that over four years the difference between the calendar years and the sidereal year is not exactly 24 hours. Instead, it’s 23.262222 hours. Rounding strikes again! By adding a leap day every four years, we actually make the calendar longer by over 44 minutes. Over time, these extra 44+ minutes would also cause the seasons to drift in our calendar. For this reason, not every four years is a leap year. The rule is that if the year is divisible by 100 and not divisible by 400, leap year is skipped. The year 2000 was a leap year, for example, but the years 1700, 1800, and 1900 were not. The next time a leap year will be skipped is the year 2100."
+  },
+  {
+   "id": "P4",
+   "url": "https://www.quora.com/Why-are-years-such-as-1700-1800-1900-not-leap-years-even-though-they-are-divisible-by-4-but-1600-and-2000-are",
+   "title": "Why are years such as 1700, 1800, 1900 not leap years, even though they are divisible by 4, but 1600 and 2000 are? - Quora",
+   "start": 2729,
+   "context": "",
+   "words": 120,
+   "text": "· \nAuthor has 141 answers and 1.5M answer views\n\n · \n\n\n[5y](https://www.quora.com/Why-are-years-such-as-1700-1800-1900-not-leap-years-even-though-they-are-divisible-by-4-but-1600-and-2000-are/answer/%E0%A4%A8%E0%A4%B8%E0%A5%80%E0%A4%AC-%E0%A4%97%E0%A4%BF%E0%A4%B2-Naseeb-Gill)\n\nIn general, one year is defined as the time taken by earth to complete one revolution around the sun and the exact time taken by Earth to complete one revolution is 365.242375 days. Practically it not possible to mention 0.242375 day in a calendar.\n\nSo, to compensate this extra fraction of a day, it was decided that in every fourth year, an extra day in February month will be added and that year will be called leap year. That is why we have 29 February date in some years.\n\nBut this also caused a problem because by doing this, we actually overcompensate this fraction of day. Below calculations will"
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Leap_year",
+   "title": "Leap year - Wikipedia",
+   "start": 0,
+   "context": "",
+   "words": 128,
+   "text": "Leap year\nA leap year (also known as an intercalary year or bissextile year[a]) is a calendar year that contains an additional day (or, in the case of a lunisolar calendar, a month) compared to a common year. The 366th day (or 13th month) is added to keep the calendar year synchronised with the astronomical year or seasonal year.[1] Since astronomical events and seasons do not repeat in a whole number of days, calendars that have a constant number of days each year will unavoidably drift over time with respect to the seasons. By inserting an additional day—a leap day—or an additional month—a leap month—into some years but not others, the drift between a civilisation's dating system and the physical properties of the Solar System can be avoided."
+  },
+  {
+   "id": "P6",
+   "url": "https://www.timeanddate.com/date/leapyear.html",
+   "title": "Leap Years (Is 2027 a Leap Year?)",
+   "start": 0,
+   "context": "",
+   "words": 121,
+   "text": "![Illustration image](https://c.tadst.com/gfx/900x506/leap-year-calculation.png?1)\n\n- Leap years add one extra day to February, giving the year 366 days instead of 365.\n- A leap day is added every four years, but there are rare exceptions.\n- The exception rules apply to some century years: 2000 and 2400 count as leap years, but 1900, 2100, and 2300 do not.\n\nThis summary was generated automatically and reviewed for accuracy by the article’s author. All of our content follows strict [editorial guidelines](https://www.timeanddate.com/company/by/). Was this helpful? [Let us know](https://www.timeanddate.com/information/feedback.html).\n\n## Leap Years Have an Extra Day\n\nLeap years are years where **an extra day is added** to the end of the shortest month, [February](https://www.timeanddate.com/calendar/months/february.html). This so-called *intercalary* day, February 29, is commonly referred to as [leap day](https://www.timeanddate.com/date/leap-day.html)."
+  },
+  {
+   "id": "P7",
+   "url": "https://aa.usno.navy.mil/faq/leap_years",
+   "title": "Leap Years",
+   "start": 0,
+   "context": "",
+   "words": 379,
+   "text": "Leap Years\nThe Rule:\nAccording to the Gregorian calendar, which is the civil\ncalendar in use\ntoday, years evenly divisible by 4 are leap years, with the exception of\ncenturial years that are not evenly divisible by 400.  Therefore, the years\n1700, 1800, 1900 and 2100 are not leap years, but 1600, 2000, and 2400\nare leap years.\nBackground:\nThe Gregorian calendar year is intended to be of the same length as\nthe cycle of the seasons.  However, the cycle of the seasons, technically\nknown as the tropical year, is approximately 365.2422 days.  Since\na calendar year consists of an integral number of whole days, a calendar year\ncannot exactly match the tropical year.  If the calendar year always consisted\nof 365 days, it would be short of the tropical year by about 0.2422 days every\nyear.  Over a century, the calendar and\nthe seasons would depart by about 24 days, so that the beginning of Spring\nin the northern hemisphere would shift from March 20 to April 13.\nTo synchronize the calendar and tropical years, leap days are periodically\nadded to the calendar, forming leap years.  If a leap day is added every\nfourth year, the average length of the calendar year is 365.25 days.  This\nwas the basis of the Julian calendar, introduced by Julius Caesar in\n46 B.C.  In this case the calendar year is longer than the tropical year by\nabout 0.0078 days.  Over a century this difference accumulates to a little over\nthree quarters of a day.  From the time of Julius Caesar to the sixteenth\ncentury A.D., the beginning of Spring shifted from March 23 to March 11.\nWhen Pope Gregory XIII instituted the Gregorian calendar in 1582, the\ncalendar was shifted to make the beginning of Spring fall on March 21 and\na new system of leap days was introduced.  Instead of intercalating a leap\nday every fourth year, 97 leap days would be introduced every 400 years,\naccording to the rule given above.  Thus, the average Gregorian calendar\nyear is 365.2425 days in length.  This agrees to within a half a minute of\nthe length of the tropical year.  It will take about 3300 years before the\nGregorian calendar is as much as one day out of step with the seasons."
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Century_leap_year",
+   "title": "Century leap year - Wikipedia",
+   "start": 518,
+   "context": "",
+   "words": 186,
+   "text": "Like all leap years, it has an extra day in February for a total of 366 days instead of 365. In the obsolete Julian calendar, all years that were divisible by 4, including end-of-century years, were considered leap years. The Julian rule, however, adds too many leap days (about three extra leap days in 400 years), which resulted in the calendar drifting gradually with respect to the astronomical seasons. To remedy this, Pope Gregory XIII introduced in 1582 a slightly modified version of the Julian calendar, the Gregorian calendar, where century years are leap years only if they are divisible by 400. This eliminates three of the four end-of-century years in a 400-year period. For example, the years 1600, 2000, 2400, and 2800 are century leap years since those numbers are evenly divisible by 400, while 1700, 1800, 1900, 2100, 2200, 2300, 2500, 2600, 2700, 2900, and 3000 are common years despite being evenly divisible by 4. This scheme brings the average length of the calendar year significantly closer to the astronomical length of the year, nearly eliminating the drift of the calendar against the seasons."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhy do we add an extra day to the calendar in leap years, and why is 1900 not a leap year?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Why are years such as 1700, 1800, 1900 not leap years, even though they are divisible by 4, but 1600 and 2000 are? - Quora)\n* To compensate for this, instead of complication the new year day with 6 additional hours, it was decided in the Julian calender in 1582 to add an extra day every four years ( one fourth of a day for four years makes one full day)\n* The compensation was still not perfect in such a way that this led to over compensation. This over compensation was calculated in way that every 100 years, there was an additional day added because of the leap year. To prevent this over compensation, every 100th year is not a leap year even though It is divisible by 4. So 1900, 1800 and 1700 were not leap years.\n\n[P2] (from Why were 1700, 1800, and 1900 not leap years in the Gregorian calendar? | Britannica)\nWhy were 1700, 1800, and 1900 not leap years in the Gregorian calendar?\n \nThe Julian calendar assumed a solar year of 365.25 days, which is slightly longer than the actual tropical solar year of approximately 365.242 days. This discrepancy caused the calendar to drift by roughly one day per century, leading to a significant misalignment with the seasons over time.123\nTo correct this, the Gregorian calendar introduced a more precise rule for leap years. While most years divisible by 4 are leap years, century years (those ending in 00) are only considered leap years if they are exactly divisible by 400.123\nBecause 1700, 1800, and 1900 are not divisible by 400, they are designated as common years rather than leap years. This adjustment effectively drops three leap days every 400 years, ensuring the calendar remains closely synchronized with the solar year.13\n\n[P3] (from The Science of Leap Year)\nBy adding an extra day every four years, our calendar years stay adjusted to the sidereal year, but that’s not quite right either.\nSome simple math will show that over four years the difference between the calendar years and the sidereal year is not exactly 24 hours. Instead, it’s 23.262222 hours. Rounding strikes again! By adding a leap day every four years, we actually make the calendar longer by over 44 minutes. Over time, these extra 44+ minutes would also cause the seasons to drift in our calendar. For this reason, not every four years is a leap year. The rule is that if the year is divisible by 100 and not divisible by 400, leap year is skipped. The year 2000 was a leap year, for example, but the years 1700, 1800, and 1900 were not. The next time a leap year will be skipped is the year 2100.\n\n[P4] (from Why are years such as 1700, 1800, 1900 not leap years, even though they are divisible by 4, but 1600 and 2000 are? - Quora)\n· \nAuthor has 141 answers and 1.5M answer views\n\n · \n\n\n[5y](https://www.quora.com/Why-are-years-such-as-1700-1800-1900-not-leap-years-even-though-they-are-divisible-by-4-but-1600-and-2000-are/answer/%E0%A4%A8%E0%A4%B8%E0%A5%80%E0%A4%AC-%E0%A4%97%E0%A4%BF%E0%A4%B2-Naseeb-Gill)\n\nIn general, one year is defined as the time taken by earth to complete one revolution around the sun and the exact time taken by Earth to complete one revolution is 365.242375 days. Practically it not possible to mention 0.242375 day in a calendar.\n\nSo, to compensate this extra fraction of a day, it was decided that in every fourth year, an extra day in February month will be added and that year will be called leap year. That is why we have 29 February date in some years.\n\nBut this also caused a problem because by doing this, we actually overcompensate this fraction of day. Below calculations will\n\n[P5] (from Leap year - Wikipedia)\nLeap year\nA leap year (also known as an intercalary year or bissextile year[a]) is a calendar year that contains an additional day (or, in the case of a lunisolar calendar, a month) compared to a common year. The 366th day (or 13th month) is added to keep the calendar year synchronised with the astronomical year or seasonal year.[1] Since astronomical events and seasons do not repeat in a whole number of days, calendars that have a constant number of days each year will unavoidably drift over time with respect to the seasons. By inserting an additional day—a leap day—or an additional month—a leap month—into some years but not others, the drift between a civilisation's dating system and the physical properties of the Solar System can be avoided.\n\n[P6] (from Leap Years (Is 2027 a Leap Year?))\n![Illustration image](https://c.tadst.com/gfx/900x506/leap-year-calculation.png?1)\n\n- Leap years add one extra day to February, giving the year 366 days instead of 365.\n- A leap day is added every four years, but there are rare exceptions.\n- The exception rules apply to some century years: 2000 and 2400 count as leap years, but 1900, 2100, and 2300 do not.\n\nThis summary was generated automatically and reviewed for accuracy by the article’s author. All of our content follows strict [editorial guidelines](https://www.timeanddate.com/company/by/). Was this helpful? [Let us know](https://www.timeanddate.com/information/feedback.html).\n\n## Leap Years Have an Extra Day\n\nLeap years are years where **an extra day is added** to the end of the shortest month, [February](https://www.timeanddate.com/calendar/months/february.html). This so-called *intercalary* day, February 29, is commonly referred to as [leap day](https://www.timeanddate.com/date/leap-day.html).\n\n[P7] (from Leap Years)\nLeap Years\nThe Rule:\nAccording to the Gregorian calendar, which is the civil\ncalendar in use\ntoday, years evenly divisible by 4 are leap years, with the exception of\ncenturial years that are not evenly divisible by 400.  Therefore, the years\n1700, 1800, 1900 and 2100 are not leap years, but 1600, 2000, and 2400\nare leap years.\nBackground:\nThe Gregorian calendar year is intended to be of the same length as\nthe cycle of the seasons.  However, the cycle of the seasons, technically\nknown as the tropical year, is approximately 365.2422 days.  Since\na calendar year consists of an integral number of whole days, a calendar year\ncannot exactly match the tropical year.  If the calendar year always consisted\nof 365 days, it would be short of the tropical year by about 0.2422 days every\nyear.  Over a century, the calendar and\nthe seasons would depart by about 24 days, so that the beginning of Spring\nin the northern hemisphere would shift from March 20 to April 13.\nTo synchronize the calendar and tropical years, leap days are periodically\nadded to the calendar, forming leap years.  If a leap day is added every\nfourth year, the average length of the calendar year is 365.25 days.  This\nwas the basis of the Julian calendar, introduced by Julius Caesar in\n46 B.C.  In this case the calendar year is longer than the tropical year by\nabout 0.0078 days.  Over a century this difference accumulates to a little over\nthree quarters of a day.  From the time of Julius Caesar to the sixteenth\ncentury A.D., the beginning of Spring shifted from March 23 to March 11.\nWhen Pope Gregory XIII instituted the Gregorian calendar in 1582, the\ncalendar was shifted to make the beginning of Spring fall on March 21 and\na new system of leap days was introduced.  Instead of intercalating a leap\nday every fourth year, 97 leap days would be introduced every 400 years,\naccording to the rule given above.  Thus, the average Gregorian calendar\nyear is 365.2425 days in length.  This agrees to within a half a minute of\nthe length of the tropical year.  It will take about 3300 years before the\nGregorian calendar is as much as one day out of step with the seasons.\n\n[P8] (from Century leap year - Wikipedia)\nLike all leap years, it has an extra day in February for a total of 366 days instead of 365. In the obsolete Julian calendar, all years that were divisible by 4, including end-of-century years, were considered leap years. The Julian rule, however, adds too many leap days (about three extra leap days in 400 years), which resulted in the calendar drifting gradually with respect to the astronomical seasons. To remedy this, Pope Gregory XIII introduced in 1582 a slightly modified version of the Julian calendar, the Gregorian calendar, where century years are leap years only if they are divisible by 400. This eliminates three of the four end-of-century years in a 400-year period. For example, the years 1600, 2000, 2400, and 2800 are century leap years since those numbers are evenly divisible by 400, while 1700, 1800, 1900, 2100, 2200, 2300, 2500, 2600, 2700, 2900, and 3000 are common years despite being evenly divisible by 4. This scheme brings the average length of the calendar year significantly closer to the astronomical length of the year, nearly eliminating the drift of the calendar against the seasons.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2763,
+ "input_tokens_system": 552,
+ "input_tokens_user": 2211,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 8.2
+}

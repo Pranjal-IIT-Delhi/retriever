@@ -1,0 +1,725 @@
+{
+ "id": "gen-076",
+ "question": "Who won the general classification of the 2025 Tour de France?",
+ "category": "recent",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Who won the general classification of the 2025 Tour de France?",
+  "won general classification 2025 Tour de France"
+ ],
+ "search_calls": [
+  {
+   "provider": "exa",
+   "query": "won general classification 2025 Tour de France",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.203,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "Who won the general classification of the 2025 Tour de France?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.484,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "won general classification 2025 Tour de France",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.484,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Who won the general classification of the 2025 Tour de France?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.406,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Who won the general classification of the 2025 Tour de France?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 3.469,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "won general classification 2025 Tour de France",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 4.141,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Who won the general classification of the 2025 Tour de France?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 10.672,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "won general classification 2025 Tour de France",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 16.75,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 12.0,
+ "search_results": {
+  "Who won the general classification of the 2025 Tour de France?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/2025_Tour_de_France",
+    "title": "2025 Tour de France",
+    "provider": "tavily"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.bbc.com/sport/cycling/articles/ckgyjg5lj78o",
+    "title": "Tour de France 2025 results: Tadej Pogacar seals fourth title - BBC Sport",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/List_of_Tour_de_France_general_classification_winners",
+    "title": "List of Tour de France general classification winners",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.uaeteamemirates.com/tadej-pogacar-wins-fourth-tour-de-france-uae-team-emirates-xrg/",
+    "title": "Tadej Pogačar wins his fourth Tour de France for UAE Team Emirates-XRG - UAE team Emirates",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/General_classification_in_the_Tour_de_France",
+    "title": "General classification in the Tour de France",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://baike.baidu.com/en/item/Tour%20de%20France%202025/3263879",
+    "title": "Tour de France 2025（112th edition of the Tour de France）_Baiduwiki",
+    "provider": "tavily"
+   }
+  ],
+  "won general classification 2025 Tour de France": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/2025_Tour_de_France",
+    "title": "2025 Tour de France",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/List_of_Tour_de_France_general_classification_winners",
+    "title": "List of Tour de France general classification winners - Wikipedia",
+    "provider": "tavily"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.uaeteamemirates.com/tadej-pogacar-wins-fourth-tour-de-france-uae-team-emirates-xrg/",
+    "title": "Tadej Pogačar wins his fourth Tour de France for UAE Team Emirates-XRG - UAE team Emirates",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.dl1.en-us.nina.az/List_of_Tour_de_France_general_classification_winners.html",
+    "title": "List of Tour de France general classification winners",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/General_classification_in_the_Tour_de_France",
+    "title": "General classification in the Tour de France",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.bbc.com/sport/cycling/articles/ckgyjg5lj78o",
+    "title": "Tour de France 2025 results: Tadej Pogacar seals fourth title - BBC Sport",
+    "provider": "exa"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://en.wikipedia.org/wiki/2025_Tour_de_France",
+   "site": "en.wikipedia.org",
+   "title": "2025 Tour de France",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 50015
+  },
+  {
+   "rank": 2,
+   "url": "https://www.dl1.en-us.nina.az/List_of_Tour_de_France_general_classification_winners.html",
+   "site": "dl1.en-us.nina.az",
+   "title": "List of Tour de France general classification winners",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 10199
+  },
+  {
+   "rank": 3,
+   "url": "https://en.wikipedia.org/wiki/List_of_Tour_de_France_general_classification_winners",
+   "site": "en.wikipedia.org",
+   "title": "List of Tour de France general classification winners - Wikipedia",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 29627
+  },
+  {
+   "rank": 4,
+   "url": "https://baike.baidu.com/en/item/Tour%20de%20France%202025/3263879",
+   "site": "baike.baidu.com",
+   "title": "Tour de France 2025（112th edition of the Tour de France）_Baiduwiki",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 5,
+   "url": "https://www.bbc.com/sport/cycling/articles/ckgyjg5lj78o",
+   "site": "bbc.com",
+   "title": "Tour de France 2025 results: Tadej Pogacar seals fourth title - BBC Sport",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 5853
+  },
+  {
+   "rank": 6,
+   "url": "https://en.wikipedia.org/wiki/General_classification_in_the_Tour_de_France",
+   "site": "en.wikipedia.org",
+   "title": "General classification in the Tour de France",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 21649
+  },
+  {
+   "rank": 7,
+   "url": "https://www.uaeteamemirates.com/tadej-pogacar-wins-fourth-tour-de-france-uae-team-emirates-xrg/",
+   "site": "uaeteamemirates.com",
+   "title": "Tadej Pogačar wins his fourth Tour de France for UAE Team Emirates-XRG - UAE team Emirates",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 13247
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://www.dl1.en-us.nina.az/List_of_Tour_de_France_general_classification_winners.html",
+   "title": "List of Tour de France general classification winners",
+   "start": 2087,
+   "context": "",
+   "header": "",
+   "words": 137,
+   "text": "Jacques Anquetil, Eddy Merckx, Bernard Hinault, and Miguel Induráin have won the most Tours with five each. Induráin is the only man to win five consecutive Tours. Henri Cornet is the youngest winner; he won in 1904, just short of his 20th birthday. Firmin Lambot is the oldest winner, he was 36 years, 4 months old when he won in 1922. French cyclists have won the most Tours; 21 cyclists have won 36 Tours among them. Belgian cyclists are second with 18 victories, and Spanish riders are third with 12 wins. The most recent winner is Slovenian rider Tadej Pogačar, who won the 2025 Tour.\n\nAfter it emerged that Lance Armstrong had used performance-enhancing drugs, in October 2012, the Union Cycliste Internationale (UCI) stripped Armstrong of the seven consecutive Tour general classification titles between 1999 and 2005."
+  },
+  {
+   "id": "P2",
+   "url": "https://www.uaeteamemirates.com/tadej-pogacar-wins-fourth-tour-de-france-uae-team-emirates-xrg/",
+   "title": "Tadej Pogačar wins his fourth Tour de France for UAE Team Emirates-XRG - UAE team Emirates",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 159,
+   "text": "News | Team | Tour de France • July 27, 2025\nTadej Pogačar wins his fourth Tour de France for UAE Team Emirates-XRG\nWorld champion seals back-to-back titles for a second time, making it four wins in six years for the Emirati squad at the biggest race of the season\n \nFinishing fourth on stage 21, Tadej Pogačar became a four-time Tour de France champion on Sunday afternoon. The world champion was able to celebrate the incredible achievement with his UAE Team Emirates-XRG teammates in Paris, all of whom have been instrumental in helping the Emirati squad secure its fourth title in six years.\nFor Pogačar, his fourth Tour success has perhaps been his most resounding yet, with the Slovenian not losing a single second on the road to any of the top five in the general classification between stages 1-20. He becomes only the second rider in Tour de France history, after Maurice Garin in 1903, to do so."
+  },
+  {
+   "id": "P3",
+   "url": "https://www.dl1.en-us.nina.az/List_of_Tour_de_France_general_classification_winners.html",
+   "title": "List of Tour de France general classification winners",
+   "start": 8643,
+   "context": "",
+   "header": "",
+   "words": 158,
+   "text": "The 2020 Tour was postponed to commence on 29 August, following the French government's extension of a ban on mass gatherings after the worldwide COVID-19 outbreak. This was the first time since the end of World War II that the Tour de France was not held in July. It was won by Tadej Pogačar, who became the first Slovenian rider to win the race as well as one of the youngest winners in Tour history. He repeated as champion in the 2021 edition. The following year, Jonas Vingegaard became the first Danish rider since 1996 to win the race. Vingegaard won again the following year; he won the 2023 edition by 7 minutes and 29 seconds from Pogačar. Pogačar regained the general classification in 2024 and became the first person to win the Giro and Tour in the same year since Pantani in 1998. Pogačar retained his title in 2025, beating Vingegaard by 4 minutes and 24 seconds."
+  },
+  {
+   "id": "P4",
+   "url": "https://www.dl1.en-us.nina.az/List_of_Tour_de_France_general_classification_winners.html",
+   "title": "List of Tour de France general classification winners",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 137,
+   "text": "# List of Tour de France general classification winners\n\n\n\n[Home Page](/) | **List of Tour de France general classification winners**\n\nThe Tour de France is an annual road bicycle race held over 23 days in July. Established in 1903 by newspaper *L'Auto*, the Tour is the best-known and most prestigious of cycling's three \"Grand Tours\"; the others are the Giro d'Italia and the Vuelta a España. The race usually covers approximately 3,500 kilometres (2,200 mi), passing through France and neighbouring countries such as Belgium. The race is broken into day-long stages. Individual finishing times for each stage are totalled to determine the overall winner at the end of the race. The course changes every year, but has finished in Paris every year except 2024, when it finished in Nice. Since 1975, it has finished along the Champs-Élysées."
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/2025_Tour_de_France",
+   "title": "2025 Tour de France - Wikipedia",
+   "start": 36813,
+   "context": "References",
+   "header": "",
+   "words": 141,
+   "text": "- 1 2 Puddicombe, Stephen. \"Tour de France 2025 predictions: who will be the stand-out riders in the 112th edition?\". Rouleur. Retrieved 24 June 2025.\n- ↑ Hood, Andrew (16 June 2025). \"Ranking the 2025 Tour de France Favorites After Pogacar's Dauphiné Demolition\". Velo. Retrieved 22 June 2025.\n- ↑ \"Favorites points classification Tour de France 2025 | If you can go for yellow, you can go for green too, right?\". IDLprocycling.com. 2 July 2025. Retrieved 5 July 2025.\n- ↑ \"Favorites youth classification Tour de France 2025 | A one-man show for the white jersey? Maybe, maybe not...\" IDLprocycling.com. 2 July 2025. Retrieved 6 July 2025.\n- ↑ Fotheringham, Alasdair (5 July 2025). \"2025 Tour de France stage 1: Jasper Philipsen prevails to seize first yellow jersey as Evenepoel loses time in crosswind chaos\". Cycling News. Retrieved 5 July 2025."
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/General_classification_in_the_Tour_de_France",
+   "title": "General classification in the Tour de France - Wikipedia",
+   "start": 637,
+   "context": "",
+   "header": "",
+   "words": 121,
+   "text": "The general classification of the Tour de France is the most important classification of the race and determines the winner of the race. Since 1919, the leader of the general classification has worn the yellow jersey (French: maillot jaune [majo ʒon]).\nHistory\n[edit]\nFor the first two Tour de France races, the general classification standings were decided based on the lowest cumulative time. The winner of the first several Tour de France races wore a green armband instead of a yellow jersey.[1] After the second Tour de France, the rules were changed, and the general classification was no longer calculated by time, but by points. This points system was kept until 1912, after which it changed back to the time classification."
+  },
+  {
+   "id": "P7",
+   "url": "https://www.bbc.com/sport/cycling/articles/ckgyjg5lj78o",
+   "title": "Tour de France 2025 results: Tadej Pogacar seals fourth title",
+   "start": 1637,
+   "context": "",
+   "header": "",
+   "words": 137,
+   "text": "That meant that for the first time there was a repeat of the podium for last month's Criterium du Dauphine, regarded as the final Tour warm-up.\nOscar Onley was fourth on the 22-year-old Scot's second appearance in cycling's biggest race, while Lipowitz, 24, was the best young rider and fellow Tour debutant Jonathan Milan, who is also 24, topped the points classification standings.\n- Cycling great Thomas bids emotional Tour farewell \n  - Published27 July 2025\n- 'Huge moment' as Onley matches Scottish record Tour fourth place \n  - Published27 July 2025\n\nWout van Aert also won on the Champs-Elysees on the final stage in 2021\nHow was the race won?\nPogacar's fourth Tour de France win continues a remarkable 12 months for the Slovenian superstar, in which he has established himself as the dominant figure in modern cycling."
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/2025_Tour_de_France",
+   "title": "2025 Tour de France - Wikipedia",
+   "start": 37663,
+   "context": "References",
+   "header": "",
+   "words": 121,
+   "text": "- ↑ Whittle, Jeremy (5 July 2025). \"Tour de France 2025: Philipsen wins chaotic first stage as Evenepoel and Roglic suffer\". The Guardian. ISSN 0261-3077. Retrieved 11 July 2025.\n- ↑ Fotheringham, Alasdair (6 July 2025). \"Tour de France stage 2: Mathieu van der Poel holds off Tadej Pogačar to win in Boulogne-sur-Mer\". Cycling News. Retrieved 6 July 2025.\n- ↑ Whittle, Jeremy (6 July 2025). \"Tour de France 2025: Van der Poel denies Pogacar in sprint finish and takes yellow jersey\". The Guardian. ISSN 0261-3077. Retrieved 11 July 2025.\n- ↑ Price, Matilda (7 July 2025). \"Tour de France stage 3: Tim Merlier delivers win in Dunkerque on messy flat stage scattered with crashes\". Cycling News. Retrieved 7 July 2025."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWho won the general classification of the 2025 Tour de France?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from List of Tour de France general classification winners)\nJacques Anquetil, Eddy Merckx, Bernard Hinault, and Miguel Induráin have won the most Tours with five each. Induráin is the only man to win five consecutive Tours. Henri Cornet is the youngest winner; he won in 1904, just short of his 20th birthday. Firmin Lambot is the oldest winner, he was 36 years, 4 months old when he won in 1922. French cyclists have won the most Tours; 21 cyclists have won 36 Tours among them. Belgian cyclists are second with 18 victories, and Spanish riders are third with 12 wins. The most recent winner is Slovenian rider Tadej Pogačar, who won the 2025 Tour.\n\nAfter it emerged that Lance Armstrong had used performance-enhancing drugs, in October 2012, the Union Cycliste Internationale (UCI) stripped Armstrong of the seven consecutive Tour general classification titles between 1999 and 2005.\n\n[P2] (from Tadej Pogačar wins his fourth Tour de France for UAE Team Emirates-XRG - UAE team Emirates)\nNews | Team | Tour de France • July 27, 2025\nTadej Pogačar wins his fourth Tour de France for UAE Team Emirates-XRG\nWorld champion seals back-to-back titles for a second time, making it four wins in six years for the Emirati squad at the biggest race of the season\n \nFinishing fourth on stage 21, Tadej Pogačar became a four-time Tour de France champion on Sunday afternoon. The world champion was able to celebrate the incredible achievement with his UAE Team Emirates-XRG teammates in Paris, all of whom have been instrumental in helping the Emirati squad secure its fourth title in six years.\nFor Pogačar, his fourth Tour success has perhaps been his most resounding yet, with the Slovenian not losing a single second on the road to any of the top five in the general classification between stages 1-20. He becomes only the second rider in Tour de France history, after Maurice Garin in 1903, to do so.\n\n[P3] (from List of Tour de France general classification winners)\nThe 2020 Tour was postponed to commence on 29 August, following the French government's extension of a ban on mass gatherings after the worldwide COVID-19 outbreak. This was the first time since the end of World War II that the Tour de France was not held in July. It was won by Tadej Pogačar, who became the first Slovenian rider to win the race as well as one of the youngest winners in Tour history. He repeated as champion in the 2021 edition. The following year, Jonas Vingegaard became the first Danish rider since 1996 to win the race. Vingegaard won again the following year; he won the 2023 edition by 7 minutes and 29 seconds from Pogačar. Pogačar regained the general classification in 2024 and became the first person to win the Giro and Tour in the same year since Pantani in 1998. Pogačar retained his title in 2025, beating Vingegaard by 4 minutes and 24 seconds.\n\n[P4] (from List of Tour de France general classification winners)\n# List of Tour de France general classification winners\n\n\n\n[Home Page](/) | **List of Tour de France general classification winners**\n\nThe Tour de France is an annual road bicycle race held over 23 days in July. Established in 1903 by newspaper *L'Auto*, the Tour is the best-known and most prestigious of cycling's three \"Grand Tours\"; the others are the Giro d'Italia and the Vuelta a España. The race usually covers approximately 3,500 kilometres (2,200 mi), passing through France and neighbouring countries such as Belgium. The race is broken into day-long stages. Individual finishing times for each stage are totalled to determine the overall winner at the end of the race. The course changes every year, but has finished in Paris every year except 2024, when it finished in Nice. Since 1975, it has finished along the Champs-Élysées.\n\n[P5] (from 2025 Tour de France - Wikipedia; References)\n- 1 2 Puddicombe, Stephen. \"Tour de France 2025 predictions: who will be the stand-out riders in the 112th edition?\". Rouleur. Retrieved 24 June 2025.\n- ↑ Hood, Andrew (16 June 2025). \"Ranking the 2025 Tour de France Favorites After Pogacar's Dauphiné Demolition\". Velo. Retrieved 22 June 2025.\n- ↑ \"Favorites points classification Tour de France 2025 | If you can go for yellow, you can go for green too, right?\". IDLprocycling.com. 2 July 2025. Retrieved 5 July 2025.\n- ↑ \"Favorites youth classification Tour de France 2025 | A one-man show for the white jersey? Maybe, maybe not...\" IDLprocycling.com. 2 July 2025. Retrieved 6 July 2025.\n- ↑ Fotheringham, Alasdair (5 July 2025). \"2025 Tour de France stage 1: Jasper Philipsen prevails to seize first yellow jersey as Evenepoel loses time in crosswind chaos\". Cycling News. Retrieved 5 July 2025.\n\n[P6] (from General classification in the Tour de France - Wikipedia)\nThe general classification of the Tour de France is the most important classification of the race and determines the winner of the race. Since 1919, the leader of the general classification has worn the yellow jersey (French: maillot jaune [majo ʒon]).\nHistory\n[edit]\nFor the first two Tour de France races, the general classification standings were decided based on the lowest cumulative time. The winner of the first several Tour de France races wore a green armband instead of a yellow jersey.[1] After the second Tour de France, the rules were changed, and the general classification was no longer calculated by time, but by points. This points system was kept until 1912, after which it changed back to the time classification.\n\n[P7] (from Tour de France 2025 results: Tadej Pogacar seals fourth title)\nThat meant that for the first time there was a repeat of the podium for last month's Criterium du Dauphine, regarded as the final Tour warm-up.\nOscar Onley was fourth on the 22-year-old Scot's second appearance in cycling's biggest race, while Lipowitz, 24, was the best young rider and fellow Tour debutant Jonathan Milan, who is also 24, topped the points classification standings.\n- Cycling great Thomas bids emotional Tour farewell \n  - Published27 July 2025\n- 'Huge moment' as Onley matches Scottish record Tour fourth place \n  - Published27 July 2025\n\nWout van Aert also won on the Champs-Elysees on the final stage in 2021\nHow was the race won?\nPogacar's fourth Tour de France win continues a remarkable 12 months for the Slovenian superstar, in which he has established himself as the dominant figure in modern cycling.\n\n[P8] (from 2025 Tour de France - Wikipedia; References)\n- ↑ Whittle, Jeremy (5 July 2025). \"Tour de France 2025: Philipsen wins chaotic first stage as Evenepoel and Roglic suffer\". The Guardian. ISSN 0261-3077. Retrieved 11 July 2025.\n- ↑ Fotheringham, Alasdair (6 July 2025). \"Tour de France stage 2: Mathieu van der Poel holds off Tadej Pogačar to win in Boulogne-sur-Mer\". Cycling News. Retrieved 6 July 2025.\n- ↑ Whittle, Jeremy (6 July 2025). \"Tour de France 2025: Van der Poel denies Pogacar in sprint finish and takes yellow jersey\". The Guardian. ISSN 0261-3077. Retrieved 11 July 2025.\n- ↑ Price, Matilda (7 July 2025). \"Tour de France stage 3: Tim Merlier delivers win in Dunkerque on messy flat stage scattered with crashes\". Cycling News. Retrieved 7 July 2025.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2358,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1806,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 30.6
+}

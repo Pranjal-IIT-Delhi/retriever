@@ -1,0 +1,727 @@
+{
+ "id": "simpleqa-3793",
+ "question": "How many mountaineers were killed in the avalanche in Uttarkashi on 4 October 2022?",
+ "category": "simpleqa",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "How many mountaineers were killed in the avalanche in Uttarkashi on 4 October 2022?",
+  "many mountaineers killed avalanche Uttarkashi 4 October 2022"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "many mountaineers killed avalanche Uttarkashi 4 October 2022",
+   "outcome": "results",
+   "results": 3,
+   "seconds": 0.875,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "How many mountaineers were killed in the avalanche in Uttarkashi on 4 October 2022?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.906,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "many mountaineers killed avalanche Uttarkashi 4 October 2022",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.219,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "How many mountaineers were killed in the avalanche in Uttarkashi on 4 October 2022?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.375,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "How many mountaineers were killed in the avalanche in Uttarkashi on 4 October 2022?",
+   "outcome": "results",
+   "results": 3,
+   "seconds": 1.39,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "many mountaineers killed avalanche Uttarkashi 4 October 2022",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.906,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "many mountaineers killed avalanche Uttarkashi 4 October 2022",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.281,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "How many mountaineers were killed in the avalanche in Uttarkashi on 4 October 2022?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 3.812,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "many mountaineers killed avalanche Uttarkashi 4 October 2022": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/2022_Uttarakhand_avalanche",
+    "title": "2022 Uttarakhand avalanche",
+    "provider": "tavily"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.outdoorjournal.com/at-least-16-mountaineers-on-a-training-climb-killed-by-massive-avalanche-in-the-indian-himalaya/",
+    "title": "UPDATE: 27 Mountaineers on a Training Climb Killed by Massive ...",
+    "provider": "jina"
+   },
+   {
+    "rank": 3,
+    "url": "https://apnews.com/article/sports-india-glaciers-avalanches-climate-and-environment-0801e721cfa7da75391854eeea0dc83f",
+    "title": "10 mountaineers killed after avalanche in northern India | AP News",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Indo-Tibetan_Border_Police",
+    "title": "Indo-Tibetan Border Police",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.bbc.co.uk/news/world-asia-india-63132996",
+    "title": "Uttarakhand avalanche: At least 10 dead and dozens missing in Indian Himalayas - BBC News",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.etvbharat.com/en/!bharat/tribute-on-draupadis-danda-2-honouring-the-2022-uttarkashi-avalanche-victims-enn25100703774",
+    "title": "Tribute On Draupadi's Danda II : Honouring The 2022 Uttarkashi Avalanche Victims",
+    "provider": "tavily"
+   }
+  ],
+  "How many mountaineers were killed in the avalanche in Uttarkashi on 4 October 2022?": [
+   {
+    "rank": 1,
+    "url": "https://www.telegraphindia.com/india/uttarakhand-one-more-body-of-mountaineer-retrieved-from-avalanche-site-death-toll-rises-to-27/cid/1890909",
+    "title": "avalanche | Uttarakhand: One more body of mountaineer retrieved from avalanche site, death toll rises to 27 - Telegraph India",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.etvbharat.com/en/!bharat/tribute-on-draupadis-danda-2-honouring-the-2022-uttarkashi-avalanche-victims-enn25100703774",
+    "title": "Tribute On Draupadi's Danda II : Honouring The 2022 Uttarkashi Avalanche Victims",
+    "provider": "tavily"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/2022_Uttarakhand_avalanche",
+    "title": "2022 Uttarakhand avalanche",
+    "provider": "jina"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Indo-Tibetan_Border_Police",
+    "title": "Indo-Tibetan Border Police",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://apnews.com/article/sports-india-glaciers-avalanches-climate-and-environment-0801e721cfa7da75391854eeea0dc83f",
+    "title": "10 mountaineers killed after avalanche in northern India | AP News",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.etvbharat.com/amp/en/!bharat/tribute-on-draupadis-danda-2-honouring-the-2022-uttarkashi-avalanche-victims-enn25100703774",
+    "title": "Tribute On Draupadi's Danda II : Honouring The 2022 Uttarkashi Avalanche Victims",
+    "provider": "tavily"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://en.wikipedia.org/wiki/2022_Uttarakhand_avalanche",
+   "site": "en.wikipedia.org",
+   "title": "2022 Uttarakhand avalanche",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1956
+  },
+  {
+   "rank": 2,
+   "url": "https://www.etvbharat.com/amp/en/!bharat/tribute-on-draupadis-danda-2-honouring-the-2022-uttarkashi-avalanche-victims-enn25100703774",
+   "site": "etvbharat.com",
+   "title": "Tribute On Draupadi's Danda II : Honouring The 2022 Uttarkashi Avalanche Victims",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2871
+  },
+  {
+   "rank": 3,
+   "url": "https://www.etvbharat.com/en/!bharat/tribute-on-draupadis-danda-2-honouring-the-2022-uttarkashi-avalanche-victims-enn25100703774",
+   "site": "etvbharat.com",
+   "title": "Tribute On Draupadi's Danda II : Honouring The 2022 Uttarkashi Avalanche Victims",
+   "verdict": "duplicate",
+   "note": "same page as https://www.etvbharat.com/amp/en/!bharat/tribute-on-draupadis-danda-2-honouring-the-2022-uttarkashi-avalanche-victims-enn25100703774",
+   "via": "",
+   "chars": 2877
+  },
+  {
+   "rank": 4,
+   "url": "https://www.outdoorjournal.com/at-least-16-mountaineers-on-a-training-climb-killed-by-massive-avalanche-in-the-indian-himalaya/",
+   "site": "outdoorjournal.com",
+   "title": "UPDATE: 27 Mountaineers on a Training Climb Killed by Massive ...",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 3057
+  },
+  {
+   "rank": 5,
+   "url": "https://www.bbc.co.uk/news/world-asia-india-63132996",
+   "site": "bbc.co.uk",
+   "title": "Uttarakhand avalanche: At least 10 dead and dozens missing in Indian Himalayas - BBC News",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2186
+  },
+  {
+   "rank": 6,
+   "url": "https://apnews.com/article/sports-india-glaciers-avalanches-climate-and-environment-0801e721cfa7da75391854eeea0dc83f",
+   "site": "apnews.com",
+   "title": "10 mountaineers killed after avalanche in northern India | AP News",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1612
+  },
+  {
+   "rank": 7,
+   "url": "https://www.telegraphindia.com/india/uttarakhand-one-more-body-of-mountaineer-retrieved-from-avalanche-site-death-toll-rises-to-27/cid/1890909",
+   "site": "telegraphindia.com",
+   "title": "avalanche | Uttarakhand: One more body of mountaineer retrieved from avalanche site, death toll rises to 27 - Telegraph India",
+   "verdict": "blocked",
+   "note": "HTTP 403",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 8,
+   "url": "https://en.wikipedia.org/wiki/Indo-Tibetan_Border_Police",
+   "site": "en.wikipedia.org",
+   "title": "Indo-Tibetan Border Police",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 20309
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://www.etvbharat.com/amp/en/!bharat/tribute-on-draupadis-danda-2-honouring-the-2022-uttarkashi-avalanche-victims-enn25100703774",
+   "title": "Tribute On Draupadi's Danda II : Honouring The 2022 Uttarkashi Avalanche Victims",
+   "start": 0,
+   "context": "",
+   "words": 130,
+   "text": "Uttarkashi:On October 4, 2022, twenty nine trainees and instructors from the Nehru Institute of Mountaineering Advanced Course were swept away by an avalanche while returning from a successful summit. All the 29 climbers were killed in the avalanche.\nTribute On Draupadi's Danda II : Honouring The 2022 Uttarkashi Avalanche Victims\nNIM's resilient spirit: commemorating the 2022 avalanche tragedy and mountaineering feats\n\nPublished : October 7, 2025 at 5:37 PM IST\nOn the anniversary of the incident this year, Colonel Hemchandra Singh, Principal of the Jawahar Institute of Mountaineering and Allied Sports, and NIM's Captains Santosh Kumar, Vinod Gusain, Saurav Singh, Azad Rana, Anshul Galta, and six advanced course trainees successfully summited Draupadi's Danda-II peak.\nThe team dedicated the successful summit climb as a tribute to the martyred climbers of 2022."
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/2022_Uttarakhand_avalanche",
+   "title": "2022 Uttarakhand avalanche - Wikipedia",
+   "start": 0,
+   "context": "",
+   "words": 301,
+   "text": "2022 Uttarakhand avalanche\n| 2022 Uttarakhand avalanche |  | \n|---|---|\n|  |  | \n| Date | 4 October 2022 | \n|---|---|\n| Location |  | \n| Deaths | 27 | \nOn 4 October 2022, an avalanche at the Draupadi Ka Danda peak in Uttarakhand, India killed 27 mountaineers in the Advanced Mountaineering Course of the Nehru Institute of Mountaineering (NIM).[1] The death toll makes this the worst mountaineering disaster recorded in India.[2] 24 of the bodies were of trainee mountaineers and 2 were of their instructors.[3] As of 7 March 2024[update], one mountaineer is still missing.[4]\nIn 2022, the Indian subcontinent experienced a prolonged southwest monsoon season with above average precipitation. As a result, the snowfall accumulation in the Himalayas was significant during the standard autumn season for climbing.[5] This contributed to the slab avalanche that released a few hundred meters below the summit, sweeping the climbing party into a crevasse.[6]\nMountaineers at the Nehru Institute of Mountaineering announced that they will climb 11 previously unclimbed mountain peaks as a tribute to the victims of the avalanche.[4]\nSee also\n[edit]\nReferences\n[edit]\n- ↑ \"Uttarakhand: One more body of mountaineer retrieved from avalanche site, death toll rises to 27\". www.telegraphindia.com. Retrieved 2022-10-13.\n- ↑ MASIH, ARCHANA. \"India's Worst Mountaineering Tragedy\". Rediff. Retrieved 2022-10-13.\n- ↑ \"Uttarakhand avalanche tragedy: 10 more bodies recovered, toll climbs to 26\". The New Indian Express. Press Trust of India. 7 October 2022. Retrieved 31 January 2025.\n- 1 2 \"Uttarakhand: Unclimbed Peaks to Be Named After Mountaineers Died in Draupadi Ka Danda Avalanche\". ETV Bharat. 7 March 2024. Retrieved 31 January 2025.\n- ↑ \"Statement on Climate of India during 2022\". ReliefWeb. Government of India. Retrieved 7 August 2026.\n- ↑ Griffin, Lindsay. \"Uttarakhand Peak Access, Avalanche Disaster\". The American Alpine Club. Retrieved 7 August 2026."
+  },
+  {
+   "id": "P3",
+   "url": "https://apnews.com/article/sports-india-glaciers-avalanches-climate-and-environment-0801e721cfa7da75391854eeea0dc83f",
+   "title": "10 mountaineers killed after avalanche in northern India",
+   "start": 0,
+   "context": "",
+   "words": 265,
+   "text": "10 mountaineers killed after avalanche in northern India\nNEW DELHI (AP) — At least 10 trainee mountaineers died Tuesday after being swept away by an avalanche in the Himalayas in northern India, media reports said, as rescuers searched for 11 others missing.\nA group of 29 people was hit by an avalanche on a mountain peak located in the Gangotri range of the Garhwal Himalayas on Tuesday morning, said Uttarakhand state police chief Ashok Kumar. He said rescuers pulled eight survivors from the snow and took them to a local hospital for treatment.\nThe Press Trust of India news agency reported 10 had died.\nAll the missing were undergoing training at a mountaineering institute but far from the avalanche site, Kumar said.\nUttarakhand state’s top elected official, Pushkar Singh Dhami, said the National Disaster Response Force and the Indian army deployed teams to help with rescue efforts. The Indian air force deployed two helicopters to search for the missing.\n“It has happened for the first time in the history of Indian mountaineering that such a large group of trainee mountaineers has been killed in an avalanche,” said Amit Chowdhary, an official at the International Climbing and Mountaineering Federation and a former Indian air force officer.\nDefense Minister Rajnath Singh said he was “deeply anguished” by the loss of lives in the avalanche.\n“My condolences to the bereaved families who have lost their loved ones,” Singh tweeted.\nAvalanches are common in the mountainous areas of Uttarakhand. Last year, a glacier burst in the state resulted in a flash flood that left more than 200 people dead."
+  },
+  {
+   "id": "P4",
+   "url": "https://www.outdoorjournal.com/at-least-16-mountaineers-on-a-training-climb-killed-by-massive-avalanche-in-the-indian-himalaya/",
+   "title": "UPDATE: 27 Mountaineers on a Training Climb Killed by Massive Avalanche in the Indian Himalaya",
+   "start": 1645,
+   "context": "",
+   "words": 160,
+   "text": "According to the latest bulletins, a total of 27 bodies have been recovered between 4th to 8th October. Of these, 16 were trainees, and two were instructors at NIM. Two students are still missing, while 13 have been rescued alive.\n\nThe inclement weather is hindering accessibility and rescue operations, as well as the comparative remoteness of the region. Of the two instructors who died, one was the 26-year-old Savita Kanswal, who had climbed Everest and Makalu over 16 days this year.\nOne of the rescued trainees defined the incident as horrific, and they had no time to react when the avalanche slab hit them, he said.\nThe region where the incident occurred is about 22 kilometres from the road-head with no network connectivity. The ITBP plans to set up a communication centre at the base camp. Trekking and mountaineering activities have been banned in Uttarkashi district for the next three days due to the meteorological department's rain and snow alert."
+  },
+  {
+   "id": "P5",
+   "url": "https://www.bbc.co.uk/news/world-asia-india-63132996",
+   "title": "Uttarakhand avalanche: At least 10 dead and dozens missing in Indian Himalayas",
+   "start": 0,
+   "context": "",
+   "words": 360,
+   "text": "Uttarakhand avalanche: At least 10 dead and dozens missing in Indian Himalayas\n- Published\n\nThe disaster happened high in mountains in Uttarakhand state\nAt least 10 people have been killed and many more are missing after an avalanche struck a team of mountaineers high in the Indian Himalayas.\nThe 34 trainees and seven instructors were practising navigation when they were hit on their descent from a peak in the northern state of Uttarakhand.\nPolice say 14 people have been rescued, while nearly 20 are still missing.\nEarlier reports said the party had been swept into a crevasse. India's air force is helping with rescue efforts.\nThe group was made up of trainees from the nearby Nehru Institute of Mountaineering. It said they had been returning from Mount Draupadi Danda-2 (5,670m; 18,602 feet), external when the avalanche struck.\nAuthorities were alerted at around 09:30 local time (04:00 GMT) on Tuesday, rescue workers said.\nSearch efforts were paused overnight because of rain and snowfall but resumed on Wednesday.\nUttarakhand police chief Ashok Kumar told ANI news agency that rescue teams could restart operations as the weather had cleared up. \"Today six bodies have been recovered. And till now a total of 10 bodies have been recovered,\" he said.\nEarlier, Mr Kumar had told Reuters news agency that the Indian Air Force was doing an aerial recce of the mountain as \"it wasn't easy to reach the spot\" where the accident happened.\nDefence Minister Rajnath Singh wrote on Twitter: \"Deeply anguished by the loss of precious lives due to landslide which has struck the mountaineering expedition carried out by the Nehru Mountaineering Institute in Uttarkashi.\"\nIt comes a week after the body of famed US ski mountaineer Hilaree Nelson was found in the Nepali Himalayas.\nMs Nelson, regarded as one of the greatest mountaineers of her generation, was reported to have fallen into a deep crevasse after reaching the summit of Mount Manaslu.\nOn the same day she went missing, one person was killed and more than a dozen injured in an avalanche lower down on the same peak.\nRelated topics\n  - Published7 February 2021\n\n  - Published28 September 2022\n\n  - Published24 September 2022"
+  },
+  {
+   "id": "P6",
+   "url": "https://www.outdoorjournal.com/at-least-16-mountaineers-on-a-training-climb-killed-by-massive-avalanche-in-the-indian-himalaya/",
+   "title": "UPDATE: 27 Mountaineers on a Training Climb Killed by Massive Avalanche in the Indian Himalaya",
+   "start": 0,
+   "context": "",
+   "words": 124,
+   "text": "Note: This is a developing news story with reporting by journalist Yogesh Kumar in India, and will be updated with the latest information available. Main image credit Central Command, Indian Army (via Twitter). Updated October 9, 2022.\nA group of student mountaineers and instructors from India's famed Nehru Institute of Mountaineering (NIM) were hit by an avalanche on Oct 4 at 08:45 am when descending from the summit of Draupadi ka Danda 2 (5,670 meters), a peak in the Gangotri range of the Garhwal Himalayas in Uttarakhand, India.\nBased on official reports, there were 34 students, 7 instructors, and 1 medical assistant on the peak at the time. Some survivors made it back to camp while most were trapped up high on the glacier."
+  },
+  {
+   "id": "P7",
+   "url": "https://www.etvbharat.com/amp/en/!bharat/tribute-on-draupadis-danda-2-honouring-the-2022-uttarkashi-avalanche-victims-enn25100703774",
+   "title": "Tribute On Draupadi's Danda II : Honouring The 2022 Uttarkashi Avalanche Victims",
+   "start": 872,
+   "context": "",
+   "words": 154,
+   "text": "Trainees, instructors, and officials from the Nehru Institute of Mountaineering (NIM) Mixed Advanced Course paid tribute to the climbers who died in the avalanche accident during the Draupadi Ka Danda II summit by successfully summiting the peak three years later.\nEvery year, NIM concludes the Advanced Course after the Basic Course with the ascent of Draupadi Ka Danda II, located at an altitude of approximately 5,670 meters above sea level.\nAccording to information received from NIM, the institute commenced an advanced mountaineering course on September 11, which will conclude in October. During this course, trainees were taught the intricacies of mountaineering in the high Himalayan regions and were also given information on living in the surrounding environment.\nIndia had lost Everest conquerors Savita and Naumi in the 2022 accident. Savita Kanswal was a trainer on that expedition. Savita had made a name for herself in the field of mountaineering in a very short time."
+  },
+  {
+   "id": "P8",
+   "url": "https://www.etvbharat.com/amp/en/!bharat/tribute-on-draupadis-danda-2-honouring-the-2022-uttarkashi-avalanche-victims-enn25100703774",
+   "title": "Tribute On Draupadi's Danda II : Honouring The 2022 Uttarkashi Avalanche Victims",
+   "start": 1857,
+   "context": "",
+   "words": 132,
+   "text": "In May 2022, Savita set a national record by successfully climbing Mount Everest and Mount Makalu within 15 days. Last year, Savita was posthumously awarded the Tenzing Norgay National Adventure Award for her outstanding achievements in mountaineering, which was received by her father, Radheshyam Kanswal.\nNaomi Rawat, from Bhukki village in the Bhatwadi block, was also a victim of the accident. She was a budding mountaineer who had joined NIM as a trainer.\nTo pay tribute to the 11 Uttarakhand climbers who died in the 2022 avalanche, NIM successfully climbed 11 unclimbed peaks located in Mana, Chamoli, in the Garhwal Himalayas last year.\nSeven of these peaks were over 6,000 meters in height and four were up to 6,000 meters in height. Proposals were submitted to name them after the deceased climbers."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nHow many mountaineers were killed in the avalanche in Uttarkashi on 4 October 2022?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Tribute On Draupadi's Danda II : Honouring The 2022 Uttarkashi Avalanche Victims)\nUttarkashi:On October 4, 2022, twenty nine trainees and instructors from the Nehru Institute of Mountaineering Advanced Course were swept away by an avalanche while returning from a successful summit. All the 29 climbers were killed in the avalanche.\nTribute On Draupadi's Danda II : Honouring The 2022 Uttarkashi Avalanche Victims\nNIM's resilient spirit: commemorating the 2022 avalanche tragedy and mountaineering feats\n\nPublished : October 7, 2025 at 5:37 PM IST\nOn the anniversary of the incident this year, Colonel Hemchandra Singh, Principal of the Jawahar Institute of Mountaineering and Allied Sports, and NIM's Captains Santosh Kumar, Vinod Gusain, Saurav Singh, Azad Rana, Anshul Galta, and six advanced course trainees successfully summited Draupadi's Danda-II peak.\nThe team dedicated the successful summit climb as a tribute to the martyred climbers of 2022.\n\n[P2] (from 2022 Uttarakhand avalanche - Wikipedia)\n2022 Uttarakhand avalanche\n| 2022 Uttarakhand avalanche |  | \n|---|---|\n|  |  | \n| Date | 4 October 2022 | \n|---|---|\n| Location |  | \n| Deaths | 27 | \nOn 4 October 2022, an avalanche at the Draupadi Ka Danda peak in Uttarakhand, India killed 27 mountaineers in the Advanced Mountaineering Course of the Nehru Institute of Mountaineering (NIM).[1] The death toll makes this the worst mountaineering disaster recorded in India.[2] 24 of the bodies were of trainee mountaineers and 2 were of their instructors.[3] As of 7 March 2024[update], one mountaineer is still missing.[4]\nIn 2022, the Indian subcontinent experienced a prolonged southwest monsoon season with above average precipitation. As a result, the snowfall accumulation in the Himalayas was significant during the standard autumn season for climbing.[5] This contributed to the slab avalanche that released a few hundred meters below the summit, sweeping the climbing party into a crevasse.[6]\nMountaineers at the Nehru Institute of Mountaineering announced that they will climb 11 previously unclimbed mountain peaks as a tribute to the victims of the avalanche.[4]\nSee also\n[edit]\nReferences\n[edit]\n- ↑ \"Uttarakhand: One more body of mountaineer retrieved from avalanche site, death toll rises to 27\". www.telegraphindia.com. Retrieved 2022-10-13.\n- ↑ MASIH, ARCHANA. \"India's Worst Mountaineering Tragedy\". Rediff. Retrieved 2022-10-13.\n- ↑ \"Uttarakhand avalanche tragedy: 10 more bodies recovered, toll climbs to 26\". The New Indian Express. Press Trust of India. 7 October 2022. Retrieved 31 January 2025.\n- 1 2 \"Uttarakhand: Unclimbed Peaks to Be Named After Mountaineers Died in Draupadi Ka Danda Avalanche\". ETV Bharat. 7 March 2024. Retrieved 31 January 2025.\n- ↑ \"Statement on Climate of India during 2022\". ReliefWeb. Government of India. Retrieved 7 August 2026.\n- ↑ Griffin, Lindsay. \"Uttarakhand Peak Access, Avalanche Disaster\". The American Alpine Club. Retrieved 7 August 2026.\n\n[P3] (from 10 mountaineers killed after avalanche in northern India)\n10 mountaineers killed after avalanche in northern India\nNEW DELHI (AP) — At least 10 trainee mountaineers died Tuesday after being swept away by an avalanche in the Himalayas in northern India, media reports said, as rescuers searched for 11 others missing.\nA group of 29 people was hit by an avalanche on a mountain peak located in the Gangotri range of the Garhwal Himalayas on Tuesday morning, said Uttarakhand state police chief Ashok Kumar. He said rescuers pulled eight survivors from the snow and took them to a local hospital for treatment.\nThe Press Trust of India news agency reported 10 had died.\nAll the missing were undergoing training at a mountaineering institute but far from the avalanche site, Kumar said.\nUttarakhand state’s top elected official, Pushkar Singh Dhami, said the National Disaster Response Force and the Indian army deployed teams to help with rescue efforts. The Indian air force deployed two helicopters to search for the missing.\n“It has happened for the first time in the history of Indian mountaineering that such a large group of trainee mountaineers has been killed in an avalanche,” said Amit Chowdhary, an official at the International Climbing and Mountaineering Federation and a former Indian air force officer.\nDefense Minister Rajnath Singh said he was “deeply anguished” by the loss of lives in the avalanche.\n“My condolences to the bereaved families who have lost their loved ones,” Singh tweeted.\nAvalanches are common in the mountainous areas of Uttarakhand. Last year, a glacier burst in the state resulted in a flash flood that left more than 200 people dead.\n\n[P4] (from UPDATE: 27 Mountaineers on a Training Climb Killed by Massive Avalanche in the Indian Himalaya)\nAccording to the latest bulletins, a total of 27 bodies have been recovered between 4th to 8th October. Of these, 16 were trainees, and two were instructors at NIM. Two students are still missing, while 13 have been rescued alive.\n\nThe inclement weather is hindering accessibility and rescue operations, as well as the comparative remoteness of the region. Of the two instructors who died, one was the 26-year-old Savita Kanswal, who had climbed Everest and Makalu over 16 days this year.\nOne of the rescued trainees defined the incident as horrific, and they had no time to react when the avalanche slab hit them, he said.\nThe region where the incident occurred is about 22 kilometres from the road-head with no network connectivity. The ITBP plans to set up a communication centre at the base camp. Trekking and mountaineering activities have been banned in Uttarkashi district for the next three days due to the meteorological department's rain and snow alert.\n\n[P5] (from Uttarakhand avalanche: At least 10 dead and dozens missing in Indian Himalayas)\nUttarakhand avalanche: At least 10 dead and dozens missing in Indian Himalayas\n- Published\n\nThe disaster happened high in mountains in Uttarakhand state\nAt least 10 people have been killed and many more are missing after an avalanche struck a team of mountaineers high in the Indian Himalayas.\nThe 34 trainees and seven instructors were practising navigation when they were hit on their descent from a peak in the northern state of Uttarakhand.\nPolice say 14 people have been rescued, while nearly 20 are still missing.\nEarlier reports said the party had been swept into a crevasse. India's air force is helping with rescue efforts.\nThe group was made up of trainees from the nearby Nehru Institute of Mountaineering. It said they had been returning from Mount Draupadi Danda-2 (5,670m; 18,602 feet), external when the avalanche struck.\nAuthorities were alerted at around 09:30 local time (04:00 GMT) on Tuesday, rescue workers said.\nSearch efforts were paused overnight because of rain and snowfall but resumed on Wednesday.\nUttarakhand police chief Ashok Kumar told ANI news agency that rescue teams could restart operations as the weather had cleared up. \"Today six bodies have been recovered. And till now a total of 10 bodies have been recovered,\" he said.\nEarlier, Mr Kumar had told Reuters news agency that the Indian Air Force was doing an aerial recce of the mountain as \"it wasn't easy to reach the spot\" where the accident happened.\nDefence Minister Rajnath Singh wrote on Twitter: \"Deeply anguished by the loss of precious lives due to landslide which has struck the mountaineering expedition carried out by the Nehru Mountaineering Institute in Uttarkashi.\"\nIt comes a week after the body of famed US ski mountaineer Hilaree Nelson was found in the Nepali Himalayas.\nMs Nelson, regarded as one of the greatest mountaineers of her generation, was reported to have fallen into a deep crevasse after reaching the summit of Mount Manaslu.\nOn the same day she went missing, one person was killed and more than a dozen injured in an avalanche lower down on the same peak.\nRelated topics\n  - Published7 February 2021\n\n  - Published28 September 2022\n\n  - Published24 September 2022\n\n[P6] (from UPDATE: 27 Mountaineers on a Training Climb Killed by Massive Avalanche in the Indian Himalaya)\nNote: This is a developing news story with reporting by journalist Yogesh Kumar in India, and will be updated with the latest information available. Main image credit Central Command, Indian Army (via Twitter). Updated October 9, 2022.\nA group of student mountaineers and instructors from India's famed Nehru Institute of Mountaineering (NIM) were hit by an avalanche on Oct 4 at 08:45 am when descending from the summit of Draupadi ka Danda 2 (5,670 meters), a peak in the Gangotri range of the Garhwal Himalayas in Uttarakhand, India.\nBased on official reports, there were 34 students, 7 instructors, and 1 medical assistant on the peak at the time. Some survivors made it back to camp while most were trapped up high on the glacier.\n\n[P7] (from Tribute On Draupadi's Danda II : Honouring The 2022 Uttarkashi Avalanche Victims)\nTrainees, instructors, and officials from the Nehru Institute of Mountaineering (NIM) Mixed Advanced Course paid tribute to the climbers who died in the avalanche accident during the Draupadi Ka Danda II summit by successfully summiting the peak three years later.\nEvery year, NIM concludes the Advanced Course after the Basic Course with the ascent of Draupadi Ka Danda II, located at an altitude of approximately 5,670 meters above sea level.\nAccording to information received from NIM, the institute commenced an advanced mountaineering course on September 11, which will conclude in October. During this course, trainees were taught the intricacies of mountaineering in the high Himalayan regions and were also given information on living in the surrounding environment.\nIndia had lost Everest conquerors Savita and Naumi in the 2022 accident. Savita Kanswal was a trainer on that expedition. Savita had made a name for herself in the field of mountaineering in a very short time.\n\n[P8] (from Tribute On Draupadi's Danda II : Honouring The 2022 Uttarkashi Avalanche Victims)\nIn May 2022, Savita set a national record by successfully climbing Mount Everest and Mount Makalu within 15 days. Last year, Savita was posthumously awarded the Tenzing Norgay National Adventure Award for her outstanding achievements in mountaineering, which was received by her father, Radheshyam Kanswal.\nNaomi Rawat, from Bhukki village in the Bhatwadi block, was also a victim of the accident. She was a budding mountaineer who had joined NIM as a trainer.\nTo pay tribute to the 11 Uttarakhand climbers who died in the 2022 avalanche, NIM successfully climbed 11 unclimbed peaks located in Mana, Chamoli, in the Garhwal Himalayas last year.\nSeven of these peaks were over 6,000 meters in height and four were up to 6,000 meters in height. Proposals were submitted to name them after the deceased climbers.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 3139,
+ "input_tokens_system": 552,
+ "input_tokens_user": 2587,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 8.2
+}

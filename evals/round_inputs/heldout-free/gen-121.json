@@ -1,0 +1,263 @@
+{
+ "id": "gen-121",
+ "question": "Under Article 83(5) of the EU General Data Protection Regulation, what is the fixed euro ceiling on administrative fines for the most serious infringements?",
+ "category": "document",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 0,
+ "queries": [
+  "Under Article 83(5) of the EU General Data Protection Regulation, what is the fixed euro ceiling on administrative fines for the most serious infringements?",
+  "Under Article 83(5 EU General Data Protection Regulation fixed euro ceiling administrative fines most serious infringements"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "Under Article 83(5) of the EU General Data Protection Regulation, what is the fixed euro ceiling on administrative fines for the most serious infringements?",
+   "outcome": "empty",
+   "results": 0,
+   "seconds": 0.261,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "Under Article 83(5) of the EU General Data Protection Regulation, what is the fixed euro ceiling on administrative fines for the most serious infringements?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.129,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "Under Article 83(5 EU General Data Protection Regulation fixed euro ceiling administrative fines most serious infringements",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.26,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Under Article 83(5 EU General Data Protection Regulation fixed euro ceiling administrative fines most serious infringements",
+   "outcome": "empty",
+   "results": 0,
+   "seconds": 50.768,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "ddgs": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 1,
+ "wikimedia_wait_seconds": 50.0,
+ "search_results": {
+  "Under Article 83(5) of the EU General Data Protection Regulation, what is the fixed euro ceiling on administrative fines for the most serious infringements?": [
+   {
+    "rank": 1,
+    "url": "https://privacytrack.org/glossary/turnover-based-fines",
+    "title": "Turnover-Based Fines - Privacy Track – GDPR & Privacy Management...",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 2,
+    "url": "https://gdpr-info.eu/issues/fines-penalties/",
+    "title": "Fines / Penalties - General Data Protection Regulation (GDPR)",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://engineerine.com/italy-fines-meta-android-gallery-data/",
+    "title": "Why Italy Fined Meta $887 Million Over Android Photo Access",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 4,
+    "url": "https://commission.europa.eu/law_en",
+    "title": "Law - European Commission",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://bardipartners.com/en/insights/italy-legal-guide-ip-topic-237/",
+    "title": "Italy Legal Guide: IP Topic 237 · Bardi & Partners",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 6,
+    "url": "https://web.whatsapp.com/",
+    "title": "WhatsApp Web",
+    "provider": "ddgs"
+   }
+  ],
+  "Under Article 83(5 EU General Data Protection Regulation fixed euro ceiling administrative fines most serious infringements": [
+   {
+    "rank": 1,
+    "url": "https://gdpr.eu/fines/",
+    "title": "What are the GDPR Fines? - GDPR.eu",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 2,
+    "url": "https://sprinto.com/gdpr/fines/",
+    "title": "GDPR Fines in 2026: Tiers, Calculation and Largest Fines",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://routinemetric.com/gdpr-fine-risk-estimator",
+    "title": "RoutineMetric - Boringly Useful Tools",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 4,
+    "url": "https://support.secureprivacy.ai/article/handling-regulatory-fines-enforcement-dpo-advisory/",
+    "title": "GDPR Enforcement & Fines: How a DPO Protects You",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://bardipartners.com/en/insights/italy-legal-guide-ip-topic-362/",
+    "title": "Italy Legal Guide: IP Topic 362 · Bardi & Partners",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 6,
+    "url": "https://gdpr-info.eu/issues/fines-penalties/",
+    "title": "Fines / Penalties - General Data Protection Regulation (GDPR)",
+    "provider": "ddgs"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://gdpr.eu/fines/",
+   "site": "gdpr.eu",
+   "title": "What are the GDPR Fines? - GDPR.eu",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 2,
+   "url": "https://engineerine.com/italy-fines-meta-android-gallery-data/",
+   "site": "engineerine.com",
+   "title": "Why Italy Fined Meta $887 Million Over Android Photo Access",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 3,
+   "url": "https://gdpr-info.eu/issues/fines-penalties/",
+   "site": "gdpr-info.eu",
+   "title": "Fines / Penalties - General Data Protection Regulation (GDPR)",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 4,
+   "url": "https://privacytrack.org/glossary/turnover-based-fines",
+   "site": "privacytrack.org",
+   "title": "Turnover-Based Fines - Privacy Track – GDPR & Privacy Management...",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 5,
+   "url": "https://bardipartners.com/en/insights/italy-legal-guide-ip-topic-362/",
+   "site": "bardipartners.com",
+   "title": "Italy Legal Guide: IP Topic 362 · Bardi & Partners",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 6,
+   "url": "https://support.secureprivacy.ai/article/handling-regulatory-fines-enforcement-dpo-advisory/",
+   "site": "support.secureprivacy.ai",
+   "title": "GDPR Enforcement & Fines: How a DPO Protects You",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://commission.europa.eu/law_en",
+   "site": "commission.europa.eu",
+   "title": "Law - European Commission",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 8,
+   "url": "https://sprinto.com/gdpr/fines/",
+   "site": "sprinto.com",
+   "title": "GDPR Fines in 2026: Tiers, Calculation and Largest Fines",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 9,
+   "url": "https://web.whatsapp.com/",
+   "site": "web.whatsapp.com",
+   "title": "WhatsApp Web",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 10,
+   "url": "https://routinemetric.com/gdpr-fine-risk-estimator",
+   "site": "routinemetric.com",
+   "title": "RoutineMetric - Boringly Useful Tools",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 11,
+   "url": "https://bardipartners.com/en/insights/italy-legal-guide-ip-topic-237/",
+   "site": "bardipartners.com",
+   "title": "Italy Legal Guide: IP Topic 237 · Bardi & Partners",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  }
+ ],
+ "not_picked": [],
+ "passages": [],
+ "finding": {
+  "status": "no_pages",
+  "note": "no page could be read"
+ },
+ "prompt": {
+  "system": "",
+  "user": ""
+ },
+ "request": {},
+ "input_tokens": 0,
+ "input_tokens_system": 0,
+ "input_tokens_user": 0,
+ "schema_tokens": 0,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 51.4
+}

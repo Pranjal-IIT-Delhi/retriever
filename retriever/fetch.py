@@ -5,7 +5,8 @@
 * Plain text is used as is.
 
 A page that is a bot wall or a refusal (pages.wall_reason), fails, or yields too little text is read
-from another route (`page_fallbacks`), for the best-ranked results only, in this order by default:
+from another route (`page_fallbacks`), for the best-ranked results only (and, in a later round, for
+a page that failed in an earlier one: forget_failures), in this order by default:
 1. the search provider's own copy of the page (Exa, Tavily), if it gave one;
 2. an open-access copy, for a DOI (OpenAlex);
 3. a headless browser, if the optional `browser` extra (Playwright) is installed;
@@ -29,6 +30,7 @@ from urllib.parse import quote
 
 import httpx
 
+from . import extract
 from .context import RunContext, domain_of, is_wikimedia, wikimedia_user_agent
 from .models import Document
 from .pages import PageVerdict, needs_javascript, preview, url_key, wall_reason
@@ -213,7 +215,7 @@ async def _local_fetch(ctx: RunContext, url: str, title_hint: str, *, source: st
         if dl.truncated:
             return Fetched(None, "PDF too large", dl.status, dl.final_url)  # a cut-off PDF cannot be parsed
         with ctx.timed("extract", url=url, kind="pdf") as t:
-            text, offsets = await asyncio.to_thread(pdf_to_text, dl.body, s.max_pdf_pages)
+            text, offsets = await extract.run(s.extract_workers, pdf_to_text, dl.body, s.max_pdf_pages)
             t["chars"] = len(text)
         return Fetched(Document(url=url, title=title_hint, text=text, kind="pdf", page_offsets=offsets), "",
                        dl.status, dl.final_url)
@@ -225,7 +227,7 @@ async def _local_fetch(ctx: RunContext, url: str, title_hint: str, *, source: st
             ctx.stats.pages_unreliable += 1
             return Fetched(None, f"marks itself as {genre}", dl.status, dl.final_url)
         with ctx.timed("extract", url=url, kind="html") as t:
-            text, title = await asyncio.to_thread(html_to_text, html, url)
+            text, title = await extract.run(s.extract_workers, html_to_text, html, url)
             t["chars"] = len(text)
         why = wall_reason(dl.status, dl.headers, text, html_title(html))
         if why:
@@ -249,7 +251,7 @@ def resp_encoding(content_type: str) -> str:
 async def _reader_fetch(ctx: RunContext, url: str, title_hint: str) -> Document | None:
     s = ctx.settings
     headers = {"Accept": "text/plain", "X-Return-Format": "text"}
-    if s.jina_api_key:
+    if s.jina_api_key and s.paid_search:  # paid search off: the free tier, never the key
         headers["Authorization"] = f"Bearer {s.jina_api_key}"
     resp = await ctx.http.get(f"https://r.jina.ai/{url}", headers=headers, timeout=s.fetch_timeout + 15)
     if resp.status_code != 200:
@@ -366,7 +368,7 @@ async def _browser_fetch(ctx: RunContext, url: str, title_hint: str) -> Document
         html = await page.content()
     finally:
         await page.close()
-    text, title = await asyncio.to_thread(html_to_text, html, url)
+    text, title = await extract.run(s.extract_workers, html_to_text, html, url)
     return Document(url=url, title=title or title_hint, text=text, kind="html")
 
 
@@ -426,6 +428,33 @@ async def _fallback(ctx: RunContext, name: str, url: str, title_hint: str) -> Fe
     return Fetched(None, NEEDS_JS) if needs_javascript(doc.text, doc.title) else Fetched(doc)
 
 
+def forget_failures(ctx: RunContext) -> list[str]:
+    """Before a later round: forget the pages that failed so far (failed, walled or too short), so
+    that the round's search, if it returns one again, has it read again, with every route in
+    `page_fallbacks` allowed whatever its rank. Each page gets this second try once. A page skipped
+    because its site walled others stays forgotten as it was (blocked_site_limit still applies).
+
+    gen-066: the page holding Japan's Annex B target ranked 6th, below the pages allowed the
+    fallbacks, and its site served a bot wall that only the Jina Reader gets through."""
+    if not ctx.settings.retry_failed_pages:
+        return []
+    tried: set[str] = ctx.extras.setdefault("second_try", set())
+    inflight: dict = ctx.extras.get("inflight_fetches", {})
+    forgotten = []
+    for url, doc in list(ctx.fetch_cache.items()):
+        verdict = ctx.page_verdicts.get(url)
+        if doc is not None or url in tried or (verdict is not None and verdict.state == "skipped"):
+            continue
+        del ctx.fetch_cache[url]
+        task = inflight.get(url)
+        if task is not None and task.done():
+            del inflight[url]
+        ctx.page_verdicts.pop(url, None)
+        tried.add(url)
+        forgotten.append(url)
+    return forgotten
+
+
 async def fetch_document(ctx: RunContext, url: str, title_hint: str = "") -> Document | None:
     s = ctx.settings
     if is_skipped(url, s):
@@ -459,7 +488,8 @@ async def fetch_document(ctx: RunContext, url: str, title_hint: str = "") -> Doc
             first = got
         via = "direct"
         allowed = ctx.extras.get("fallback_ok")
-        if not _good(ctx, got.doc) and (allowed is None or url in allowed):
+        second_try = url in ctx.extras.get("second_try", ())  # failed in an earlier round: every route
+        if not _good(ctx, got.doc) and (allowed is None or url in allowed or second_try):
             for name in s.page_fallbacks:
                 if not _applies(ctx, name, url):
                     continue

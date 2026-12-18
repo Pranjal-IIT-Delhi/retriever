@@ -1,0 +1,717 @@
+{
+ "id": "gen-045",
+ "question": "Who received the Abel Prize in mathematics for 2025?",
+ "category": "recent",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Who received the Abel Prize in mathematics for 2025?",
+  "received Abel Prize mathematics 2025"
+ ],
+ "search_calls": [
+  {
+   "provider": "exa",
+   "query": "Who received the Abel Prize in mathematics for 2025?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.906,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "received Abel Prize mathematics 2025",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.938,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Who received the Abel Prize in mathematics for 2025?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.047,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "received Abel Prize mathematics 2025",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.032,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "received Abel Prize mathematics 2025",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.078,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Who received the Abel Prize in mathematics for 2025?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.437,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Who received the Abel Prize in mathematics for 2025?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.859,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "received Abel Prize mathematics 2025",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.141,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "exa": 2,
+  "wikipedia": 2,
+  "tavily": 2,
+  "jina": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "Who received the Abel Prize in mathematics for 2025?": [
+   {
+    "rank": 1,
+    "url": "https://abelprize.no/article/2025/japanese-mathematician-masaki-kashiwara-awarded-abel-prize-2025",
+    "title": "Japanese mathematician Masaki Kashiwara awarded the Abel Prize 2025 | The Abel Prize",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/Abel_Prize",
+    "title": "Abel Prize",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.mathunion.org/imu-news/archive/2025/imu-news-130-march-2025",
+    "title": "IMU News 130: March 2025 - Abel Prize and Mathematical Achievements",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.gkseries.com/blog/masaki-kashiwara-wins-the-2025-abel-prize-for-mathematics",
+    "title": "Masaki Kashiwara Wins the 2025 Abel Prize for Mathematics",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://abelprize.no/abel-prize-laureates/2025",
+    "title": "Masaki Kashiwara | The Abel Prize",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/Niels_Henrik_Abel",
+    "title": "Niels Henrik Abel",
+    "provider": "wikipedia"
+   }
+  ],
+  "received Abel Prize mathematics 2025": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Abel_Prize",
+    "title": "Abel Prize",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://abelprize.no/article/2025/japanese-mathematician-masaki-kashiwara-awarded-abel-prize-2025",
+    "title": "Japanese mathematician Masaki Kashiwara awarded the Abel Prize 2025 | The Abel Prize",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.mathunion.org/imu-news/archive/2025/imu-news-130-march-2025",
+    "title": "IMU News 130: March 2025 - Abel Prize and Mathematical Achievements",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://abelprize.no/abel-prize-laureates/2025",
+    "title": "Masaki Kashiwara | The Abel Prize",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.gkseries.com/blog/masaki-kashiwara-wins-the-2025-abel-prize-for-mathematics",
+    "title": "Masaki Kashiwara Wins the 2025 Abel Prize for Mathematics",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://abelprize.no/",
+    "title": "The Abel Prize: Home",
+    "provider": "jina"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.mathunion.org/imu-news/archive/2025/imu-news-130-march-2025",
+   "site": "mathunion.org",
+   "title": "IMU News 130: March 2025 - Abel Prize and Mathematical Achievements",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 22295
+  },
+  {
+   "rank": 2,
+   "url": "https://www.gkseries.com/blog/masaki-kashiwara-wins-the-2025-abel-prize-for-mathematics",
+   "site": "gkseries.com",
+   "title": "Masaki Kashiwara Wins the 2025 Abel Prize for Mathematics",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 911
+  },
+  {
+   "rank": 3,
+   "url": "https://abelprize.no/article/2025/japanese-mathematician-masaki-kashiwara-awarded-abel-prize-2025",
+   "site": "abelprize.no",
+   "title": "Japanese mathematician Masaki Kashiwara awarded the Abel Prize 2025 | The Abel Prize",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 4,
+   "url": "https://en.wikipedia.org/wiki/Abel_Prize",
+   "site": "en.wikipedia.org",
+   "title": "Abel Prize",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 16802
+  },
+  {
+   "rank": 5,
+   "url": "https://en.wikipedia.org/wiki/Niels_Henrik_Abel",
+   "site": "en.wikipedia.org",
+   "title": "Niels Henrik Abel",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 22788
+  },
+  {
+   "rank": 6,
+   "url": "https://abelprize.no/abel-prize-laureates/2025",
+   "site": "abelprize.no",
+   "title": "Masaki Kashiwara | The Abel Prize",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://abelprize.no/",
+   "site": "abelprize.no",
+   "title": "The Abel Prize: Home",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://www.gkseries.com/blog/masaki-kashiwara-wins-the-2025-abel-prize-for-mathematics",
+   "title": "Masaki Kashiwara Wins the 2025 Abel Prize for Mathematics",
+   "start": 0,
+   "context": "",
+   "words": 137,
+   "text": "The 2025 Abel Prize has been awarded to Japanese mathematician Masaki Kashiwara for his extraordinary contributions to algebraic analysis and representation theory. The Norwegian Academy of Science and Letters has celebrated the 78-year-old for his trailblazing work in the development of D-modules and the discovery of crystal bases, both of which have made a lasting impact on modern mathematics. The Abel Prize is one of the most prestigious accolades in mathematics, often compared to the Nobel Prize in this area.\nWhat is the Abel Prize?\nThe Abel Prize is a notable international award that’s given out every year to acknowledge outstanding achievements in mathematics. Named after the distinguished Norwegian mathematician Niels Henrik Abel, it was established in 2002 by the Norwegian Parliament. The award primarily aims to celebrate exceptional mathematicians whose work has greatly advanced the field."
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Abel_Prize",
+   "title": "Abel Prize - Wikipedia",
+   "start": 305,
+   "context": "",
+   "words": 78,
+   "text": "The Abel Prize (/ˈɑːbəl/ AH-bəl; Norwegian: Abelprisen [ˈɑ̀ːbl̩ˌpriːsn̩]) is awarded annually by the king of Norway to one or more outstanding mathematicians.[1] It is named after the Norwegian mathematician Niels Henrik Abel (1802–1829) and directly modeled after the Nobel Prizes;[2][3] as such, it is sometimes considered the Nobel Prize of mathematics.[4] It comes with a commemorative trophy and a monetary award of 7.5 million Norwegian kroner (NOK, about US$873,000 in 2026; increased from 6 million NOK in 2019).[5]"
+  },
+  {
+   "id": "P3",
+   "url": "https://www.mathunion.org/imu-news/archive/2025/imu-news-130-march-2025",
+   "title": "Editorial: The IMU and the Abel Prize",
+   "start": 4191,
+   "context": "",
+   "words": 84,
+   "text": "Readers are invited to access a recording of the 2025 Abel Prize Announcement Ceremony on the Abel Prize YouTube channel. In the ceremony, Annelin Eriksen, President of the Norwegian Academy of Science and Letters, announces the laureate, and Helge Holden, Chair of the 2025 Abel Committee, reads the full citation for the winner. This is followed by a popular presentation of Kashiwara's work. The press release, the citation, and a brief biography are available at the press room page of the Abel Prize website."
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Abel_Prize",
+   "title": "Abel Prize - Wikipedia",
+   "start": 10104,
+   "context": "",
+   "words": 139,
+   "text": "Distribution by country and proportion of dual nationals\n[edit]\nAs for 2025, 11 out of 26 recipients were dual nationals.\n\nSee also\n[edit]\nReferences\n[edit]\n- ↑ \"Statutes for Niels Henrik Abel's Prize in Mathematics (The Abel Prize)\". Retrieved 21 July 2022.\n- ↑ Chang, Kenneth (20 March 2018). \"Robert P. Langlands Is Awarded the Abel Prize, a Top Math Honor\". The New York Times. Archived from the original on 3 April 2019. Retrieved 23 March 2018.\n- ↑ Dreifus, Claudia (29 March 2005). \"From Budapest to Los Alamos, a Life in Mathematics\". The New York Times. Archived from the original on 29 May 2015. Retrieved 18 February 2017.\n- ↑ \"Abel Prize Awarded to Japanese Mathematician Who Abstracted Abstractions\". The New York Times. 26 March 2025. Archived from the original on 16 September 2025. Retrieved 5 December 2025."
+  },
+  {
+   "id": "P5",
+   "url": "https://www.mathunion.org/imu-news/archive/2025/imu-news-130-march-2025",
+   "title": "Editorial: The IMU and the Abel Prize",
+   "start": 0,
+   "context": "",
+   "words": 145,
+   "text": "A Bimonthly Email Newsletter from the International Mathematical Union (pdf) \nEditor: Yoshiharu Kohayakawa, Universidade de São Paulo, Brazil\nThe prize is named after the Norwegian mathematician Niels Henrik Abel (1802–1829), who, among many other discoveries, is known for his proof of the insolubility by radicals of the quintic equation. In the time leading up to the centennial of his birth, Norwegian mathematician Sophus Lie (of Lie-group fame) gained European support to establish an Abel Prize in mathematics. The Nobel Prizes had recently been created in Sweden, and Sophus Lie’s efforts received strong national support from future Nobel Laureates Bjørnstjerne Bjørnson (literature) and Fridtjof Nansen (peace), as well as the Swedish-Norwegian King Oscar II. However, the untimely death of Sophus Lie in 1899, and the dissolution of the union between Norway and Sweden in 1905, ended all efforts to establish an Abel Prize at that time."
+  },
+  {
+   "id": "P6",
+   "url": "https://www.mathunion.org/imu-news/archive/2025/imu-news-130-march-2025",
+   "title": "Editorial: The IMU and the Abel Prize",
+   "start": 3206,
+   "context": "",
+   "words": 152,
+   "text": "A scientific presentation of each Abel Laureate can be found in the Springer book series The Abel Prize. All Abel Laureates as well as all Fields and Abacus (Nevanlinna) medalists are invited to attend the annual Heidelberg Laureate Forum for a one-week gathering in Heidelberg, Germany, and so are 200 young researchers from all over the world. Encourage your graduate students and postdocs to apply!\nKey dates for this year:\nHelge Holden\nNorwegian University of Science and Technology\nChair of the Abel Prize Committee\nFormer Secretary General of the IMU\nThe Norwegian Academy of Science and Letters has awarded the Abel Prize for 2025 to Masaki Kashiwara, of the Research Institute for Mathematical Sciences (RIMS), Kyoto University, and the Kyoto University Institute for Advanced Study (KUIAS), Japan, “for his fundamental contributions to algebraic analysis and representation theory, in particular the development of the theory of D-modules and the discovery of crystal bases”."
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Abel_Prize",
+   "title": "Abel Prize - Wikipedia",
+   "start": 829,
+   "context": "",
+   "words": 137,
+   "text": "The Abel Prize's history dates back to 1899, when its establishment was proposed by the Norwegian mathematician Sophus Lie when he learned that Alfred Nobel's plans for annual prizes would not include a prize in mathematics. In 1902, King Oscar II of Sweden and Norway indicated his willingness to finance the creation of a mathematics prize to complement the Nobel Prizes, but the establishment of the prize was prevented by the dissolution of the union between Norway and Sweden in 1905. It took almost a century before the prize was finally established by the Government of Norway in 2001, and it was specifically intended \"to give the mathematicians their own equivalent of a Nobel Prize.\"[6] The laureates are selected by the Abel Committee, the members of whom are appointed by the Norwegian Academy of Science and Letters."
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Niels_Henrik_Abel",
+   "title": "Niels Henrik Abel - Wikipedia",
+   "start": 5267,
+   "context": "",
+   "words": 141,
+   "text": "When Abel entered the university in 1821, he was already the most knowledgeable mathematician in Norway. Holmboe had nothing more he could teach him and Abel had studied all the latest mathematical literature in the university library. During that time, Abel started working on the quintic equation in radicals. Mathematicians had been looking for a solution to this problem for over 250 years. In 1821, Abel thought he had found the solution. The two professors of mathematics in Christiania, Søren Rasmussen and Christopher Hansteen, found no errors in Abel's formulas, and sent the work on to the leading mathematician in the Nordic countries, Carl Ferdinand Degen in Copenhagen. He too found no faults but still doubted that the solution, which so many outstanding mathematicians had sought for so long, could really have been found by an unknown student in far-off Christiania."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWho received the Abel Prize in mathematics for 2025?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Masaki Kashiwara Wins the 2025 Abel Prize for Mathematics)\nThe 2025 Abel Prize has been awarded to Japanese mathematician Masaki Kashiwara for his extraordinary contributions to algebraic analysis and representation theory. The Norwegian Academy of Science and Letters has celebrated the 78-year-old for his trailblazing work in the development of D-modules and the discovery of crystal bases, both of which have made a lasting impact on modern mathematics. The Abel Prize is one of the most prestigious accolades in mathematics, often compared to the Nobel Prize in this area.\nWhat is the Abel Prize?\nThe Abel Prize is a notable international award that’s given out every year to acknowledge outstanding achievements in mathematics. Named after the distinguished Norwegian mathematician Niels Henrik Abel, it was established in 2002 by the Norwegian Parliament. The award primarily aims to celebrate exceptional mathematicians whose work has greatly advanced the field.\n\n[P2] (from Abel Prize - Wikipedia)\nThe Abel Prize (/ˈɑːbəl/ AH-bəl; Norwegian: Abelprisen [ˈɑ̀ːbl̩ˌpriːsn̩]) is awarded annually by the king of Norway to one or more outstanding mathematicians.[1] It is named after the Norwegian mathematician Niels Henrik Abel (1802–1829) and directly modeled after the Nobel Prizes;[2][3] as such, it is sometimes considered the Nobel Prize of mathematics.[4] It comes with a commemorative trophy and a monetary award of 7.5 million Norwegian kroner (NOK, about US$873,000 in 2026; increased from 6 million NOK in 2019).[5]\n\n[P3] (from Editorial: The IMU and the Abel Prize)\nReaders are invited to access a recording of the 2025 Abel Prize Announcement Ceremony on the Abel Prize YouTube channel. In the ceremony, Annelin Eriksen, President of the Norwegian Academy of Science and Letters, announces the laureate, and Helge Holden, Chair of the 2025 Abel Committee, reads the full citation for the winner. This is followed by a popular presentation of Kashiwara's work. The press release, the citation, and a brief biography are available at the press room page of the Abel Prize website.\n\n[P4] (from Abel Prize - Wikipedia)\nDistribution by country and proportion of dual nationals\n[edit]\nAs for 2025, 11 out of 26 recipients were dual nationals.\n\nSee also\n[edit]\nReferences\n[edit]\n- ↑ \"Statutes for Niels Henrik Abel's Prize in Mathematics (The Abel Prize)\". Retrieved 21 July 2022.\n- ↑ Chang, Kenneth (20 March 2018). \"Robert P. Langlands Is Awarded the Abel Prize, a Top Math Honor\". The New York Times. Archived from the original on 3 April 2019. Retrieved 23 March 2018.\n- ↑ Dreifus, Claudia (29 March 2005). \"From Budapest to Los Alamos, a Life in Mathematics\". The New York Times. Archived from the original on 29 May 2015. Retrieved 18 February 2017.\n- ↑ \"Abel Prize Awarded to Japanese Mathematician Who Abstracted Abstractions\". The New York Times. 26 March 2025. Archived from the original on 16 September 2025. Retrieved 5 December 2025.\n\n[P5] (from Editorial: The IMU and the Abel Prize)\nA Bimonthly Email Newsletter from the International Mathematical Union (pdf) \nEditor: Yoshiharu Kohayakawa, Universidade de São Paulo, Brazil\nThe prize is named after the Norwegian mathematician Niels Henrik Abel (1802–1829), who, among many other discoveries, is known for his proof of the insolubility by radicals of the quintic equation. In the time leading up to the centennial of his birth, Norwegian mathematician Sophus Lie (of Lie-group fame) gained European support to establish an Abel Prize in mathematics. The Nobel Prizes had recently been created in Sweden, and Sophus Lie’s efforts received strong national support from future Nobel Laureates Bjørnstjerne Bjørnson (literature) and Fridtjof Nansen (peace), as well as the Swedish-Norwegian King Oscar II. However, the untimely death of Sophus Lie in 1899, and the dissolution of the union between Norway and Sweden in 1905, ended all efforts to establish an Abel Prize at that time.\n\n[P6] (from Editorial: The IMU and the Abel Prize)\nA scientific presentation of each Abel Laureate can be found in the Springer book series The Abel Prize. All Abel Laureates as well as all Fields and Abacus (Nevanlinna) medalists are invited to attend the annual Heidelberg Laureate Forum for a one-week gathering in Heidelberg, Germany, and so are 200 young researchers from all over the world. Encourage your graduate students and postdocs to apply!\nKey dates for this year:\nHelge Holden\nNorwegian University of Science and Technology\nChair of the Abel Prize Committee\nFormer Secretary General of the IMU\nThe Norwegian Academy of Science and Letters has awarded the Abel Prize for 2025 to Masaki Kashiwara, of the Research Institute for Mathematical Sciences (RIMS), Kyoto University, and the Kyoto University Institute for Advanced Study (KUIAS), Japan, “for his fundamental contributions to algebraic analysis and representation theory, in particular the development of the theory of D-modules and the discovery of crystal bases”.\n\n[P7] (from Abel Prize - Wikipedia)\nThe Abel Prize's history dates back to 1899, when its establishment was proposed by the Norwegian mathematician Sophus Lie when he learned that Alfred Nobel's plans for annual prizes would not include a prize in mathematics. In 1902, King Oscar II of Sweden and Norway indicated his willingness to finance the creation of a mathematics prize to complement the Nobel Prizes, but the establishment of the prize was prevented by the dissolution of the union between Norway and Sweden in 1905. It took almost a century before the prize was finally established by the Government of Norway in 2001, and it was specifically intended \"to give the mathematicians their own equivalent of a Nobel Prize.\"[6] The laureates are selected by the Abel Committee, the members of whom are appointed by the Norwegian Academy of Science and Letters.\n\n[P8] (from Niels Henrik Abel - Wikipedia)\nWhen Abel entered the university in 1821, he was already the most knowledgeable mathematician in Norway. Holmboe had nothing more he could teach him and Abel had studied all the latest mathematical literature in the university library. During that time, Abel started working on the quintic equation in radicals. Mathematicians had been looking for a solution to this problem for over 250 years. In 1821, Abel thought he had found the solution. The two professors of mathematics in Christiania, Søren Rasmussen and Christopher Hansteen, found no errors in Abel's formulas, and sent the work on to the leading mathematician in the Nordic countries, Carl Ferdinand Degen in Copenhagen. He too found no faults but still doubted that the solution, which so many outstanding mathematicians had sought for so long, could really have been found by an unknown student in far-off Christiania.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2110,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1558,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 13.9
+}

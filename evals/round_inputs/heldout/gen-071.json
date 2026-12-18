@@ -1,0 +1,747 @@
+{
+ "id": "gen-071",
+ "question": "On the Enhanced Fujita scale used in the United States, what range of 3-second gust wind speeds in mph corresponds to an EF4 tornado?",
+ "category": "near_miss",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "On the Enhanced Fujita scale used in the United States, what range of 3-second gust wind speeds in mph corresponds to an EF4 tornado?",
+  "Enhanced Fujita scale used United States range 3-second gust wind speeds mph corresponds EF4 tornado"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "On the Enhanced Fujita scale used in the United States, what range of 3-second gust wind speeds in mph corresponds to an EF4 tornado?",
+   "outcome": "empty",
+   "results": 0,
+   "seconds": 0.828,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "Enhanced Fujita scale used United States range 3-second gust wind speeds mph corresponds EF4 tornado",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.093,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Enhanced Fujita scale used United States range 3-second gust wind speeds mph corresponds EF4 tornado",
+   "outcome": "empty",
+   "results": 0,
+   "seconds": 1.203,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Enhanced Fujita scale used United States range 3-second gust wind speeds mph corresponds EF4 tornado",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.875,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "On the Enhanced Fujita scale used in the United States, what range of 3-second gust wind speeds in mph corresponds to an EF4 tornado?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.968,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "On the Enhanced Fujita scale used in the United States, what range of 3-second gust wind speeds in mph corresponds to an EF4 tornado?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.218,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Enhanced Fujita scale used United States range 3-second gust wind speeds mph corresponds EF4 tornado",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.422,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "On the Enhanced Fujita scale used in the United States, what range of 3-second gust wind speeds in mph corresponds to an EF4 tornado?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.828,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "exa": 2,
+  "jina": 2,
+  "tavily": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "Enhanced Fujita scale used United States range 3-second gust wind speeds mph corresponds EF4 tornado": [
+   {
+    "rank": 1,
+    "url": "https://www.weather.gov/oun/efscale",
+    "title": "The Enhanced Fujita Scale (EF Scale)",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.depts.ttu.edu/nwi/Pubs/EnhancedFujitaScale/EFScale.pdf",
+    "title": "Enhanced Fujita Scale Report",
+    "provider": "tavily"
+   },
+   {
+    "rank": 3,
+    "url": "https://calculatorlib.com/tornado-ef-scale-calculator",
+    "title": "Tornado EF Scale Calculator (Wind to Enhanced Fujita) - CalculatorLib",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.congress.gov/crs_external_products/IF/HTML/IF12695.html",
+    "title": "",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://krypton.platformpurple.com/topic/enhanced-fujita-scale-explained",
+    "title": "Enhanced Fujita Scale: EF0–EF5 Tornado Ratings",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/Enhanced_Fujita_scale",
+    "title": "Enhanced Fujita scale",
+    "provider": "jina"
+   }
+  ],
+  "On the Enhanced Fujita scale used in the United States, what range of 3-second gust wind speeds in mph corresponds to an EF4 tornado?": [
+   {
+    "rank": 1,
+    "url": "https://www.weather.gov/oun/efscale",
+    "title": "The Enhanced Fujita Scale (EF Scale)",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.yourerie.com/wx/severe-weather/whats-the-difference-between-an-f4-tornado-and-an-ef4-tornado/amp",
+    "title": "What’s the difference between an F4 tornado and an EF4 tornado? | WJET/WFXP/YourErie.com",
+    "provider": "tavily"
+   },
+   {
+    "rank": 3,
+    "url": "https://spc.noaa.gov/efscale/ef-scale.html",
+    "title": "Enhanced Fujita Tornado Damage Scale",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.threads.com/@wehavethedata/post/Db-C6Rxlm-g/the-full-tornado-scale-in-second-gust-estimates-ef-mph-ef-mph-ef-mph-ef-mph-ef",
+    "title": "The full tornado scale, in 3-second gust estimates: EF0 — 65-85 mph EF1 — 86-110 mph EF2 — 111-135 mph EF3 — 136-165 mph EF4 — 166-200 mph EF5 — over 200 mph An EF2+ tornado is one rated 2 or higher on the Enhanced Fujita scale.",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Enhanced_Fujita_scale",
+    "title": "Enhanced Fujita scale",
+    "provider": "jina"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.weather.gov/tae/ef_scale",
+    "title": "Enhanced Fujita Scale",
+    "provider": "exa"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://en.wikipedia.org/wiki/Enhanced_Fujita_scale",
+   "site": "en.wikipedia.org",
+   "title": "Enhanced Fujita scale",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 44044
+  },
+  {
+   "rank": 2,
+   "url": "https://spc.noaa.gov/efscale/ef-scale.html",
+   "site": "spc.noaa.gov",
+   "title": "Enhanced Fujita Tornado Damage Scale",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2430
+  },
+  {
+   "rank": 3,
+   "url": "https://calculatorlib.com/tornado-ef-scale-calculator",
+   "site": "calculatorlib.com",
+   "title": "Tornado EF Scale Calculator (Wind to Enhanced Fujita) - CalculatorLib",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 6454
+  },
+  {
+   "rank": 4,
+   "url": "https://www.threads.com/@wehavethedata/post/Db-C6Rxlm-g/the-full-tornado-scale-in-second-gust-estimates-ef-mph-ef-mph-ef-mph-ef-mph-ef",
+   "site": "threads.com",
+   "title": "The full tornado scale, in 3-second gust estimates: EF0 — 65-85 mph EF1 — 86-110 mph EF2 — 111-135 mph EF3 — 136-165 mph EF4 — 166-200 mph EF5 — over 200 mph An EF2+ tornado is one rated 2 or higher on the Enhanced Fujita scale.",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 463
+  },
+  {
+   "rank": 5,
+   "url": "https://www.depts.ttu.edu/nwi/Pubs/EnhancedFujitaScale/EFScale.pdf",
+   "site": "depts.ttu.edu",
+   "title": "Enhanced Fujita Scale Report",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 20000
+  },
+  {
+   "rank": 6,
+   "url": "https://www.weather.gov/oun/efscale",
+   "site": "weather.gov",
+   "title": "The Enhanced Fujita Scale (EF Scale)",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 5308
+  },
+  {
+   "rank": 7,
+   "url": "https://krypton.platformpurple.com/topic/enhanced-fujita-scale-explained",
+   "site": "krypton.platformpurple.com",
+   "title": "Enhanced Fujita Scale: EF0–EF5 Tornado Ratings",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 8,
+   "url": "https://www.weather.gov/tae/ef_scale",
+   "site": "weather.gov",
+   "title": "Enhanced Fujita Scale",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2335
+  },
+  {
+   "rank": 9,
+   "url": "https://www.yourerie.com/wx/severe-weather/whats-the-difference-between-an-f4-tornado-and-an-ef4-tornado/amp",
+   "site": "yourerie.com",
+   "title": "What’s the difference between an F4 tornado and an EF4 tornado? | WJET/WFXP/YourErie.com",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 5981
+  },
+  {
+   "rank": 10,
+   "url": "https://www.congress.gov/crs_external_products/IF/HTML/IF12695.html",
+   "site": "congress.gov",
+   "title": "",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 7916
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://calculatorlib.com/tornado-ef-scale-calculator",
+   "title": "Tornado EF Scale Calculator (Wind to Enhanced Fujita) - CalculatorLib",
+   "start": 0,
+   "context": "",
+   "words": 134,
+   "text": "What Is the Tornado EF Scale Calculator?\nThe Enhanced Fujita (EF) Scale is the system used in the United States (and adopted in several other countries) to rate tornado intensity based on the damage produced and the estimated 3-second peak gust wind speed. This calculator takes that estimated gust speed and tells you which EF category — from EF0 (weak) to EF5 (catastrophic) — the tornado falls into. It replaced the original Fujita (F) Scale in 2007 to better align wind-speed estimates with observed damage.\nHow to Use It\nEnter the estimated 3-second gust wind speed and choose your unit (mph or km/h). The calculator converts km/h to mph if needed, then matches the speed against the official EF thresholds and returns the rating, the EF number, and the equivalent gust speed in mph."
+  },
+  {
+   "id": "P2",
+   "url": "https://calculatorlib.com/tornado-ef-scale-calculator",
+   "title": "Tornado EF Scale Calculator (Wind to Enhanced Fujita) - CalculatorLib",
+   "start": 1500,
+   "context": "",
+   "words": 113,
+   "text": "Worked Example\nSuppose a tornado produces an estimated 3-second gust of 150 mph. That value falls in the 136–165 mph band, so the tornado is rated EF3 — a strong tornado capable of severe damage, including leveling well-constructed houses and uprooting trees. A 250 km/h gust converts to about 155.3 mph, which is also EF3.\n$$\\frac{250}{1.609344} \\approx 155.3 \\text{ mph}$$\nEF Scale Categories, Wind Speeds and Typical Damage\nThe Enhanced Fujita (EF) Scale is the system used by the U.S. National Weather Service (NWS) to rate tornado intensity. It has been in use in the United States since February 2007. The wind speeds below are estimated 3-second gusts. They are not measured values."
+  },
+  {
+   "id": "P3",
+   "url": "https://www.congress.gov/crs_external_products/IF/HTML/IF12695.html",
+   "title": "",
+   "start": 2029,
+   "context": "",
+   "words": 37,
+   "text": "Source: NOAA, Storm Prediction Center (SPC), \"Enhanced F Scale for Tornado Damage.\"\nNotes: EF = enhanced Fujita. The EF-scale is a set of 3-second wind gust estimates at the point of damage, not a real-time observed measurement."
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Enhanced_Fujita_scale",
+   "title": "Enhanced Fujita scale - Wikipedia",
+   "start": 370,
+   "context": "",
+   "words": 161,
+   "text": "The Enhanced Fujita scale (abbreviated EF-Scale) is a scale that rates tornado intensity based on the severity of the damage a tornado causes. It is used in the United States, Brazil and France, among other countries.[1][2] The EF scale is also unofficially used in other countries, including China.[3] The rating of a tornado is determined by conducting a tornado damage survey.\nThe scale has the same basic design as the original Fujita scale—six intensity categories from zero to five, representing increasing degrees of damage. It was revised to reflect better examinations of tornado damage surveys, in order to align wind speeds more closely with associated storm damage. Better standardizing and elucidating what was previously subjective and ambiguous, it also adds more types of structures and vegetation, expands degrees of damage, and better accounts for variables such as differences in construction quality. An \"EF-Unknown\" (EFU) category was later added for tornadoes that cannot be rated due to a lack of damage evidence.[4]"
+  },
+  {
+   "id": "P5",
+   "url": "https://www.yourerie.com/wx/severe-weather/whats-the-difference-between-an-f4-tornado-and-an-ef4-tornado/amp",
+   "title": "What’s the difference between an F4 tornado and an EF4 tornado?",
+   "start": 5648,
+   "context": "",
+   "words": 62,
+   "text": "Compared to the Fujita scale, the EF scale tightened the wind speed criteria for each rating. On the Fujita scale, for a tornado to be classified as a F-5, its peak wind speeds must exceed 261 miles per hour. For a tornado to be classified as an EF-5 on the EF-Scale, the estimated 3-second gust speed must exceed 200 miles per hour."
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Enhanced_Fujita_scale",
+   "title": "Enhanced Fujita scale - Wikipedia",
+   "start": 1410,
+   "context": "",
+   "words": 113,
+   "text": "As with the Fujita scale, the Enhanced Fujita scale is a damage scale and only an estimate for actual wind speeds. While the wind speeds associated with the damage listed did not and have not undergone empirical analysis (such as detailed physical or any numerical modeling) due to expensive costs, the wind speeds were obtained through a process called expert elicitation, which was based on various engineering studies since the 1970s as well as from the field experience of meteorologists and engineers. Unlike the original Fujita scale and International Fujita scale, ratings on the Enhanced Fujita scale are based solely off the effects of 3-second gusts on any given damage indicator.[5]\nHistory\n[edit]"
+  },
+  {
+   "id": "P7",
+   "url": "https://www.weather.gov/tae/ef_scale",
+   "title": "Enhanced Fujita Scale",
+   "start": 0,
+   "context": "",
+   "words": 397,
+   "text": "Tallahassee, FL\nWeather Forecast Office\n| Enhanced Fujita Scale | \n| The Fujita (F) Scale was originally developed by Dr. Tetsuya Theodore Fujita to estimate tornado wind speeds based on damage left behind by a tornado. An Enhanced Fujita (EF) Scale, developed by a forum of nationally renowned meteorologists and wind engineers, makes improvements to the original F scale. This EF Scale has replaced the original F scale, which has been used to assign tornado ratings since 1971. The original F scale had limitations, such as a lack of damage indicators, no account for construction quality and variability, and no definitive correlation between damage and wind speed. These limitations may have led to some tornadoes being rated in an inconsistent manner and, in some cases, an overestimate of tornado wind speeds. The EF Scale takes into account more variables than the original F Scale did when assigning a wind speed rating to a tornado. The EF Scale incorporates 28 damage indicators (DIs) such as building type, structures, and trees. For each damage indicator, there are 8 degrees of damage (DOD) ranging from the beginning of visible damage to complete destruction of the damage indicator. The original F Scale did not take these details into account. For example, with the EF Scale, an EF3 tornado will have estimated wind speeds between 136 and 165 mph (218 and 266 kph), whereas with the original F Scale, an F3 tornado has winds estimated between 162-209 mph (254-332 kph). The wind speeds necessary to cause \"F3\" damage are not as high as once thought and this may have led to an overestimation of some tornado wind speeds. | \n| EF-scale | Class | Wind speed |  | Description | \n|---|---|---|---|---|\n|  |  | mph | km/h |  | \n| EF-0 | weak | 65-85 | 105-137 | Gale | \n| EF-1 | weak | 86-110 | 138-177 | Moderate | \n| EF-2 | strong | 111-135 | 178-217 | Significant | \n| EF-3 | strong | 136-165 | 218-266 | Severe | \n| EF-4 | violent | 166-200 | 267-322 | Devastating | \n| EF-5 | violent | > 200 | > 322 | Incredible | \n                US Dept of Commerce\nNational Oceanic and Atmospheric Administration\nNational Weather Service\nTallahassee, FL\n1017 Academic Way\nFSU, Love Bldg, 4th Floor\nTallahassee, FL 32306-4509\n                \n850-942-8833 (person) or 850-942-8851 (recording)\nComments? Questions? Please Contact Us."
+  },
+  {
+   "id": "P8",
+   "url": "https://www.depts.ttu.edu/nwi/Pubs/EnhancedFujitaScale/EFScale.pdf",
+   "title": "Enhanced Fujita Scale Report",
+   "start": 5305,
+   "context": "",
+   "words": 139,
+   "text": "The Enhanced Fujita Scale proposed in this document is referred to as the EF Scale to distinguish it from the original Fujita Scale. Background NWS personnel, who are responsible for rating tornadoes, have expressed frustrations in applying the Fujita Scale in a consistent and accurate manner. Weak links in a structural system or a slow-moving storm sometimes lead to an over rating of a tornado event. Several technical articles suggest that wind speeds associated with some descriptions of damage are too high. For example a 260 mph wind speed is not required to completely destroy a well constructed house and blow away the debris. The damage occurs at significantly lower wind speeds. Minor et al. (1977) and Phan and Simiu (2003) confirm that F4 and F5 ratings of housing damage overestimate the wind speeds required to produce the damage."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nOn the Enhanced Fujita scale used in the United States, what range of 3-second gust wind speeds in mph corresponds to an EF4 tornado?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Tornado EF Scale Calculator (Wind to Enhanced Fujita) - CalculatorLib)\nWhat Is the Tornado EF Scale Calculator?\nThe Enhanced Fujita (EF) Scale is the system used in the United States (and adopted in several other countries) to rate tornado intensity based on the damage produced and the estimated 3-second peak gust wind speed. This calculator takes that estimated gust speed and tells you which EF category — from EF0 (weak) to EF5 (catastrophic) — the tornado falls into. It replaced the original Fujita (F) Scale in 2007 to better align wind-speed estimates with observed damage.\nHow to Use It\nEnter the estimated 3-second gust wind speed and choose your unit (mph or km/h). The calculator converts km/h to mph if needed, then matches the speed against the official EF thresholds and returns the rating, the EF number, and the equivalent gust speed in mph.\n\n[P2] (from Tornado EF Scale Calculator (Wind to Enhanced Fujita) - CalculatorLib)\nWorked Example\nSuppose a tornado produces an estimated 3-second gust of 150 mph. That value falls in the 136–165 mph band, so the tornado is rated EF3 — a strong tornado capable of severe damage, including leveling well-constructed houses and uprooting trees. A 250 km/h gust converts to about 155.3 mph, which is also EF3.\n$$\\frac{250}{1.609344} \\approx 155.3 \\text{ mph}$$\nEF Scale Categories, Wind Speeds and Typical Damage\nThe Enhanced Fujita (EF) Scale is the system used by the U.S. National Weather Service (NWS) to rate tornado intensity. It has been in use in the United States since February 2007. The wind speeds below are estimated 3-second gusts. They are not measured values.\n\n[P3] (from https://www.congress.gov/crs_external_products/IF/HTML/IF12695.html)\nSource: NOAA, Storm Prediction Center (SPC), \"Enhanced F Scale for Tornado Damage.\"\nNotes: EF = enhanced Fujita. The EF-scale is a set of 3-second wind gust estimates at the point of damage, not a real-time observed measurement.\n\n[P4] (from Enhanced Fujita scale - Wikipedia)\nThe Enhanced Fujita scale (abbreviated EF-Scale) is a scale that rates tornado intensity based on the severity of the damage a tornado causes. It is used in the United States, Brazil and France, among other countries.[1][2] The EF scale is also unofficially used in other countries, including China.[3] The rating of a tornado is determined by conducting a tornado damage survey.\nThe scale has the same basic design as the original Fujita scale—six intensity categories from zero to five, representing increasing degrees of damage. It was revised to reflect better examinations of tornado damage surveys, in order to align wind speeds more closely with associated storm damage. Better standardizing and elucidating what was previously subjective and ambiguous, it also adds more types of structures and vegetation, expands degrees of damage, and better accounts for variables such as differences in construction quality. An \"EF-Unknown\" (EFU) category was later added for tornadoes that cannot be rated due to a lack of damage evidence.[4]\n\n[P5] (from What’s the difference between an F4 tornado and an EF4 tornado?)\nCompared to the Fujita scale, the EF scale tightened the wind speed criteria for each rating. On the Fujita scale, for a tornado to be classified as a F-5, its peak wind speeds must exceed 261 miles per hour. For a tornado to be classified as an EF-5 on the EF-Scale, the estimated 3-second gust speed must exceed 200 miles per hour.\n\n[P6] (from Enhanced Fujita scale - Wikipedia)\nAs with the Fujita scale, the Enhanced Fujita scale is a damage scale and only an estimate for actual wind speeds. While the wind speeds associated with the damage listed did not and have not undergone empirical analysis (such as detailed physical or any numerical modeling) due to expensive costs, the wind speeds were obtained through a process called expert elicitation, which was based on various engineering studies since the 1970s as well as from the field experience of meteorologists and engineers. Unlike the original Fujita scale and International Fujita scale, ratings on the Enhanced Fujita scale are based solely off the effects of 3-second gusts on any given damage indicator.[5]\nHistory\n[edit]\n\n[P7] (from Enhanced Fujita Scale)\nTallahassee, FL\nWeather Forecast Office\n| Enhanced Fujita Scale | \n| The Fujita (F) Scale was originally developed by Dr. Tetsuya Theodore Fujita to estimate tornado wind speeds based on damage left behind by a tornado. An Enhanced Fujita (EF) Scale, developed by a forum of nationally renowned meteorologists and wind engineers, makes improvements to the original F scale. This EF Scale has replaced the original F scale, which has been used to assign tornado ratings since 1971. The original F scale had limitations, such as a lack of damage indicators, no account for construction quality and variability, and no definitive correlation between damage and wind speed. These limitations may have led to some tornadoes being rated in an inconsistent manner and, in some cases, an overestimate of tornado wind speeds. The EF Scale takes into account more variables than the original F Scale did when assigning a wind speed rating to a tornado. The EF Scale incorporates 28 damage indicators (DIs) such as building type, structures, and trees. For each damage indicator, there are 8 degrees of damage (DOD) ranging from the beginning of visible damage to complete destruction of the damage indicator. The original F Scale did not take these details into account. For example, with the EF Scale, an EF3 tornado will have estimated wind speeds between 136 and 165 mph (218 and 266 kph), whereas with the original F Scale, an F3 tornado has winds estimated between 162-209 mph (254-332 kph). The wind speeds necessary to cause \"F3\" damage are not as high as once thought and this may have led to an overestimation of some tornado wind speeds. | \n| EF-scale | Class | Wind speed |  | Description | \n|---|---|---|---|---|\n|  |  | mph | km/h |  | \n| EF-0 | weak | 65-85 | 105-137 | Gale | \n| EF-1 | weak | 86-110 | 138-177 | Moderate | \n| EF-2 | strong | 111-135 | 178-217 | Significant | \n| EF-3 | strong | 136-165 | 218-266 | Severe | \n| EF-4 | violent | 166-200 | 267-322 | Devastating | \n| EF-5 | violent | > 200 | > 322 | Incredible | \n                US Dept of Commerce\nNational Oceanic and Atmospheric Administration\nNational Weather Service\nTallahassee, FL\n1017 Academic Way\nFSU, Love Bldg, 4th Floor\nTallahassee, FL 32306-4509\n                \n850-942-8833 (person) or 850-942-8851 (recording)\nComments? Questions? Please Contact Us.\n\n[P8] (from Enhanced Fujita Scale Report)\nThe Enhanced Fujita Scale proposed in this document is referred to as the EF Scale to distinguish it from the original Fujita Scale. Background NWS personnel, who are responsible for rating tornadoes, have expressed frustrations in applying the Fujita Scale in a consistent and accurate manner. Weak links in a structural system or a slow-moving storm sometimes lead to an over rating of a tornado event. Several technical articles suggest that wind speeds associated with some descriptions of damage are too high. For example a 260 mph wind speed is not required to completely destroy a well constructed house and blow away the debris. The damage occurs at significantly lower wind speeds. Minor et al. (1977) and Phan and Simiu (2003) confirm that F4 and F5 ratings of housing damage overestimate the wind speeds required to produce the damage.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2323,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1771,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 14.5
+}

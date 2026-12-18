@@ -1,0 +1,745 @@
+{
+ "id": "simpleqa-2596",
+ "question": "What day, month, and year did the singer and actress Vanessa Hudgens marry Cole Tucker?",
+ "category": "simpleqa",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "What day, month, and year did the singer and actress Vanessa Hudgens marry Cole Tucker?",
+  "singer actress Vanessa Hudgens marry Cole Tucker"
+ ],
+ "search_calls": [
+  {
+   "provider": "exa",
+   "query": "singer actress Vanessa Hudgens marry Cole Tucker",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.859,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "What day, month, and year did the singer and actress Vanessa Hudgens marry Cole Tucker?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.984,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "What day, month, and year did the singer and actress Vanessa Hudgens marry Cole Tucker?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.109,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "singer actress Vanessa Hudgens marry Cole Tucker",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.875,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "singer actress Vanessa Hudgens marry Cole Tucker",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 4.547,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "What day, month, and year did the singer and actress Vanessa Hudgens marry Cole Tucker?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 6.703,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "What day, month, and year did the singer and actress Vanessa Hudgens marry Cole Tucker?",
+   "outcome": "results",
+   "results": 5,
+   "seconds": 13.609,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "singer actress Vanessa Hudgens marry Cole Tucker",
+   "outcome": "results",
+   "results": 5,
+   "seconds": 19.75,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 12.0,
+ "search_results": {
+  "What day, month, and year did the singer and actress Vanessa Hudgens marry Cole Tucker?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Vanessa_Hudgens",
+    "title": "Vanessa Hudgens",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://people.com/tv/vanessa-hudgens-and-cole-tucker-relationship-timeline/",
+    "title": "Vanessa Hudgens and Cole Tucker's Relationship Timeline",
+    "provider": "jina"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.vogue.com/slideshow/vanessa-hudgens-and-cole-tucker-wedding",
+    "title": "Inside Vanessa Hudgens and Cole Tucker’s Wedding in the Heart of the Mayan Jungle | Vogue",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.comingsoon.net/guides/news/1919419-vanessa-hudgens-husband-cole-tucker-job-relationship-history",
+    "title": "Who Is Vanessa Hudgens' Husband? Cole Tucker's Job & Relationship History",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.usmagazine.com/celebrity-news/news/vanessa-hudgens-cole-tucker-are-married-wedding-details/",
+    "title": "Vanessa Hudgens, Cole Tucker Are Married: Wedding Details - Us",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.whosdatedwho.com/dating/cole-tucker-and-vanessa-hudgens",
+    "title": "Cole Tucker and Vanessa Hudgens",
+    "provider": "tavily"
+   }
+  ],
+  "singer actress Vanessa Hudgens marry Cole Tucker": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Vanessa_Hudgens",
+    "title": "Vanessa Hudgens",
+    "provider": "tavily"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.vogue.com/slideshow/vanessa-hudgens-and-cole-tucker-wedding",
+    "title": "Inside Vanessa Hudgens and Cole Tucker’s Wedding in the Heart of the Mayan Jungle | Vogue",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://people.com/vanessa-hudgens-marries-cole-tucker-in-mexico-7511190",
+    "title": "Vanessa Hudgens Marries Baseball Player Cole Tucker in Mexico: Sources",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.wayz.com/vanessa-hudgens-marries-mlb-player-cole-tucker-after-three-years-together",
+    "title": "Vanessa Hudgens marries MLB Player Cole Tucker after three years together | WAYZ - Harrisburg, PA",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/2006_in_music",
+    "title": "2006 in music",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.usmagazine.com/celebrity-news/news/vanessa-hudgens-cole-tucker-are-married-wedding-details/",
+    "title": "Vanessa Hudgens, Cole Tucker Are Married: Wedding Details - Us",
+    "provider": "exa"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.usmagazine.com/celebrity-news/news/vanessa-hudgens-cole-tucker-are-married-wedding-details/",
+   "site": "usmagazine.com",
+   "title": "Vanessa Hudgens, Cole Tucker Are Married: Wedding Details - Us",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2681
+  },
+  {
+   "rank": 2,
+   "url": "https://en.wikipedia.org/wiki/Vanessa_Hudgens",
+   "site": "en.wikipedia.org",
+   "title": "Vanessa Hudgens",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 59290
+  },
+  {
+   "rank": 3,
+   "url": "https://people.com/tv/vanessa-hudgens-and-cole-tucker-relationship-timeline/",
+   "site": "people.com",
+   "title": "Vanessa Hudgens and Cole Tucker's Relationship Timeline",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 13577
+  },
+  {
+   "rank": 4,
+   "url": "https://www.vogue.com/slideshow/vanessa-hudgens-and-cole-tucker-wedding",
+   "site": "vogue.com",
+   "title": "Inside Vanessa Hudgens and Cole Tucker’s Wedding in the Heart of the Mayan Jungle | Vogue",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 10438
+  },
+  {
+   "rank": 5,
+   "url": "https://www.wayz.com/vanessa-hudgens-marries-mlb-player-cole-tucker-after-three-years-together",
+   "site": "wayz.com",
+   "title": "Vanessa Hudgens marries MLB Player Cole Tucker after three years together | WAYZ - Harrisburg, PA",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1013
+  },
+  {
+   "rank": 6,
+   "url": "https://www.comingsoon.net/guides/news/1919419-vanessa-hudgens-husband-cole-tucker-job-relationship-history",
+   "site": "comingsoon.net",
+   "title": "Who Is Vanessa Hudgens' Husband? Cole Tucker's Job & Relationship History",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2419
+  },
+  {
+   "rank": 7,
+   "url": "https://www.whosdatedwho.com/dating/cole-tucker-and-vanessa-hudgens",
+   "site": "whosdatedwho.com",
+   "title": "Cole Tucker and Vanessa Hudgens",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1770
+  },
+  {
+   "rank": 8,
+   "url": "https://people.com/vanessa-hudgens-marries-cole-tucker-in-mexico-7511190",
+   "site": "people.com",
+   "title": "Vanessa Hudgens Marries Baseball Player Cole Tucker in Mexico: Sources",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 5535
+  },
+  {
+   "rank": 9,
+   "url": "https://en.wikipedia.org/wiki/2006_in_music",
+   "site": "en.wikipedia.org",
+   "title": "2006 in music",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 53892
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://www.whosdatedwho.com/dating/cole-tucker-and-vanessa-hudgens",
+   "title": "Cole Tucker and Vanessa Hudgens",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 124,
+   "text": "Married\n\t\t\n\t\tCole Tucker and Vanessa Hudgens  \n2718\nCole Tucker and Vanessa Hudgens have been married for 2 years. They were dating for 2 years after getting together in Nov 2020. After 10 months of engagement they married on 2nd Dec 2023.\nAbout\nCole Tucker is a 30 year old American Baseballer. Born Cole Bryson Tucker on 3rd July, 1996 in Phoenix, Arizona, U.S., he is famous for Pittsburgh Pirates. His zodiac sign is Cancer.\n\t\t\nVanessa Hudgens is a 37 year old American Actress. Born Vanessa Anne Hudgens on 14th December, 1988 in Salinas, California, U.S., she is famous for High School Musical, The Princess Switch, Tick, Tick... Boom! in a career that spans 2002–present and 1998–present and Musical career. Her zodiac sign is Sagittarius."
+  },
+  {
+   "id": "P2",
+   "url": "https://www.vogue.com/slideshow/vanessa-hudgens-and-cole-tucker-wedding",
+   "title": "Inside Vanessa Hudgens and Cole Tucker’s Wedding in the Heart of the Mayan Jungle",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 113,
+   "text": "Vanessa Hudgens Wore Vera Wang to Marry Cole Tucker in the Heart of the Mayan Jungle\n\nThis past weekend, Vanessa Hudgens married professional baseball player Cole Tucker in Tulum, Mexico. The actress and entrepreneur met the shortstop and outfielder over a Zoom meditation led by Jay Shetty, a former monk turned British author and lifestyle guru, back in October 2020. “I was literally on the Zoom with my girlfriend, and I started hitting her asking who he was, and she had never seen him before,” Vanessa recalls. “So I proceeded to look on the Zoom square to find out his name and found him on Instagram—and he sent a DM the next day.”"
+  },
+  {
+   "id": "P3",
+   "url": "https://www.usmagazine.com/celebrity-news/news/vanessa-hudgens-cole-tucker-are-married-wedding-details/",
+   "title": "Vanessa Hudgens and MLB Player Cole Tucker Are Married After 3 Years Together: Wedding Details",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 140,
+   "text": "Vanessa Hudgens and Cole Tucker are married, Us Weekly can confirm.\nThe couple exchanged vows in Tulum on Saturday, December 2, a source tells Us. Hudgens’ High School Musical costar Monique Coleman appeared to be one of the guests in attendance at the beach wedding, sharing pics from Tulum via Instagram Stories over the weekend.\nAlthough the news of the pair’s engagement went public in February, it was reported that Tucker popped the question before the New Year after nearly three years of dating.\nThe Disney alum and MLB player’s romance rumors began in November 2020, when they were first seen together holding hands in Los Angeles.\nLess than a year before Hudgens was photographed with the athlete, Us Weekly exclusively confirmed in January 2020 that the High School Musical star split from Austin Butler after nine years of dating."
+  },
+  {
+   "id": "P4",
+   "url": "https://people.com/tv/vanessa-hudgens-and-cole-tucker-relationship-timeline/",
+   "title": "Vanessa Hudgens and Cole Tucker's Relationship Timeline",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 122,
+   "text": "Vanessa Hudgens and Cole Tucker's Relationship Timeline Vanessa Hudgens and Cole Tucker have been married since December 2023 and are currently expecting baby No. 2 By Kelsie Gibson Kelsie Gibson Kelsie Gibson is the Associate Director of the Influencers vertical at PEOPLE. She has been working at PEOPLE since 2021. She was formerly at POPSUGAR and Bustle. People Editorial Guidelines Updated on July 14, 2025 09:53AM EDT Add to favorites Credit : Dimitrios Kambouris/Getty Vanessa Hudgens hit a home run when she met Cole Tucker. The Princess Switch actress and the now-retired pro baseball player were first linked in November 2020 and announced their engagement in February 2023. \"He's just kind of perfect for me,\" Hudgens told Entertainment Tonight in April 2021."
+  },
+  {
+   "id": "P5",
+   "url": "https://www.wayz.com/vanessa-hudgens-marries-mlb-player-cole-tucker-after-three-years-together",
+   "title": "Vanessa Hudgens marries MLB Player Cole Tucker after three years together",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 164,
+   "text": "PEOPLE has confirmed that Vanessa Hudgens and Cole Tucker were married in Tulum, Mexico on Saturday, December 2. The High School Musical alum and professional baseball player have been together since 2020.\nRumors spread over the weekend that the couple had wed after photos were shared across social media. Monique Coleman, Hudgens’ ‘High School Musical’ costar, appeared to be one of the guests in attendance at the beach wedding, sharing pics from Tulum via Instagram Stories over the weekend.\nHudgens and Tucker began dating in November 2020, and went social media official after Hudgens celebrated Valentine’s Day with a photo of the couple sharing a kiss and the caption: “It’s you, it’s me, it’s us.” Nearly three years into their relationship, Tucker popped the question in Paris in front of the Eiffel Tower. The couple announced the news in a joint Instagram post, showing off a photo of Vanessa’s engagement ring and the caption: “YES. We couldn’t be happier.”\nEditorial credit: DFree / Shutterstock.com"
+  },
+  {
+   "id": "P6",
+   "url": "https://people.com/tv/vanessa-hudgens-and-cole-tucker-relationship-timeline/",
+   "title": "Vanessa Hudgens and Cole Tucker's Relationship Timeline",
+   "start": 10766,
+   "context": "",
+   "header": "",
+   "words": 146,
+   "text": "She was all smiles when he hit a double during his first at-bat with the Denver-based team. November 2, 2023: Vanessa Hudgens reveals she'll take Cole Tucker's last name During an appearance on Today with Hoda & Jenna, Hudgens shared that she's \"probably\" going to take Tucker's last name once they're married. \"Like, professionally it's obviously going to stay the same. But, yeah, Mrs. T!\" she said. December 2, 2023: Vanessa Hudgens and Cole Tucker get married The couple tied the knot in Tulum, Mexico, at the Azulik City of Arts. Hudgens walked down the aisle in a Vera Wang wedding dress and a custom embroidered veil that read: \"Mrs. T December 2nd, 2023.” \"[My advice to others is] don’t do first looks, because seeing each other at the altar for the first time is the most emotional moment of my life,” the actress told Vogue."
+  },
+  {
+   "id": "P7",
+   "url": "https://people.com/vanessa-hudgens-marries-cole-tucker-in-mexico-7511190",
+   "title": "Vanessa Hudgens Marries Professional Baseball Player Cole Tucker in Mexico: Sources",
+   "start": 2940,
+   "context": "",
+   "header": "",
+   "words": 127,
+   "text": "9, 2022. Mike Coppola/Getty As for wedding planning, the singer and actress previously called the whole process \"hard\" in her conversation with Drew Barrymore. Hudgens admitted at the time that she was struggling to figure out where to hold the ceremony. \"I don't know, finding a venue is tough,\" she said, adding, \"I kind of just want to elope. I really, I'm lost.\" When asked about Tucker's thoughts, Hudgens replied, \"I mean, he just wants to get married to me. He's like, 'Whatever you want, babe.' \" Vanessa Hudgens and Cole Tucker in West Hollywood, California, on Oct. 8, 2022. Araya Doheny/Getty All the Celebrity Weddings of 2023 Hudgens told PEOPLE in March that her engagement left her surprised, although she knew the moment would eventually come."
+  },
+  {
+   "id": "P8",
+   "url": "https://people.com/vanessa-hudgens-marries-cole-tucker-in-mexico-7511190",
+   "title": "Vanessa Hudgens Marries Professional Baseball Player Cole Tucker in Mexico: Sources",
+   "start": 757,
+   "context": "",
+   "header": "",
+   "words": 127,
+   "text": "Further fueling speculation that the actress celebrated her wedding, her former HSM costar Monique Coleman posted a video on her Instagram Story showing footage of a tropical setting in Tulum. Reps for both Hudgens and Tucker, 27, didn't respond to PEOPLE's requests for comment. The pair first sparked dating rumors in November 2020, when they were seen holding hands in Los Angeles. They shared the happy news of their engagement in February. Never miss a story — sign up for PEOPLE's free daily newsletter to stay up-to-date on the best of what PEOPLE has to offer, from juicy celebrity news to compelling human-interest stories. Vanessa Hudgens Reveals She'll Take Fiancé Cole Tucker's Last Name: 'I'm Probably Going to Take It' Cole Tucker and Vanessa Hudgens on Feb."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhat day, month, and year did the singer and actress Vanessa Hudgens marry Cole Tucker?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Cole Tucker and Vanessa Hudgens)\nMarried\n\t\t\n\t\tCole Tucker and Vanessa Hudgens  \n2718\nCole Tucker and Vanessa Hudgens have been married for 2 years. They were dating for 2 years after getting together in Nov 2020. After 10 months of engagement they married on 2nd Dec 2023.\nAbout\nCole Tucker is a 30 year old American Baseballer. Born Cole Bryson Tucker on 3rd July, 1996 in Phoenix, Arizona, U.S., he is famous for Pittsburgh Pirates. His zodiac sign is Cancer.\n\t\t\nVanessa Hudgens is a 37 year old American Actress. Born Vanessa Anne Hudgens on 14th December, 1988 in Salinas, California, U.S., she is famous for High School Musical, The Princess Switch, Tick, Tick... Boom! in a career that spans 2002–present and 1998–present and Musical career. Her zodiac sign is Sagittarius.\n\n[P2] (from Inside Vanessa Hudgens and Cole Tucker’s Wedding in the Heart of the Mayan Jungle)\nVanessa Hudgens Wore Vera Wang to Marry Cole Tucker in the Heart of the Mayan Jungle\n\nThis past weekend, Vanessa Hudgens married professional baseball player Cole Tucker in Tulum, Mexico. The actress and entrepreneur met the shortstop and outfielder over a Zoom meditation led by Jay Shetty, a former monk turned British author and lifestyle guru, back in October 2020. “I was literally on the Zoom with my girlfriend, and I started hitting her asking who he was, and she had never seen him before,” Vanessa recalls. “So I proceeded to look on the Zoom square to find out his name and found him on Instagram—and he sent a DM the next day.”\n\n[P3] (from Vanessa Hudgens and MLB Player Cole Tucker Are Married After 3 Years Together: Wedding Details)\nVanessa Hudgens and Cole Tucker are married, Us Weekly can confirm.\nThe couple exchanged vows in Tulum on Saturday, December 2, a source tells Us. Hudgens’ High School Musical costar Monique Coleman appeared to be one of the guests in attendance at the beach wedding, sharing pics from Tulum via Instagram Stories over the weekend.\nAlthough the news of the pair’s engagement went public in February, it was reported that Tucker popped the question before the New Year after nearly three years of dating.\nThe Disney alum and MLB player’s romance rumors began in November 2020, when they were first seen together holding hands in Los Angeles.\nLess than a year before Hudgens was photographed with the athlete, Us Weekly exclusively confirmed in January 2020 that the High School Musical star split from Austin Butler after nine years of dating.\n\n[P4] (from Vanessa Hudgens and Cole Tucker's Relationship Timeline)\nVanessa Hudgens and Cole Tucker's Relationship Timeline Vanessa Hudgens and Cole Tucker have been married since December 2023 and are currently expecting baby No. 2 By Kelsie Gibson Kelsie Gibson Kelsie Gibson is the Associate Director of the Influencers vertical at PEOPLE. She has been working at PEOPLE since 2021. She was formerly at POPSUGAR and Bustle. People Editorial Guidelines Updated on July 14, 2025 09:53AM EDT Add to favorites Credit : Dimitrios Kambouris/Getty Vanessa Hudgens hit a home run when she met Cole Tucker. The Princess Switch actress and the now-retired pro baseball player were first linked in November 2020 and announced their engagement in February 2023. \"He's just kind of perfect for me,\" Hudgens told Entertainment Tonight in April 2021.\n\n[P5] (from Vanessa Hudgens marries MLB Player Cole Tucker after three years together)\nPEOPLE has confirmed that Vanessa Hudgens and Cole Tucker were married in Tulum, Mexico on Saturday, December 2. The High School Musical alum and professional baseball player have been together since 2020.\nRumors spread over the weekend that the couple had wed after photos were shared across social media. Monique Coleman, Hudgens’ ‘High School Musical’ costar, appeared to be one of the guests in attendance at the beach wedding, sharing pics from Tulum via Instagram Stories over the weekend.\nHudgens and Tucker began dating in November 2020, and went social media official after Hudgens celebrated Valentine’s Day with a photo of the couple sharing a kiss and the caption: “It’s you, it’s me, it’s us.” Nearly three years into their relationship, Tucker popped the question in Paris in front of the Eiffel Tower. The couple announced the news in a joint Instagram post, showing off a photo of Vanessa’s engagement ring and the caption: “YES. We couldn’t be happier.”\nEditorial credit: DFree / Shutterstock.com\n\n[P6] (from Vanessa Hudgens and Cole Tucker's Relationship Timeline)\nShe was all smiles when he hit a double during his first at-bat with the Denver-based team. November 2, 2023: Vanessa Hudgens reveals she'll take Cole Tucker's last name During an appearance on Today with Hoda & Jenna, Hudgens shared that she's \"probably\" going to take Tucker's last name once they're married. \"Like, professionally it's obviously going to stay the same. But, yeah, Mrs. T!\" she said. December 2, 2023: Vanessa Hudgens and Cole Tucker get married The couple tied the knot in Tulum, Mexico, at the Azulik City of Arts. Hudgens walked down the aisle in a Vera Wang wedding dress and a custom embroidered veil that read: \"Mrs. T December 2nd, 2023.” \"[My advice to others is] don’t do first looks, because seeing each other at the altar for the first time is the most emotional moment of my life,” the actress told Vogue.\n\n[P7] (from Vanessa Hudgens Marries Professional Baseball Player Cole Tucker in Mexico: Sources)\n9, 2022. Mike Coppola/Getty As for wedding planning, the singer and actress previously called the whole process \"hard\" in her conversation with Drew Barrymore. Hudgens admitted at the time that she was struggling to figure out where to hold the ceremony. \"I don't know, finding a venue is tough,\" she said, adding, \"I kind of just want to elope. I really, I'm lost.\" When asked about Tucker's thoughts, Hudgens replied, \"I mean, he just wants to get married to me. He's like, 'Whatever you want, babe.' \" Vanessa Hudgens and Cole Tucker in West Hollywood, California, on Oct. 8, 2022. Araya Doheny/Getty All the Celebrity Weddings of 2023 Hudgens told PEOPLE in March that her engagement left her surprised, although she knew the moment would eventually come.\n\n[P8] (from Vanessa Hudgens Marries Professional Baseball Player Cole Tucker in Mexico: Sources)\nFurther fueling speculation that the actress celebrated her wedding, her former HSM costar Monique Coleman posted a video on her Instagram Story showing footage of a tropical setting in Tulum. Reps for both Hudgens and Tucker, 27, didn't respond to PEOPLE's requests for comment. The pair first sparked dating rumors in November 2020, when they were seen holding hands in Los Angeles. They shared the happy news of their engagement in February. Never miss a story — sign up for PEOPLE's free daily newsletter to stay up-to-date on the best of what PEOPLE has to offer, from juicy celebrity news to compelling human-interest stories. Vanessa Hudgens Reveals She'll Take Fiancé Cole Tucker's Last Name: 'I'm Probably Going to Take It' Cole Tucker and Vanessa Hudgens on Feb.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2169,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1617,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 27.0
+}

@@ -1,0 +1,757 @@
+{
+ "id": "gen-088",
+ "question": "Which opened first, Tokyo's first subway line (Asakusa–Ueno) or the Moscow Metro, and in what year did each open?",
+ "category": "comparison",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Which opened first, Tokyo's first subway line (Asakusa–Ueno) or the Moscow Metro, and in what year did each open?",
+  "opened first Tokyo's first subway line Asakusa–Ueno Moscow Metro each open"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "Which opened first, Tokyo's first subway line (Asakusa–Ueno) or the Moscow Metro, and in what year did each open?",
+   "outcome": "results",
+   "results": 4,
+   "seconds": 0.859,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "opened first Tokyo's first subway line Asakusa–Ueno Moscow Metro each open",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.953,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "Which opened first, Tokyo's first subway line (Asakusa–Ueno) or the Moscow Metro, and in what year did each open?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.016,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "opened first Tokyo's first subway line Asakusa–Ueno Moscow Metro each open",
+   "outcome": "results",
+   "results": 4,
+   "seconds": 1.406,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "opened first Tokyo's first subway line Asakusa–Ueno Moscow Metro each open",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.078,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Which opened first, Tokyo's first subway line (Asakusa–Ueno) or the Moscow Metro, and in what year did each open?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.297,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "opened first Tokyo's first subway line Asakusa–Ueno Moscow Metro each open",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 3.016,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Which opened first, Tokyo's first subway line (Asakusa–Ueno) or the Moscow Metro, and in what year did each open?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 6.469,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "opened first Tokyo's first subway line Asakusa–Ueno Moscow Metro each open": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Tokyo_Underground_Railway",
+    "title": "Tokyo Underground Railway",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.oldtokyo.com/opening-day-of-the-chikatetsu-tokyo-underground-railway-co-december-1927",
+    "title": "Opening Day of the “Chikatetsu”, Tokyo Underground Railway Co., December 1927. | Old Tokyo",
+    "provider": "tavily"
+   },
+   {
+    "rank": 3,
+    "url": "https://trainstobeyond.com/2025/12/01/2025-japan-chikatetsu100/",
+    "title": "2025 – JAPAN – “Chikatetsu at 100”",
+    "provider": "jina"
+   },
+   {
+    "rank": 4,
+    "url": "https://pinpointtraveler.com/tokyo-subway-history",
+    "title": "Navigating the Depths: A Historical Journey Through Tokyo Subways - Pinpoint Traveler",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.tokyometro.jp/lang_en/corporate/profile/history/index.html",
+    "title": "History｜Tokyo Metro",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.jittiusa.org/jittijournal-1/tokyo-metro's-stock-listing-and-the-history-of-tokyo's-subway",
+    "title": "Tokyo Metro's Stock Listing and the History of Tokyo's Subway",
+    "provider": "tavily"
+   }
+  ],
+  "Which opened first, Tokyo's first subway line (Asakusa–Ueno) or the Moscow Metro, and in what year did each open?": [
+   {
+    "rank": 1,
+    "url": "https://www.tokyometro.jp/lang_en/corporate/profile/history/index.html",
+    "title": "History｜Tokyo Metro",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/Tokyo_Metro",
+    "title": "Tokyo Metro",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.mos.ru/en/city/projects/mosmetro85/",
+    "title": "MOSCOW METRO - 85 YEARS OLD / Projects / Moscow City Web Site",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://mapa-metro.com/en/japan/tokyo/tokyo-metro-map.htm",
+    "title": "Tokyo Metro: 9 lines, 180 stations, map and travel guide",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://biographycompass.com/history/tokyo-first-subway-asakusa-ueno-ginza-line-1927",
+    "title": "How Tokyo’s First Subway Opened from Asakusa to Ueno",
+    "provider": "jina"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/Tokyo",
+    "title": "Tokyo",
+    "provider": "wikipedia"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://biographycompass.com/history/tokyo-first-subway-asakusa-ueno-ginza-line-1927",
+   "site": "biographycompass.com",
+   "title": "How Tokyo’s First Subway Opened from Asakusa to Ueno",
+   "verdict": "blocked",
+   "note": "HTTP 403",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 2,
+   "url": "https://en.wikipedia.org/wiki/Tokyo_Underground_Railway",
+   "site": "en.wikipedia.org",
+   "title": "Tokyo Underground Railway",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 13136
+  },
+  {
+   "rank": 3,
+   "url": "https://en.wikipedia.org/wiki/Tokyo_Metro",
+   "site": "en.wikipedia.org",
+   "title": "Tokyo Metro",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 58341
+  },
+  {
+   "rank": 4,
+   "url": "https://mapa-metro.com/en/japan/tokyo/tokyo-metro-map.htm",
+   "site": "mapa-metro.com",
+   "title": "Tokyo Metro: 9 lines, 180 stations, map and travel guide",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 5,
+   "url": "https://www.jittiusa.org/jittijournal-1/tokyo-metro's-stock-listing-and-the-history-of-tokyo's-subway",
+   "site": "jittiusa.org",
+   "title": "Tokyo Metro's Stock Listing and the History of Tokyo's Subway",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 7908
+  },
+  {
+   "rank": 6,
+   "url": "https://www.oldtokyo.com/opening-day-of-the-chikatetsu-tokyo-underground-railway-co-december-1927",
+   "site": "oldtokyo.com",
+   "title": "Opening Day of the “Chikatetsu”, Tokyo Underground Railway Co., December 1927. | Old Tokyo",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/Tokyo",
+   "site": "en.wikipedia.org",
+   "title": "Tokyo",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 129492
+  },
+  {
+   "rank": 8,
+   "url": "https://trainstobeyond.com/2025/12/01/2025-japan-chikatetsu100/",
+   "site": "trainstobeyond.com",
+   "title": "2025 – JAPAN – “Chikatetsu at 100”",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 10493
+  },
+  {
+   "rank": 9,
+   "url": "https://www.tokyometro.jp/lang_en/corporate/profile/history/index.html",
+   "site": "tokyometro.jp",
+   "title": "History｜Tokyo Metro",
+   "verdict": "blocked",
+   "note": "HTTP 403",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 10,
+   "url": "https://pinpointtraveler.com/tokyo-subway-history",
+   "site": "pinpointtraveler.com",
+   "title": "Navigating the Depths: A Historical Journey Through Tokyo Subways - Pinpoint Traveler",
+   "verdict": "blocked",
+   "note": "HTTP 403",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 11,
+   "url": "https://www.mos.ru/en/city/projects/mosmetro85/",
+   "site": "mos.ru",
+   "title": "MOSCOW METRO - 85 YEARS OLD / Projects / Moscow City Web Site",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 15912
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://www.jittiusa.org/jittijournal-1/tokyo-metro's-stock-listing-and-the-history-of-tokyo's-subway",
+   "title": "Tokyo Metro's Stock Listing and the History of Tokyo's Subway",
+   "start": 2008,
+   "context": "",
+   "words": 139,
+   "text": "Tokyo Subway Route Map\nThe beginning of Tokyo’s subway\nThe history of Tokyo’s subway system began in 1927 with the opening of Japan’s first subway line, the Ginza Line, which initially operated between Asakusa Station and Ueno Station. The organization responsible for this construction was the predecessor of Tokyo Metro, a company established with private capital. In other words, the first steps in development of Tokyo’s subway system were initiated by a private company.\nThe construction of a subway system by the private sector alone became difficult due to the recession and other factors, and in 1941 the Teito Rapid Transit Authority was established as a joint public-private investment organization under a law promulgated and enforced in 1938. The purpose of the Teito Rapid Transit Authority was to construct and operate the Tokyo subway system in a unified manner."
+  },
+  {
+   "id": "P2",
+   "url": "https://www.jittiusa.org/jittijournal-1/tokyo-metro's-stock-listing-and-the-history-of-tokyo's-subway",
+   "title": "Tokyo Metro's Stock Listing and the History of Tokyo's Subway",
+   "start": 3316,
+   "context": "",
+   "words": 138,
+   "text": "At that time, Japan was experiencing economic growth and population concentration in cities, and there was an urgent need to improve the subway network. Teito Rapid Transit Authority had started construction work on the Marunouchi Line, but in order to cope with the increase in users, it was decided that the Tokyo Metropolitan Government would construct a subway as well. This was the beginning of the TOEI. Then, in 1959, the Marunouchi Line (now operated by Tokyo Metro) was fully opened, and in 1960, the Asakusa Line (operated by TOEI) began service, initially between Oshiage Station and Asakusabashi Station. This marked the start of Tokyo’s subway construction being advanced by two different operators. Furthermore, when the Asakusa Line opened, it became the first Tokyo subway line to engage in through-service operations with a private railway, Keisei Electric Railway."
+  },
+  {
+   "id": "P3",
+   "url": "https://trainstobeyond.com/2025/12/01/2025-japan-chikatetsu100/",
+   "title": "2025 – JAPAN – “Chikatetsu at 100”",
+   "start": 4561,
+   "context": "",
+   "words": 151,
+   "text": "History of the Subway\nThe development of Tokyo’s subway system began in 1920, when businessman Hayakawa Noritsugu, drawing inspiration from London, founded the Tokyo Underground Railway Company (Tokyo Chika Tetsudo).\n\nHayakawa began lobbying the Tokyo government, local business and foreign companies for investment. A proposal for a route between Ueno and Shimbashi was made but eventually dropped in favour of a shorter initial section of line linking Asakusa and Ueno.\n\nThe company made significant progress with raising capital but was then forced to suspend its plans as a result of the economic downturn resulting from the Great Kanto Earthquake in September 1923.\n\nRecovery from the earthquake took time but, with funding eventually in place, construction of the line began on 27 September 1925. The first stretch of the underground railway was designed and built by Okura Dobuku, forerunners of today’s Taisei corporation. The project mostly relied on Japanese expertise and labour."
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Tokyo_Underground_Railway",
+   "title": "Tokyo Underground Railway - Wikipedia",
+   "start": 5329,
+   "context": "",
+   "words": 122,
+   "text": "Subway line extension\n[edit]\n\n\nOn December 30, 1927, the first subway in the Orient opened between Ueno and Asakusa. The construction of this section, including depots, yard tracks, maintenance facilities, substations, rolling stock, and decorative work at stations and related premises, cost approximately JPY6.2 million.[4]\nOn May 19, 1928, a license was granted for the section between Mita 2-chome and Gotanda. On the same day, the Keihin Electric Railway also obtained a license for the section between Ōsakichō and Kamatachō, known as the Gotanda Line. The license for the Gotanda–Magomemachi section followed on May 20, 1929. [8][9][10] On June 21, 1934, the opening of the Ginza–Shimbashi section completed the Asakusa–Shimbashi route, marking a significant expansion of the line.\nTeito Rapid Transit Authority"
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Tokyo_Underground_Railway",
+   "title": "Tokyo Underground Railway - Wikipedia",
+   "start": 4242,
+   "context": "",
+   "words": 159,
+   "text": "In 1925, Tokyo City asserted full control over subway development within the city and applied for licenses to construct six subway lines. On March 30, the Ministry of Internal Affairs and Communications issued Notification No. 56, designating five routes under the \"Tokyo Metropolitan Planned High-Speed Transportation\" framework. Under this plan, the Tokyo Underground Railway's previously licensed route was confirmed as Line 1; however, the three additional routes for which it had applied in September of the previous year were rejected. Instead, Tokyo City was granted licenses for four routes, designated Lines 2 through 5, once again preventing the Tokyo Underground Railway from independently developing a unified subway network.\nOn May 16, 1925, the Tokyo Underground Railway submitted an application for a license to construct the section between Mita 2-chome, Ōsakichō (Gotanda), and Ikegami, in accordance with Route 1 of the Tokyo Metropolitan Government's planned rapid transit network. Later that year, on September 27, construction commenced on the Ueno–Asakusa section."
+  },
+  {
+   "id": "P6",
+   "url": "https://www.jittiusa.org/jittijournal-1/tokyo-metro's-stock-listing-and-the-history-of-tokyo's-subway",
+   "title": "Tokyo Metro's Stock Listing and the History of Tokyo's Subway",
+   "start": 2887,
+   "context": "",
+   "words": 66,
+   "text": "View of the ticket gate at the opening of the Tokyo Metro Ginza Line\n（by Metro Cultural Foundation）\nParticipation in the construction of the Tokyo’s subway by TOEI\nAlthough the Teito Rapid Transit Authority started as a public-private venture, private capital was excluded in 1951 in favor of government funding, transforming the organization into one owned by only the national government and the Tokyo Metropolitan Government."
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Tokyo_Underground_Railway",
+   "title": "Tokyo Underground Railway - Wikipedia",
+   "start": 0,
+   "context": "",
+   "words": 147,
+   "text": "Tokyo Underground Railway\n\nThe Tokyo Underground Railway (Japanese: 東京地下鉄道) was a railway operator that once operated underground railways, trams and buses in Tokyo City, Tokyo Prefecture, Japan from 1920 to 1941.[1] It is considered a precursor to the present-day Tokyo Metro Co., Ltd.\nFounded in August 1920 by Noritsugu Hayakawa, known as the \"father of the subway\", the company began construction of what is now the Tokyo Metro Ginza Line between Asakusa and Shimbashi in 1925. It was the first company to build a subway line in Japan and in Asia. Together with the Tokyo Rapid Railway, which constructed the Ginza Line section between Shimbashi and Shibuya, it is considered a precursor to the present-day Tokyo Metro.[1][2]\nIn 1941, following the outbreak of World War II, it was merged with the Tokyo Rapid Railway into semi-public Teito Rapid Transit Authority under the Land Transportation Business Adjustment Law."
+  },
+  {
+   "id": "P8",
+   "url": "https://trainstobeyond.com/2025/12/01/2025-japan-chikatetsu100/",
+   "title": "2025 – JAPAN – “Chikatetsu at 100”",
+   "start": 5553,
+   "context": "",
+   "words": 122,
+   "text": "The line from Asakusa to Ueno (2.2km) opened in late December 1927 and was immediately publicised as “the first underground railway in the Orient.” Thousands queued to buy a token, insert it in the turnstile and board the single carriage train for the short ride.\n\nIn January 1930, the line was extended to a temporary terminus at  Manseibashi (1.7 km) and in November 1931 under the Kanda River to Kanda (0.5 km), with Manseibashi then closing as Kanda opened.\n\nIn April 1932, the line arrived at Mitsukoshimae (0.7 km) and in December the same year Kyobashi (1.3 km) became the new terminus. In March 1934, another section to Ginza (0.7 km) opened before Shimbashi (0.9 km) was finally reached in June 1934."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhich opened first, Tokyo's first subway line (Asakusa–Ueno) or the Moscow Metro, and in what year did each open?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Tokyo Metro's Stock Listing and the History of Tokyo's Subway)\nTokyo Subway Route Map\nThe beginning of Tokyo’s subway\nThe history of Tokyo’s subway system began in 1927 with the opening of Japan’s first subway line, the Ginza Line, which initially operated between Asakusa Station and Ueno Station. The organization responsible for this construction was the predecessor of Tokyo Metro, a company established with private capital. In other words, the first steps in development of Tokyo’s subway system were initiated by a private company.\nThe construction of a subway system by the private sector alone became difficult due to the recession and other factors, and in 1941 the Teito Rapid Transit Authority was established as a joint public-private investment organization under a law promulgated and enforced in 1938. The purpose of the Teito Rapid Transit Authority was to construct and operate the Tokyo subway system in a unified manner.\n\n[P2] (from Tokyo Metro's Stock Listing and the History of Tokyo's Subway)\nAt that time, Japan was experiencing economic growth and population concentration in cities, and there was an urgent need to improve the subway network. Teito Rapid Transit Authority had started construction work on the Marunouchi Line, but in order to cope with the increase in users, it was decided that the Tokyo Metropolitan Government would construct a subway as well. This was the beginning of the TOEI. Then, in 1959, the Marunouchi Line (now operated by Tokyo Metro) was fully opened, and in 1960, the Asakusa Line (operated by TOEI) began service, initially between Oshiage Station and Asakusabashi Station. This marked the start of Tokyo’s subway construction being advanced by two different operators. Furthermore, when the Asakusa Line opened, it became the first Tokyo subway line to engage in through-service operations with a private railway, Keisei Electric Railway.\n\n[P3] (from 2025 – JAPAN – “Chikatetsu at 100”)\nHistory of the Subway\nThe development of Tokyo’s subway system began in 1920, when businessman Hayakawa Noritsugu, drawing inspiration from London, founded the Tokyo Underground Railway Company (Tokyo Chika Tetsudo).\n\nHayakawa began lobbying the Tokyo government, local business and foreign companies for investment. A proposal for a route between Ueno and Shimbashi was made but eventually dropped in favour of a shorter initial section of line linking Asakusa and Ueno.\n\nThe company made significant progress with raising capital but was then forced to suspend its plans as a result of the economic downturn resulting from the Great Kanto Earthquake in September 1923.\n\nRecovery from the earthquake took time but, with funding eventually in place, construction of the line began on 27 September 1925. The first stretch of the underground railway was designed and built by Okura Dobuku, forerunners of today’s Taisei corporation. The project mostly relied on Japanese expertise and labour.\n\n[P4] (from Tokyo Underground Railway - Wikipedia)\nSubway line extension\n[edit]\n\n\nOn December 30, 1927, the first subway in the Orient opened between Ueno and Asakusa. The construction of this section, including depots, yard tracks, maintenance facilities, substations, rolling stock, and decorative work at stations and related premises, cost approximately JPY6.2 million.[4]\nOn May 19, 1928, a license was granted for the section between Mita 2-chome and Gotanda. On the same day, the Keihin Electric Railway also obtained a license for the section between Ōsakichō and Kamatachō, known as the Gotanda Line. The license for the Gotanda–Magomemachi section followed on May 20, 1929. [8][9][10] On June 21, 1934, the opening of the Ginza–Shimbashi section completed the Asakusa–Shimbashi route, marking a significant expansion of the line.\nTeito Rapid Transit Authority\n\n[P5] (from Tokyo Underground Railway - Wikipedia)\nIn 1925, Tokyo City asserted full control over subway development within the city and applied for licenses to construct six subway lines. On March 30, the Ministry of Internal Affairs and Communications issued Notification No. 56, designating five routes under the \"Tokyo Metropolitan Planned High-Speed Transportation\" framework. Under this plan, the Tokyo Underground Railway's previously licensed route was confirmed as Line 1; however, the three additional routes for which it had applied in September of the previous year were rejected. Instead, Tokyo City was granted licenses for four routes, designated Lines 2 through 5, once again preventing the Tokyo Underground Railway from independently developing a unified subway network.\nOn May 16, 1925, the Tokyo Underground Railway submitted an application for a license to construct the section between Mita 2-chome, Ōsakichō (Gotanda), and Ikegami, in accordance with Route 1 of the Tokyo Metropolitan Government's planned rapid transit network. Later that year, on September 27, construction commenced on the Ueno–Asakusa section.\n\n[P6] (from Tokyo Metro's Stock Listing and the History of Tokyo's Subway)\nView of the ticket gate at the opening of the Tokyo Metro Ginza Line\n（by Metro Cultural Foundation）\nParticipation in the construction of the Tokyo’s subway by TOEI\nAlthough the Teito Rapid Transit Authority started as a public-private venture, private capital was excluded in 1951 in favor of government funding, transforming the organization into one owned by only the national government and the Tokyo Metropolitan Government.\n\n[P7] (from Tokyo Underground Railway - Wikipedia)\nTokyo Underground Railway\n\nThe Tokyo Underground Railway (Japanese: 東京地下鉄道) was a railway operator that once operated underground railways, trams and buses in Tokyo City, Tokyo Prefecture, Japan from 1920 to 1941.[1] It is considered a precursor to the present-day Tokyo Metro Co., Ltd.\nFounded in August 1920 by Noritsugu Hayakawa, known as the \"father of the subway\", the company began construction of what is now the Tokyo Metro Ginza Line between Asakusa and Shimbashi in 1925. It was the first company to build a subway line in Japan and in Asia. Together with the Tokyo Rapid Railway, which constructed the Ginza Line section between Shimbashi and Shibuya, it is considered a precursor to the present-day Tokyo Metro.[1][2]\nIn 1941, following the outbreak of World War II, it was merged with the Tokyo Rapid Railway into semi-public Teito Rapid Transit Authority under the Land Transportation Business Adjustment Law.\n\n[P8] (from 2025 – JAPAN – “Chikatetsu at 100”)\nThe line from Asakusa to Ueno (2.2km) opened in late December 1927 and was immediately publicised as “the first underground railway in the Orient.” Thousands queued to buy a token, insert it in the turnstile and board the single carriage train for the short ride.\n\nIn January 1930, the line was extended to a temporary terminus at  Manseibashi (1.7 km) and in November 1931 under the Kanda River to Kanda (0.5 km), with Manseibashi then closing as Kanda opened.\n\nIn April 1932, the line arrived at Mitsukoshimae (0.7 km) and in December the same year Kyobashi (1.3 km) became the new terminus. In March 1934, another section to Ginza (0.7 km) opened before Shimbashi (0.9 km) was finally reached in June 1934.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2205,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1653,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 21.6
+}

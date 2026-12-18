@@ -72,18 +72,30 @@ def _name_key(name: str) -> str:
     return " ".join(words).strip(" .,;:!?\"'“”‘’")
 
 
-async def wikimedia_get(ctx: RunContext, url: str, params: dict) -> dict:
+class WikimediaPaused(RuntimeError):
+    """Wikimedia asked for a pause (HTTP 429) that the caller chose not to wait out."""
+
+
+async def wikimedia_get(ctx: RunContext, url: str, params: dict, max_wait: float = MAX_RETRY_AFTER) -> dict:
     """GET a Wikimedia API with its own User-Agent and a few calls at a time, waiting once when it
-    asks for a short pause (HTTP 429, Retry-After)."""
+    asks for a pause (HTTP 429, Retry-After) of at most `max_wait` seconds. With `max_wait` 0 a
+    pause raises WikimediaPaused at once: a search does not stop for Wikipedia's pause (up to 30 s
+    a query, 2026-12-18) when the other providers have answered. The pause is not remembered for
+    later calls: Wikimedia answers many of the calls made during a Retry-After pause (30 questions
+    search only, 2026-12-18: 15 answers found asking each time, 12 skipping Wikipedia until the
+    pause ended)."""
     headers = {"User-Agent": wikimedia_user_agent(ctx.settings)}
     for attempt in range(2):
         async with ctx.wikimedia_slots:
             resp = await ctx.http.get(url, params=params, headers=headers, timeout=ctx.settings.search_timeout)
-        wait = resp.headers.get("retry-after", "")
-        if resp.status_code == 429 and attempt == 0 and wait.isdigit() and int(wait) <= MAX_RETRY_AFTER:
-            logger.info("Wikimedia asks to wait %ss", wait)
-            await asyncio.sleep(int(wait))
-            continue
+        if resp.status_code == 429:
+            wait = resp.headers.get("retry-after", "")
+            if max_wait <= 0:
+                raise WikimediaPaused(f"{urlsplit(url).netloc} asked for a pause of {wait or 'unknown'}s")
+            if attempt == 0 and wait.isdigit() and int(wait) <= max_wait:
+                logger.info("Wikimedia asks to wait %ss", wait)
+                await asyncio.sleep(int(wait))
+                continue
         resp.raise_for_status()
         return resp.json()
     raise RuntimeError("unreachable")

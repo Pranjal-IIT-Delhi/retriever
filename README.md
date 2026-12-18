@@ -49,6 +49,8 @@ question
   └─ Render     code drops anything uncited and renders Markdown with highlight links
 ```
 
+That is plan mode (`RETRIEVER_MODE=plan`). The default is rounds mode: no planner, extraction or review call. Code searches the question as written and its keyword query, reads the pages and picks passages; one model call a round copies the quotes it relies on, writes or extends the answer and asks follow-up questions, which code researches for the next round. Quotes are checked and the answer is checked the same way in both modes.
+
 There are no keyword rules deciding whether a question is "simple" or "deep". A plan with one sub-question *is* the fast path. Budgets (set by `--budget`) only stop runaway runs; search always reads the same amount.
 
 Pages are read in full **by code**, not by the model: only the best ~1,000 words of passages per sub-question are sent to the model, which keeps token use low enough for a 7B model.
@@ -80,7 +82,7 @@ That is all the setup. retriever finds Ollama, LM Studio, llama.cpp or vLLM runn
 ```bash
 retriever "Compare LFP and NMC battery chemistries"   # answer in the terminal
 retriever web                                          # the same in your browser
-retriever                                              # interactive mode
+retriever                                              # the console: Enter opens the settings menu
 ```
 
 | Command / flag | What it does |
@@ -91,6 +93,8 @@ retriever                                              # interactive mode
 | `retriever add ~/notes` | Search this folder before the web (see below) |
 | `--folder PATH` | Also search a folder for this question only |
 | `--sources local` / `--sources web` | Only your folders / only the web (default: folders first, then the web) |
+| `retriever` (no question) | The console: ask questions one after another. Press Enter on an empty line for a menu of your settings and question sets, moved through with the arrow keys; Enter opens a setting's choices below it and a pick is saved at once; the model row lists your server's models with their limits. The same changes can be typed, all plain words: `scraping on\|off\|auto`, `paid off`, `mock_llm on`, `budget large`, `set NAME VALUE`, `save`. `test` runs a question set from `evals/` with the live page grid and one report |
+| `retriever config set NAME VALUE` | Change a setting in the config file (`retriever config` lists them, `get` and `unset` too) |
 | `retriever setup` | Pick a hosted model, add a search key, set a default model budget |
 | `retriever doctor` | Check the model, search and page reading, and say how to fix what fails |
 
@@ -112,15 +116,15 @@ retriever --sources local "What did we decide about the budget?"   # never searc
 
 ## Settings
 
-Most people need none. The three that matter, as environment variables or via `retriever setup`:
+Most people need none. The three that matter, via `retriever setup`; the address and key can also be environment variables, while the model is picked only in the console's menu (or `retriever config set llm_model NAME`) and `RETRIEVER_LLM_MODEL` in `.env` or the environment is ignored:
 
 | Setting | Default | Example |
 |---|---|---|
 | `RETRIEVER_LLM_BASE_URL` | the local server it finds | `https://openrouter.ai/api/v1` |
-| `RETRIEVER_LLM_MODEL` | the first chat model offered | `qwen/qwen-2.5-72b-instruct` |
+| model (picked in the console's menu) | the first chat model offered | `qwen/qwen-2.5-72b-instruct` |
 | `RETRIEVER_LLM_API_KEY` | none | your provider's key |
 
-`RETRIEVER_BUDGET` (`small`, `standard`, `large`) sets every model budget at once; search reads the same amount at any budget. Every other setting is listed in [docs/configuration.md](docs/configuration.md).
+`RETRIEVER_BUDGET` (`small`, `standard`, `large`) sets every model budget at once; search reads the same amount at any budget. `RETRIEVER_WEB_SCRAPING` (`auto`, `on`, `off`) decides whether search may scrape search engines' result pages: `off` uses only search APIs with a key and Wikipedia; `on` scrapes first and keeps the APIs as the fallback. `RETRIEVER_PAID_SEARCH=false` never asks the search APIs that charge (exa, tavily, jina, brave). `RETRIEVER_MOCK_LLM=true` runs search only: pages are searched and read, passages chosen, and the model is never called. Any setting can also be changed in the console (Enter opens the menu, where a pick is saved at once; typed changes are kept with `save`) or with `retriever config set`. Every other setting is listed in [docs/configuration.md](docs/configuration.md).
 
 ## Optional upgrades
 
@@ -172,6 +176,8 @@ For your-files search, `evals/folder` holds the notes of a made-up company and `
 uv run --extra evals python evals/run_evals.py --questions evals/folder_questions.jsonl --folder evals/folder --budget small --llm-concurrency 1
 ```
 
+Every run ends in the same report: each question gets one outcome (correct, incorrect, needs review, no answer, not graded, failed) and the counts come in that order, with the time, tokens and model calls per question; every other measure is in the results file. `--search-only` runs a set with no model call and reports whether a passage states the expected value (found, not found, no passages). The console runs the same sets: type `test` in `retriever`, then `test simpleqa`.
+
 ## Project layout
 
 ```
@@ -196,6 +202,10 @@ retriever/
   render.py     Markdown and HTML with highlight links
   pipeline.py   the run, end to end
   cli.py        command line
+  repl.py       the console (`retriever` with no question): plain-word commands for settings
+  menu.py       the console's arrow-key menu of settings and question sets
+  settings_edit.py  settings by name: parse, check, save to the config file, tell where a value comes from
+  suites.py     the question sets in evals/ run from the console (`test`), and the one report every run ends in
   web.py        local web page (`retriever web`), standard library only
   wizard.py     `retriever setup`
   doctor.py     `retriever doctor`

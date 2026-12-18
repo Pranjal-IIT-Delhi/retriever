@@ -1,0 +1,701 @@
+{
+ "id": "gen-123",
+ "question": "Under Article 24 of the World Health Organization's Constitution, as amended, how many persons make up the Executive Board?",
+ "category": "document",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Under Article 24 of the World Health Organization's Constitution, as amended, how many persons make up the Executive Board?",
+  "Under Article 24 World Health Organization's Constitution amended many persons make up Executive Board"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "Under Article 24 of the World Health Organization's Constitution, as amended, how many persons make up the Executive Board?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.498,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "Under Article 24 World Health Organization's Constitution amended many persons make up Executive Board",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.139,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "Under Article 24 of the World Health Organization's Constitution, as amended, how many persons make up the Executive Board?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.143,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Under Article 24 World Health Organization's Constitution amended many persons make up Executive Board",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 48.976,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "ddgs": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 1,
+ "wikimedia_wait_seconds": 48.0,
+ "search_results": {
+  "Under Article 24 of the World Health Organization's Constitution, as amended, how many persons make up the Executive Board?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Constitution_of_India",
+    "title": "Constitution of India",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.who.int/",
+    "title": "World Health Organization (WHO)",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Constitution_of_the_United_States",
+    "title": "Constitution of the United States",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.law.cornell.edu/constitution",
+    "title": "U.S. Constitution | U.S. Constitution | US Law | LII / Legal...",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Article_One_of_the_United_States_Constitution",
+    "title": "Article One of the United States Constitution",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.zerogpt.com/",
+    "title": "AI Detector - Trusted AI Checker for ChatGPT, GPT-6 & Gemini",
+    "provider": "ddgs"
+   }
+  ],
+  "Under Article 24 World Health Organization's Constitution amended many persons make up Executive Board": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Constitution_of_India",
+    "title": "Constitution of India",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.law.cornell.edu/constitution",
+    "title": "U.S. Constitution | U.S. Constitution | US Law | LII / Legal...",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Constitution_of_the_United_States",
+    "title": "Constitution of the United States",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.wikihow.com/Write-a-Constitution",
+    "title": "How to Write a Constitution: Outline, Structure, & Samples",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Article_One_of_the_United_States_Constitution",
+    "title": "Article One of the United States Constitution",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.archives.gov/founding-docs/constitution",
+    "title": "The Constitution of the United States | National Archives",
+    "provider": "ddgs"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://en.wikipedia.org/wiki/Constitution_of_the_United_States",
+   "site": "en.wikipedia.org",
+   "title": "Constitution of the United States",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 124540
+  },
+  {
+   "rank": 2,
+   "url": "https://www.who.int/",
+   "site": "who.int",
+   "title": "World Health Organization (WHO)",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 3,
+   "url": "https://en.wikipedia.org/wiki/Constitution_of_India",
+   "site": "en.wikipedia.org",
+   "title": "Constitution of India",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 76295
+  },
+  {
+   "rank": 4,
+   "url": "https://www.archives.gov/founding-docs/constitution",
+   "site": "archives.gov",
+   "title": "The Constitution of the United States | National Archives",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 5,
+   "url": "https://en.wikipedia.org/wiki/Article_One_of_the_United_States_Constitution",
+   "site": "en.wikipedia.org",
+   "title": "Article One of the United States Constitution",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 131345
+  },
+  {
+   "rank": 6,
+   "url": "https://www.law.cornell.edu/constitution",
+   "site": "law.cornell.edu",
+   "title": "U.S. Constitution | U.S. Constitution | US Law | LII / Legal...",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://www.wikihow.com/Write-a-Constitution",
+   "site": "wikihow.com",
+   "title": "How to Write a Constitution: Outline, Structure, & Samples",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 8,
+   "url": "https://www.zerogpt.com/",
+   "site": "zerogpt.com",
+   "title": "AI Detector - Trusted AI Checker for ChatGPT, GPT-6 & Gemini",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Constitution_of_India",
+   "title": "Constitution of India - Wikipedia",
+   "start": 19991,
+   "context": "",
+   "header": "",
+   "words": 121,
+   "text": "The legislature and amendments\nArticle 368 dictates the procedure for constitutional amendments. Amendments are additions, variations or repeal of any part of the constitution by Parliament.[64] An amendment bill must be passed by each house of Parliament by a two-thirds majority of its total membership when at least two-thirds are present and vote. Certain amendments pertaining to the constitution's federal nature must also be ratified by a majority of state legislatures.\nUnlike ordinary bills in accordance with Article 245 (except for money bills), there is no provision for a joint session of the Lok Sabha and Rajya Sabha to pass a constitutional amendment. During a parliamentary recess, the president cannot promulgate ordinances under his legislative powers under Article 123, Chapter III."
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Constitution_of_the_United_States",
+   "title": "Constitution of the United States - Wikipedia",
+   "start": 33683,
+   "context": "",
+   "header": "",
+   "words": 143,
+   "text": "The Constitution's main provisions include seven articles that define the basic framework of the federal government. Articles that have been amended still include the original text, although provisions repealed by amendments under Article V are usually bracketed or italicized to indicate they no longer apply.[citation needed ]\nArticle I – The Legislature\nArticle I describes the Congress, the legislative branch of the federal government: Congress comprises both the Senate and House of Representatives;[o] members of both houses are subject to age, citizenship, and state residency requirements;[p] and are elected by the people of a state.[q]\nSection 3, Clause 1 provides for equal representation of the states in the Senate. Section 8 enumerates the powers delegated to the legislature and includes broad provisions such as the General Welfare Clause (also known as the Taxing and Spending Clause), Commerce Clause, and Necessary and Proper Clause."
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Constitution_of_the_United_States",
+   "title": "Constitution of the United States - Wikipedia",
+   "start": 3021,
+   "context": "",
+   "header": "",
+   "words": 143,
+   "text": "Since the Constitution became operational in 1789, it has been amended 27 times.[6][7] The first ten amendments, known collectively as the Bill of Rights, offer specific protections of individual liberty and justice and place restrictions on the powers of government within the U.S. states.[8][9] Amendments 13–15 are known as the Reconstruction Amendments. The majority of the later amendments expand individual civil rights protections, with some addressing issues related to federal authority or modifying government processes and procedures. Amendments to the United States Constitution, unlike ones made to many constitutions worldwide, are appended to the document.\nThe Constitution of the United States is the oldest and longest-standing written and codified national constitution in force in the world.[10][g] The first permanent constitution,[h] it has been interpreted, supplemented, and implemented by a large body of federal constitutional law and has influenced the constitutions of other nations."
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Constitution_of_the_United_States",
+   "title": "Constitution of the United States - Wikipedia",
+   "start": 30816,
+   "context": "",
+   "header": "",
+   "words": 107,
+   "text": "Structure\nThe Constitution includes four sections: an introductory paragraph titled Preamble, a list of seven Articles that define the government's framework, an untitled closing endorsement with the signatures of 39 framers. 27 amendments have also been adopted under Article V.\nPreamble\n\nThe Preamble, the Constitution's introductory paragraph, lays out the purposes of the new government:[115]\nWe the People of the United States, in Order to form a more perfect Union, establish Justice, insure domestic Tranquility, provide for the common defence, promote the general Welfare, and secure the Blessings of Liberty to ourselves and our Posterity, do ordain and establish this Constitution for the United States of America."
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Constitution_of_India",
+   "title": "Constitution of India - Wikipedia",
+   "start": 46433,
+   "context": "",
+   "header": "",
+   "words": 140,
+   "text": "See also\nComparable acts governing ex-Dominion status\nReferences\nExplanatory notes\n- ↑ Although the last article of the 1974 Constitution of Yugoslavia was Article 406, the Yugoslav constitution contained about 56,000 words in its English translation\n- ↑ Although the last article of the constitution is Article 395, the total number in March 2013 was 465. New articles added through amendments have been inserted in the relevant location of the original constitution. To not disturb the original numbering, new articles are inserted alphanumerically; Article 21A, pertaining to the right to education, was inserted by the 86th Amendment Act.\n- ↑ The Constitution was in 22 Parts originally. Part VII & IX (older) was repealed in 1956, whereas newly added Part IVA, IXA, IXB & XIVA by Amendments to the Constitution in different times (lastly added IXB by the 97th Amendment)."
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Constitution_of_India",
+   "title": "Constitution of India - Wikipedia",
+   "start": 7729,
+   "context": "",
+   "header": "",
+   "words": 146,
+   "text": "While deliberating the revised draft constitution, the assembly moved, discussed and disposed off 2,473 amendments out of a total of 7,635.[19][24]\nTimeline of formation of the Constitution of India\n- 6 December 1946: Formation of the Constitution Assembly (in accordance with French practice).[25]\n- 9 December 1946: The first meeting was held in the constitution hall (now the Central Hall of Parliament House).[25] The 1st person to address was J. B. Kripalani, Sachchidananda Sinha became temporary president. (Demanding a separate state, the Muslim League boycotted the meeting.)[26]\n- 11 December 1946: The Assembly appointed Rajendra Prasad as its president,[27] H. C. Mukherjee as its vice-president and, B. N. Rau as constitutional legal adviser. (There were initially 389 members in total, which declined to 299 after partition, out of the 389 members, 292 were from government provinces, four from chief commissioner provinces and 93 from princely states.)"
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Article_One_of_the_United_States_Constitution",
+   "title": "Article One of the United States Constitution - Wikipedia",
+   "start": 16897,
+   "context": "",
+   "header": "",
+   "words": 99,
+   "text": "After much debate, the framers of the Constitution decided to make population the basis of apportioning the seats in the House of Representatives and the tax liability among the states. To facilitate this, the Constitution mandates that a census be conducted every ten years to determine the population of each state and of the nation as a whole and establishes a rule for who shall be counted or excluded from the count. As the new form of government would become operational prior to the completion of a national census, the Constitution also provides for a temporary apportionment of seats."
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Article_One_of_the_United_States_Constitution",
+   "title": "Article One of the United States Constitution - Wikipedia",
+   "start": 13177,
+   "context": "",
+   "header": "",
+   "words": 135,
+   "text": "[edit]\nNo Person shall be a Representative who shall not have attained to the Age of twenty five Years, and been seven Years a Citizen of the United States, and who shall not, when elected, be an Inhabitant of that State in which he shall be chosen.\nThe Constitution provides three requirements for representatives: A representative must be at least 25 years old, must be an inhabitant of the state in which he or she is elected, and must have been a citizen of the United States for the previous seven years. There is no requirement that a representative reside within the district in which he or she represents, as there is no constitutional requirement on how representatives are elected.[a] Although representatives usually live in the district that they represent, there have been occasional exceptions.[24]"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nUnder Article 24 of the World Health Organization's Constitution, as amended, how many persons make up the Executive Board?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Constitution of India - Wikipedia)\nThe legislature and amendments\nArticle 368 dictates the procedure for constitutional amendments. Amendments are additions, variations or repeal of any part of the constitution by Parliament.[64] An amendment bill must be passed by each house of Parliament by a two-thirds majority of its total membership when at least two-thirds are present and vote. Certain amendments pertaining to the constitution's federal nature must also be ratified by a majority of state legislatures.\nUnlike ordinary bills in accordance with Article 245 (except for money bills), there is no provision for a joint session of the Lok Sabha and Rajya Sabha to pass a constitutional amendment. During a parliamentary recess, the president cannot promulgate ordinances under his legislative powers under Article 123, Chapter III.\n\n[P2] (from Constitution of the United States - Wikipedia)\nThe Constitution's main provisions include seven articles that define the basic framework of the federal government. Articles that have been amended still include the original text, although provisions repealed by amendments under Article V are usually bracketed or italicized to indicate they no longer apply.[citation needed ]\nArticle I – The Legislature\nArticle I describes the Congress, the legislative branch of the federal government: Congress comprises both the Senate and House of Representatives;[o] members of both houses are subject to age, citizenship, and state residency requirements;[p] and are elected by the people of a state.[q]\nSection 3, Clause 1 provides for equal representation of the states in the Senate. Section 8 enumerates the powers delegated to the legislature and includes broad provisions such as the General Welfare Clause (also known as the Taxing and Spending Clause), Commerce Clause, and Necessary and Proper Clause.\n\n[P3] (from Constitution of the United States - Wikipedia)\nSince the Constitution became operational in 1789, it has been amended 27 times.[6][7] The first ten amendments, known collectively as the Bill of Rights, offer specific protections of individual liberty and justice and place restrictions on the powers of government within the U.S. states.[8][9] Amendments 13–15 are known as the Reconstruction Amendments. The majority of the later amendments expand individual civil rights protections, with some addressing issues related to federal authority or modifying government processes and procedures. Amendments to the United States Constitution, unlike ones made to many constitutions worldwide, are appended to the document.\nThe Constitution of the United States is the oldest and longest-standing written and codified national constitution in force in the world.[10][g] The first permanent constitution,[h] it has been interpreted, supplemented, and implemented by a large body of federal constitutional law and has influenced the constitutions of other nations.\n\n[P4] (from Constitution of the United States - Wikipedia)\nStructure\nThe Constitution includes four sections: an introductory paragraph titled Preamble, a list of seven Articles that define the government's framework, an untitled closing endorsement with the signatures of 39 framers. 27 amendments have also been adopted under Article V.\nPreamble\n\nThe Preamble, the Constitution's introductory paragraph, lays out the purposes of the new government:[115]\nWe the People of the United States, in Order to form a more perfect Union, establish Justice, insure domestic Tranquility, provide for the common defence, promote the general Welfare, and secure the Blessings of Liberty to ourselves and our Posterity, do ordain and establish this Constitution for the United States of America.\n\n[P5] (from Constitution of India - Wikipedia)\nSee also\nComparable acts governing ex-Dominion status\nReferences\nExplanatory notes\n- ↑ Although the last article of the 1974 Constitution of Yugoslavia was Article 406, the Yugoslav constitution contained about 56,000 words in its English translation\n- ↑ Although the last article of the constitution is Article 395, the total number in March 2013 was 465. New articles added through amendments have been inserted in the relevant location of the original constitution. To not disturb the original numbering, new articles are inserted alphanumerically; Article 21A, pertaining to the right to education, was inserted by the 86th Amendment Act.\n- ↑ The Constitution was in 22 Parts originally. Part VII & IX (older) was repealed in 1956, whereas newly added Part IVA, IXA, IXB & XIVA by Amendments to the Constitution in different times (lastly added IXB by the 97th Amendment).\n\n[P6] (from Constitution of India - Wikipedia)\nWhile deliberating the revised draft constitution, the assembly moved, discussed and disposed off 2,473 amendments out of a total of 7,635.[19][24]\nTimeline of formation of the Constitution of India\n- 6 December 1946: Formation of the Constitution Assembly (in accordance with French practice).[25]\n- 9 December 1946: The first meeting was held in the constitution hall (now the Central Hall of Parliament House).[25] The 1st person to address was J. B. Kripalani, Sachchidananda Sinha became temporary president. (Demanding a separate state, the Muslim League boycotted the meeting.)[26]\n- 11 December 1946: The Assembly appointed Rajendra Prasad as its president,[27] H. C. Mukherjee as its vice-president and, B. N. Rau as constitutional legal adviser. (There were initially 389 members in total, which declined to 299 after partition, out of the 389 members, 292 were from government provinces, four from chief commissioner provinces and 93 from princely states.)\n\n[P7] (from Article One of the United States Constitution - Wikipedia)\nAfter much debate, the framers of the Constitution decided to make population the basis of apportioning the seats in the House of Representatives and the tax liability among the states. To facilitate this, the Constitution mandates that a census be conducted every ten years to determine the population of each state and of the nation as a whole and establishes a rule for who shall be counted or excluded from the count. As the new form of government would become operational prior to the completion of a national census, the Constitution also provides for a temporary apportionment of seats.\n\n[P8] (from Article One of the United States Constitution - Wikipedia)\n[edit]\nNo Person shall be a Representative who shall not have attained to the Age of twenty five Years, and been seven Years a Citizen of the United States, and who shall not, when elected, be an Inhabitant of that State in which he shall be chosen.\nThe Constitution provides three requirements for representatives: A representative must be at least 25 years old, must be an inhabitant of the state in which he or she is elected, and must have been a citizen of the United States for the previous seven years. There is no requirement that a representative reside within the district in which he or she represents, as there is no constitutional requirement on how representatives are elected.[a] Although representatives usually live in the district that they represent, there have been occasional exceptions.[24]\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2049,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1497,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 53.8
+}

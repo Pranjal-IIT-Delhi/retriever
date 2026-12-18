@@ -1,0 +1,701 @@
+{
+ "id": "gen-068",
+ "question": "On what date did the Kalka–Shimla railway open?",
+ "category": "long_tail",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "On what date did the Kalka–Shimla railway open?",
+  "Kalka–Shimla railway open"
+ ],
+ "search_calls": [
+  {
+   "provider": "ddgs",
+   "query": "On what date did the Kalka–Shimla railway open?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.24,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "Kalka–Shimla railway open",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.255,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "On what date did the Kalka–Shimla railway open?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 12.518,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Kalka–Shimla railway open",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 49.79,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "ddgs": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 3,
+ "wikimedia_wait_seconds": 49.0,
+ "search_results": {
+  "On what date did the Kalka–Shimla railway open?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Kalka%E2%80%93Shimla_Railway",
+    "title": "Kalka–Shimla Railway",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/Kalka_railway_station",
+    "title": "Kalka railway station",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.tripadvisor.com.sg/Attraction_Review-g304552-d498331-Reviews-Kalka_Shimla_Railway-Shimla_Shimla_District_Himachal_Pradesh.html",
+    "title": "KALKA - SHIMLA RAILWAY (2026) All You Should Know BEFORE...",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Shimla_railway_station",
+    "title": "Shimla railway station",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.hoteldekho.com/attractions/kalka-shimla-toy-train-in-shimla",
+    "title": "Kalka Shimla Toy Train Shimla: Entry fee, Best time to Visit, Photos...",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/Kalka",
+    "title": "Kalka",
+    "provider": "wikipedia"
+   }
+  ],
+  "Kalka–Shimla railway open": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Kalka%E2%80%93Shimla_Railway",
+    "title": "Kalka–Shimla Railway",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/Kalka_railway_station",
+    "title": "Kalka railway station",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.railyatri.in/kalka-to-shimla-trains",
+    "title": "KALKA (KLK) to SHIMLA (SML) Trains: Tickets, Fare and... - RailYatri",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Shimla_railway_station",
+    "title": "Shimla railway station",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.tusktravel.com/blog/kalka-shimla-toy-train-complete-travel-guide/",
+    "title": "Kalka - Shimla Toy Train Travel Guide: Timings & Route",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/Kalka",
+    "title": "Kalka",
+    "provider": "wikipedia"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.tusktravel.com/blog/kalka-shimla-toy-train-complete-travel-guide/",
+   "site": "tusktravel.com",
+   "title": "Kalka - Shimla Toy Train Travel Guide: Timings & Route",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 2,
+   "url": "https://www.tripadvisor.com.sg/Attraction_Review-g304552-d498331-Reviews-Kalka_Shimla_Railway-Shimla_Shimla_District_Himachal_Pradesh.html",
+   "site": "tripadvisor.com.sg",
+   "title": "KALKA - SHIMLA RAILWAY (2026) All You Should Know BEFORE...",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 3,
+   "url": "https://en.wikipedia.org/wiki/Kalka%E2%80%93Shimla_Railway",
+   "site": "en.wikipedia.org",
+   "title": "Kalka–Shimla Railway",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 21868
+  },
+  {
+   "rank": 4,
+   "url": "https://www.hoteldekho.com/attractions/kalka-shimla-toy-train-in-shimla",
+   "site": "hoteldekho.com",
+   "title": "Kalka Shimla Toy Train Shimla: Entry fee, Best time to Visit, Photos...",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 5,
+   "url": "https://en.wikipedia.org/wiki/Shimla_railway_station",
+   "site": "en.wikipedia.org",
+   "title": "Shimla railway station",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 4329
+  },
+  {
+   "rank": 6,
+   "url": "https://www.railyatri.in/kalka-to-shimla-trains",
+   "site": "railyatri.in",
+   "title": "KALKA (KLK) to SHIMLA (SML) Trains: Tickets, Fare and... - RailYatri",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/Kalka_railway_station",
+   "site": "en.wikipedia.org",
+   "title": "Kalka railway station",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 3968
+  },
+  {
+   "rank": 8,
+   "url": "https://en.wikipedia.org/wiki/Kalka",
+   "site": "en.wikipedia.org",
+   "title": "Kalka",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 7229
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Kalka%E2%80%93Shimla_Railway",
+   "title": "Kalka–Shimla Railway - Wikipedia",
+   "start": 1612,
+   "context": "",
+   "header": "",
+   "words": 125,
+   "text": "The Kalka–Shimla Railway is a 2 ft 6 in (762 mm) narrow-gauge railway in North India which traverses a mostly mountainous route from Kalka to Shimla. It is known for its scenic views of the surrounding hills and villages. The railway was built under the direction of Herbert Septimus Harington between 1898 and 1903 to connect Shimla, the summer capital of India during the British Raj, with the rest of the Indian rail system.\nIts early locomotives were manufactured by Sharp, Stewart and Company. Larger locomotives were introduced, which were manufactured by the Hunslet Engine Company. Diesel and diesel-hydraulic locomotives began operation in 1955 and 1970, respectively.\nOn 8 July 2008, UNESCO added the Kalka–Shimla Railway to the mountain railways of India World Heritage Site.[1]"
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Kalka%E2%80%93Shimla_Railway",
+   "title": "Kalka–Shimla Railway - Wikipedia",
+   "start": 3689,
+   "context": "",
+   "header": "",
+   "words": 152,
+   "text": "Construction of the Kalka–Shimla Railway on 2 ft (610 mm) narrow-gauge tracks was begun by the privately funded Delhi-Ambala-Kalka Railway Company following the signing of a contract between the secretary of state and the company on 29 June 1898.[3][4] The contract specified that the line would be built without any financial aid or guarantee from the government. The government however provided the land free of charge to the company. The estimated cost of 8,678,500 rupees doubled by the time the line was opened.[3] The Chief Engineer of the project was Herbert Septimus Harington and the Chief Contractor was Sujan Singh Hadaliwale.[6][failed verification][7][failed verification][8][failed verification]\nThe 95.68 km (59.45 mi) line opened for traffic on 9 November 1903[4] and was dedicated by Viceroy Lord Curzon.[9] This line was further extended from Shimla to Shimla Goods (which had once housed the bullock cart office) on 27 June 1909 making it 96.60 km (60.02 mi).[10]"
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Shimla_railway_station",
+   "title": "Shimla railway station - Wikipedia",
+   "start": 1258,
+   "context": "",
+   "header": "",
+   "words": 180,
+   "text": "Shimla railway station (station code: SML[1]) is a railway station in Shimla in the Indian state of Himachal Pradesh. The station is the terminus of the UNESCO World Heritage Site Kalka–Shimla Railway. Shimla railway station is located at an altitude of 2,075 metres (6,808 ft) above mean sea level.[2] It was allotted the railway code of SML under the jurisdiction of Ambala railway division. The 762 mm (2 ft 6 in)-wide narrow-gauge Kalka-Shimla Railway was constructed by Delhi–Ambala–Kalka Railway Company and opened for traffic in 1903.[3]\nHistory\n[edit]\nThe station opened in 1903.[4] Originally, the walls of the station building were made of wood with a sloping galvanised iron roof, but due to the growth in traffic it was rebuilt and extended in 1921 with a new double storey brick masonry (plastered in lime mortar) building housing the offices of the station master, staff and control, accident relief arrangements, waiting rooms, telegraph office and shelters.[2] After the roof over the platform collapsed in 1944 due to a heavy snowfall a new roof over the station building and platform was built.[4]"
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Shimla_railway_station",
+   "title": "Shimla railway station - Wikipedia",
+   "start": 2374,
+   "context": "",
+   "header": "",
+   "words": 92,
+   "text": "In 1986–87 the station was redeveloped with end-to-end platform shelters, while the platform was resurfaced and various services refurbished or rebuilt such as the tourist information office, railway telephone exchange, platform ticketing office, reservation office while 10 new retiring rooms (each having large windows providing a valley view) were installed and a waiting hall provided on the ground floor.[2]\nOriginating Trains\n[edit]\n\nThe nearest broad gauge railway station to Shimla is Kalka. It is the Kalka to Shimla train route to reach Shimla which is one of World's most iconic train routes."
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Kalka_railway_station",
+   "title": "Kalka railway station - Wikipedia",
+   "start": 942,
+   "context": "",
+   "header": "",
+   "words": 121,
+   "text": "Kalka Railway Station is the northern terminus of the Delhi–Kalka line, and the starting point of the UNESCO World Heritage Site Kalka–Shimla Railway. It serves passengers from Kalka, Haryana, moving on to Delhi and Shimla.\nDescription\n[edit]\nKalka railway station is located at an altitude of 658 metres (2,159 ft) above mean sea level. It was allotted the railway code of KLK under the jurisdiction of Ambala railway division.[1]\nHistory\n[edit]\nThe Delhi–Panipat–Ambala–Kalka line was opened in 1891.[2]\nThe 610 mm (2 ft)-wide narrow-gauge Kalka–Shimla Railway was constructed by Delhi–Panipat–Ambala–Kalka Railway Company and opened for traffic in 1903.[3] In 1905 the line was regauged to 762 mm (2 ft 6 in)-wide narrow gauge.\nElectrification\n[edit]\nChandigarh–Kalka sector was electrified in 1999–2000.[4]"
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Kalka%E2%80%93Shimla_Railway",
+   "title": "Kalka–Shimla Railway - Wikipedia",
+   "start": 2402,
+   "context": "",
+   "header": "",
+   "words": 119,
+   "text": "History\n[edit]\nShimla (then spelt Simla), which was settled by the British shortly after the first Anglo-Gurkha war, is located at 7,116 feet (2,169 m) in the foothills of the Himalayas. The idea of connecting Shimla by rail was first raised by a correspondent to the Delhi gazette in November 1847.[2][3]\nShimla became the summer capital of British India in 1864, and was the headquarters of the Indian army. This meant that twice a year it was necessary to transfer the entire government between Calcutta and Shimla by horse and ox drawn carts.[2][4]\nIn 1891 the 5 ft 6 in (1,676 mm) broad gauge Delhi–Kalka line opened, which made the construction of a branch line up to Shimla feasible.[2][5]"
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Kalka",
+   "title": "Kalka - Wikipedia",
+   "start": 1582,
+   "context": "",
+   "header": "",
+   "words": 156,
+   "text": "History\n[edit]\nThe town takes its name from Kalika Maa the ruling deity. Kalka was acquired by British India from the Princely state of Patiala in 1843 as a stopover and depot for the Simla, the summer capital of the Raj.[2] In 1846, it was transferred to the Shimla district and in 1899 to the Ambala district.[3] The main center part was established by Pundir Rajputs of Haryana and the area was under them and this town was governed by local Rajputi zamindars. In the 1800s, the British occupied the land from local zamindars for rail development, which led to an economic boost for the town. It became the junction for the Delhi-Panipat-Ambala-Kalka railway line, and the Kalka-Shimla railways (opened in 1903).[3] By 1901, the town, administered as a notified area, had a population of 7,045, a railway workshop, and a market for ginger and turmeric.[2] The Kalka municipal committee was created on 11 April 1933."
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Kalka",
+   "title": "Kalka - Wikipedia",
+   "start": 5028,
+   "context": "",
+   "header": "",
+   "words": 120,
+   "text": "Kalka Shimla Railway\n[edit]\n\nThe Kalka Shimla Railway features on the UNESCO's World Heritage Sites list. Work on the railway line started in 1898 and it opened for traffic in 1903.\nDemographics\n[edit]\nAccording to the 2011 census, the population of Kalka is 34,314. The Kalka Metropolitan area population is 86,550, which consists of the adjoining cities of Kalka, Pinjore, and Parwanoo. The local language is Baghati but Punjabi, Haryanvi, and Hindi is also used by the residents in the town.[5]\nLanguages\n[edit]\nReligion\n[edit]\nHinduism is the predominant religion in the town which consists of 81.54%. Sikhism is the Second most followed religion which consists of 13.02%. Islam and other religions create minorities in the town.\n- Hinduism (81.5%)"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nOn what date did the Kalka–Shimla railway open?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Kalka–Shimla Railway - Wikipedia)\nThe Kalka–Shimla Railway is a 2 ft 6 in (762 mm) narrow-gauge railway in North India which traverses a mostly mountainous route from Kalka to Shimla. It is known for its scenic views of the surrounding hills and villages. The railway was built under the direction of Herbert Septimus Harington between 1898 and 1903 to connect Shimla, the summer capital of India during the British Raj, with the rest of the Indian rail system.\nIts early locomotives were manufactured by Sharp, Stewart and Company. Larger locomotives were introduced, which were manufactured by the Hunslet Engine Company. Diesel and diesel-hydraulic locomotives began operation in 1955 and 1970, respectively.\nOn 8 July 2008, UNESCO added the Kalka–Shimla Railway to the mountain railways of India World Heritage Site.[1]\n\n[P2] (from Kalka–Shimla Railway - Wikipedia)\nConstruction of the Kalka–Shimla Railway on 2 ft (610 mm) narrow-gauge tracks was begun by the privately funded Delhi-Ambala-Kalka Railway Company following the signing of a contract between the secretary of state and the company on 29 June 1898.[3][4] The contract specified that the line would be built without any financial aid or guarantee from the government. The government however provided the land free of charge to the company. The estimated cost of 8,678,500 rupees doubled by the time the line was opened.[3] The Chief Engineer of the project was Herbert Septimus Harington and the Chief Contractor was Sujan Singh Hadaliwale.[6][failed verification][7][failed verification][8][failed verification]\nThe 95.68 km (59.45 mi) line opened for traffic on 9 November 1903[4] and was dedicated by Viceroy Lord Curzon.[9] This line was further extended from Shimla to Shimla Goods (which had once housed the bullock cart office) on 27 June 1909 making it 96.60 km (60.02 mi).[10]\n\n[P3] (from Shimla railway station - Wikipedia)\nShimla railway station (station code: SML[1]) is a railway station in Shimla in the Indian state of Himachal Pradesh. The station is the terminus of the UNESCO World Heritage Site Kalka–Shimla Railway. Shimla railway station is located at an altitude of 2,075 metres (6,808 ft) above mean sea level.[2] It was allotted the railway code of SML under the jurisdiction of Ambala railway division. The 762 mm (2 ft 6 in)-wide narrow-gauge Kalka-Shimla Railway was constructed by Delhi–Ambala–Kalka Railway Company and opened for traffic in 1903.[3]\nHistory\n[edit]\nThe station opened in 1903.[4] Originally, the walls of the station building were made of wood with a sloping galvanised iron roof, but due to the growth in traffic it was rebuilt and extended in 1921 with a new double storey brick masonry (plastered in lime mortar) building housing the offices of the station master, staff and control, accident relief arrangements, waiting rooms, telegraph office and shelters.[2] After the roof over the platform collapsed in 1944 due to a heavy snowfall a new roof over the station building and platform was built.[4]\n\n[P4] (from Shimla railway station - Wikipedia)\nIn 1986–87 the station was redeveloped with end-to-end platform shelters, while the platform was resurfaced and various services refurbished or rebuilt such as the tourist information office, railway telephone exchange, platform ticketing office, reservation office while 10 new retiring rooms (each having large windows providing a valley view) were installed and a waiting hall provided on the ground floor.[2]\nOriginating Trains\n[edit]\n\nThe nearest broad gauge railway station to Shimla is Kalka. It is the Kalka to Shimla train route to reach Shimla which is one of World's most iconic train routes.\n\n[P5] (from Kalka railway station - Wikipedia)\nKalka Railway Station is the northern terminus of the Delhi–Kalka line, and the starting point of the UNESCO World Heritage Site Kalka–Shimla Railway. It serves passengers from Kalka, Haryana, moving on to Delhi and Shimla.\nDescription\n[edit]\nKalka railway station is located at an altitude of 658 metres (2,159 ft) above mean sea level. It was allotted the railway code of KLK under the jurisdiction of Ambala railway division.[1]\nHistory\n[edit]\nThe Delhi–Panipat–Ambala–Kalka line was opened in 1891.[2]\nThe 610 mm (2 ft)-wide narrow-gauge Kalka–Shimla Railway was constructed by Delhi–Panipat–Ambala–Kalka Railway Company and opened for traffic in 1903.[3] In 1905 the line was regauged to 762 mm (2 ft 6 in)-wide narrow gauge.\nElectrification\n[edit]\nChandigarh–Kalka sector was electrified in 1999–2000.[4]\n\n[P6] (from Kalka–Shimla Railway - Wikipedia)\nHistory\n[edit]\nShimla (then spelt Simla), which was settled by the British shortly after the first Anglo-Gurkha war, is located at 7,116 feet (2,169 m) in the foothills of the Himalayas. The idea of connecting Shimla by rail was first raised by a correspondent to the Delhi gazette in November 1847.[2][3]\nShimla became the summer capital of British India in 1864, and was the headquarters of the Indian army. This meant that twice a year it was necessary to transfer the entire government between Calcutta and Shimla by horse and ox drawn carts.[2][4]\nIn 1891 the 5 ft 6 in (1,676 mm) broad gauge Delhi–Kalka line opened, which made the construction of a branch line up to Shimla feasible.[2][5]\n\n[P7] (from Kalka - Wikipedia)\nHistory\n[edit]\nThe town takes its name from Kalika Maa the ruling deity. Kalka was acquired by British India from the Princely state of Patiala in 1843 as a stopover and depot for the Simla, the summer capital of the Raj.[2] In 1846, it was transferred to the Shimla district and in 1899 to the Ambala district.[3] The main center part was established by Pundir Rajputs of Haryana and the area was under them and this town was governed by local Rajputi zamindars. In the 1800s, the British occupied the land from local zamindars for rail development, which led to an economic boost for the town. It became the junction for the Delhi-Panipat-Ambala-Kalka railway line, and the Kalka-Shimla railways (opened in 1903).[3] By 1901, the town, administered as a notified area, had a population of 7,045, a railway workshop, and a market for ginger and turmeric.[2] The Kalka municipal committee was created on 11 April 1933.\n\n[P8] (from Kalka - Wikipedia)\nKalka Shimla Railway\n[edit]\n\nThe Kalka Shimla Railway features on the UNESCO's World Heritage Sites list. Work on the railway line started in 1898 and it opened for traffic in 1903.\nDemographics\n[edit]\nAccording to the 2011 census, the population of Kalka is 34,314. The Kalka Metropolitan area population is 86,550, which consists of the adjoining cities of Kalka, Pinjore, and Parwanoo. The local language is Baghati but Punjabi, Haryanvi, and Hindi is also used by the residents in the town.[5]\nLanguages\n[edit]\nReligion\n[edit]\nHinduism is the predominant religion in the town which consists of 81.54%. Sikhism is the Second most followed religion which consists of 13.02%. Islam and other religions create minorities in the town.\n- Hinduism (81.5%)\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2326,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1774,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 52.4
+}

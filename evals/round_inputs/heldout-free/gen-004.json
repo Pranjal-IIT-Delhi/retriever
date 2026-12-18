@@ -1,0 +1,711 @@
+{
+ "id": "gen-004",
+ "question": "Which novel won the Booker Prize in 1991, and who wrote it?",
+ "category": "near_miss",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Which novel won the Booker Prize in 1991, and who wrote it?",
+  "novel won Booker Prize 1991 wrote"
+ ],
+ "search_calls": [
+  {
+   "provider": "ddgs",
+   "query": "Which novel won the Booker Prize in 1991, and who wrote it?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.091,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "novel won Booker Prize 1991 wrote",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.396,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "novel won Booker Prize 1991 wrote",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 54.916,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Which novel won the Booker Prize in 1991, and who wrote it?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 111.243,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "ddgs": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 10,
+ "wikimedia_wait_seconds": 110.0,
+ "search_results": {
+  "novel won Booker Prize 1991 wrote": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Booker_Prize",
+    "title": "Booker Prize",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://thebookerprizes.com/",
+    "title": "The Booker Prizes",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Pulitzer_Prize_for_Fiction",
+    "title": "Pulitzer Prize for Fiction",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.theguardian.com/books/2026/jul/28/previous-winners-douglas-stuart-and-marlon-james-lead-a-brit-heavy-booker-prize-longlist",
+    "title": "Previous winners Douglas Stuart and Marlon James lead Booker prize...",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/The_Famished_Road",
+    "title": "The Famished Road",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.nobelprize.org/prizes/literature/1991/gordimer/article/",
+    "title": "Nadine Gordimer and the South African Experience - NobelPrize.org",
+    "provider": "ddgs"
+   }
+  ],
+  "Which novel won the Booker Prize in 1991, and who wrote it?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/The_Famished_Road",
+    "title": "The Famished Road - Wikipedia",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/Booker_Prize",
+    "title": "Booker Prize",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Pulitzer_Prize_for_Fiction",
+    "title": "Pulitzer Prize for Fiction",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.abc.net.au/listen/programs/the-book-show/ben-okri/10856626",
+    "title": "Ben Okri on The Freedom Artist from Adelaide Writers Week - ABC...",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.nytimes.com/2023/02/14/books/review/ben-okri-dangerous-love.html",
+    "title": "Book Review: ‘Dangerous Love,’ by Ben Okri - The New York Times",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/Richard_Powers",
+    "title": "Richard Powers",
+    "provider": "wikipedia"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://en.wikipedia.org/wiki/Booker_Prize",
+   "site": "en.wikipedia.org",
+   "title": "Booker Prize",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 39665
+  },
+  {
+   "rank": 2,
+   "url": "https://www.abc.net.au/listen/programs/the-book-show/ben-okri/10856626",
+   "site": "abc.net.au",
+   "title": "Ben Okri on The Freedom Artist from Adelaide Writers Week - ABC...",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 3,
+   "url": "https://thebookerprizes.com/",
+   "site": "thebookerprizes.com",
+   "title": "The Booker Prizes",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 4,
+   "url": "https://www.nobelprize.org/prizes/literature/1991/gordimer/article/",
+   "site": "nobelprize.org",
+   "title": "Nadine Gordimer and the South African Experience - NobelPrize.org",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 5,
+   "url": "https://www.theguardian.com/books/2026/jul/28/previous-winners-douglas-stuart-and-marlon-james-lead-a-brit-heavy-booker-prize-longlist",
+   "site": "theguardian.com",
+   "title": "Previous winners Douglas Stuart and Marlon James lead Booker prize...",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 6,
+   "url": "https://www.nytimes.com/2023/02/14/books/review/ben-okri-dangerous-love.html",
+   "site": "nytimes.com",
+   "title": "Book Review: ‘Dangerous Love,’ by Ben Okri - The New York Times",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/Richard_Powers",
+   "site": "en.wikipedia.org",
+   "title": "Richard Powers",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 14345
+  },
+  {
+   "rank": 8,
+   "url": "https://en.wikipedia.org/wiki/Pulitzer_Prize_for_Fiction",
+   "site": "en.wikipedia.org",
+   "title": "Pulitzer Prize for Fiction",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 40818
+  },
+  {
+   "rank": 9,
+   "url": "https://en.wikipedia.org/wiki/The_Famished_Road",
+   "site": "en.wikipedia.org",
+   "title": "The Famished Road - Wikipedia",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 8703
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/The_Famished_Road",
+   "title": "The Famished Road - Wikipedia",
+   "start": 1284,
+   "context": "",
+   "header": "",
+   "words": 129,
+   "text": "The Famished Road was awarded the Booker Prize for Fiction for 1991,[2] making Okri the youngest ever winner of the prize at the age of 32.[3]\nBackground\n[edit]\nOkri has spoken of writing the novel during the time from 1988, when he lived in a Notting Hill flat that he rented from publisher friend Margaret Busby:[4][5] \"I brought the first draft of The Famished Road with me and that flat was where I began rewriting it.... Something about my writing changed round about that time. I acquired a kind of tranquillity. I had been striving for something in my tone of voice as a writer—it was there that it finally came together.... That flat is also where I wrote the short stories that became Stars of the New Curfew.\"[6]"
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Booker_Prize",
+   "title": "Booker Prize - Wikipedia",
+   "start": 18863,
+   "context": "",
+   "header": "",
+   "words": 173,
+   "text": "In 1993, a special Booker of Bookers prize was awarded to mark the prize's 25th anniversary. Three previous judges of the award, Malcolm Bradbury, David Holloway and W. L. Webb, met and chose Salman Rushdie's Midnight's Children, the 1981 winner, as \"the best novel out of all the winners\".[119]\nIn 2006, the Man Booker Prize set up a \"Best of Beryl\" prize, for the author Beryl Bainbridge, who had been nominated five times and yet failed to win once. The prize is said to count as a Booker Prize. The nominees were An Awfully Big Adventure, Every Man for Himself, The Bottle Factory Outing, The Dressmaker and Master Georgie, which won.\nSimilarly, The Best of the Booker was awarded in 2008 to celebrate the prize's 40th anniversary. A shortlist of six winners was chosen — Rushdie's Midnight's Children, Coetzee's Disgrace, Carey's Oscar and Lucinda, Gordimer's The Conservationist, Farrell's The Siege of Krishnapur, and Barker's The Ghost Road — and the decision was left to a public vote; the winner was again Midnight's Children.[120][121]"
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Booker_Prize",
+   "title": "Booker Prize - Wikipedia",
+   "start": 367,
+   "context": "",
+   "header": "",
+   "words": 151,
+   "text": "The Booker Prize, formerly the Booker Prize for Fiction (1969–2001) and the Man Booker Prize (2002–2019), is a literary award conferred each year for the best single work of sustained English fiction which was published in the United Kingdom or Ireland. It is regarded as one of the most prestigious literary awards, and the winner receives £50,000, as well as international publicity that usually leads to a significant sales boost.[1] When the prize was created, only novels written by Commonwealth, Irish and South African (and later Zimbabwean) citizens were eligible to receive the prize; in 2014, eligibility was widened to any English-language novel—a change that proved controversial.[2][3]\nA five-person panel of authors, publishers and journalists, as well as politicians, actors, artists and musicians,[4] is appointed by the Booker Prize Foundation each year to choose the winning book.[5][6] Gaby Wood has been the chief executive of the Booker Prize Foundation since 2015.[7][8][9]"
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Booker_Prize",
+   "title": "Booker Prize - Wikipedia",
+   "start": 21743,
+   "context": "",
+   "header": "",
+   "words": 63,
+   "text": "A Russian version of the Booker Prize was created in 1992 called the Booker-Open Russia Literary Prize, also known as the Russian Booker Prize. In 2007, Man Group plc established the Man Asian Literary Prize, an annual literary award given to the best novel by an Asian writer, either written in English or translated into English, and published in the previous calendar year."
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/The_Famished_Road",
+   "title": "The Famished Road - Wikipedia",
+   "start": 5510,
+   "context": "",
+   "header": "",
+   "words": 181,
+   "text": "In a review of The Famished Road for The New York Times, Henry Louis Gates Jr. wrote: \"It is the redoubtable accomplishment of this book (which won Britain's Booker Prize in 1991) to have forged a narrative that is both engagingly lyrical and intriguingly post-modern. And Mr. Okri has done so not merely, as we might expect, by adapting techniques of the magic realism associated with the great Latin American novelists (especially Gabriel García Márquez), but by returning to the themes and structures of traditional Yoruba mythology and the relatively little-known achievements of the Yoruba novel. ... Ben Okri, by plumbing the depths of Yoruba mythology, has created a political fable about the crisis of democracy in Africa and throughout the modern world. More than that, however, he has ushered the African novel into its own post-modern era through a compelling extension of traditional oral forms that uncover the future in the past. But while The Famished Road may signal a new achievement for the African novel in English, it would be a dazzling achievement for any writer in any language.\"[8]"
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Richard_Powers",
+   "title": "Richard Powers - Wikipedia",
+   "start": 8743,
+   "context": "Awards and recognition",
+   "header": "",
+   "words": 124,
+   "text": "- Finalist, National Book Critics Circle Award, 2003, 1995, 1991, 1985\n- 2006 Finalist, Pulitzer Prize for Fiction\n- 2010 Elected Member, American Academy of Arts and Letters\n- 2014 Man Booker Prize (longlist)[26]\n- 2014 California Book Awards Silver Medal Fiction winner for Orfeo[27]\n- 2018 Man Booker Prize (shortlist)[28]\n- 2019 Pulitzer Prize for Fiction\n- 2019 PEN Oakland Josephine Miles Literary Award for The Overstory\n- 2020 William Dean Howells Medal for The Overstory[29]\n- 2021 Booker Prize (shortlist)[30]\n- 2021 National Book Award (longlist)[31]\n- 2024 Booker Prize (longlist)[32]\nReferences\n[edit]\n- 1 2 \"National Book Awards – 2006\". National Book Foundation. Retrieved March 27, 2012. (With linked information including essay by Harold Augenbraum from the Awards 60-year anniversary blog.)"
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Pulitzer_Prize_for_Fiction",
+   "title": "Pulitzer Prize for Fiction - Wikipedia",
+   "start": 4097,
+   "context": "",
+   "header": "",
+   "words": 161,
+   "text": "Winners\n[edit]\nIn 31 years under the \"Novel\" name, the prize was awarded 27 times; in its first 76 years to 2024 under the \"Fiction\" name, 70 times. There have been 11 years during which no title received the award. It was shared by two authors for the first time in 2023.[4] Since this category's inception in 1918, 33 women have won the prize. Four authors have won two prizes each in the Fiction category: Booth Tarkington, William Faulkner, John Updike, and Colson Whitehead.\nBecause the award is for books published in the preceding calendar year, the \"Year\" column links to the preceding year in literature.\nWinners (listed first) and finalists.\nRepeat winners\n[edit]\nFour writers to date have won the Pulitzer Prize for Fiction multiple times, one nominally in the novel category and two in the general fiction category. Ernest Hemingway was selected by the 1941 and 1953 juries, but the former was overturned with no award given that year.[s]"
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/The_Famished_Road",
+   "title": "The Famished Road - Wikipedia",
+   "start": 6616,
+   "context": "",
+   "header": "",
+   "words": 126,
+   "text": "The novel was the inspiration behind the lyrics to Radiohead's song \"Street Spirit (Fade Out)\" on their album The Bends (1995).[9]\nNotes\n[edit]\nReferences\n[edit]\n- ↑ Campbell, Lisa (20 May 2014). \"Ben Okri moves to Head of Zeus\". The Bookseller.\n- ↑ \"The Famished Road\" at The Man Booker Prize website.\n- ↑ \"Ben Okri\", The Cultural Frontline, BBC World Service, 1 May 2016.\n- ↑ Davies, Paul (1 February 2023). \"Video Interview | 'You do this or you die': how Ben Okri wrote The Famished Road\". The Booker Prizes. Retrieved 1 March 2023.\n- ↑ Okri, Bn (20 May 2023). \"How I wrote the Famished Road\". The Sun. Nigeria.\n- ↑ Venning, Nicola (3 August 2014). \"Time and place: Ben Okri\". The Sunday Times."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhich novel won the Booker Prize in 1991, and who wrote it?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from The Famished Road - Wikipedia)\nThe Famished Road was awarded the Booker Prize for Fiction for 1991,[2] making Okri the youngest ever winner of the prize at the age of 32.[3]\nBackground\n[edit]\nOkri has spoken of writing the novel during the time from 1988, when he lived in a Notting Hill flat that he rented from publisher friend Margaret Busby:[4][5] \"I brought the first draft of The Famished Road with me and that flat was where I began rewriting it.... Something about my writing changed round about that time. I acquired a kind of tranquillity. I had been striving for something in my tone of voice as a writer—it was there that it finally came together.... That flat is also where I wrote the short stories that became Stars of the New Curfew.\"[6]\n\n[P2] (from Booker Prize - Wikipedia)\nIn 1993, a special Booker of Bookers prize was awarded to mark the prize's 25th anniversary. Three previous judges of the award, Malcolm Bradbury, David Holloway and W. L. Webb, met and chose Salman Rushdie's Midnight's Children, the 1981 winner, as \"the best novel out of all the winners\".[119]\nIn 2006, the Man Booker Prize set up a \"Best of Beryl\" prize, for the author Beryl Bainbridge, who had been nominated five times and yet failed to win once. The prize is said to count as a Booker Prize. The nominees were An Awfully Big Adventure, Every Man for Himself, The Bottle Factory Outing, The Dressmaker and Master Georgie, which won.\nSimilarly, The Best of the Booker was awarded in 2008 to celebrate the prize's 40th anniversary. A shortlist of six winners was chosen — Rushdie's Midnight's Children, Coetzee's Disgrace, Carey's Oscar and Lucinda, Gordimer's The Conservationist, Farrell's The Siege of Krishnapur, and Barker's The Ghost Road — and the decision was left to a public vote; the winner was again Midnight's Children.[120][121]\n\n[P3] (from Booker Prize - Wikipedia)\nThe Booker Prize, formerly the Booker Prize for Fiction (1969–2001) and the Man Booker Prize (2002–2019), is a literary award conferred each year for the best single work of sustained English fiction which was published in the United Kingdom or Ireland. It is regarded as one of the most prestigious literary awards, and the winner receives £50,000, as well as international publicity that usually leads to a significant sales boost.[1] When the prize was created, only novels written by Commonwealth, Irish and South African (and later Zimbabwean) citizens were eligible to receive the prize; in 2014, eligibility was widened to any English-language novel—a change that proved controversial.[2][3]\nA five-person panel of authors, publishers and journalists, as well as politicians, actors, artists and musicians,[4] is appointed by the Booker Prize Foundation each year to choose the winning book.[5][6] Gaby Wood has been the chief executive of the Booker Prize Foundation since 2015.[7][8][9]\n\n[P4] (from Booker Prize - Wikipedia)\nA Russian version of the Booker Prize was created in 1992 called the Booker-Open Russia Literary Prize, also known as the Russian Booker Prize. In 2007, Man Group plc established the Man Asian Literary Prize, an annual literary award given to the best novel by an Asian writer, either written in English or translated into English, and published in the previous calendar year.\n\n[P5] (from The Famished Road - Wikipedia)\nIn a review of The Famished Road for The New York Times, Henry Louis Gates Jr. wrote: \"It is the redoubtable accomplishment of this book (which won Britain's Booker Prize in 1991) to have forged a narrative that is both engagingly lyrical and intriguingly post-modern. And Mr. Okri has done so not merely, as we might expect, by adapting techniques of the magic realism associated with the great Latin American novelists (especially Gabriel García Márquez), but by returning to the themes and structures of traditional Yoruba mythology and the relatively little-known achievements of the Yoruba novel. ... Ben Okri, by plumbing the depths of Yoruba mythology, has created a political fable about the crisis of democracy in Africa and throughout the modern world. More than that, however, he has ushered the African novel into its own post-modern era through a compelling extension of traditional oral forms that uncover the future in the past. But while The Famished Road may signal a new achievement for the African novel in English, it would be a dazzling achievement for any writer in any language.\"[8]\n\n[P6] (from Richard Powers - Wikipedia; Awards and recognition)\n- Finalist, National Book Critics Circle Award, 2003, 1995, 1991, 1985\n- 2006 Finalist, Pulitzer Prize for Fiction\n- 2010 Elected Member, American Academy of Arts and Letters\n- 2014 Man Booker Prize (longlist)[26]\n- 2014 California Book Awards Silver Medal Fiction winner for Orfeo[27]\n- 2018 Man Booker Prize (shortlist)[28]\n- 2019 Pulitzer Prize for Fiction\n- 2019 PEN Oakland Josephine Miles Literary Award for The Overstory\n- 2020 William Dean Howells Medal for The Overstory[29]\n- 2021 Booker Prize (shortlist)[30]\n- 2021 National Book Award (longlist)[31]\n- 2024 Booker Prize (longlist)[32]\nReferences\n[edit]\n- 1 2 \"National Book Awards – 2006\". National Book Foundation. Retrieved March 27, 2012. (With linked information including essay by Harold Augenbraum from the Awards 60-year anniversary blog.)\n\n[P7] (from Pulitzer Prize for Fiction - Wikipedia)\nWinners\n[edit]\nIn 31 years under the \"Novel\" name, the prize was awarded 27 times; in its first 76 years to 2024 under the \"Fiction\" name, 70 times. There have been 11 years during which no title received the award. It was shared by two authors for the first time in 2023.[4] Since this category's inception in 1918, 33 women have won the prize. Four authors have won two prizes each in the Fiction category: Booth Tarkington, William Faulkner, John Updike, and Colson Whitehead.\nBecause the award is for books published in the preceding calendar year, the \"Year\" column links to the preceding year in literature.\nWinners (listed first) and finalists.\nRepeat winners\n[edit]\nFour writers to date have won the Pulitzer Prize for Fiction multiple times, one nominally in the novel category and two in the general fiction category. Ernest Hemingway was selected by the 1941 and 1953 juries, but the former was overturned with no award given that year.[s]\n\n[P8] (from The Famished Road - Wikipedia)\nThe novel was the inspiration behind the lyrics to Radiohead's song \"Street Spirit (Fade Out)\" on their album The Bends (1995).[9]\nNotes\n[edit]\nReferences\n[edit]\n- ↑ Campbell, Lisa (20 May 2014). \"Ben Okri moves to Head of Zeus\". The Bookseller.\n- ↑ \"The Famished Road\" at The Man Booker Prize website.\n- ↑ \"Ben Okri\", The Cultural Frontline, BBC World Service, 1 May 2016.\n- ↑ Davies, Paul (1 February 2023). \"Video Interview | 'You do this or you die': how Ben Okri wrote The Famished Road\". The Booker Prizes. Retrieved 1 March 2023.\n- ↑ Okri, Bn (20 May 2023). \"How I wrote the Famished Road\". The Sun. Nigeria.\n- ↑ Venning, Nicola (3 August 2014). \"Time and place: Ben Okri\". The Sunday Times.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2277,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1725,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 114.6
+}

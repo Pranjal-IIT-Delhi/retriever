@@ -1,0 +1,735 @@
+{
+ "id": "gen-066",
+ "question": "In the Kyoto Protocol's Annex B, what emission limit, as a percentage of base-year emissions, was set for Japan?",
+ "category": "document",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "In the Kyoto Protocol's Annex B, what emission limit, as a percentage of base-year emissions, was set for Japan?",
+  "Kyoto Protocol's Annex B emission limit percentage base-year emissions set Japan"
+ ],
+ "search_calls": [
+  {
+   "provider": "exa",
+   "query": "Kyoto Protocol's Annex B emission limit percentage base-year emissions set Japan",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.828,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "In the Kyoto Protocol's Annex B, what emission limit, as a percentage of base-year emissions, was set for Japan?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.906,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "In the Kyoto Protocol's Annex B, what emission limit, as a percentage of base-year emissions, was set for Japan?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.093,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "In the Kyoto Protocol's Annex B, what emission limit, as a percentage of base-year emissions, was set for Japan?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 3.203,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Kyoto Protocol's Annex B emission limit percentage base-year emissions set Japan",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 3.781,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Kyoto Protocol's Annex B emission limit percentage base-year emissions set Japan",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 4.531,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "In the Kyoto Protocol's Annex B, what emission limit, as a percentage of base-year emissions, was set for Japan?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 12.25,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Kyoto Protocol's Annex B emission limit percentage base-year emissions set Japan",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 18.172,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "exa": 2,
+  "jina": 2,
+  "tavily": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 12.0,
+ "search_results": {
+  "In the Kyoto Protocol's Annex B, what emission limit, as a percentage of base-year emissions, was set for Japan?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Kyoto_Protocol",
+    "title": "Kyoto Protocol",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://unfccc.int/process-and-meetings/the-kyoto-protocol/what-is-the-kyoto-protocol/kyoto-protocol-targets-for-the-first-commitment-period",
+    "title": "Kyoto Protocol - Targets for the first commitment period | UNFCCC",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.supersummary.com/kyoto-protocol/summary",
+    "title": "Kyoto Protocol Summary | SuperSummary",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://unfccc.int/process-and-meetings/the-kyoto-protocol",
+    "title": "The Kyoto Protocol",
+    "provider": "jina"
+   },
+   {
+    "rank": 5,
+    "url": "https://unfccc.int/files/kyoto_protocol/compliance/plenary/application/pdf/cc-2012-1_annual_compilation_and_acctg_report_2012.pdf",
+    "title": "Annual compilation and accounting report for Annex B Parties under the Kyoto Protocol for 2012",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://ro.wikisource.org/wiki/en:Doha%20Amendment%20to%20the%20Kyoto%20Protocol",
+    "title": "Doha Amendment to the Kyoto Protocol - Wikisource, the free online library",
+    "provider": "tavily"
+   }
+  ],
+  "Kyoto Protocol's Annex B emission limit percentage base-year emissions set Japan": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Kyoto_Protocol",
+    "title": "Kyoto Protocol",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.everycrsreport.com/reports/RL30692.html",
+    "title": "Global Climate Change: The Kyoto Protocol - EveryCRSReport.com",
+    "provider": "tavily"
+   },
+   {
+    "rank": 3,
+    "url": "https://unfccc.int/files/kyoto_protocol/compliance/plenary/application/pdf/cc-2012-1_annual_compilation_and_acctg_report_2012.pdf",
+    "title": "Annual compilation and accounting report for Annex B Parties under the Kyoto Protocol for 2012",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://m.likumi.lv/ta/id/277129-doha-amendment-to-the-kyoto-protocol",
+    "title": "DOHA AMENDMENT TO THE KYOTO PROTOCOL",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://unfccc.int/process-and-meetings/the-kyoto-protocol",
+    "title": "The Kyoto Protocol",
+    "provider": "jina"
+   },
+   {
+    "rank": 6,
+    "url": "https://unfccc.int/process-and-meetings/the-kyoto-protocol/what-is-the-kyoto-protocol/kyoto-protocol-targets-for-the-first-commitment-period",
+    "title": "Kyoto Protocol - Targets for the first commitment period | UNFCCC",
+    "provider": "exa"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://unfccc.int/process-and-meetings/the-kyoto-protocol",
+   "site": "unfccc.int",
+   "title": "The Kyoto Protocol",
+   "verdict": "not needed",
+   "note": "trying the Jina Reader",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 2,
+   "url": "https://en.wikipedia.org/wiki/Kyoto_Protocol",
+   "site": "en.wikipedia.org",
+   "title": "Kyoto Protocol",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 93892
+  },
+  {
+   "rank": 3,
+   "url": "https://www.supersummary.com/kyoto-protocol/summary",
+   "site": "supersummary.com",
+   "title": "Kyoto Protocol Summary | SuperSummary",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 9294
+  },
+  {
+   "rank": 4,
+   "url": "https://m.likumi.lv/ta/id/277129-doha-amendment-to-the-kyoto-protocol",
+   "site": "m.likumi.lv",
+   "title": "DOHA AMENDMENT TO THE KYOTO PROTOCOL",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 14351
+  },
+  {
+   "rank": 5,
+   "url": "https://ro.wikisource.org/wiki/en:Doha%20Amendment%20to%20the%20Kyoto%20Protocol",
+   "site": "ro.wikisource.org",
+   "title": "Doha Amendment to the Kyoto Protocol - Wikisource, the free online library",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 15400
+  },
+  {
+   "rank": 6,
+   "url": "https://www.everycrsreport.com/reports/RL30692.html",
+   "site": "everycrsreport.com",
+   "title": "Global Climate Change: The Kyoto Protocol - EveryCRSReport.com",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 44130
+  },
+  {
+   "rank": 7,
+   "url": "https://unfccc.int/process-and-meetings/the-kyoto-protocol/what-is-the-kyoto-protocol/kyoto-protocol-targets-for-the-first-commitment-period",
+   "site": "unfccc.int",
+   "title": "Kyoto Protocol - Targets for the first commitment period | UNFCCC",
+   "verdict": "short",
+   "note": "too short (0 characters)",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 8,
+   "url": "https://unfccc.int/files/kyoto_protocol/compliance/plenary/application/pdf/cc-2012-1_annual_compilation_and_acctg_report_2012.pdf",
+   "site": "unfccc.int",
+   "title": "Annual compilation and accounting report for Annex B Parties under the Kyoto Protocol for 2012",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 140832
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://unfccc.int/files/kyoto_protocol/compliance/plenary/application/pdf/cc-2012-1_annual_compilation_and_acctg_report_2012.pdf",
+   "title": "Annual compilation and accounting report for Annex B Parties under the Kyoto Protocol for 2012",
+   "start": 19822,
+   "context": "",
+   "header": "",
+   "words": 120,
+   "text": "16. The assigned amount pursuant to Article 3, paragraphs 7 and 8, of the Kyoto \nProtocol for the first commitment period for a Party is calculated as the percentage \ninscribed for it in Annex B to the Kyoto Protocol of its aggregate anthropogenic CO2 eq \nemissions of the GHGs from sources listed in Annex A to the Kyoto Protocol in the base \nyear, plus emissions from deforestation in the base year or period for those Parties for \nwhich LULUCF constituted a net source of GHG emissions in 1990, multiplied by five. In \naccordance with Article 4, paragraph 1, of the Kyoto Protocol the assigned amounts for 15 \nEU member States have been calculated under the EU burden-sharing agreement. Based on"
+  },
+  {
+   "id": "P2",
+   "url": "https://ro.wikisource.org/wiki/en:Doha%20Amendment%20to%20the%20Kyoto%20Protocol",
+   "title": "Doha Amendment to the Kyoto Protocol - Wikisource, the free online library",
+   "start": 697,
+   "context": "A. Annex B to the Kyoto Protocol",
+   "header": "| Party | Quantified emission limitation or reduction commitment (2008–2012) (percentage of base year or period) | Quantified emission limitation or reduction commitment (2013–2020) (percentage of base year or period) | Reference year[1] | Quantified emission limitation or reduction commitment (2013–2020) (expressed as percentage of reference year)[1] | Pledges for the reduction of greenhouse gas emissions by 2020 (percentage of reference year)[2] | \n|---|---|---|---|---|---|",
+   "words": 188,
+   "text": "| Australia | 108 | 99.5 | 2000 | 98 | –5 to –15% or –25%[3] | \n| Austria | 92 | 80[4] | NA | NA |  | \n| Belarus[5]* |  | 88 | 1990 | NA | -8% | \n| Belgium | 92 | 80[4] | NA | NA |  | \n| Bulgaria* | 92 | 80[4] | NA | NA |  | \n| Croatia* | 95 | 80[6] | NA | NA | -20%/-30%[7] | \n| Cyprus |  | 80[4] | NA | NA |  | \n| Czech Repubic* | 92 | 80[4] | NA | NA |  | \n| Denmark | 92 | 80[4] | NA | NA |  | \n| Estonia* | 92 | 80[4] | NA | NA |  | \n| European Union | 92 | 80[4] | 1990 | NA | -20%/-30%[7] | \n| Finland | 92 | 80[4] | NA | NA |  | \n| France | 92 | 80[4] | NA | NA |  | \n| Germany | 92 | 80[4] | NA | NA |  | \n| Greece | 92 | 80[4] | NA | NA |  |"
+  },
+  {
+   "id": "P3",
+   "url": "https://ro.wikisource.org/wiki/en:Doha%20Amendment%20to%20the%20Kyoto%20Protocol",
+   "title": "Doha Amendment to the Kyoto Protocol - Wikisource, the free online library",
+   "start": 1312,
+   "context": "A. Annex B to the Kyoto Protocol",
+   "header": "| Party | Quantified emission limitation or reduction commitment (2008–2012) (percentage of base year or period) | Quantified emission limitation or reduction commitment (2013–2020) (percentage of base year or period) | Reference year[1] | Quantified emission limitation or reduction commitment (2013–2020) (expressed as percentage of reference year)[1] | Pledges for the reduction of greenhouse gas emissions by 2020 (percentage of reference year)[2] | \n|---|---|---|---|---|---|",
+   "words": 196,
+   "text": "| Greece | 92 | 80[4] | NA | NA |  | \n| Hungary* | 94 | 80[4] | NA | NA |  | \n| Iceland | 110 | 80[8] | NA | NA |  | \n| Ireland | 92 | 80[4] | NA | NA |  | \n| Italy | 92 | 80[4] | NA | NA |  | \n| Kazakhstan* |  | 95 | 1990 | 95 | -7% | \n| Latvia* | 92 | 80[4] | NA | NA |  | \n| Liechtenstein | 92 | 84 | 1990 | 84 | -20%/-30%[9] | \n| Lithuania* | 92 | 80[4] | NA | NA |  | \n| Luxembourg | 92 | 80[4] | NA | NA |  | \n| Malta |  | 80[4] | NA | NA |  | \n| Monaco | 92 | 78 | 1990 | 78 | -30% | \n| Netherlands | 92 | 80[4] | NA | NA |  | \n| Norway | 101 | 84 | 1990 | 84 | -30% to -40%[10] | \n| Poland* | 94 | 80[4] | NA | NA |  | \n| Portugal | 92 | 80[4] | NA | NA |  |"
+  },
+  {
+   "id": "P4",
+   "url": "https://ro.wikisource.org/wiki/en:Doha%20Amendment%20to%20the%20Kyoto%20Protocol",
+   "title": "Doha Amendment to the Kyoto Protocol - Wikisource, the free online library",
+   "start": 1940,
+   "context": "A. Annex B to the Kyoto Protocol",
+   "header": "| Party | Quantified emission limitation or reduction commitment (2008–2012) (percentage of base year or period) | Quantified emission limitation or reduction commitment (2013–2020) (percentage of base year or period) | Reference year[1] | Quantified emission limitation or reduction commitment (2013–2020) (expressed as percentage of reference year)[1] | Pledges for the reduction of greenhouse gas emissions by 2020 (percentage of reference year)[2] | \n|---|---|---|---|---|---|",
+   "words": 153,
+   "text": "| Portugal | 92 | 80[4] | NA | NA |  | \n| Romania* | 92 | 80[4] | NA | NA |  | \n| Slovakia* | 92 | 80[4] | NA | NA |  | \n| Slovenia* | 92 | 80[4] | NA | NA |  | \n| Spain | 92 | 80[4] | NA | NA |  | \n| Sweden | 92 | 80[4] | NA | NA |  | \n| Switzerland | 92 | 84.2 | 1990 | NA | -20% to -30%[11] | \n| Ukraine* | 100 | 76[12] | 1990 | NA | -20% | \n| United Kingdom | 92 | 80[4] | NA | NA |  | \n| Party | Quantified emission limitation or reduction commitment (2008–2012) (percentage of base year or period) | \n|---|---|\n| Canada[13] | 94 | \n| Japan[14] | 94 | \n| New Zealand[15] | 100 | \n| Russian Federation[16]* | 100 |"
+  },
+  {
+   "id": "P5",
+   "url": "https://unfccc.int/files/kyoto_protocol/compliance/plenary/application/pdf/cc-2012-1_annual_compilation_and_acctg_report_2012.pdf",
+   "title": "Annual compilation and accounting report for Annex B Parties under the Kyoto Protocol for 2012",
+   "start": 56109,
+   "context": "",
+   "header": "",
+   "words": 130,
+   "text": "parameters under the Kyoto Protocol, its GHG emissions and removals, the holdings of \nKyoto Protocol units by account type, and transactions of Kyoto Protocol units. \nTable 11 \nKey initial accounting parameters under the Kyoto Protocol for Belgium (final values) \nParameter Value Unit \nTotal base year emissionsa\n 145 728 763 t CO2 eq \nQuantified emission limitation and reduction commitment as inscribed in Annex B \nto the Kyoto Protocol or in accordance with Article 4 of the Kyoto Protocol 92.5 per cent \nAssigned amount pursuant to Article 3, paragraphs 7 and 8, of the Kyoto Protocol \nfor the first commitment period 673 995 528 t CO2 eq \nCommitment period reserve after the 2011 annual review 606 595 975 t CO2 eq \nLimitation on the additions to and subtractions from Belgium’s assigned amount"
+  },
+  {
+   "id": "P6",
+   "url": "https://www.everycrsreport.com/reports/RL30692.html",
+   "title": "Global Climate Change: The Kyoto Protocol",
+   "start": 10485,
+   "context": "",
+   "header": "",
+   "words": 111,
+   "text": "Annex B to the Kyoto Protocol lists 39 nations, including the United States, the European Union plus the individual EU nations, Japan, and many of the former Communist nations (the same countries as Annex I to the UNFCCC). The amounts for each country are listed as percentages of the base year, 1990 (except for some former Communist countries), and range from 92% (a reduction of 8%) for most European countries -- to 110% (an increase of 10%) for Iceland. The United States agreed to a commitment on this list to 93%, or a reduction of 7%below 1990 levels, to be achieved as an average over the five year commitment period, 2008-2012."
+  },
+  {
+   "id": "P7",
+   "url": "https://m.likumi.lv/ta/id/277129-doha-amendment-to-the-kyoto-protocol",
+   "title": "Darbības ar dokumentu",
+   "start": 10708,
+   "context": "",
+   "header": "",
+   "words": 138,
+   "text": "\"7 bis. In the second quantified emission limitation and reduction commitment period, from 2013 to 2020, the assigned amount for each Party included in Annex I shall be equal to the percentage inscribed for it in the third column of the table contained in Annex B of its aggregate anthropogenic carbon dioxide equivalent emissions of the greenhouse gases listed in Annex A in 1990, or the base year or period determined in accordance with paragraph 5 above, multiplied by eight. Those Parties included in Annex I for whom land-use change and forestry constituted a net source of greenhouse gas emissions in 1990 shall include in their 1990 emissions base year or period the aggregate anthropogenic carbon dioxide equivalent emissions by sources minus removals by sinks in 1990 from land-use change for the purposes of calculating their assigned amount.\""
+  },
+  {
+   "id": "P8",
+   "url": "https://unfccc.int/files/kyoto_protocol/compliance/plenary/application/pdf/cc-2012-1_annual_compilation_and_acctg_report_2012.pdf",
+   "title": "Annual compilation and accounting report for Annex B Parties under the Kyoto Protocol for 2012",
+   "start": 14343,
+   "context": "",
+   "header": "",
+   "words": 121,
+   "text": "by the European Community of its instrument of approval to the Kyoto Protocol on 31 May 2002. \n III. Main accounting parameters \n A. Key initial accounting parameters \n13. Table 2 shows definitions of the base year chosen for the accounting of fluorinated \ngases (F-gases) (hydrofluorocarbons, perfluorocarbons and sulphur hexafluoride), GHG \nemissions from the sources listed in Annex A to the Kyoto Protocol in the base year and \nassigned amounts established pursuant to Article 3, paragraphs 7 and 8, of the Kyoto \nProtocol. \nTable 2 \nBase year emissions and assigned amounts for the first commitment period under the \nKyoto Protocol\nParty \nBase year defined under the KPa Base year \nemissionsb\n(t CO2 eq)\nEmission \nreduction/limitation target, \n% of base year level Assigned amount"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nIn the Kyoto Protocol's Annex B, what emission limit, as a percentage of base-year emissions, was set for Japan?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Annual compilation and accounting report for Annex B Parties under the Kyoto Protocol for 2012)\n16. The assigned amount pursuant to Article 3, paragraphs 7 and 8, of the Kyoto \nProtocol for the first commitment period for a Party is calculated as the percentage \ninscribed for it in Annex B to the Kyoto Protocol of its aggregate anthropogenic CO2 eq \nemissions of the GHGs from sources listed in Annex A to the Kyoto Protocol in the base \nyear, plus emissions from deforestation in the base year or period for those Parties for \nwhich LULUCF constituted a net source of GHG emissions in 1990, multiplied by five. In \naccordance with Article 4, paragraph 1, of the Kyoto Protocol the assigned amounts for 15 \nEU member States have been calculated under the EU burden-sharing agreement. Based on\n\n[P2] (from Doha Amendment to the Kyoto Protocol - Wikisource, the free online library; A. Annex B to the Kyoto Protocol)\n| Party | Quantified emission limitation or reduction commitment (2008–2012) (percentage of base year or period) | Quantified emission limitation or reduction commitment (2013–2020) (percentage of base year or period) | Reference year[1] | Quantified emission limitation or reduction commitment (2013–2020) (expressed as percentage of reference year)[1] | Pledges for the reduction of greenhouse gas emissions by 2020 (percentage of reference year)[2] | \n|---|---|---|---|---|---|\n| Australia | 108 | 99.5 | 2000 | 98 | –5 to –15% or –25%[3] | \n| Austria | 92 | 80[4] | NA | NA |  | \n| Belarus[5]* |  | 88 | 1990 | NA | -8% | \n| Belgium | 92 | 80[4] | NA | NA |  | \n| Bulgaria* | 92 | 80[4] | NA | NA |  | \n| Croatia* | 95 | 80[6] | NA | NA | -20%/-30%[7] | \n| Cyprus |  | 80[4] | NA | NA |  | \n| Czech Repubic* | 92 | 80[4] | NA | NA |  | \n| Denmark | 92 | 80[4] | NA | NA |  | \n| Estonia* | 92 | 80[4] | NA | NA |  | \n| European Union | 92 | 80[4] | 1990 | NA | -20%/-30%[7] | \n| Finland | 92 | 80[4] | NA | NA |  | \n| France | 92 | 80[4] | NA | NA |  | \n| Germany | 92 | 80[4] | NA | NA |  | \n| Greece | 92 | 80[4] | NA | NA |  |\n\n[P3] (from Doha Amendment to the Kyoto Protocol - Wikisource, the free online library; A. Annex B to the Kyoto Protocol)\n| Party | Quantified emission limitation or reduction commitment (2008–2012) (percentage of base year or period) | Quantified emission limitation or reduction commitment (2013–2020) (percentage of base year or period) | Reference year[1] | Quantified emission limitation or reduction commitment (2013–2020) (expressed as percentage of reference year)[1] | Pledges for the reduction of greenhouse gas emissions by 2020 (percentage of reference year)[2] | \n|---|---|---|---|---|---|\n| Greece | 92 | 80[4] | NA | NA |  | \n| Hungary* | 94 | 80[4] | NA | NA |  | \n| Iceland | 110 | 80[8] | NA | NA |  | \n| Ireland | 92 | 80[4] | NA | NA |  | \n| Italy | 92 | 80[4] | NA | NA |  | \n| Kazakhstan* |  | 95 | 1990 | 95 | -7% | \n| Latvia* | 92 | 80[4] | NA | NA |  | \n| Liechtenstein | 92 | 84 | 1990 | 84 | -20%/-30%[9] | \n| Lithuania* | 92 | 80[4] | NA | NA |  | \n| Luxembourg | 92 | 80[4] | NA | NA |  | \n| Malta |  | 80[4] | NA | NA |  | \n| Monaco | 92 | 78 | 1990 | 78 | -30% | \n| Netherlands | 92 | 80[4] | NA | NA |  | \n| Norway | 101 | 84 | 1990 | 84 | -30% to -40%[10] | \n| Poland* | 94 | 80[4] | NA | NA |  | \n| Portugal | 92 | 80[4] | NA | NA |  |\n\n[P4] (from Doha Amendment to the Kyoto Protocol - Wikisource, the free online library; A. Annex B to the Kyoto Protocol)\n| Party | Quantified emission limitation or reduction commitment (2008–2012) (percentage of base year or period) | Quantified emission limitation or reduction commitment (2013–2020) (percentage of base year or period) | Reference year[1] | Quantified emission limitation or reduction commitment (2013–2020) (expressed as percentage of reference year)[1] | Pledges for the reduction of greenhouse gas emissions by 2020 (percentage of reference year)[2] | \n|---|---|---|---|---|---|\n| Portugal | 92 | 80[4] | NA | NA |  | \n| Romania* | 92 | 80[4] | NA | NA |  | \n| Slovakia* | 92 | 80[4] | NA | NA |  | \n| Slovenia* | 92 | 80[4] | NA | NA |  | \n| Spain | 92 | 80[4] | NA | NA |  | \n| Sweden | 92 | 80[4] | NA | NA |  | \n| Switzerland | 92 | 84.2 | 1990 | NA | -20% to -30%[11] | \n| Ukraine* | 100 | 76[12] | 1990 | NA | -20% | \n| United Kingdom | 92 | 80[4] | NA | NA |  | \n| Party | Quantified emission limitation or reduction commitment (2008–2012) (percentage of base year or period) | \n|---|---|\n| Canada[13] | 94 | \n| Japan[14] | 94 | \n| New Zealand[15] | 100 | \n| Russian Federation[16]* | 100 |\n\n[P5] (from Annual compilation and accounting report for Annex B Parties under the Kyoto Protocol for 2012)\nparameters under the Kyoto Protocol, its GHG emissions and removals, the holdings of \nKyoto Protocol units by account type, and transactions of Kyoto Protocol units. \nTable 11 \nKey initial accounting parameters under the Kyoto Protocol for Belgium (final values) \nParameter Value Unit \nTotal base year emissionsa\n 145 728 763 t CO2 eq \nQuantified emission limitation and reduction commitment as inscribed in Annex B \nto the Kyoto Protocol or in accordance with Article 4 of the Kyoto Protocol 92.5 per cent \nAssigned amount pursuant to Article 3, paragraphs 7 and 8, of the Kyoto Protocol \nfor the first commitment period 673 995 528 t CO2 eq \nCommitment period reserve after the 2011 annual review 606 595 975 t CO2 eq \nLimitation on the additions to and subtractions from Belgium’s assigned amount\n\n[P6] (from Global Climate Change: The Kyoto Protocol)\nAnnex B to the Kyoto Protocol lists 39 nations, including the United States, the European Union plus the individual EU nations, Japan, and many of the former Communist nations (the same countries as Annex I to the UNFCCC). The amounts for each country are listed as percentages of the base year, 1990 (except for some former Communist countries), and range from 92% (a reduction of 8%) for most European countries -- to 110% (an increase of 10%) for Iceland. The United States agreed to a commitment on this list to 93%, or a reduction of 7%below 1990 levels, to be achieved as an average over the five year commitment period, 2008-2012.\n\n[P7] (from Darbības ar dokumentu)\n\"7 bis. In the second quantified emission limitation and reduction commitment period, from 2013 to 2020, the assigned amount for each Party included in Annex I shall be equal to the percentage inscribed for it in the third column of the table contained in Annex B of its aggregate anthropogenic carbon dioxide equivalent emissions of the greenhouse gases listed in Annex A in 1990, or the base year or period determined in accordance with paragraph 5 above, multiplied by eight. Those Parties included in Annex I for whom land-use change and forestry constituted a net source of greenhouse gas emissions in 1990 shall include in their 1990 emissions base year or period the aggregate anthropogenic carbon dioxide equivalent emissions by sources minus removals by sinks in 1990 from land-use change for the purposes of calculating their assigned amount.\"\n\n[P8] (from Annual compilation and accounting report for Annex B Parties under the Kyoto Protocol for 2012)\nby the European Community of its instrument of approval to the Kyoto Protocol on 31 May 2002. \n III. Main accounting parameters \n A. Key initial accounting parameters \n13. Table 2 shows definitions of the base year chosen for the accounting of fluorinated \ngases (F-gases) (hydrofluorocarbons, perfluorocarbons and sulphur hexafluoride), GHG \nemissions from the sources listed in Annex A to the Kyoto Protocol in the base year and \nassigned amounts established pursuant to Article 3, paragraphs 7 and 8, of the Kyoto \nProtocol. \nTable 2 \nBase year emissions and assigned amounts for the first commitment period under the \nKyoto Protocol\nParty \nBase year defined under the KPa Base year \nemissionsb\n(t CO2 eq)\nEmission \nreduction/limitation target, \n% of base year level Assigned amount\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2903,
+ "input_tokens_system": 552,
+ "input_tokens_user": 2351,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 33.0
+}

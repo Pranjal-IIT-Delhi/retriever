@@ -1,0 +1,728 @@
+{
+ "id": "exp-seasons",
+ "question": "What causes the seasons on Earth?",
+ "category": "explain",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "What causes the seasons on Earth?",
+  "causes seasons Earth"
+ ],
+ "search_calls": [
+  {
+   "provider": "tavily",
+   "query": "What causes the seasons on Earth?",
+   "outcome": "HTTPStatusError",
+   "results": null,
+   "seconds": 0.594,
+   "error": "Client error '432 ' for url 'https://api.tavily.com/search'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/432"
+  },
+  {
+   "provider": "tavily",
+   "query": "causes seasons Earth",
+   "outcome": "HTTPStatusError",
+   "results": null,
+   "seconds": 0.609,
+   "error": "Client error '432 ' for url 'https://api.tavily.com/search'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/432"
+  },
+  {
+   "provider": "exa",
+   "query": "What causes the seasons on Earth?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.906,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "causes seasons Earth",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.938,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "causes seasons Earth",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 3.109,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "What causes the seasons on Earth?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 5.078,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "What causes the seasons on Earth?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 12.719,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "causes seasons Earth",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 18.688,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "tavily": 2,
+  "exa": 2,
+  "jina": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 12.0,
+ "search_results": {
+  "What causes the seasons on Earth?": [
+   {
+    "rank": 1,
+    "url": "https://www.nesdis.noaa.gov/about/k-12-education/understanding-our-planet/why-does-earth-have-seasons",
+    "title": "Why does Earth have Seasons? | NESDIS",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://education.nationalgeographic.org/resource/the-reason-for-the-seasons/",
+    "title": "The Reason for the Seasons - National Geographic Education",
+    "provider": "jina"
+   },
+   {
+    "rank": 3,
+    "url": "https://weather.metoffice.gov.uk/learn-about/weather/seasons",
+    "title": "The four seasons - Met Office",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://spaceplace.nasa.gov/seasons/",
+    "title": "What Causes the Seasons?",
+    "provider": "jina"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Season",
+    "title": "Season",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://spaceplace.nasa.gov/seasons/en/",
+    "title": "What Causes the Seasons? | NASA Space Place – NASA Science for Kids",
+    "provider": "exa"
+   }
+  ],
+  "causes seasons Earth": [
+   {
+    "rank": 1,
+    "url": "https://www.nesdis.noaa.gov/about/k-12-education/understanding-our-planet/why-does-earth-have-seasons",
+    "title": "Why does Earth have Seasons? | NESDIS | National Environmental Satellite, Data, and Information Service",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://education.nationalgeographic.org/resource/the-reason-for-the-seasons/",
+    "title": "The Reason for the Seasons",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://spaceplace.nasa.gov/seasons/en/",
+    "title": "What Causes the Seasons? | NASA Space Place – NASA Science for Kids",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://spaceplace.nasa.gov/seasons/",
+    "title": "What Causes the Seasons?",
+    "provider": "jina"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Season",
+    "title": "Season",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/Earth",
+    "title": "Earth",
+    "provider": "wikipedia"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://spaceplace.nasa.gov/seasons/",
+   "site": "spaceplace.nasa.gov",
+   "title": "What Causes the Seasons?",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 3048
+  },
+  {
+   "rank": 2,
+   "url": "https://spaceplace.nasa.gov/seasons/en/",
+   "site": "spaceplace.nasa.gov",
+   "title": "What Causes the Seasons? | NASA Space Place – NASA Science for Kids",
+   "verdict": "duplicate",
+   "note": "same page as https://spaceplace.nasa.gov/seasons/",
+   "via": "",
+   "chars": 3048
+  },
+  {
+   "rank": 3,
+   "url": "https://education.nationalgeographic.org/resource/the-reason-for-the-seasons/",
+   "site": "education.nationalgeographic.org",
+   "title": "The Reason for the Seasons - National Geographic Education",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 14499
+  },
+  {
+   "rank": 4,
+   "url": "https://www.nesdis.noaa.gov/about/k-12-education/understanding-our-planet/why-does-earth-have-seasons",
+   "site": "nesdis.noaa.gov",
+   "title": "Why does Earth have Seasons? | NESDIS",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 3262
+  },
+  {
+   "rank": 5,
+   "url": "https://weather.metoffice.gov.uk/learn-about/weather/seasons",
+   "site": "weather.metoffice.gov.uk",
+   "title": "The four seasons - Met Office",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 694
+  },
+  {
+   "rank": 6,
+   "url": "https://en.wikipedia.org/wiki/Earth",
+   "site": "en.wikipedia.org",
+   "title": "Earth",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 127321
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/Season",
+   "site": "en.wikipedia.org",
+   "title": "Season",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 47285
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Season",
+   "title": "Season - Wikipedia",
+   "start": 73,
+   "context": "",
+   "header": "",
+   "words": 108,
+   "text": "A season is a division of the year[2] based on changes in weather, ecology, and the number of daylight hours in a given region. On Earth, seasons are the result of the axial parallelism of Earth's tilted orbit around the Sun.[3][4][5] In temperate and polar regions, the seasons are marked by changes in the intensity of sunlight that reaches the Earth's surface, variations of which may cause animals to undergo hibernation or to migrate, and plants to be dormant. Various cultures define the number and nature of seasons based on regional variations, and as such there are a number of both modern and historical definitions of the seasons."
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Season",
+   "title": "Season - Wikipedia",
+   "start": 2086,
+   "context": "",
+   "header": "",
+   "words": 136,
+   "text": "Seasons often hold special significance for agrarian societies, whose lives revolve around planting and harvest times, and the change of seasons is often attended by ritual. The definition of seasons is also cultural. In India, from ancient times to the present day, six seasons or Ritu based on south Asian religious or cultural calendars are recognised and identified for purposes such as agriculture and trade.\nCauses and effects\n[edit]\nAxial parallelism\n[edit]\n\nThe Earth's orbit exhibits approximate axial parallelism, maintaining its direction toward Polaris (the \"North Star\") year-round. This is one of the primary reasons for the Earth's seasons, as illustrated by the diagram to the right.[6][7][8][9] Minor variation in the direction of the axis, known as axial precession, takes place over the course of 26,000 years, and therefore is not noticeable to modern human civilization."
+  },
+  {
+   "id": "P3",
+   "url": "https://weather.metoffice.gov.uk/learn-about/weather/seasons",
+   "title": "The four seasons",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 123,
+   "text": "The four seasons\nWe often talk about the seasons - spring, summer, autumn and winter - and the weather that they bring, but what causes them and when do they begin and end?\nWhat causes the seasons?\nThe seasons are a result of the 23.5 degrees of tilt of Earth's rotational axis in relation to its orbit around the Sun. This tilt means that throughout Earth's orbit around the Sun (our calendar year) certain areas of the globe are tilted towards the Sun, while other areas are tilted away from it.\nThis creates a difference in the amount of solar radiation (or sunlight) that reaches different parts of the Earth, therefore creating the global cycle of fluctuations that we know as the seasons."
+  },
+  {
+   "id": "P4",
+   "url": "https://education.nationalgeographic.org/resource/the-reason-for-the-seasons/",
+   "title": "The Reason for the Seasons",
+   "start": 809,
+   "context": "",
+   "header": "",
+   "words": 133,
+   "text": "Overview\nOne common misconception that students have about seasons is that seasons are due to how close or far the Earth is to the sun. The changing position of the Earth’s tilt is the reason for the differences in temperature and length of daylight that distinguish the seasons. When the Northern Hemisphere of the Earth is leaning toward the sun, it receives direct sunlight. The warmth of direct rays causes spring and then summer in that part of the globe. When the Northern Hemisphere of the Earth is leaning away from the sun, it receives more indirect sunlight. The cooling effects of more indirect sunlight cause autumn and winter. Because of the Earth’s approximately 23.5º tilt, the seasons in the Northern and Southern Hemispheres are reversed, about six months apart from each other."
+  },
+  {
+   "id": "P5",
+   "url": "https://education.nationalgeographic.org/resource/the-reason-for-the-seasons/",
+   "title": "The Reason for the Seasons",
+   "start": 11018,
+   "context": "",
+   "header": "",
+   "words": 168,
+   "text": "Informal Assessment\nAsk students to orally explain how the interaction between the sun and Earth affects seasons here on Earth, and what happens with the sun's rays during the different seasons. Encourage them to use vocabulary terms axis, tilt, direct sunlight, and indirect sunlight in their responses.\nExtending the Learning\nExplain to students that every planet in our solar system has seasons. But the seasons that occur on other planets are extremely different from the traditional spring, summer, autumn, and winter that we experience on Earth. Remind students that the two reasons seasons occur are the tilt of a planet’s axis and its orbit around the sun. Ask: A planet’s axis might have a smaller or larger tilt than Earth’s. Which would cause more extreme seasons—a smaller or larger tilt? (larger) A planet’s orbit might be closer to or farther away from the sun than Earth. Which would cause more extreme seasons—being closer or farther away? (closer) Have students explain their answers using evidence from the hands-on activity."
+  },
+  {
+   "id": "P6",
+   "url": "https://education.nationalgeographic.org/resource/the-reason-for-the-seasons/",
+   "title": "The Reason for the Seasons",
+   "start": 3041,
+   "context": "",
+   "header": "",
+   "words": 232,
+   "text": "2. Build background about what causes seasons.\nUse a globe and gesture to introduce the vocabulary terms tilt and axis, the imaginary line between the North and South Poles. Then explain the following to students: The Earth rotates on an axis that is tilted. In other words, our planet never stands upright—it is always leaning to the side. The direction of this lean does not change significantly over the course of a year, but it does shift gradually over millennia. As the Earth travels along its orbit, it sometimes leans toward the sun and sometimes away from the sun. Display the diagram “Seasons” for students, and point to the parts of the diagram as you explain the following: If you live in the Northern Hemisphere, you live on the part of the Earth that is north of the Equator. When the Northern Hemisphere is tilted toward the sun, you experience summer. When the Northern Hemisphere is tilted away from the sun, you experience winter. Ask: How would this change if you lived in the Southern Hemisphere? (The opposite would happen. When the Earth's axis is tilted toward the sun for the Northern Hemisphere, the people in the Northern Hemisphere experience summer, while at the same time, the Southern Hemisphere is tilted away from the sun and the people there experience winter. When the Northern Hemisphere experiences winter, the Southern Hemisphere experiences summer.)"
+  },
+  {
+   "id": "P7",
+   "url": "https://spaceplace.nasa.gov/seasons/",
+   "title": "What Causes the Seasons?",
+   "start": 1322,
+   "context": "",
+   "header": "",
+   "words": 123,
+   "text": "Earth has seasons because its axis doesn't stand up straight.\nBut what caused Earth to tilt?\n \nLong, long ago, when Earth was young, it is thought that something big hit Earth and knocked it off-kilter. So instead of rotating with its axis straight up and down, it leans over a bit.\nBy the way, that big thing that hit Earth is called Theia. It also blasted a big hole in the surface. That big hit sent a huge amount of dust and rubble into orbit. Most scientists think that that rubble, in time, became our Moon.\nAs Earth orbits the Sun, its tilted axis always points in the same direction. So, throughout the year, different parts of Earth get the Sun’s direct rays."
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Season",
+   "title": "Season - Wikipedia",
+   "start": 4977,
+   "context": "",
+   "header": "",
+   "words": 140,
+   "text": "- Animation of Earth as seen daily from the Sun looking at UTC+02:00, showing the solstice and changing seasons\n-  Two images showing the amount of reflected sunlight at southern and northern summer solstices respectively (watts / m2)\nElliptical Earth orbit\n[edit]\n\nCompared to axial parallelism and axial tilt, other factors contribute little to seasonal temperature changes.[5] The seasons are not the result of the variation in Earth's distance to the Sun because of its elliptical orbit.[11] In fact, Earth reaches perihelion (the point in its orbit closest to the Sun) in January, and it reaches aphelion (the point farthest from the Sun) in July, so the slight contribution of orbital eccentricity opposes the temperature trends of the seasons in the Northern Hemisphere.[12] In general, the effect of orbital eccentricity on Earth's seasons is a 7% variation in sunlight received."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhat causes the seasons on Earth?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Season - Wikipedia)\nA season is a division of the year[2] based on changes in weather, ecology, and the number of daylight hours in a given region. On Earth, seasons are the result of the axial parallelism of Earth's tilted orbit around the Sun.[3][4][5] In temperate and polar regions, the seasons are marked by changes in the intensity of sunlight that reaches the Earth's surface, variations of which may cause animals to undergo hibernation or to migrate, and plants to be dormant. Various cultures define the number and nature of seasons based on regional variations, and as such there are a number of both modern and historical definitions of the seasons.\n\n[P2] (from Season - Wikipedia)\nSeasons often hold special significance for agrarian societies, whose lives revolve around planting and harvest times, and the change of seasons is often attended by ritual. The definition of seasons is also cultural. In India, from ancient times to the present day, six seasons or Ritu based on south Asian religious or cultural calendars are recognised and identified for purposes such as agriculture and trade.\nCauses and effects\n[edit]\nAxial parallelism\n[edit]\n\nThe Earth's orbit exhibits approximate axial parallelism, maintaining its direction toward Polaris (the \"North Star\") year-round. This is one of the primary reasons for the Earth's seasons, as illustrated by the diagram to the right.[6][7][8][9] Minor variation in the direction of the axis, known as axial precession, takes place over the course of 26,000 years, and therefore is not noticeable to modern human civilization.\n\n[P3] (from The four seasons)\nThe four seasons\nWe often talk about the seasons - spring, summer, autumn and winter - and the weather that they bring, but what causes them and when do they begin and end?\nWhat causes the seasons?\nThe seasons are a result of the 23.5 degrees of tilt of Earth's rotational axis in relation to its orbit around the Sun. This tilt means that throughout Earth's orbit around the Sun (our calendar year) certain areas of the globe are tilted towards the Sun, while other areas are tilted away from it.\nThis creates a difference in the amount of solar radiation (or sunlight) that reaches different parts of the Earth, therefore creating the global cycle of fluctuations that we know as the seasons.\n\n[P4] (from The Reason for the Seasons)\nOverview\nOne common misconception that students have about seasons is that seasons are due to how close or far the Earth is to the sun. The changing position of the Earth’s tilt is the reason for the differences in temperature and length of daylight that distinguish the seasons. When the Northern Hemisphere of the Earth is leaning toward the sun, it receives direct sunlight. The warmth of direct rays causes spring and then summer in that part of the globe. When the Northern Hemisphere of the Earth is leaning away from the sun, it receives more indirect sunlight. The cooling effects of more indirect sunlight cause autumn and winter. Because of the Earth’s approximately 23.5º tilt, the seasons in the Northern and Southern Hemispheres are reversed, about six months apart from each other.\n\n[P5] (from The Reason for the Seasons)\nInformal Assessment\nAsk students to orally explain how the interaction between the sun and Earth affects seasons here on Earth, and what happens with the sun's rays during the different seasons. Encourage them to use vocabulary terms axis, tilt, direct sunlight, and indirect sunlight in their responses.\nExtending the Learning\nExplain to students that every planet in our solar system has seasons. But the seasons that occur on other planets are extremely different from the traditional spring, summer, autumn, and winter that we experience on Earth. Remind students that the two reasons seasons occur are the tilt of a planet’s axis and its orbit around the sun. Ask: A planet’s axis might have a smaller or larger tilt than Earth’s. Which would cause more extreme seasons—a smaller or larger tilt? (larger) A planet’s orbit might be closer to or farther away from the sun than Earth. Which would cause more extreme seasons—being closer or farther away? (closer) Have students explain their answers using evidence from the hands-on activity.\n\n[P6] (from The Reason for the Seasons)\n2. Build background about what causes seasons.\nUse a globe and gesture to introduce the vocabulary terms tilt and axis, the imaginary line between the North and South Poles. Then explain the following to students: The Earth rotates on an axis that is tilted. In other words, our planet never stands upright—it is always leaning to the side. The direction of this lean does not change significantly over the course of a year, but it does shift gradually over millennia. As the Earth travels along its orbit, it sometimes leans toward the sun and sometimes away from the sun. Display the diagram “Seasons” for students, and point to the parts of the diagram as you explain the following: If you live in the Northern Hemisphere, you live on the part of the Earth that is north of the Equator. When the Northern Hemisphere is tilted toward the sun, you experience summer. When the Northern Hemisphere is tilted away from the sun, you experience winter. Ask: How would this change if you lived in the Southern Hemisphere? (The opposite would happen. When the Earth's axis is tilted toward the sun for the Northern Hemisphere, the people in the Northern Hemisphere experience summer, while at the same time, the Southern Hemisphere is tilted away from the sun and the people there experience winter. When the Northern Hemisphere experiences winter, the Southern Hemisphere experiences summer.)\n\n[P7] (from What Causes the Seasons?)\nEarth has seasons because its axis doesn't stand up straight.\nBut what caused Earth to tilt?\n \nLong, long ago, when Earth was young, it is thought that something big hit Earth and knocked it off-kilter. So instead of rotating with its axis straight up and down, it leans over a bit.\nBy the way, that big thing that hit Earth is called Theia. It also blasted a big hole in the surface. That big hit sent a huge amount of dust and rubble into orbit. Most scientists think that that rubble, in time, became our Moon.\nAs Earth orbits the Sun, its tilted axis always points in the same direction. So, throughout the year, different parts of Earth get the Sun’s direct rays.\n\n[P8] (from Season - Wikipedia)\n- Animation of Earth as seen daily from the Sun looking at UTC+02:00, showing the solstice and changing seasons\n-  Two images showing the amount of reflected sunlight at southern and northern summer solstices respectively (watts / m2)\nElliptical Earth orbit\n[edit]\n\nCompared to axial parallelism and axial tilt, other factors contribute little to seasonal temperature changes.[5] The seasons are not the result of the variation in Earth's distance to the Sun because of its elliptical orbit.[11] In fact, Earth reaches perihelion (the point in its orbit closest to the Sun) in January, and it reaches aphelion (the point farthest from the Sun) in July, so the slight contribution of orbital eccentricity opposes the temperature trends of the seasons in the Northern Hemisphere.[12] In general, the effect of orbital eccentricity on Earth's seasons is a 7% variation in sunlight received.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2082,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1530,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [
+  "search tavily (What causes the seasons on Earth?): HTTPStatusError Client error '432 ' for url 'https://api.tavily.com/search'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/432",
+  "search tavily (causes seasons Earth): HTTPStatusError Client error '432 ' for url 'https://api.tavily.com/search'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/432"
+ ],
+ "seconds": 23.7
+}

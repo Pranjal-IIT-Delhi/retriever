@@ -51,6 +51,13 @@ def model_reply(schema: str, user: str) -> dict:
                     {"term": "In feet", "text": "About {result} feet.", "claims": ["C1"], "calc": "330 m to ft"},
                     {"term": "Opening", "text": "It opened in 1889 for the World's Fair.", "claims": ["C1"]},
                     {"term": "Builder", "text": "Gustave Eiffel designed it alone in Lyon.", "claims": ["C1"]}]}
+    if schema == "RoundReply":  # rounds mode, the default: one reply a round
+        if "330 metres tall" in user:
+            return {"facts": [{"id": "F1", "passage_id": "P1", "quote": WEB_QUOTE}],
+                    "answer": {"title": "Eiffel Tower height",
+                               "tldr": {"text": "The Eiffel Tower is 330 metres tall.", "claims": ["F1"]}},
+                    "follow_ups": []}
+        return {"answer": {"title": "Not found", "tldr": {"text": "", "claims": []}}, "follow_ups": []}
     if schema == "ReaderAnswer":
         return {"answer": "330 metres"}
     return {}

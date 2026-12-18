@@ -61,13 +61,13 @@ class Candidate:
     question: str
     url: str
     start: int
-    text: str  # what the scorers read: the passage with its table or list context
+    text: str  # what the scorers read: the passage with its table or list context (scored_text)
     label: str  # yes, ok or no
     table: bool
 
 
 async def candidates(fixtures: list[dict], settings) -> list[Candidate]:
-    from retriever.evidence import hybrid_rank, passage_text, split_passages
+    from retriever.evidence import hybrid_rank, scored_text, split_passages, table_ruler
     from retriever.models import Document, SearchHit
     from retriever.pages import first_good
     from retriever.search import pick_pages
@@ -80,10 +80,11 @@ async def candidates(fixtures: list[dict], settings) -> list[Candidate]:
         pages = {u: Document(**p) for u, p in f["pages"].items()}
         docs = first_good(hits, pages, f.get("verdicts") or {}, settings.pages_per_subquestion)
         passages = [p for d in docs for p in split_passages(d, settings.passage_words, settings.table_headers,
-                                                             settings.table_passage_words, settings.whole_page_words)]
+                                                             table_ruler(settings), settings.whole_page_words,
+                                                             settings.table_section_titles)]
         for p in hybrid_rank(q, passages, settings):
             label = "yes" if states(p.text, f["expected"], f.get("aliases")) else "no"
-            out.append(Candidate(f["id"], q, p.url, p.start, passage_text(p), label,
+            out.append(Candidate(f["id"], q, p.url, p.start, scored_text(p), label,
                                  any(line.lstrip().startswith("|") for line in p.text.splitlines())))
     return out
 

@@ -1,0 +1,131 @@
+"""Each question's box in the terminal (retriever.boxes): the question, the sites, the passage
+picked, the expected answer, and the model's answer; and a live box that never wraps a line."""
+
+import io
+import json
+import re
+
+from rich.console import Console
+
+from retriever.boxes import excerpt, live_box, page_title, passages_box, result_box, site_of
+from retriever.cli import Board, step_lines
+from retriever.models import Passage
+
+CARDS = [{"site": "history.html", "state": "used", "note": "", "via": "", "chars": 274},
+         {"site": "jstor.org", "state": "blocked", "note": "HTTP 403", "via": "", "chars": 0},
+         {"site": "en.wikipedia.org", "state": "read", "note": "", "via": "", "chars": 25000}]
+GRIDS = {"R1": {"grid": "R1", "title": "q", "cards": CARDS}}
+TEXT = ("Company history Halvorsen Kite Works was founded in Bergen in 2011 by Ingrid Halvorsen, who started by "
+        "repairing kites for local festivals in a small workshop near the harbour.")
+
+
+def draw(renderable, width=110) -> str:
+    out = io.StringIO()
+    Console(file=out, width=width, legacy_windows=False).print(renderable)
+    return out.getvalue()
+
+
+def search_row(**changes):
+    row = {"id": "local-founded", "question": "When was Halvorsen Kite Works founded?", "expected": ["2011"],
+           "search_only": True, "passages": 4, "pages_read": 2, "searches": 2, "found": True, "found_in": 1,
+           "seconds": 1.5, "top_passages": [{"n": 1, "url": "file:///evals/folder/company/history.html",
+                                             "title": "Company history (company/history.html)", "text": TEXT}]}
+    return {**row, **changes}
+
+
+def test_a_found_question_shows_the_question_the_sites_the_top_passage_and_the_expected_value():
+    shown = draw(result_box(search_row(), GRIDS, label="1/5 · local-founded", outcome="found"))
+    assert "1/5 · local-founded" in shown and "Question   When was Halvorsen Kite Works founded?" in shown
+    assert "2 pages read (1 used), 1 blocked" in shown and "jstor.org  HTTP 403" in shown and "25k" in shown
+    assert "Top pick   passage 1 of 4 · history.html  Company history" in shown
+    assert "(company/history.html)" not in shown  # the title without the path the site already names
+    assert "founded in Bergen in 2011" in shown
+    assert re.search(r"Expected   2011 +✓ found in passage 1", shown)
+    assert "4 passages · 2 pages · 2 searches · ✓ found · 1.5 s" in shown
+
+
+def test_a_passage_lower_down_that_states_the_value_is_shown_under_the_top_pick():
+    row = search_row(found_in=3, top_passages=[{"n": 1, "url": "https://a.org/x", "title": "", "text": "Nothing here."},
+                                               {"n": 3, "url": "https://b.org/y", "title": "", "text": TEXT}])
+    shown = draw(result_box(row, {}, outcome="found"))
+    assert "passage 1 of 4 · a.org" in shown and re.search(r"States it +passage 3 of 4 · b\.org", shown)
+
+
+def test_a_question_not_found_says_so_with_a_red_box():
+    row = search_row(found=False, found_in=None, expected=["10.5"])
+    box = result_box(row, GRIDS, outcome="not found")
+    assert box.border_style == "red"
+    shown = draw(box)
+    assert re.search(r"Expected   10\.5 +✗ not in any of the 4 passages", shown) and "✗ not found" in shown
+
+
+def test_no_passages_and_failed_runs_say_what_happened():
+    shown = draw(result_box(search_row(passages=0, top_passages=[], found=False, found_in=None), {}, outcome="no passages"))
+    assert "Top pick   nothing relevant was found" in shown
+    shown = draw(result_box({"id": "q", "question": "Who?", "error": "R1: ConnectError"}, {}, outcome="failed"))
+    assert "Error      R1: ConnectError" in shown and "Expected" not in shown and "! failed" in shown
+
+
+def test_with_the_model_on_the_box_shows_its_answer_and_the_quote_it_cites():
+    row = {"id": "q", "question": "Which colour?", "expected": ["Yellow"], "answered": True, "correct": True,
+           "short_answer": "Yellow, with blue.", "tokens": 6210, "llm_calls": 3, "seconds": 21.3,
+           "answer_quotes": [{"quote": "The flag is blue and yellow.", "url": "https://en.wikipedia.org/wiki/Flag",
+                              "title": "Flag"}]}
+    shown = draw(result_box(row, GRIDS, outcome="correct"))
+    assert "Answer     Yellow, with blue." in shown and "From       en.wikipedia.org" in shown
+    assert "“The flag is blue and yellow.”" in shown and re.search(r"Expected   Yellow +✓ correct", shown)
+    assert "6,210 tokens · 3 model calls · ✓ correct" in shown
+    ungraded = draw(result_box({**row, "expected": [], "correct": None}, {}, outcome="not graded"))
+    assert "none in this set: a person reads the answer" in ungraded and "· · not graded" not in ungraded
+
+
+def test_a_long_passage_is_cut_around_the_expected_value_and_marks_it():
+    text = "Lead words. " * 60 + "The wingspan is 3.2 metres. " + "Tail words. " * 60
+    shown = excerpt(text, ["3.2"])
+    assert shown.plain.startswith("“…") and shown.plain.endswith("…”") and "3.2 metres" in shown.plain
+    assert len(shown.plain) < 340
+    assert any("yellow" in str(span.style) and shown.plain[span.start:span.end] == "3.2" for span in shown.spans)
+    assert excerpt("Short.", []).plain == "“Short.”"
+
+
+def test_sites_and_titles():
+    assert site_of("https://www.example.org/a/b") == "example.org"
+    assert site_of("file:///C:/notes/products/falcon-kite.md") == "falcon-kite.md"
+    assert page_title("Falcon kite (products/falcon-kite.md)", "file:///x/products/falcon-kite.md") == "Falcon kite"
+    assert page_title("travel/november-trade-fair.txt", "file:///x/travel/november-trade-fair.txt") == ""
+    assert page_title("Flag of Otago - Wikipedia", "https://en.wikipedia.org/wiki/Flag") == "Flag of Otago - Wikipedia"
+
+
+def test_the_live_box_keeps_one_line_a_step_however_long_the_question():
+    """A redraw must cover the last one exactly: no line of the live box may wrap, so its height
+    stays the same while a long question's search terms grow."""
+    question = "What was the earliest known media use of the theme song used by the show The Last Leg? " * 3
+    heights = set()
+    for searches in ([question], [question, "earliest known media use theme song The Last Leg " * 4]):
+        items = [{"id": "R1", "text": question, "kind": "planned", "state": "searching", "searches": searches}]
+        lines = draw(live_box(question, step_lines(items, question), {}, label="5/5 · frames-739", seconds=3),
+                     width=100).splitlines()
+        assert all(len(line) <= 100 for line in lines)
+        heights.add(len(lines))
+    assert heights == {4}  # top, question, step, bottom
+    assert "◔ R1  searching: earliest known media use" in "\n".join(lines)  # the question itself is not repeated
+
+
+def test_the_board_prints_the_result_box_when_given_the_row():
+    out = io.StringIO()
+    board = Board(Console(file=out, force_terminal=True, width=120, legacy_windows=False), total=1)
+    show = board.start("local-founded", "When was Halvorsen Kite Works founded?")
+    show("pages", json.dumps(GRIDS["R1"]))
+    board.finish("local-founded", "found (passage 1): ...", row=search_row())
+    board.close()
+    kept = re.sub(r"\x1b\[[0-9;?]*[A-Za-z]", "", out.getvalue())
+    assert "Top pick   passage 1 of 4 · history.html" in kept and "✓ found in passage 1" in kept
+
+
+def test_a_single_search_only_question_shows_the_top_passage_and_the_rest_one_line_each():
+    passages = [Passage(url="file:///x/history.html", title="Company history", text=TEXT, start=0),
+                Passage(url="https://b.org/y", text="Second passage " * 30, start=0)]
+    shown = draw(passages_box("When was it founded?", passages, GRIDS, seconds=2, searches=2))
+    assert "Top pick   passage 1 of 2 · history.html" in shown and "founded in Bergen in 2011" in shown
+    assert "Next       2. b.org  Second passage" in shown and "search only, no model called" in shown
+    assert all(len(line) <= 110 for line in shown.splitlines())

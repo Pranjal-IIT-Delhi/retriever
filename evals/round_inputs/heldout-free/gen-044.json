@@ -1,0 +1,691 @@
+{
+ "id": "gen-044",
+ "question": "According to the IPCC Sixth Assessment Report (Working Group I), how much warmer was global surface temperature in 2011–2020 than in 1850–1900?",
+ "category": "document",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "According to the IPCC Sixth Assessment Report (Working Group I), how much warmer was global surface temperature in 2011–2020 than in 1850–1900?",
+  "According IPCC Sixth Assessment Report Working Group much warmer global surface temperature 2011–2020 1850–1900"
+ ],
+ "search_calls": [
+  {
+   "provider": "ddgs",
+   "query": "According to the IPCC Sixth Assessment Report (Working Group I), how much warmer was global surface temperature in 2011–2020 than in 1850–1900?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.125,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "According IPCC Sixth Assessment Report Working Group much warmer global surface temperature 2011–2020 1850–1900",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.311,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "According IPCC Sixth Assessment Report Working Group much warmer global surface temperature 2011–2020 1850–1900",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 42.858,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "According to the IPCC Sixth Assessment Report (Working Group I), how much warmer was global surface temperature in 2011–2020 than in 1850–1900?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 102.279,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "ddgs": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 8,
+ "wikimedia_wait_seconds": 101.0,
+ "search_results": {
+  "According IPCC Sixth Assessment Report Working Group much warmer global surface temperature 2011–2020 1850–1900": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/IPCC_Sixth_Assessment_Report",
+    "title": "IPCC Sixth Assessment Report",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.ipcc.ch/report/ar6/syr/downloads/report/IPCC_AR6_SYR_LongerReport.pdf",
+    "title": "Climate Change 2023",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Global_surface_temperature",
+    "title": "Global surface temperature",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/IPCC_Third_Assessment_Report",
+    "title": "IPCC Third Assessment Report",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://energyrankings.com/climate",
+    "title": "Global warming: a hoax, or too much pessimism?",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/Climate_change",
+    "title": "Climate change",
+    "provider": "wikipedia"
+   }
+  ],
+  "According to the IPCC Sixth Assessment Report (Working Group I), how much warmer was global surface temperature in 2011–2020 than in 1850–1900?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/IPCC_Sixth_Assessment_Report",
+    "title": "IPCC Sixth Assessment Report",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.ipcc.ch/report/ar6/syr/downloads/report/IPCC_AR6_SYR_LongerReport.pdf",
+    "title": "Climate Change 2023",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Global_surface_temperature",
+    "title": "Global surface temperature",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/IPCC_Third_Assessment_Report",
+    "title": "IPCC Third Assessment Report",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.thehindu.com/opinion/op-ed/tackling-the-climate-crisis/article36955377.ece",
+    "title": "The pressure to speed up mitigation and adaptation is at an all-time high",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/Climate_change",
+    "title": "Climate change",
+    "provider": "wikipedia"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://en.wikipedia.org/wiki/IPCC_Sixth_Assessment_Report",
+   "site": "en.wikipedia.org",
+   "title": "IPCC Sixth Assessment Report",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 42271
+  },
+  {
+   "rank": 2,
+   "url": "https://en.wikipedia.org/wiki/Global_surface_temperature",
+   "site": "en.wikipedia.org",
+   "title": "Global surface temperature",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 66146
+  },
+  {
+   "rank": 3,
+   "url": "https://www.ipcc.ch/report/ar6/syr/downloads/report/IPCC_AR6_SYR_LongerReport.pdf",
+   "site": "ipcc.ch",
+   "title": "Climate Change 2023",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 4,
+   "url": "https://energyrankings.com/climate",
+   "site": "energyrankings.com",
+   "title": "Global warming: a hoax, or too much pessimism?",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 5,
+   "url": "https://en.wikipedia.org/wiki/Climate_change",
+   "site": "en.wikipedia.org",
+   "title": "Climate change",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 190982
+  },
+  {
+   "rank": 6,
+   "url": "https://www.thehindu.com/opinion/op-ed/tackling-the-climate-crisis/article36955377.ece",
+   "site": "thehindu.com",
+   "title": "The pressure to speed up mitigation and adaptation is at an all-time high",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/IPCC_Third_Assessment_Report",
+   "site": "en.wikipedia.org",
+   "title": "IPCC Third Assessment Report",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 39446
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/IPCC_Sixth_Assessment_Report",
+   "title": "IPCC Sixth Assessment Report - Wikipedia",
+   "start": 88,
+   "context": "",
+   "header": "",
+   "words": 125,
+   "text": "The Sixth Assessment Report (AR6) of the United Nations (UN) Intergovernmental Panel on Climate Change (IPCC) is the sixth in a series of reports which assess the available scientific information on climate change. Three Working Groups (WGI, II, and III) covered the following topics: The Physical Science Basis (WGI); Impacts, Adaptation and Vulnerability (WGII); Mitigation of Climate Change (WGIII). Of these, the first study was published in 2021, the second report February 2022, and the third in April 2022. The final synthesis report was finished in March 2023. It served as the scientific foundation for the first Global Stocktake at the 2023 United Nations Climate Change Conference (COP28) and remains the primary baseline for international climate policy and the 2025–2026 revision of nationally determined contributions.[1]"
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/IPCC_Sixth_Assessment_Report",
+   "title": "IPCC Sixth Assessment Report - Wikipedia",
+   "start": 32522,
+   "context": "References",
+   "header": "",
+   "words": 122,
+   "text": "- ↑ \"Dataset Collection Record: Summary for Policymakers of the Working Group I Contribution to the IPCC Sixth Assessment Report\". catalogue.ceda.ac.uk. Archived from the original on 2021-08-26. Retrieved 2021-08-22.\n- ↑ \"Sixth Assessment Report\". www.ipcc.ch. Archived from the original on 2021-08-09. Retrieved 2021-08-16.\n- 1 2 3 4 5 6 \"Key takeaways from the new IPCC report » Yale Climate Connections\". Yale Climate Connections. 2021-08-09. Archived from the original on 2021-08-10. Retrieved 2021-08-09.\n- 1 2 3 4 Summary for Policymakers. In: Climate Change 2021: The Physical Science Basis. Contribution of Working Group I to the Sixth Assessment Report of the Intergovernmental Panel on Climate Change (PDF). Cambridge University Press. In Press. 2021. Archived (PDF) from the original on 2021-08-11. Retrieved 2021-08-20."
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/IPCC_Sixth_Assessment_Report",
+   "title": "IPCC Sixth Assessment Report - Wikipedia",
+   "start": 36120,
+   "context": "References",
+   "header": "",
+   "words": 134,
+   "text": "- ↑ Chapter 2: Terrestrial and Freshwater Ecosystems and their Services, in: IPCC WGII Sixth Assessment Report (PDF). IPCC. pp. 40–42. Archived from the original (PDF) on 2022-02-28. Retrieved 2022-03-06.\n- ↑ Ye, Yuan (2022-03-03). \"IPCC Warns China Will Be Hit Hard by Climate Change\". Sixth tone. Archived from the original on 2022-03-06. Retrieved 2022-03-06.\n- 1 2 3 4 5 6 7 Working group II contribution to the Sixth Assessment report of the Intergovernmental Panel on Climate Change, Summary for Policymakers (PDF). Intergovernmental panel on Climate Change, United Nations Environmental Programme, World Meteorological Organization. 2022-02-27. Archived from the original (PDF) on 2022-02-28. Retrieved 2022-03-02.\n- ↑ \"New time of the IPCC Working Group III press conference, 3 p.m. GMT on 4 April 2022 — IPCC\". Archived from the original on 2022-04-04. Retrieved 2022-04-04."
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Climate_change",
+   "title": "Climate change - Wikipedia",
+   "start": 139096,
+   "context": "Sixth Assessment Report",
+   "header": "",
+   "words": 151,
+   "text": "- IPCC (2023). Core Writing Team; Lee, H.; Romero, J.; et al. (eds.). Climate Change 2023: Synthesis Report. Contribution of Working Groups I, II and III to the Sixth Assessment Report of the Intergovernmental Panel on Climate Change (PDF). Geneva, Switzerland: IPCC. doi:10.59327/IPCC/AR6-9789291691647. hdl:1885/299630. ISBN 978-92-9169-164-7.\n  - IPCC (2023). \"Summary for Policymakers\" (PDF). IPCC AR6 SYR 2023.\nOther peer-reviewed sources\n- Albrecht, Bruce A. (1989). \"Aerosols, Cloud Microphysics, and Fractional Cloudiness\". Science. 245 (4923): 1227–1239. Bibcode:1989Sci...245.1227A. doi:10.1126/science.245.4923.1227. PMID 17747885.\n- Balsari, S.; Dresser, C.; Leaning, J. (2020). \"Climate Change, Migration, and Civil Strife\". Curr Environ Health Report. 7 (4): 404–414. Bibcode:2020CEHR....7..404B. doi:10.1007/s40572-020-00291-4. PMC 7550406. PMID 33048318.\n- Bamber, Jonathan L.; Oppenheimer, Michael; Kopp, Robert E.; Aspinall, Willy P.; Cooke, Roger M. (2019). \"Ice sheet contributions to future sea-level rise from structured expert judgment\". Proceedings of the National Academy of Sciences. 116 (23): 11195–11200. Bibcode:2019PNAS..11611195B. doi:10.1073/pnas.1817205116. ISSN 0027-8424. PMC 6561295. PMID 31110015."
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Climate_change",
+   "title": "Climate change - Wikipedia",
+   "start": 135295,
+   "context": "Sixth Assessment Report",
+   "header": "",
+   "words": 126,
+   "text": "- Lee, June-Yi; Marotzke, Jochem; Bala, Govindasamy; Cao, Long; et al. (2021). \"Chapter 4: Future Global Climate: Scenario-Based Projections and Near-Term Information\". Climate Change 2021: The Physical Science Basis. Contribution of Working Group I to the Sixth Assessment Report of the Intergovernmental Panel on Climate Change.\n  - Canadell, Josep G.; Monteiro, Pedro M.S.; Costa, Marcos H.; Cotrim da Cunha, Leticia; et al. (2021). \"Chapter 5: Global Carbon and other Biogeochemical Cycles and Feedbacks\". Climate Change 2021: The Physical Science Basis. Contribution of Working Group I to the Sixth Assessment Report of the Intergovernmental Panel on Climate Change.\n  - Seneviratne, Sonia I.; Zhang, Xuebin; Adnan, M.; Badi, W.; et al. (2021). \"Chapter 11: Weather and climate extreme events in a changing climate\" (PDF). IPCC AR6 WG1 2021."
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Climate_change",
+   "title": "Climate change - Wikipedia",
+   "start": 65675,
+   "context": "",
+   "header": "",
+   "words": 159,
+   "text": "References\n- ↑ \"GISS Surface Temperature Analysis (v4)\". NASA. Retrieved 12 January 2024.\n- ↑ IPCC AR6 WG1 Summary for Policymakers 2021, SPM-7\n- ↑ Sources for data and graphic:\n  - Annual global mean surface temperature data from: \"Global temperature / Get the data / Global mean temperature / NOAAGlobalTemp / Download as CSV\". Met Office (UK). 2026. Archived from the original on 18 January 2026.\n  - Natural driver graphic is at: \"IPCC Sixth Assessment Report / Working Group 1: The Physical Science Basis / Figures: Summary for Policymakers / Figure SPM.1(b)\". Intergovernmental Panel on Climate Change (IPCC). 2021. Archived from the original on 13 January 2026. Click on \"Datasets\".\n  - Natural driver dataset is downloadable by clicking on \"gmst_changes_model_and_obs.csv\" at: \"Summary for Policymakers of the Working Group I Contribution to the IPCC Sixth Assessment Report - data for Figure SPM.1 (v20221116)\". Intergovernmental Panel on Climate Change (IPCC). 16 November 2022. Archived from the original on 16 February 2024."
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Global_surface_temperature",
+   "title": "Global surface temperature - Wikipedia",
+   "start": 36571,
+   "context": "References",
+   "header": "",
+   "words": 107,
+   "text": "- ↑ \"Solar System Temperatures\". National Aeronautics and Space Administration (NASA). 4 September 2023.{{cite web}}:  CS1 maint: deprecated archival service (link) (link to NASA graphic)\n- ↑ \"Tracking breaches of the 1.5 °C global warming threshold\". Copernicus Programme. 15 June 2023. Archived from the original on 14 September 2023.\n- 1 2 3 4 5 6 IPCC (2021). \"Summary for Policymakers\" (PDF). The Physical Science Basis. Contribution of Working Group I to the Sixth Assessment Report of the Intergovernmental Panel on Climate Change. ISBN 978-92-9169-158-6.\n- 1 2 \"Monthly Global Climate Report for Annual 2022\". NOAA National Centers for Environmental Information. January 2023. Retrieved 25 July 2023."
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/IPCC_Third_Assessment_Report",
+   "title": "IPCC Third Assessment Report - Wikipedia",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 136,
+   "text": "IPCC Third Assessment Report\n\nThe IPCC Third Assessment Report (TAR), Climate Change 2001, is an assessment of available scientific and socio-economic information on climate change by the IPCC. Statements of the IPCC or information from the TAR were often used as a reference showing a scientific consensus on the subject of global warming. The Third Assessment Report (TAR) was completed in 2001 and consists of four reports, three of them from its Working Groups: Working Group I: The Scientific Basis;[1] Working Group II: Impacts, Adaptation and Vulnerability;[2] Working Group III: Mitigation;[3] Synthesis Report.[4] A number of the TAR's conclusions are given quantitative estimates of how probable it is that they are correct, e.g., greater than 66% probability of being correct.[5] These are \"Bayesian\" probabilities, which are based on an expert assessment of all the available evidence.[6][7]"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nAccording to the IPCC Sixth Assessment Report (Working Group I), how much warmer was global surface temperature in 2011–2020 than in 1850–1900?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from IPCC Sixth Assessment Report - Wikipedia)\nThe Sixth Assessment Report (AR6) of the United Nations (UN) Intergovernmental Panel on Climate Change (IPCC) is the sixth in a series of reports which assess the available scientific information on climate change. Three Working Groups (WGI, II, and III) covered the following topics: The Physical Science Basis (WGI); Impacts, Adaptation and Vulnerability (WGII); Mitigation of Climate Change (WGIII). Of these, the first study was published in 2021, the second report February 2022, and the third in April 2022. The final synthesis report was finished in March 2023. It served as the scientific foundation for the first Global Stocktake at the 2023 United Nations Climate Change Conference (COP28) and remains the primary baseline for international climate policy and the 2025–2026 revision of nationally determined contributions.[1]\n\n[P2] (from IPCC Sixth Assessment Report - Wikipedia; References)\n- ↑ \"Dataset Collection Record: Summary for Policymakers of the Working Group I Contribution to the IPCC Sixth Assessment Report\". catalogue.ceda.ac.uk. Archived from the original on 2021-08-26. Retrieved 2021-08-22.\n- ↑ \"Sixth Assessment Report\". www.ipcc.ch. Archived from the original on 2021-08-09. Retrieved 2021-08-16.\n- 1 2 3 4 5 6 \"Key takeaways from the new IPCC report » Yale Climate Connections\". Yale Climate Connections. 2021-08-09. Archived from the original on 2021-08-10. Retrieved 2021-08-09.\n- 1 2 3 4 Summary for Policymakers. In: Climate Change 2021: The Physical Science Basis. Contribution of Working Group I to the Sixth Assessment Report of the Intergovernmental Panel on Climate Change (PDF). Cambridge University Press. In Press. 2021. Archived (PDF) from the original on 2021-08-11. Retrieved 2021-08-20.\n\n[P3] (from IPCC Sixth Assessment Report - Wikipedia; References)\n- ↑ Chapter 2: Terrestrial and Freshwater Ecosystems and their Services, in: IPCC WGII Sixth Assessment Report (PDF). IPCC. pp. 40–42. Archived from the original (PDF) on 2022-02-28. Retrieved 2022-03-06.\n- ↑ Ye, Yuan (2022-03-03). \"IPCC Warns China Will Be Hit Hard by Climate Change\". Sixth tone. Archived from the original on 2022-03-06. Retrieved 2022-03-06.\n- 1 2 3 4 5 6 7 Working group II contribution to the Sixth Assessment report of the Intergovernmental Panel on Climate Change, Summary for Policymakers (PDF). Intergovernmental panel on Climate Change, United Nations Environmental Programme, World Meteorological Organization. 2022-02-27. Archived from the original (PDF) on 2022-02-28. Retrieved 2022-03-02.\n- ↑ \"New time of the IPCC Working Group III press conference, 3 p.m. GMT on 4 April 2022 — IPCC\". Archived from the original on 2022-04-04. Retrieved 2022-04-04.\n\n[P4] (from Climate change - Wikipedia; Sixth Assessment Report)\n- IPCC (2023). Core Writing Team; Lee, H.; Romero, J.; et al. (eds.). Climate Change 2023: Synthesis Report. Contribution of Working Groups I, II and III to the Sixth Assessment Report of the Intergovernmental Panel on Climate Change (PDF). Geneva, Switzerland: IPCC. doi:10.59327/IPCC/AR6-9789291691647. hdl:1885/299630. ISBN 978-92-9169-164-7.\n  - IPCC (2023). \"Summary for Policymakers\" (PDF). IPCC AR6 SYR 2023.\nOther peer-reviewed sources\n- Albrecht, Bruce A. (1989). \"Aerosols, Cloud Microphysics, and Fractional Cloudiness\". Science. 245 (4923): 1227–1239. Bibcode:1989Sci...245.1227A. doi:10.1126/science.245.4923.1227. PMID 17747885.\n- Balsari, S.; Dresser, C.; Leaning, J. (2020). \"Climate Change, Migration, and Civil Strife\". Curr Environ Health Report. 7 (4): 404–414. Bibcode:2020CEHR....7..404B. doi:10.1007/s40572-020-00291-4. PMC 7550406. PMID 33048318.\n- Bamber, Jonathan L.; Oppenheimer, Michael; Kopp, Robert E.; Aspinall, Willy P.; Cooke, Roger M. (2019). \"Ice sheet contributions to future sea-level rise from structured expert judgment\". Proceedings of the National Academy of Sciences. 116 (23): 11195–11200. Bibcode:2019PNAS..11611195B. doi:10.1073/pnas.1817205116. ISSN 0027-8424. PMC 6561295. PMID 31110015.\n\n[P5] (from Climate change - Wikipedia; Sixth Assessment Report)\n- Lee, June-Yi; Marotzke, Jochem; Bala, Govindasamy; Cao, Long; et al. (2021). \"Chapter 4: Future Global Climate: Scenario-Based Projections and Near-Term Information\". Climate Change 2021: The Physical Science Basis. Contribution of Working Group I to the Sixth Assessment Report of the Intergovernmental Panel on Climate Change.\n  - Canadell, Josep G.; Monteiro, Pedro M.S.; Costa, Marcos H.; Cotrim da Cunha, Leticia; et al. (2021). \"Chapter 5: Global Carbon and other Biogeochemical Cycles and Feedbacks\". Climate Change 2021: The Physical Science Basis. Contribution of Working Group I to the Sixth Assessment Report of the Intergovernmental Panel on Climate Change.\n  - Seneviratne, Sonia I.; Zhang, Xuebin; Adnan, M.; Badi, W.; et al. (2021). \"Chapter 11: Weather and climate extreme events in a changing climate\" (PDF). IPCC AR6 WG1 2021.\n\n[P6] (from Climate change - Wikipedia)\nReferences\n- ↑ \"GISS Surface Temperature Analysis (v4)\". NASA. Retrieved 12 January 2024.\n- ↑ IPCC AR6 WG1 Summary for Policymakers 2021, SPM-7\n- ↑ Sources for data and graphic:\n  - Annual global mean surface temperature data from: \"Global temperature / Get the data / Global mean temperature / NOAAGlobalTemp / Download as CSV\". Met Office (UK). 2026. Archived from the original on 18 January 2026.\n  - Natural driver graphic is at: \"IPCC Sixth Assessment Report / Working Group 1: The Physical Science Basis / Figures: Summary for Policymakers / Figure SPM.1(b)\". Intergovernmental Panel on Climate Change (IPCC). 2021. Archived from the original on 13 January 2026. Click on \"Datasets\".\n  - Natural driver dataset is downloadable by clicking on \"gmst_changes_model_and_obs.csv\" at: \"Summary for Policymakers of the Working Group I Contribution to the IPCC Sixth Assessment Report - data for Figure SPM.1 (v20221116)\". Intergovernmental Panel on Climate Change (IPCC). 16 November 2022. Archived from the original on 16 February 2024.\n\n[P7] (from Global surface temperature - Wikipedia; References)\n- ↑ \"Solar System Temperatures\". National Aeronautics and Space Administration (NASA). 4 September 2023.{{cite web}}:  CS1 maint: deprecated archival service (link) (link to NASA graphic)\n- ↑ \"Tracking breaches of the 1.5 °C global warming threshold\". Copernicus Programme. 15 June 2023. Archived from the original on 14 September 2023.\n- 1 2 3 4 5 6 IPCC (2021). \"Summary for Policymakers\" (PDF). The Physical Science Basis. Contribution of Working Group I to the Sixth Assessment Report of the Intergovernmental Panel on Climate Change. ISBN 978-92-9169-158-6.\n- 1 2 \"Monthly Global Climate Report for Annual 2022\". NOAA National Centers for Environmental Information. January 2023. Retrieved 25 July 2023.\n\n[P8] (from IPCC Third Assessment Report - Wikipedia)\nIPCC Third Assessment Report\n\nThe IPCC Third Assessment Report (TAR), Climate Change 2001, is an assessment of available scientific and socio-economic information on climate change by the IPCC. Statements of the IPCC or information from the TAR were often used as a reference showing a scientific consensus on the subject of global warming. The Third Assessment Report (TAR) was completed in 2001 and consists of four reports, three of them from its Working Groups: Working Group I: The Scientific Basis;[1] Working Group II: Impacts, Adaptation and Vulnerability;[2] Working Group III: Mitigation;[3] Synthesis Report.[4] A number of the TAR's conclusions are given quantitative estimates of how probable it is that they are correct, e.g., greater than 66% probability of being correct.[5] These are \"Bayesian\" probabilities, which are based on an expert assessment of all the available evidence.[6][7]\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2714,
+ "input_tokens_system": 552,
+ "input_tokens_user": 2162,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 108.0
+}

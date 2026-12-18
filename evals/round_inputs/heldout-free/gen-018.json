@@ -1,0 +1,711 @@
+{
+ "id": "gen-018",
+ "question": "Which railway tunnel is longer, Switzerland's Gotthard Base Tunnel or Japan's Seikan Tunnel, and how long is each?",
+ "category": "comparison",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Which railway tunnel is longer, Switzerland's Gotthard Base Tunnel or Japan's Seikan Tunnel, and how long is each?",
+  "railway tunnel longer Switzerland's Gotthard Base Tunnel Japan's Seikan Tunnel long each"
+ ],
+ "search_calls": [
+  {
+   "provider": "ddgs",
+   "query": "railway tunnel longer Switzerland's Gotthard Base Tunnel Japan's Seikan Tunnel long each",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.222,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "Which railway tunnel is longer, Switzerland's Gotthard Base Tunnel or Japan's Seikan Tunnel, and how long is each?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.268,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Which railway tunnel is longer, Switzerland's Gotthard Base Tunnel or Japan's Seikan Tunnel, and how long is each?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 12.292,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "railway tunnel longer Switzerland's Gotthard Base Tunnel Japan's Seikan Tunnel long each",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 48.193,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "ddgs": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 3,
+ "wikimedia_wait_seconds": 47.0,
+ "search_results": {
+  "Which railway tunnel is longer, Switzerland's Gotthard Base Tunnel or Japan's Seikan Tunnel, and how long is each?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/List_of_long_tunnels_by_type",
+    "title": "List of long tunnels by type",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://interestingengineering.com/lists/world-7-longest-railway-tunnels",
+    "title": "World's 7 longest railway tunnels that pushed engineering to its limits",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Channel_Tunnel",
+    "title": "Channel Tunnel",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.jagranjosh.com/general-knowledge/top-10-longest-rail-tunnels-in-the-world-1316493081-1?ref=rel_stories_inarticle",
+    "title": "Top 10 Longest Rail Tunnels in the World",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Gotthard_railway",
+    "title": "Gotthard railway",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://us.cnn.com/travel/the-worlds-most-incredible-tunnels",
+    "title": "The incredible tunnels pushing deep below the surface | CNN",
+    "provider": "ddgs"
+   }
+  ],
+  "railway tunnel longer Switzerland's Gotthard Base Tunnel Japan's Seikan Tunnel long each": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/List_of_long_tunnels_by_type",
+    "title": "List of long tunnels by type",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://interestingengineering.com/lists/world-7-longest-railway-tunnels",
+    "title": "World's 7 longest railway tunnels that pushed engineering to its limits",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Tunnel",
+    "title": "Tunnel",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.jagranjosh.com/general-knowledge/top-10-longest-railway-tunnels-in-the-world-1316493081-1",
+    "title": "Top 10 Longest Rail Tunnels in the World",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Gotthard_railway",
+    "title": "Gotthard railway",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.india.com/news/world/world-longest-railway-tunnel-gotthard-rail-tunnel-seikan-tunnel-japan-switzerland-china-india-indian-railways-ashwini-vaishnaw-irctc-atul-tunnel-8191434/",
+    "title": "World's longest railway tunnel: Train runs 8040 feet below ground...",
+    "provider": "ddgs"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://en.wikipedia.org/wiki/Channel_Tunnel",
+   "site": "en.wikipedia.org",
+   "title": "Channel Tunnel",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 119437
+  },
+  {
+   "rank": 2,
+   "url": "https://www.india.com/news/world/world-longest-railway-tunnel-gotthard-rail-tunnel-seikan-tunnel-japan-switzerland-china-india-indian-railways-ashwini-vaishnaw-irctc-atul-tunnel-8191434/",
+   "site": "india.com",
+   "title": "World's longest railway tunnel: Train runs 8040 feet below ground...",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 3,
+   "url": "https://www.jagranjosh.com/general-knowledge/top-10-longest-railway-tunnels-in-the-world-1316493081-1",
+   "site": "jagranjosh.com",
+   "title": "Top 10 Longest Rail Tunnels in the World",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 4,
+   "url": "https://en.wikipedia.org/wiki/Tunnel",
+   "site": "en.wikipedia.org",
+   "title": "Tunnel",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 78941
+  },
+  {
+   "rank": 5,
+   "url": "https://us.cnn.com/travel/the-worlds-most-incredible-tunnels",
+   "site": "us.cnn.com",
+   "title": "The incredible tunnels pushing deep below the surface | CNN",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 6,
+   "url": "https://interestingengineering.com/lists/world-7-longest-railway-tunnels",
+   "site": "interestingengineering.com",
+   "title": "World's 7 longest railway tunnels that pushed engineering to its limits",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/Gotthard_railway",
+   "site": "en.wikipedia.org",
+   "title": "Gotthard railway",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 44080
+  },
+  {
+   "rank": 8,
+   "url": "https://www.jagranjosh.com/general-knowledge/top-10-longest-rail-tunnels-in-the-world-1316493081-1?ref=rel_stories_inarticle",
+   "site": "jagranjosh.com",
+   "title": "Top 10 Longest Rail Tunnels in the World",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 9,
+   "url": "https://en.wikipedia.org/wiki/List_of_long_tunnels_by_type",
+   "site": "en.wikipedia.org",
+   "title": "List of long tunnels by type",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 32043
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Tunnel",
+   "title": "Tunnel - Wikipedia",
+   "start": 51974,
+   "context": "Longest",
+   "header": "",
+   "words": 138,
+   "text": "- The Gotthard Base Tunnel in Switzerland, opened in 2016, is the longest and deepest railway tunnel in the world at 57.1 km (35.5 mi) length and 2,450 m (8,040 ft) maximum depth below the Gotthard Massif. It provides a flat transit route between the North and South of Europe under the Swiss Alps, at a maximum elevation of 549 m (1,801 ft).\n- The Seikan Tunnel in Japan connects the main island of Honshu with the northern island of Hokkaido by rail. It is 53.9-kilometre (33.5 mi) long, of which 23.3 km (14.5 mi) are crossing the Tsugaru Strait undersea.\n- The Channel Tunnel crosses the English Channel between France and the United Kingdom. It has a total length of 50 km (31 mi), of which 39 km (24 mi) are the world's longest undersea tunnel section."
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Gotthard_railway",
+   "title": "Gotthard railway - Wikipedia",
+   "start": 39011,
+   "context": "",
+   "header": "",
+   "words": 142,
+   "text": "The Gotthard Base Tunnel, running from a point near Erstfeld to a point near Biasca, opened to traffic on 1 June 2016, with full service starting in December of that year. With a route length of 57.1 km (35.5 mi), this is the world's longest railway tunnel, surpassing the Seikan Tunnel in Japan. Its maximum altitude of 550 metres (1,800 ft) is less than half the altitude of the current Gotthard Tunnel, and obviates the need to haul trains up long approach grades. Although given its name, because it bypasses the Gotthard Tunnel, the base tunnel's route is actually some 14 kilometres (8.7 mi) to the east, passing under Sedrun, rather than the Gotthard Pass, but still below the Saint-Gotthard Massif.[1][16] This redundancy helped relieve some of the new tunnel's traffic after a train accident on 10 August 2023 severely reduced capacity.[17]"
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Tunnel",
+   "title": "Tunnel - Wikipedia",
+   "start": 52733,
+   "context": "Longest",
+   "header": "",
+   "words": 153,
+   "text": "- The Lötschberg Base Tunnel in Switzerland was the longest land rail tunnel, with a length of 34.5 km (21.4 mi), from its inauguration in 2007 until the completion of the Gotthard Base Tunnel in 2016.\n- The Lærdal Tunnel in Norway from Lærdal to Aurland is the world's longest road tunnel, intended for cars and similar vehicles, at 24.5 km (15.2 mi).\n- The Zhongnanshan Tunnel in People's Republic of China opened in January 2007 is the world's second longest highway tunnel and the longest mountain road tunnel in Asia, at 18 km (11 mi).\n- The Ryfast road network connecting Stavanger and Strand, Norway, includes the tunnel Solbakktunnelen, which opened in 2015. This tunnel is 14 km (8.7 mi) long, making it both the world's longest underwater road tunnel and longest underwater highway tunnel. The tunnel has four driving lanes in total, and a speed limit of 90 km/h (56 mph)."
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Gotthard_railway",
+   "title": "Gotthard railway - Wikipedia",
+   "start": 1864,
+   "context": "",
+   "header": "",
+   "words": 134,
+   "text": "Construction of the line started in 1872, with some lowland sections opening by 1875. The full line opened in 1882, following the completion of the Gotthard Tunnel. The line was incorporated into the Swiss Federal Railways (SBB) in 1909 and electrified in 1922. The line has 36 tunnels totaling 31,216 metres (31.2 km; 19.4 mi) in length.[citation needed ]\nThe approaches to the existing tunnel continue to restrict speed and capacity on this important international route. In 1992 it was decided to build a new lower-level route on the Gotthard axis as part of the NRLA project. This route involved the construction of the new Gotthard Base Tunnel and Ceneri Base Tunnel. The Gotthard Base Tunnel was completed and integrated into the existing route in 2016, while the Ceneri Base Tunnel opened in 2020."
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Gotthard_railway",
+   "title": "Gotthard railway - Wikipedia",
+   "start": 29848,
+   "context": "",
+   "header": "",
+   "words": 142,
+   "text": "Gotthard Tunnel\n[edit]\nImmediately after Göschenen station, the Gotthard railway enters the Gotthard Tunnel, a 15,003-metre-long (49,222 ft), double-track tunnel, built as one tube. The highest point of the Gotthard line is within this tunnel, 1,151 metres (3,776 ft) above sea level, which makes it the second highest standard railway in Switzerland, after the Lötschberg railway line, the other main north-south axis in the country. Here the tunnel crosses the border between the canton of Uri and the canton of Ticino, and the line passes from the German-speaking part of Switzerland to the Italian-speaking part.[9]\nThe line exits the tunnel at Airolo, at an altitude of 1,142 metres (3,747 ft) in the valley of the river Ticino, which it follows as far as Bellinzona.[10] Both north and south portals are within a few hundreds metres from those of the Gotthard Road Tunnel."
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/List_of_long_tunnels_by_type",
+   "title": "List of long tunnels by type - Wikipedia",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 61,
+   "text": "List of long tunnels by type\nThis page presents the same tunnels as in list of tunnels by length in separate lists according to the different tunnel types.\nRail\n[edit]\nNote: This list only contains tunnels that are longer than 25 km (16 mi).\nUnder construction\n[edit]\nNote: This list only contains tunnels that are longer than 25 km (16 mi)."
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Tunnel",
+   "title": "Tunnel - Wikipedia",
+   "start": 48936,
+   "context": "",
+   "header": "",
+   "words": 135,
+   "text": "- The third Alpine tunnel, the Gotthard Rail Tunnel, between northern and southern Switzerland, opened in 1882 and was the longest rail tunnel in the world, measuring 15 km (9.3 mi).\n- The 1882 Col de Tende Road Tunnel, at 3.182 km (1.977 mi) long, was one of the first long road tunnels under a pass, running between France and Italy.\n- The Mersey Railway tunnel opened in 1886, running from Liverpool to Birkenhead under the River Mersey. The Mersey Railway was the world's first deep-level underground railway. By 1892 the extensions on land from Birkenhead Park station to Liverpool Central Low level station gave a tunnel 5.02 km (3.12 mi) in length. The under river section is 1.21 km (0.75 mi) in length, and was the longest underwater tunnel in world in January 1886.[81][82]"
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Channel_Tunnel",
+   "title": "Channel Tunnel - Wikipedia",
+   "start": 25070,
+   "context": "",
+   "header": "",
+   "words": 153,
+   "text": "The service tunnel was used as a pilot tunnel, boring ahead of the main tunnels to determine the conditions. English access was provided at Shakespeare Cliff and French access from a shaft at Sangatte. The French side used five tunnel boring machines (TBMs), and the English side six. The service tunnel uses Service Tunnel Transport System (STTS) and Light Service Tunnel Vehicles (LADOGS). Fire safety was a critical design issue.\nBetween the portals at Beussingue and Castle Hill, the tunnel is 50.5 km (31.4 mi) long, with 3.3 km (2.1 mi) under land on the French side and 9.3 km (5.8 mi) on the UK side, and 37.9 km (23.5 mi) under the sea.[83] It is the third-longest rail tunnel in the world, behind the Gotthard Base Tunnel in Switzerland and the Seikan Tunnel in Japan, but has the longest undersea section.[84] The average depth is 45 m (148 ft) below the seabed.[85]"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhich railway tunnel is longer, Switzerland's Gotthard Base Tunnel or Japan's Seikan Tunnel, and how long is each?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Tunnel - Wikipedia; Longest)\n- The Gotthard Base Tunnel in Switzerland, opened in 2016, is the longest and deepest railway tunnel in the world at 57.1 km (35.5 mi) length and 2,450 m (8,040 ft) maximum depth below the Gotthard Massif. It provides a flat transit route between the North and South of Europe under the Swiss Alps, at a maximum elevation of 549 m (1,801 ft).\n- The Seikan Tunnel in Japan connects the main island of Honshu with the northern island of Hokkaido by rail. It is 53.9-kilometre (33.5 mi) long, of which 23.3 km (14.5 mi) are crossing the Tsugaru Strait undersea.\n- The Channel Tunnel crosses the English Channel between France and the United Kingdom. It has a total length of 50 km (31 mi), of which 39 km (24 mi) are the world's longest undersea tunnel section.\n\n[P2] (from Gotthard railway - Wikipedia)\nThe Gotthard Base Tunnel, running from a point near Erstfeld to a point near Biasca, opened to traffic on 1 June 2016, with full service starting in December of that year. With a route length of 57.1 km (35.5 mi), this is the world's longest railway tunnel, surpassing the Seikan Tunnel in Japan. Its maximum altitude of 550 metres (1,800 ft) is less than half the altitude of the current Gotthard Tunnel, and obviates the need to haul trains up long approach grades. Although given its name, because it bypasses the Gotthard Tunnel, the base tunnel's route is actually some 14 kilometres (8.7 mi) to the east, passing under Sedrun, rather than the Gotthard Pass, but still below the Saint-Gotthard Massif.[1][16] This redundancy helped relieve some of the new tunnel's traffic after a train accident on 10 August 2023 severely reduced capacity.[17]\n\n[P3] (from Tunnel - Wikipedia; Longest)\n- The Lötschberg Base Tunnel in Switzerland was the longest land rail tunnel, with a length of 34.5 km (21.4 mi), from its inauguration in 2007 until the completion of the Gotthard Base Tunnel in 2016.\n- The Lærdal Tunnel in Norway from Lærdal to Aurland is the world's longest road tunnel, intended for cars and similar vehicles, at 24.5 km (15.2 mi).\n- The Zhongnanshan Tunnel in People's Republic of China opened in January 2007 is the world's second longest highway tunnel and the longest mountain road tunnel in Asia, at 18 km (11 mi).\n- The Ryfast road network connecting Stavanger and Strand, Norway, includes the tunnel Solbakktunnelen, which opened in 2015. This tunnel is 14 km (8.7 mi) long, making it both the world's longest underwater road tunnel and longest underwater highway tunnel. The tunnel has four driving lanes in total, and a speed limit of 90 km/h (56 mph).\n\n[P4] (from Gotthard railway - Wikipedia)\nConstruction of the line started in 1872, with some lowland sections opening by 1875. The full line opened in 1882, following the completion of the Gotthard Tunnel. The line was incorporated into the Swiss Federal Railways (SBB) in 1909 and electrified in 1922. The line has 36 tunnels totaling 31,216 metres (31.2 km; 19.4 mi) in length.[citation needed ]\nThe approaches to the existing tunnel continue to restrict speed and capacity on this important international route. In 1992 it was decided to build a new lower-level route on the Gotthard axis as part of the NRLA project. This route involved the construction of the new Gotthard Base Tunnel and Ceneri Base Tunnel. The Gotthard Base Tunnel was completed and integrated into the existing route in 2016, while the Ceneri Base Tunnel opened in 2020.\n\n[P5] (from Gotthard railway - Wikipedia)\nGotthard Tunnel\n[edit]\nImmediately after Göschenen station, the Gotthard railway enters the Gotthard Tunnel, a 15,003-metre-long (49,222 ft), double-track tunnel, built as one tube. The highest point of the Gotthard line is within this tunnel, 1,151 metres (3,776 ft) above sea level, which makes it the second highest standard railway in Switzerland, after the Lötschberg railway line, the other main north-south axis in the country. Here the tunnel crosses the border between the canton of Uri and the canton of Ticino, and the line passes from the German-speaking part of Switzerland to the Italian-speaking part.[9]\nThe line exits the tunnel at Airolo, at an altitude of 1,142 metres (3,747 ft) in the valley of the river Ticino, which it follows as far as Bellinzona.[10] Both north and south portals are within a few hundreds metres from those of the Gotthard Road Tunnel.\n\n[P6] (from List of long tunnels by type - Wikipedia)\nList of long tunnels by type\nThis page presents the same tunnels as in list of tunnels by length in separate lists according to the different tunnel types.\nRail\n[edit]\nNote: This list only contains tunnels that are longer than 25 km (16 mi).\nUnder construction\n[edit]\nNote: This list only contains tunnels that are longer than 25 km (16 mi).\n\n[P7] (from Tunnel - Wikipedia)\n- The third Alpine tunnel, the Gotthard Rail Tunnel, between northern and southern Switzerland, opened in 1882 and was the longest rail tunnel in the world, measuring 15 km (9.3 mi).\n- The 1882 Col de Tende Road Tunnel, at 3.182 km (1.977 mi) long, was one of the first long road tunnels under a pass, running between France and Italy.\n- The Mersey Railway tunnel opened in 1886, running from Liverpool to Birkenhead under the River Mersey. The Mersey Railway was the world's first deep-level underground railway. By 1892 the extensions on land from Birkenhead Park station to Liverpool Central Low level station gave a tunnel 5.02 km (3.12 mi) in length. The under river section is 1.21 km (0.75 mi) in length, and was the longest underwater tunnel in world in January 1886.[81][82]\n\n[P8] (from Channel Tunnel - Wikipedia)\nThe service tunnel was used as a pilot tunnel, boring ahead of the main tunnels to determine the conditions. English access was provided at Shakespeare Cliff and French access from a shaft at Sangatte. The French side used five tunnel boring machines (TBMs), and the English side six. The service tunnel uses Service Tunnel Transport System (STTS) and Light Service Tunnel Vehicles (LADOGS). Fire safety was a critical design issue.\nBetween the portals at Beussingue and Castle Hill, the tunnel is 50.5 km (31.4 mi) long, with 3.3 km (2.1 mi) under land on the French side and 9.3 km (5.8 mi) on the UK side, and 37.9 km (23.5 mi) under the sea.[83] It is the third-longest rail tunnel in the world, behind the Gotthard Base Tunnel in Switzerland and the Seikan Tunnel in Japan, but has the longest undersea section.[84] The average depth is 45 m (148 ft) below the seabed.[85]\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2236,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1684,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 55.0
+}

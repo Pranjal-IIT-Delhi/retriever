@@ -1,3 +1,4 @@
+from typing import ClassVar
 from unittest.mock import patch
 
 import httpx
@@ -129,6 +130,7 @@ async def test_ddgs_backs_off_then_succeeds(settings, monkeypatch):
 
     monkeypatch.setattr(ddgs, "DDGS", FakeDDGS)
     monkeypatch.setattr(search.asyncio, "sleep", no_sleep)
+    settings.ddgs_backends = ["auto"]  # ddgs picks the engines: one DDGS().text call
     events = []
     ctx = RunContext(settings=settings, question="q", on_event=lambda k, m: events.append(k))
     hits = await search._ddgs(ctx, "query", 5)
@@ -156,6 +158,7 @@ async def test_ddgs_gives_up_after_retries(settings, monkeypatch):
 
     monkeypatch.setattr(ddgs, "DDGS", AlwaysLimited)
     monkeypatch.setattr(search.asyncio, "sleep", no_sleep)
+    settings.ddgs_backends = ["auto"]  # ddgs picks the engines: one DDGS().text call
     settings.ddgs_retries = 1
     with pytest.raises(RatelimitException):
         await search._ddgs(RunContext(settings=settings, question="q"), "query", 5)
@@ -349,3 +352,200 @@ async def test_wikipedia_alone_by_choice_does_not_ask_free_search(settings):
         async with httpx.AsyncClient() as http:
             hits = await web_search(RunContext(settings=settings, question="q", http=http), "bridge")
     assert [h.provider for h in hits] == ["wikipedia"]
+
+
+# --- ddgs_backends: each free engine asked on its own -------------------------------------------
+
+
+def fake_engines(found: dict, calls: list | None = None):
+    """A stand-in for search.ddgs_engine_search: engine -> results (a list) or an exception to raise."""
+
+    def run(name, query, timeout):
+        if calls is not None:
+            calls.append((name, query))
+        out = found[name]
+        if isinstance(out, Exception):
+            raise out
+        return out
+
+    return run
+
+
+def row(url):
+    return {"title": url, "href": url, "body": "b"}
+
+
+@pytest.mark.asyncio
+async def test_ddgs_backends_asks_each_engine_named_on_its_own(settings, monkeypatch):
+    from retriever import search
+
+    calls = []
+    monkeypatch.setattr(search, "ddgs_engine_search", fake_engines(
+        {"brave": [row("https://a.org/1"), row("https://b.org/2")], "yandex": [row("https://b.org/2")]}, calls))
+    settings.ddgs_backends = ["brave", "yandex"]
+    ctx = RunContext(settings=settings, question="q")
+    hits = await search._ddgs(ctx, "the query", 5)
+    assert sorted(calls) == [("brave", "the query"), ("yandex", "the query")]
+    # fused as providers are: the page both engines found comes first
+    assert [h.url for h in hits] == ["https://b.org/2", "https://a.org/1"]
+    assert {h.provider for h in hits} == {"ddgs"}
+    engines = {t["engine"]: t["outcome"] for t in ctx.stats.timings if t["step"] == "search_engine"}
+    assert engines == {"brave": "results", "yandex": "results"}
+
+
+@pytest.mark.asyncio
+async def test_one_failing_engine_does_not_stop_the_others(settings, monkeypatch):
+    from retriever import search
+
+    monkeypatch.setattr(search, "ddgs_engine_search", fake_engines({
+        "google": search.EngineBlocked("google", "HTTP 403", 403),
+        "mojeek": TimeoutError("slow"),
+        "yandex": [row("https://y.org/1")],
+    }))
+    settings.ddgs_backends = ["google", "mojeek", "yandex"]
+    ctx = RunContext(settings=settings, question="q")
+    hits = await search._ddgs(ctx, "query", 5)
+    assert [h.url for h in hits] == ["https://y.org/1"]
+    assert ctx.provider_failures == {"ddgs/google": 1, "ddgs/mojeek": 1, "ddgs/yandex": 0}
+    outcomes = {t["engine"]: t["outcome"] for t in ctx.stats.timings if t["step"] == "search_engine"}
+    assert outcomes == {"google": "EngineBlocked", "mojeek": "TimeoutError", "yandex": "results"}
+
+
+@pytest.mark.asyncio
+async def test_every_engine_failing_is_a_failed_search(settings, monkeypatch):
+    """web_search counts ddgs as failed (and goes on with the other providers)."""
+    from retriever import search
+
+    monkeypatch.setattr(search, "ddgs_engine_search", fake_engines({
+        "brave": search.EngineBlocked("brave", "HTTP 429", 429),
+        "yandex": search.EngineBlocked("yandex", "robot check (HTTP 200)", 200),
+    }))
+    settings.ddgs_backends = ["brave", "yandex"]
+
+    async def wiki(ctx, query, limit):
+        return [SearchHit(title="W", url="https://en.wikipedia.org/wiki/W", provider="wikipedia")]
+
+    settings.search_providers = ["wikipedia", "ddgs"]
+    ctx = RunContext(settings=settings, question="q")
+    with patch.dict(search.PROVIDERS, {"wikipedia": wiki}):
+        hits = await web_search(ctx, "query")
+    assert [h.provider for h in hits] == ["wikipedia"]
+    assert ctx.provider_failures["ddgs"] == 1
+
+
+@pytest.mark.asyncio
+async def test_an_engine_that_failed_twice_in_a_row_is_left_out(settings, monkeypatch):
+    from retriever import search
+
+    calls = []
+    monkeypatch.setattr(search, "ddgs_engine_search", fake_engines({
+        "google": search.EngineBlocked("google", "HTTP 403", 403), "yandex": [row("https://y.org/1")]}, calls))
+    settings.ddgs_backends = ["google", "yandex"]
+    ctx = RunContext(settings=settings, question="q")
+    for n in range(3):
+        await search._ddgs(ctx, f"query {n}", 5)
+    assert [q for e, q in calls if e == "google"] == ["query 0", "query 1"]
+    assert [q for e, q in calls if e == "yandex"] == ["query 0", "query 1", "query 2"]
+
+
+def test_ddgs_backends_default_and_unknown_names(settings):
+    from retriever.config import DEFAULT_DDGS_BACKENDS, Settings
+    from retriever.search import ddgs_engines
+
+    assert Settings(_env_file=None).ddgs_backends == list(DEFAULT_DDGS_BACKENDS)
+    assert "wikipedia" not in DEFAULT_DDGS_BACKENDS  # the wikipedia provider covers it
+    settings.ddgs_backends = ["Yandex", "nope", "yandex", " bing "]
+    assert ddgs_engines(settings) == ["yandex", "bing"]
+    settings.ddgs_backends = ["auto"]
+    assert ddgs_engines(settings) == ["auto"]
+    settings.ddgs_backends = []
+    assert ddgs_engines(settings) == ["auto"]
+
+
+def test_ddgs_engine_class_reaches_engines_ddgs_switched_off():
+    from retriever.search import DDGS_ENGINES, ddgs_engine_class
+
+    for name in DDGS_ENGINES:
+        cls = ddgs_engine_class(name)
+        assert cls.name == name and cls.category == "text"
+    assert ddgs_engine_class("bing").disabled  # off in ddgs, still callable here
+
+
+class FakeResponse:
+    def __init__(self, status, text):
+        self.status_code, self.text = status, text
+
+
+def fake_engine_class(status, text, results):
+    from ddgs.results import TextResult
+
+    class Engine:
+        search_method = "GET"
+        search_url = "https://engine.example/search"
+        sent: ClassVar[list] = []
+
+        def __init__(self, timeout=None):
+            self.http_client = self
+
+        def build_payload(self, query, region, safesearch, timelimit, page):
+            return {"q": query}
+
+        def request(self, method, url, **kwargs):
+            Engine.sent.append((method, url, kwargs))
+            return FakeResponse(status, text)
+
+        def extract_results(self, html):
+            return [TextResult(title=t, href=h, body="b") for t, h in results]
+
+        def post_extract_results(self, found):
+            return found
+
+    return Engine
+
+
+@pytest.mark.parametrize(("status", "text", "results", "reason"), [
+    (429, "Too Many Requests", [], "HTTP 429"),
+    (202, "<html>anomaly</html>", [], "HTTP 202"),
+    (200, "<html>Please solve this CAPTCHA</html>", [], "robot check (HTTP 200)"),
+])
+def test_ddgs_engine_search_reports_a_block_not_an_empty_search(monkeypatch, status, text, results, reason):
+    from retriever import search
+
+    monkeypatch.setattr(search, "ddgs_engine_class", lambda name: fake_engine_class(status, text, results))
+    with pytest.raises(search.EngineBlocked) as err:
+        search.ddgs_engine_search("bing", "query", 5)
+    assert err.value.reason == reason and err.value.engine == "bing"
+
+
+def test_ddgs_engine_search_returns_results_and_empty(monkeypatch):
+    from retriever import search
+
+    cls = fake_engine_class(200, "<html>ok</html>", [("T", "https://t.org/1"), ("No link", "")])
+    monkeypatch.setattr(search, "ddgs_engine_class", lambda name: cls)
+    assert search.ddgs_engine_search("yandex", "my query", 5) == [{"title": "T", "href": "https://t.org/1", "body": "b"}]
+    assert cls.sent == [("GET", "https://engine.example/search", {"params": {"q": "my query"}})]
+    monkeypatch.setattr(search, "ddgs_engine_class", lambda name: fake_engine_class(200, "<html>no hits</html>", []))
+    assert search.ddgs_engine_search("yandex", "query", 5) == []
+
+
+@pytest.mark.asyncio
+async def test_a_paid_provider_without_its_key_is_skipped_quietly(settings):
+    """No key, no call and no warning: only the free providers run."""
+    from retriever import search
+
+    settings.search_providers = ["brave", "searxng", "exa", "tavily", "jina", "wikipedia", "ddgs"]
+    assert search.enabled_providers(settings) == ["wikipedia", "ddgs"]
+
+    async def must_not_run(ctx, query, limit):
+        raise AssertionError("a provider without its key was asked")
+
+    async def free(ctx, query, limit):
+        return [SearchHit(title="F", url=f"https://{ctx.question}.org/{limit}", provider="ddgs")]
+
+    events = []
+    ctx = RunContext(settings=settings, question="free", on_event=lambda kind, message: events.append(kind))
+    paid = dict.fromkeys(("brave", "searxng", "exa", "tavily", "jina"), must_not_run)
+    with patch.dict(search.PROVIDERS, {**paid, "wikipedia": free, "ddgs": free}):
+        hits = await web_search(ctx, "query")
+    assert hits and events == []
+    assert {t["provider"] for t in ctx.stats.timings if t["step"] == "search"} == {"wikipedia", "ddgs"}

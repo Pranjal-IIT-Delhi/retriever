@@ -1,0 +1,727 @@
+{
+ "id": "gen-061",
+ "question": "In what year was the ship that rescued the Titanic's survivors itself sunk?",
+ "category": "multi_hop",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "In what year was the ship that rescued the Titanic's survivors itself sunk?",
+  "ship rescued Titanic's survivors itself sunk"
+ ],
+ "search_calls": [
+  {
+   "provider": "exa",
+   "query": "In what year was the ship that rescued the Titanic's survivors itself sunk?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.062,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "In what year was the ship that rescued the Titanic's survivors itself sunk?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.062,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "In what year was the ship that rescued the Titanic's survivors itself sunk?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.187,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "ship rescued Titanic's survivors itself sunk",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.453,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "ship rescued Titanic's survivors itself sunk",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.484,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "ship rescued Titanic's survivors itself sunk",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.515,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "ship rescued Titanic's survivors itself sunk",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.0,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "In what year was the ship that rescued the Titanic's survivors itself sunk?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.375,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "exa": 2,
+  "wikipedia": 2,
+  "tavily": 2,
+  "jina": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "ship rescued Titanic's survivors itself sunk": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/RMS_Carpathia",
+    "title": "RMS Carpathia",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.britannica.com/topic/Carpathia",
+    "title": "Carpathia | Ship, Wreck, Titanic, Sinking, & Facts",
+    "provider": "jina"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Titanic",
+    "title": "Titanic",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.encyclopedia-titanica.org/carpathia-sunk-5-crew-killed.html",
+    "title": "CARPATHIA SUNK; 5 OF CREW KILLED",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.reddit.com/r/Ships/comments/1msp9hr/rms_carpathia_the_ship_that_raced_through_ice_to/",
+    "title": "RMS Carpathia The Ship That Raced Through Ice To Save Titanic",
+    "provider": "jina"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/Sinking_of_the_Titanic",
+    "title": "Sinking of the Titanic",
+    "provider": "wikipedia"
+   }
+  ],
+  "In what year was the ship that rescued the Titanic's survivors itself sunk?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/RMS_Carpathia",
+    "title": "RMS Carpathia",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.britannica.com/topic/Carpathia",
+    "title": "Carpathia | Ship, Wreck, Titanic, Sinking, & Facts",
+    "provider": "jina"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Titanic",
+    "title": "Titanic",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.liverpoolmuseums.org.uk/stories/carpathias-role-remembered",
+    "title": "Carpathia's role remembered | National Museums Liverpool",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Sinking_of_the_Titanic",
+    "title": "Sinking of the Titanic",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.encyclopedia-titanica.org/titanic/ships/carpathia.html",
+    "title": "Cunard Line: Carpathia",
+    "provider": "exa"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.britannica.com/topic/Carpathia",
+   "site": "britannica.com",
+   "title": "Carpathia | Ship, Wreck, Titanic, Sinking, & Facts",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2890
+  },
+  {
+   "rank": 2,
+   "url": "https://www.reddit.com/r/Ships/comments/1msp9hr/rms_carpathia_the_ship_that_raced_through_ice_to/",
+   "site": "reddit.com",
+   "title": "RMS Carpathia The Ship That Raced Through Ice To Save Titanic",
+   "verdict": "not needed",
+   "note": "trying the Jina Reader",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 3,
+   "url": "https://www.liverpoolmuseums.org.uk/stories/carpathias-role-remembered",
+   "site": "liverpoolmuseums.org.uk",
+   "title": "Carpathia's role remembered | National Museums Liverpool",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 4214
+  },
+  {
+   "rank": 4,
+   "url": "https://en.wikipedia.org/wiki/Sinking_of_the_Titanic",
+   "site": "en.wikipedia.org",
+   "title": "Sinking of the Titanic",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 112142
+  },
+  {
+   "rank": 5,
+   "url": "https://www.encyclopedia-titanica.org/carpathia-sunk-5-crew-killed.html",
+   "site": "encyclopedia-titanica.org",
+   "title": "CARPATHIA SUNK; 5 OF CREW KILLED",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 4889
+  },
+  {
+   "rank": 6,
+   "url": "https://en.wikipedia.org/wiki/RMS_Carpathia",
+   "site": "en.wikipedia.org",
+   "title": "RMS Carpathia",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 30509
+  },
+  {
+   "rank": 7,
+   "url": "https://www.encyclopedia-titanica.org/titanic/ships/carpathia.html",
+   "site": "encyclopedia-titanica.org",
+   "title": "Cunard Line: Carpathia",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2741
+  },
+  {
+   "rank": 8,
+   "url": "https://en.wikipedia.org/wiki/Titanic",
+   "site": "en.wikipedia.org",
+   "title": "Titanic",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 140290
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://www.britannica.com/topic/Carpathia",
+   "title": "Carpathia | Ship, Wreck, Titanic, Sinking, & Facts | Britannica",
+   "start": 1571,
+   "context": "",
+   "words": 139,
+   "text": "On April 11, 1912, the Carpathia departed from New York City for Fiume, carrying some 740 passengers. On April 15 at approximately 12:20 am, the ship received a distress call from the Titanic, which had struck an iceberg and was sinking. Capt. Arthur Henry Rostron ordered the Carpathia to the Titanic’s position, which was about 58 miles (107 km) away, and began preparing the ship for any survivors. Despite the presence of icebergs, the ship traveled at top speed (some 17 knots), arriving at approximately 3:30 am. The Titanic had sunk more than an hour earlier, but the Carpathia rescued 705 people in lifeboats. The ship returned to New York City on April 18. The actions of Rostron and the Carpathia’s crew were credited with preventing further loss of life, and Rostron was awarded a U.S. Congressional Gold Medal."
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Sinking_of_the_Titanic",
+   "title": "Sinking of the Titanic - Wikipedia",
+   "start": 74902,
+   "context": "",
+   "words": 157,
+   "text": "Rescue and departure\nTitanic's survivors were rescued around 04:00 on 15 April by the RMS Carpathia, which had steamed through the night at high speed and at considerable risk, as the ship had to dodge numerous icebergs en route.[236] Carpathia's lights were first spotted around 03:30,[236] which greatly cheered the survivors, though it took several more hours for everyone to be brought aboard.\n\nThe 30 or more men on Collapsible B finally managed to board two other lifeboats, but one survivor died just before the transfer was made.[237] Collapsible A was also in trouble and was now nearly awash; many of those aboard (maybe more than half) had died overnight.[217] The remaining twelve survivors (eleven men and one woman) were transferred from A into another lifeboat, leaving behind three bodies in the boat, which was left to drift away. It was recovered a month later by the White Star liner RMS Oceanic with the bodies still aboard.[237]"
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Sinking_of_the_Titanic",
+   "title": "Sinking of the Titanic - Wikipedia",
+   "start": 2399,
+   "context": "",
+   "words": 152,
+   "text": "Titanic sank with around 1,500 passengers and crew still on board. Almost all of those who ended up in the water died within minutes due to the effects of cold shock and hypothermia, with only around 40 being eventually rescued by nearby lifeboats. RMS Carpathia arrived about an hour and a half after the sinking and rescued all of the 712 survivors by 09:15 on 15 April. The disaster shocked the world and caused widespread outrage over the shortage of lifeboats and lack of vigilance given to ice warnings the ship had received. Further outrage was aimed at SS Californian who, despite being the closest ship, missed the Titanic's distress calls due to having only one wireless operator aboard. Subsequent inquiries recommended sweeping changes to maritime regulations, including leading to the establishment of the International Convention for the Safety of Life at Sea (SOLAS) in 1914 which still governs maritime safety today."
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/RMS_Carpathia",
+   "title": "RMS Carpathia - Wikipedia",
+   "start": 1005,
+   "context": "",
+   "words": 133,
+   "text": "RMS Carpathia was a Cunard Line transatlantic passenger steamship built by C. S. Swan & Hunter in their shipyard in Wallsend, England.\nCarpathia made her maiden voyage in 1903 from Liverpool to Boston, and continued on this route before being transferred to Mediterranean service in 1904. In April 1912, she became famous for rescuing survivors of the rival White Star Line's RMS Titanic after it struck an iceberg and sank in the North Atlantic Ocean. Carpathia navigated the ice fields to arrive two hours after Titanic had sunk, and the crew rescued 712 survivors from the ship's lifeboats.[2]\nRMS Carpathia was sunk on 17 July 1918 during the First World War after being torpedoed three times by the German submarine U-55 off the southern Irish coast, with the loss of five crew members."
+  },
+  {
+   "id": "P5",
+   "url": "https://www.encyclopedia-titanica.org/carpathia-sunk-5-crew-killed.html",
+   "title": "CARPATHIA SUNK; 5 OF CREW KILLED",
+   "start": 2783,
+   "context": "",
+   "words": 103,
+   "text": "----------\nRescued Titanic Passengers\nConfirmation of the sinking of the Carpathia was received yesterday by the local agents of the line. They also were told that 215 survivors had been landed safely on the other side. The Carpathia carried a crew of 190 officers and men besides her cabin passengers, and was bound for an American port, it was said.\nThe Carpathia, it was learned here, sailed from a port in England on July 14, and was attacked by a U-boat the following afternoon. She was commanded by Captain William Prothero, and left an American port on June 12 loaded with American troops."
+  },
+  {
+   "id": "P6",
+   "url": "https://www.britannica.com/topic/Carpathia",
+   "title": "Carpathia | Ship, Wreck, Titanic, Sinking, & Facts | Britannica",
+   "start": 0,
+   "context": "",
+   "words": 138,
+   "text": "Carpathia\n Why is the RMS Carpathia so famous? \n Why did the RMS Carpathia sink? \n Was the wreck of the RMS Carpathia found? \n Did the Carpathia save the Titanic? \nCarpathia, British passenger liner that was best known for rescuing survivors from the ship Titanic in 1912. The Carpathia was in service from 1903 to 1918, when it was sunk by a German U-boat.\nConstruction and early voyages\nThe Carpathia was built by Swan and Hunter for the Cunard Line. Construction of the vessel began on September 10, 1901, with the laying of the keel. Following completion of the hull and main superstructure, the ship was launched on August 6, 1902. When finished the next year, the ship measured 558 feet (170 meters) in length and had a gross tonnage of more than 13,500. It could carry approximately 1,700 passengers."
+  },
+  {
+   "id": "P7",
+   "url": "https://www.liverpoolmuseums.org.uk/stories/carpathias-role-remembered",
+   "title": "Carpathia's role remembered | National Museums Liverpool",
+   "start": 3096,
+   "context": "",
+   "words": 126,
+   "text": "4. The lifeboat recovered eight other male crew members, unfortunately when Dillon woke he found two of these men had died on top of him. The combination of Dillon’s own personal luck, the efforts of those passengers boarded in lifeboat no. 4, and the swift response displayed by the Carpathia and her crew members in coming to the rescue of the survivors meant Dillon was able to resume his seafaring career after the disaster. Dillon would go on to live with his sister on Walmsley Street in Liverpool until his death in 1939. For Dillon, the passengers on Lifeboat no.4, and all of the 705 survivors overall, the Carpathia was indeed the saviour and provider of a second chance at life within the Titanic’s catastrophic narrative."
+  },
+  {
+   "id": "P8",
+   "url": "https://www.britannica.com/topic/Carpathia",
+   "title": "Carpathia | Ship, Wreck, Titanic, Sinking, & Facts | Britannica",
+   "start": 808,
+   "context": "",
+   "words": 112,
+   "text": "On May 5, 1903, the Carpathia embarked on its maiden voyage, sailing from Liverpool, England, to New York City. Although not as opulent as other passenger liners—it initially had no first-class accommodations—the ship became popular with both tourists and emigrants. During the summer season the Carpathia operated mainly between Liverpool and New York City, and in the winter it traveled from New York City to Trieste, Italy, and Fiume, Austria-Hungary (now Rijeka, Croatia). In 1905 the Carpathia underwent major renovations, increasing its capacity to 2,550 passengers and creating accommodations for first-class travelers. Several years later its service was largely limited to voyages between New York and Mediterranean cities.\n \nRescue of Titanic survivors"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nIn what year was the ship that rescued the Titanic's survivors itself sunk?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Carpathia | Ship, Wreck, Titanic, Sinking, & Facts | Britannica)\nOn April 11, 1912, the Carpathia departed from New York City for Fiume, carrying some 740 passengers. On April 15 at approximately 12:20 am, the ship received a distress call from the Titanic, which had struck an iceberg and was sinking. Capt. Arthur Henry Rostron ordered the Carpathia to the Titanic’s position, which was about 58 miles (107 km) away, and began preparing the ship for any survivors. Despite the presence of icebergs, the ship traveled at top speed (some 17 knots), arriving at approximately 3:30 am. The Titanic had sunk more than an hour earlier, but the Carpathia rescued 705 people in lifeboats. The ship returned to New York City on April 18. The actions of Rostron and the Carpathia’s crew were credited with preventing further loss of life, and Rostron was awarded a U.S. Congressional Gold Medal.\n\n[P2] (from Sinking of the Titanic - Wikipedia)\nRescue and departure\nTitanic's survivors were rescued around 04:00 on 15 April by the RMS Carpathia, which had steamed through the night at high speed and at considerable risk, as the ship had to dodge numerous icebergs en route.[236] Carpathia's lights were first spotted around 03:30,[236] which greatly cheered the survivors, though it took several more hours for everyone to be brought aboard.\n\nThe 30 or more men on Collapsible B finally managed to board two other lifeboats, but one survivor died just before the transfer was made.[237] Collapsible A was also in trouble and was now nearly awash; many of those aboard (maybe more than half) had died overnight.[217] The remaining twelve survivors (eleven men and one woman) were transferred from A into another lifeboat, leaving behind three bodies in the boat, which was left to drift away. It was recovered a month later by the White Star liner RMS Oceanic with the bodies still aboard.[237]\n\n[P3] (from Sinking of the Titanic - Wikipedia)\nTitanic sank with around 1,500 passengers and crew still on board. Almost all of those who ended up in the water died within minutes due to the effects of cold shock and hypothermia, with only around 40 being eventually rescued by nearby lifeboats. RMS Carpathia arrived about an hour and a half after the sinking and rescued all of the 712 survivors by 09:15 on 15 April. The disaster shocked the world and caused widespread outrage over the shortage of lifeboats and lack of vigilance given to ice warnings the ship had received. Further outrage was aimed at SS Californian who, despite being the closest ship, missed the Titanic's distress calls due to having only one wireless operator aboard. Subsequent inquiries recommended sweeping changes to maritime regulations, including leading to the establishment of the International Convention for the Safety of Life at Sea (SOLAS) in 1914 which still governs maritime safety today.\n\n[P4] (from RMS Carpathia - Wikipedia)\nRMS Carpathia was a Cunard Line transatlantic passenger steamship built by C. S. Swan & Hunter in their shipyard in Wallsend, England.\nCarpathia made her maiden voyage in 1903 from Liverpool to Boston, and continued on this route before being transferred to Mediterranean service in 1904. In April 1912, she became famous for rescuing survivors of the rival White Star Line's RMS Titanic after it struck an iceberg and sank in the North Atlantic Ocean. Carpathia navigated the ice fields to arrive two hours after Titanic had sunk, and the crew rescued 712 survivors from the ship's lifeboats.[2]\nRMS Carpathia was sunk on 17 July 1918 during the First World War after being torpedoed three times by the German submarine U-55 off the southern Irish coast, with the loss of five crew members.\n\n[P5] (from CARPATHIA SUNK; 5 OF CREW KILLED)\n----------\nRescued Titanic Passengers\nConfirmation of the sinking of the Carpathia was received yesterday by the local agents of the line. They also were told that 215 survivors had been landed safely on the other side. The Carpathia carried a crew of 190 officers and men besides her cabin passengers, and was bound for an American port, it was said.\nThe Carpathia, it was learned here, sailed from a port in England on July 14, and was attacked by a U-boat the following afternoon. She was commanded by Captain William Prothero, and left an American port on June 12 loaded with American troops.\n\n[P6] (from Carpathia | Ship, Wreck, Titanic, Sinking, & Facts | Britannica)\nCarpathia\n Why is the RMS Carpathia so famous? \n Why did the RMS Carpathia sink? \n Was the wreck of the RMS Carpathia found? \n Did the Carpathia save the Titanic? \nCarpathia, British passenger liner that was best known for rescuing survivors from the ship Titanic in 1912. The Carpathia was in service from 1903 to 1918, when it was sunk by a German U-boat.\nConstruction and early voyages\nThe Carpathia was built by Swan and Hunter for the Cunard Line. Construction of the vessel began on September 10, 1901, with the laying of the keel. Following completion of the hull and main superstructure, the ship was launched on August 6, 1902. When finished the next year, the ship measured 558 feet (170 meters) in length and had a gross tonnage of more than 13,500. It could carry approximately 1,700 passengers.\n\n[P7] (from Carpathia's role remembered | National Museums Liverpool)\n4. The lifeboat recovered eight other male crew members, unfortunately when Dillon woke he found two of these men had died on top of him. The combination of Dillon’s own personal luck, the efforts of those passengers boarded in lifeboat no. 4, and the swift response displayed by the Carpathia and her crew members in coming to the rescue of the survivors meant Dillon was able to resume his seafaring career after the disaster. Dillon would go on to live with his sister on Walmsley Street in Liverpool until his death in 1939. For Dillon, the passengers on Lifeboat no.4, and all of the 705 survivors overall, the Carpathia was indeed the saviour and provider of a second chance at life within the Titanic’s catastrophic narrative.\n\n[P8] (from Carpathia | Ship, Wreck, Titanic, Sinking, & Facts | Britannica)\nOn May 5, 1903, the Carpathia embarked on its maiden voyage, sailing from Liverpool, England, to New York City. Although not as opulent as other passenger liners—it initially had no first-class accommodations—the ship became popular with both tourists and emigrants. During the summer season the Carpathia operated mainly between Liverpool and New York City, and in the winter it traveled from New York City to Trieste, Italy, and Fiume, Austria-Hungary (now Rijeka, Croatia). In 1905 the Carpathia underwent major renovations, increasing its capacity to 2,550 passengers and creating accommodations for first-class travelers. Several years later its service was largely limited to voyages between New York and Mediterranean cities.\n \nRescue of Titanic survivors\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2174,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1622,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 15.0
+}

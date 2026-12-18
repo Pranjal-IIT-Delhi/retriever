@@ -1,0 +1,707 @@
+{
+ "id": "gen-105",
+ "question": "Under the IFAB Laws of the Game, what circumference must a regulation football (Law 2) have?",
+ "category": "document",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Under the IFAB Laws of the Game, what circumference must a regulation football (Law 2) have?",
+  "Under IFAB Laws Game circumference regulation football Law 2"
+ ],
+ "search_calls": [
+  {
+   "provider": "exa",
+   "query": "Under IFAB Laws Game circumference regulation football Law 2",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.078,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Under IFAB Laws Game circumference regulation football Law 2",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.203,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Under the IFAB Laws of the Game, what circumference must a regulation football (Law 2) have?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.235,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Under IFAB Laws Game circumference regulation football Law 2",
+   "outcome": "results",
+   "results": 4,
+   "seconds": 1.25,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "Under the IFAB Laws of the Game, what circumference must a regulation football (Law 2) have?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.453,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Under the IFAB Laws of the Game, what circumference must a regulation football (Law 2) have?",
+   "outcome": "results",
+   "results": 4,
+   "seconds": 2.016,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Under IFAB Laws Game circumference regulation football Law 2",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.797,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Under the IFAB Laws of the Game, what circumference must a regulation football (Law 2) have?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 4.5,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "exa": 2,
+  "tavily": 2,
+  "wikipedia": 2,
+  "jina": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "Under IFAB Laws Game circumference regulation football Law 2": [
+   {
+    "rank": 1,
+    "url": "https://www.theifab.com/laws/latest/the-ball/",
+    "title": "Law 2 - The Ball | IFAB",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://coachingamericansoccer.com/soccer-rules/soccer-the-ball-law-2/",
+    "title": "The Ball - Law 2 | Coaching American Soccer",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.lawsofsports.com/equipment/football",
+    "title": "Football Equipment Standards 2026: Match Gear & Safety",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Association_football",
+    "title": "Association football",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.thefa.com/football-rules-governance/lawsandrules/laws/football-11-11/law-2---the-ball",
+    "title": "Law 2 - The Ball",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://dalimss.news/articles/football-ball-size-weight-pressure-ifab-rules",
+    "title": "Football ball size and weight: IFAB rules explained",
+    "provider": "tavily"
+   }
+  ],
+  "Under the IFAB Laws of the Game, what circumference must a regulation football (Law 2) have?": [
+   {
+    "rank": 1,
+    "url": "https://www.theifab.com/laws/latest/the-ball/",
+    "title": "Law 2 - The Ball | IFAB",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://coachingamericansoccer.com/soccer-rules/soccer-the-ball-law-2/",
+    "title": "The Ball - Law 2 | Coaching American Soccer",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://dalimss.news/articles/football-ball-size-weight-pressure-ifab-rules",
+    "title": "Football ball size and weight: IFAB rules explained",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Association_football",
+    "title": "Association football",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.thefa.com/football-rules-governance/lawsandrules/laws/football-11-11/law-2---the-ball",
+    "title": "Law 2 - The Ball",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.lawsofsports.com/equipment/football",
+    "title": "Football Equipment Standards 2026: Match Gear & Safety",
+    "provider": "tavily"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://dalimss.news/articles/football-ball-size-weight-pressure-ifab-rules",
+   "site": "dalimss.news",
+   "title": "Football ball size and weight: IFAB rules explained",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 4928
+  },
+  {
+   "rank": 2,
+   "url": "https://www.thefa.com/football-rules-governance/lawsandrules/laws/football-11-11/law-2---the-ball",
+   "site": "thefa.com",
+   "title": "Law 2 - The Ball",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1926
+  },
+  {
+   "rank": 3,
+   "url": "https://en.wikipedia.org/wiki/Association_football",
+   "site": "en.wikipedia.org",
+   "title": "Association football",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 82181
+  },
+  {
+   "rank": 4,
+   "url": "https://www.lawsofsports.com/equipment/football",
+   "site": "lawsofsports.com",
+   "title": "Football Equipment Standards 2026: Match Gear & Safety",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2133
+  },
+  {
+   "rank": 5,
+   "url": "https://www.theifab.com/laws/latest/the-ball/",
+   "site": "theifab.com",
+   "title": "Law 2 - The Ball | IFAB",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2695
+  },
+  {
+   "rank": 6,
+   "url": "https://coachingamericansoccer.com/soccer-rules/soccer-the-ball-law-2/",
+   "site": "coachingamericansoccer.com",
+   "title": "The Ball - Law 2 | Coaching American Soccer",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 10300
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://dalimss.news/articles/football-ball-size-weight-pressure-ifab-rules",
+   "title": "Football ball size and weight: IFAB rules explained",
+   "start": 0,
+   "context": "",
+   "words": 158,
+   "text": "A regulation association football must have a circumference of 68 to 70 cm and weigh 410 to 450 grams at the start of the match. IFAB Law 2 also requires a spherical ball made of suitable material, with pressure between 0.6 and 1.1 atmosphere at sea level. Youth and grassroots competitions can use authorised modifications, so these figures should not be treated as a universal specification for every children's match.\nThe International Football Association Board sets out these requirements in its 2026/27 Law 2, The Ball. The law covers more than measurements: it also determines who can authorise a replacement and what happens if the ball becomes defective during play or a penalty.\nFootball ball size, weight and pressure\nThis reference table brings the measurements and conditions from Law 2 into one place. Circumference means the distance around the ball, rather than the distance straight across it. The weight requirement explicitly applies at the start of the match."
+  },
+  {
+   "id": "P2",
+   "url": "https://www.theifab.com/laws/latest/the-ball/",
+   "title": "2.1 Qualities and measurements",
+   "start": 0,
+   "context": "",
+   "words": 121,
+   "text": "of a circumference of between 68 cm (27 ins) and 70 cm (28 ins)\nbetween 410 g (14 oz) and 450 g (16 oz) in weight at the start of the match\nof a pressure equal to 0.6–1.1 atmosphere (600 –1,100 g/cm²) at sea level (8.5lbs/sq in–15.6 lbs/sq in)\nAll balls used in matches played in an official competition organised under the auspices of FIFA or confederations must meet the requirements and bear one of the marks of the FIFA Quality Programme for Footballs.\nEach mark indicates that the ball has been officially tested and meets the specific technical requirements for that mark which are additional to the minimum specifications stipulated in Law 2 and must be approved by The IFAB."
+  },
+  {
+   "id": "P3",
+   "url": "https://www.lawsofsports.com/equipment/football",
+   "title": "Football Equipment Standards 2026: Match Gear & Safety",
+   "start": 0,
+   "context": "",
+   "words": 378,
+   "text": "Official Football Equipment Standards: Ball & Safety\nFootball needs very little equipment, but what is used is controlled by the Laws of the Game. Law 2 sets the size, weight and pressure of the ball, and Law 4 lists what every player must wear, including shin guards, and how accessories such as jewellery are handled. This page explains each requirement in plain English.\nSource: IFAB Law 2 & Law 4 Standards\nSize 5 Match Ball (Law 2)\nLaw 2 says the ball must be spherical and made of suitable material. Top competitions also use balls that pass the FIFA Quality Pro test, which is a manufacturing standard with tighter limits (for example 68.5–69.5 cm and 420–445 g). That test standard is not part of Law 2.\n| Circumference (Law 2) | 68 – 70 cm (27 – 28 in) | \n| Weight (Law 2) | 410 – 450 g at the start of the match | \n| Pressure (Law 2) | 0.6 – 1.1 atmosphere (8.5 – 15.6 psi) at sea level | \nPlayer Shinguards (Law 4.2 Standard)\nProtective equipment providing reasonable degree of protection, manufactured from polypropylene, carbon fiber, or high-density EVA foam. Must be completely covered by socks.\n| Mandatory Status | Compulsory for all outfield players & goalkeepers | \n| Material Requirement | Suitable protective material (poly/carbon/EVA) | \n| Size | An appropriate size; Law 4 sets no percentage. The player chooses them | \nGoalkeeper Gloves & Finger Protection\nSpecialized latex foam grip gloves designed to cushion high-velocity impact, provide ball traction in wet conditions, and prevent finger hyperextension.\n| Palm Thickness | 3.0 – 4.0 mm contact latex | \n| Cut Geometry | Negative, Roll Finger, Flat Palm, or Hybrid | \n| Spine System | Removable polycarbonate internal spines | \nOfficial Goalposts & Fastened Netting\nLaw 1 says the goalposts and crossbar must be white, made of approved material, and not dangerous. Both goals must have the same shape. Nets must be properly supported and must not get in the way of the goalkeeper.\n| Cross-Section Shape | Square, rectangular, round, elliptical or a mix; max 12 cm (5 in) wide | \n| Goal Size | 7.32 m wide × 2.44 m high (8 yd × 8 ft) | \n| Colour | White |"
+  },
+  {
+   "id": "P4",
+   "url": "https://coachingamericansoccer.com/soccer-rules/soccer-the-ball-law-2/",
+   "title": "The Ball - Law 2 | Coaching American Soccer",
+   "start": 0,
+   "context": "",
+   "words": 141,
+   "text": "THE BALL – LAW 2\n© CoachingAmericanSoccer.com®\nThe rules regarding the soccer ball are fairly simple and straight-forward as presented by the IFAB in the Laws of the Game, “Law 2 – The Ball,” but coaches need to know a whole lot more about soccer balls than just the rules. For a full-sized (“Size 5”) ball, intended for outdoor use, under “Qualities and Measurements,” the Law states that all balls must be:\n– spherical;\n– made of suitable material;\n– of a circumference between 68 centimeters (27 inches) and 70 centimeters (28 inches);\n– between 410 grams (14 ounces) and 450 grams (16 ounces) in weight at the start of a match; and,\n– of a pressure equal to 0.6 – 1.1 atmosphere (600 – 1,100 grams/centimeter²) at sea level (8.5 pounds per square inch – 15.6 pounds per square inch)."
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Association_football",
+   "title": "Association football - Wikipedia",
+   "start": 19237,
+   "context": "",
+   "words": 156,
+   "text": "Gameplay\nAssociation football is played in accordance with a set of rules known as the Laws of the Game. The game is played using a spherical ball of 68–70 cm (27–28 in) circumference,[104] known as the football (or soccer ball). Two teams of eleven players each compete to get the ball into the other team's goal (between the posts and under the bar), thereby scoring a goal. There are situations where a goal can be disallowed, such as an offside call or a foul in the build-up to the goal. The team that has scored more goals at the end of the game is the winner; if both teams have scored an equal number of goals then the game is a draw. Each team is led by a captain who has only one official responsibility as mandated by the Laws of the Game: to represent their team in the coin toss before kick-off or penalty kicks.[4]"
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Association_football",
+   "title": "Association football - Wikipedia",
+   "start": 1520,
+   "context": "",
+   "words": 147,
+   "text": "Association football is played in accordance with the Laws of the Game, a set of rules that has been in effect since 1863 and maintained by the International Football Association Board (IFAB) since 1886. The game is played with a football that is 68–70 cm (27–28 in) in circumference. When the ball is in play, the players mainly use their feet, but may also use any other part of their body, except for their hands or arms, to control, strike, or pass the ball; the head, chest, and thighs are commonly used. Only the goalkeepers may use their hands and arms, but only within their own penalty area. Depending on the format of the competition, an equal number of goals scored may result in a draw being declared with 1 point awarded to each team, or the game may go into extra time or a penalty shoot-out.[4]"
+  },
+  {
+   "id": "P7",
+   "url": "https://coachingamericansoccer.com/soccer-rules/soccer-the-ball-law-2/",
+   "title": "The Ball - Law 2 | Coaching American Soccer",
+   "start": 9367,
+   "context": "",
+   "words": 147,
+   "text": "NOTICE: This article is based on the soccer Laws of the Game as maintained by The International Football Association Board (IFAB). As represented in the article, the Laws may be paraphrased, edited for “American English” readability, or quoted in whole or in part. Supplemental wording presented by CoachingAmericanSoccer.com® should be provided in brackets. Every effort has been made to be faithful to the letter, spirit, and intent of the Laws however, since the Laws are subject to modification annually by the IFAB, recent changes may not be currently reflected. Although national associations are permitted to institute local rules changes to the Laws, particularly for “youth, veterans, disability and grassroots football,” the IFAB is the original source for the official English-language version of the Laws of the Game. If there is any question, the Laws of the Game may be found at TheIFAB.com.\n© Copyright, John C. Harves"
+  },
+  {
+   "id": "P8",
+   "url": "https://www.thefa.com/football-rules-governance/lawsandrules/laws/football-11-11/law-2---the-ball",
+   "title": "Law 2 - The Ball",
+   "start": 0,
+   "context": "",
+   "words": 328,
+   "text": "1. Qualities and Measurements\nAll balls must be:\n- spherical\n- made of suitable material\n- of a circumference of between 68 cm (27 ins) and 70 cm (28 ins)\n- between 410 g (14 oz) and 450 g (16 oz) in weight at the start of the match\n- of a pressure equal to 0.6 – 1.1 atmosphere (600 – 1,100g/cm2) at sea level (8.5 lbs/sq in – 15.6 lbs/sq in)\nAll balls used in matches played in an official competition organised under the auspices of FIFA or confederations must meet the requirements and bear one of the marks of the FIFA Quality Programme for Footballs.\nEach mark indicates that it has been officially tested and meets the specific technical requirements for that mark which are additional to the minimum specifications stipulated in Law 2 and must be approved by The IFAB. \nNational FA competitions may require the use of balls bearing one of these marks.\nIn matches played in an official competition organised under the auspices of FIFA, confederations or national football associations, no form of commercial advertising is permitted on the ball, except for the logo/emblem of the competition, the competition organiser and the authorised manufacturer’s trademark. The competition regulations may restrict the size and number of such markings.\n2. Replacement of a defective ball\nIf the ball becomes defective:\n- play is stopped and\n- restarted with a dropped ball\nIf the ball becomes defective at a kick-off, goal kick, corner kick, free kick, penalty kick or throw-in, the restart is re-taken.\nIf the ball becomes defective during a penalty kick or penalties (penalty shoot-out) as it moves forward and before it touches a player, crossbar or goalposts the penalty kick is retaken.\nThe ball may not be changed during the match without the referee’s permission.\n3. Additional Balls\nAdditional balls which meet the requirements of Law 2 may be placed around the field of play and their use is under the referee’s control."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nUnder the IFAB Laws of the Game, what circumference must a regulation football (Law 2) have?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Football ball size and weight: IFAB rules explained)\nA regulation association football must have a circumference of 68 to 70 cm and weigh 410 to 450 grams at the start of the match. IFAB Law 2 also requires a spherical ball made of suitable material, with pressure between 0.6 and 1.1 atmosphere at sea level. Youth and grassroots competitions can use authorised modifications, so these figures should not be treated as a universal specification for every children's match.\nThe International Football Association Board sets out these requirements in its 2026/27 Law 2, The Ball. The law covers more than measurements: it also determines who can authorise a replacement and what happens if the ball becomes defective during play or a penalty.\nFootball ball size, weight and pressure\nThis reference table brings the measurements and conditions from Law 2 into one place. Circumference means the distance around the ball, rather than the distance straight across it. The weight requirement explicitly applies at the start of the match.\n\n[P2] (from 2.1 Qualities and measurements)\nof a circumference of between 68 cm (27 ins) and 70 cm (28 ins)\nbetween 410 g (14 oz) and 450 g (16 oz) in weight at the start of the match\nof a pressure equal to 0.6–1.1 atmosphere (600 –1,100 g/cm²) at sea level (8.5lbs/sq in–15.6 lbs/sq in)\nAll balls used in matches played in an official competition organised under the auspices of FIFA or confederations must meet the requirements and bear one of the marks of the FIFA Quality Programme for Footballs.\nEach mark indicates that the ball has been officially tested and meets the specific technical requirements for that mark which are additional to the minimum specifications stipulated in Law 2 and must be approved by The IFAB.\n\n[P3] (from Football Equipment Standards 2026: Match Gear & Safety)\nOfficial Football Equipment Standards: Ball & Safety\nFootball needs very little equipment, but what is used is controlled by the Laws of the Game. Law 2 sets the size, weight and pressure of the ball, and Law 4 lists what every player must wear, including shin guards, and how accessories such as jewellery are handled. This page explains each requirement in plain English.\nSource: IFAB Law 2 & Law 4 Standards\nSize 5 Match Ball (Law 2)\nLaw 2 says the ball must be spherical and made of suitable material. Top competitions also use balls that pass the FIFA Quality Pro test, which is a manufacturing standard with tighter limits (for example 68.5–69.5 cm and 420–445 g). That test standard is not part of Law 2.\n| Circumference (Law 2) | 68 – 70 cm (27 – 28 in) | \n| Weight (Law 2) | 410 – 450 g at the start of the match | \n| Pressure (Law 2) | 0.6 – 1.1 atmosphere (8.5 – 15.6 psi) at sea level | \nPlayer Shinguards (Law 4.2 Standard)\nProtective equipment providing reasonable degree of protection, manufactured from polypropylene, carbon fiber, or high-density EVA foam. Must be completely covered by socks.\n| Mandatory Status | Compulsory for all outfield players & goalkeepers | \n| Material Requirement | Suitable protective material (poly/carbon/EVA) | \n| Size | An appropriate size; Law 4 sets no percentage. The player chooses them | \nGoalkeeper Gloves & Finger Protection\nSpecialized latex foam grip gloves designed to cushion high-velocity impact, provide ball traction in wet conditions, and prevent finger hyperextension.\n| Palm Thickness | 3.0 – 4.0 mm contact latex | \n| Cut Geometry | Negative, Roll Finger, Flat Palm, or Hybrid | \n| Spine System | Removable polycarbonate internal spines | \nOfficial Goalposts & Fastened Netting\nLaw 1 says the goalposts and crossbar must be white, made of approved material, and not dangerous. Both goals must have the same shape. Nets must be properly supported and must not get in the way of the goalkeeper.\n| Cross-Section Shape | Square, rectangular, round, elliptical or a mix; max 12 cm (5 in) wide | \n| Goal Size | 7.32 m wide × 2.44 m high (8 yd × 8 ft) | \n| Colour | White |\n\n[P4] (from The Ball - Law 2 | Coaching American Soccer)\nTHE BALL – LAW 2\n© CoachingAmericanSoccer.com®\nThe rules regarding the soccer ball are fairly simple and straight-forward as presented by the IFAB in the Laws of the Game, “Law 2 – The Ball,” but coaches need to know a whole lot more about soccer balls than just the rules. For a full-sized (“Size 5”) ball, intended for outdoor use, under “Qualities and Measurements,” the Law states that all balls must be:\n– spherical;\n– made of suitable material;\n– of a circumference between 68 centimeters (27 inches) and 70 centimeters (28 inches);\n– between 410 grams (14 ounces) and 450 grams (16 ounces) in weight at the start of a match; and,\n– of a pressure equal to 0.6 – 1.1 atmosphere (600 – 1,100 grams/centimeter²) at sea level (8.5 pounds per square inch – 15.6 pounds per square inch).\n\n[P5] (from Association football - Wikipedia)\nGameplay\nAssociation football is played in accordance with a set of rules known as the Laws of the Game. The game is played using a spherical ball of 68–70 cm (27–28 in) circumference,[104] known as the football (or soccer ball). Two teams of eleven players each compete to get the ball into the other team's goal (between the posts and under the bar), thereby scoring a goal. There are situations where a goal can be disallowed, such as an offside call or a foul in the build-up to the goal. The team that has scored more goals at the end of the game is the winner; if both teams have scored an equal number of goals then the game is a draw. Each team is led by a captain who has only one official responsibility as mandated by the Laws of the Game: to represent their team in the coin toss before kick-off or penalty kicks.[4]\n\n[P6] (from Association football - Wikipedia)\nAssociation football is played in accordance with the Laws of the Game, a set of rules that has been in effect since 1863 and maintained by the International Football Association Board (IFAB) since 1886. The game is played with a football that is 68–70 cm (27–28 in) in circumference. When the ball is in play, the players mainly use their feet, but may also use any other part of their body, except for their hands or arms, to control, strike, or pass the ball; the head, chest, and thighs are commonly used. Only the goalkeepers may use their hands and arms, but only within their own penalty area. Depending on the format of the competition, an equal number of goals scored may result in a draw being declared with 1 point awarded to each team, or the game may go into extra time or a penalty shoot-out.[4]\n\n[P7] (from The Ball - Law 2 | Coaching American Soccer)\nNOTICE: This article is based on the soccer Laws of the Game as maintained by The International Football Association Board (IFAB). As represented in the article, the Laws may be paraphrased, edited for “American English” readability, or quoted in whole or in part. Supplemental wording presented by CoachingAmericanSoccer.com® should be provided in brackets. Every effort has been made to be faithful to the letter, spirit, and intent of the Laws however, since the Laws are subject to modification annually by the IFAB, recent changes may not be currently reflected. Although national associations are permitted to institute local rules changes to the Laws, particularly for “youth, veterans, disability and grassroots football,” the IFAB is the original source for the official English-language version of the Laws of the Game. If there is any question, the Laws of the Game may be found at TheIFAB.com.\n© Copyright, John C. Harves\n\n[P8] (from Law 2 - The Ball)\n1. Qualities and Measurements\nAll balls must be:\n- spherical\n- made of suitable material\n- of a circumference of between 68 cm (27 ins) and 70 cm (28 ins)\n- between 410 g (14 oz) and 450 g (16 oz) in weight at the start of the match\n- of a pressure equal to 0.6 – 1.1 atmosphere (600 – 1,100g/cm2) at sea level (8.5 lbs/sq in – 15.6 lbs/sq in)\nAll balls used in matches played in an official competition organised under the auspices of FIFA or confederations must meet the requirements and bear one of the marks of the FIFA Quality Programme for Footballs.\nEach mark indicates that it has been officially tested and meets the specific technical requirements for that mark which are additional to the minimum specifications stipulated in Law 2 and must be approved by The IFAB. \nNational FA competitions may require the use of balls bearing one of these marks.\nIn matches played in an official competition organised under the auspices of FIFA, confederations or national football associations, no form of commercial advertising is permitted on the ball, except for the logo/emblem of the competition, the competition organiser and the authorised manufacturer’s trademark. The competition regulations may restrict the size and number of such markings.\n2. Replacement of a defective ball\nIf the ball becomes defective:\n- play is stopped and\n- restarted with a dropped ball\nIf the ball becomes defective at a kick-off, goal kick, corner kick, free kick, penalty kick or throw-in, the restart is re-taken.\nIf the ball becomes defective during a penalty kick or penalties (penalty shoot-out) as it moves forward and before it touches a player, crossbar or goalposts the penalty kick is retaken.\nThe ball may not be changed during the match without the referee’s permission.\n3. Additional Balls\nAdditional balls which meet the requirements of Law 2 may be placed around the field of play and their use is under the referee’s control.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2796,
+ "input_tokens_system": 552,
+ "input_tokens_user": 2244,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 16.1
+}

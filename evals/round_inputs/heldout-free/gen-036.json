@@ -1,0 +1,711 @@
+{
+ "id": "gen-036",
+ "question": "In what month and year did the Museum of New Zealand Te Papa Tongarewa open in Wellington?",
+ "category": "long_tail",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "In what month and year did the Museum of New Zealand Te Papa Tongarewa open in Wellington?",
+  "Museum New Zealand Te Papa Tongarewa open Wellington"
+ ],
+ "search_calls": [
+  {
+   "provider": "ddgs",
+   "query": "In what month and year did the Museum of New Zealand Te Papa Tongarewa open in Wellington?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.071,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "Museum New Zealand Te Papa Tongarewa open Wellington",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.138,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "In what month and year did the Museum of New Zealand Te Papa Tongarewa open in Wellington?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 24.67,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Museum New Zealand Te Papa Tongarewa open Wellington",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 50.263,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "ddgs": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 5,
+ "wikimedia_wait_seconds": 49.0,
+ "search_results": {
+  "In what month and year did the Museum of New Zealand Te Papa Tongarewa open in Wellington?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Te_Papa",
+    "title": "Te Papa",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/Open_access_in_New_Zealand",
+    "title": "Open access in New Zealand",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.google.com/travel/hotels/entity/ChYIsLS2wc7_p6CaARoJL20vMDRrMGtrEAQ",
+    "title": "Museum of New Zealand Te Papa Tongarewa",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Colossal_squid",
+    "title": "Colossal squid",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://saltertonartsreview.com/2025/03/museum-of-new-zealand-te-papa-tongarewa-wellington/",
+    "title": "Museum of New Zealand Te Papa Tongarewa - Wellington...",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/Wellington",
+    "title": "Wellington",
+    "provider": "wikipedia"
+   }
+  ],
+  "Museum New Zealand Te Papa Tongarewa open Wellington": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Te_Papa",
+    "title": "Te Papa",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://worldmuseumguide.org/museums/te-papa-tongarewa/",
+    "title": "Te Papa Tongarewa 2026: Free Entry, Hours & What to See",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Open_access_in_New_Zealand",
+    "title": "Open access in New Zealand",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://collectables.nzpost.co.nz/opening-of-the-museum-of-new-zealand-te-papa-tongarewa/",
+    "title": "Opening of the Museum of New Zealand - Te Papa Tongarewa",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Colossal_squid",
+    "title": "Colossal squid",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.tourispo.com/museum/museum-of-new-zealand-te-papa-tongarewa-wellington.html",
+    "title": "Museum of New Zealand: Te Papa Tongarewa Wellington • Tourist...",
+    "provider": "ddgs"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://worldmuseumguide.org/museums/te-papa-tongarewa/",
+   "site": "worldmuseumguide.org",
+   "title": "Te Papa Tongarewa 2026: Free Entry, Hours & What to See",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 2,
+   "url": "https://saltertonartsreview.com/2025/03/museum-of-new-zealand-te-papa-tongarewa-wellington/",
+   "site": "saltertonartsreview.com",
+   "title": "Museum of New Zealand Te Papa Tongarewa - Wellington...",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 3,
+   "url": "https://collectables.nzpost.co.nz/opening-of-the-museum-of-new-zealand-te-papa-tongarewa/",
+   "site": "collectables.nzpost.co.nz",
+   "title": "Opening of the Museum of New Zealand - Te Papa Tongarewa",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 4,
+   "url": "https://en.wikipedia.org/wiki/Wellington",
+   "site": "en.wikipedia.org",
+   "title": "Wellington",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 108852
+  },
+  {
+   "rank": 5,
+   "url": "https://en.wikipedia.org/wiki/Open_access_in_New_Zealand",
+   "site": "en.wikipedia.org",
+   "title": "Open access in New Zealand",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 8857
+  },
+  {
+   "rank": 6,
+   "url": "https://www.tourispo.com/museum/museum-of-new-zealand-te-papa-tongarewa-wellington.html",
+   "site": "tourispo.com",
+   "title": "Museum of New Zealand: Te Papa Tongarewa Wellington • Tourist...",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/Te_Papa",
+   "site": "en.wikipedia.org",
+   "title": "Te Papa",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 36436
+  },
+  {
+   "rank": 8,
+   "url": "https://www.google.com/travel/hotels/entity/ChYIsLS2wc7_p6CaARoJL20vMDRrMGtrEAQ",
+   "site": "google.com",
+   "title": "Museum of New Zealand Te Papa Tongarewa",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 670
+  },
+  {
+   "rank": 9,
+   "url": "https://en.wikipedia.org/wiki/Colossal_squid",
+   "site": "en.wikipedia.org",
+   "title": "Colossal squid",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 27145
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Te_Papa",
+   "title": "Te Papa - Wikipedia",
+   "start": 491,
+   "context": "",
+   "header": "",
+   "words": 120,
+   "text": "The Museum of New Zealand Te Papa Tongarewa is New Zealand's national museum and is located in Wellington. Usually known as Te Papa (Māori for 'the treasure box'), it opened in 1998 after the merging of the National Museum of New Zealand and the National Art Gallery.[3] An average of more than 1.1 million people visit every year, making it the 58th-most-visited art gallery in the world in 2023. Te Papa operates under a bicultural philosophy and emphasises the living stories behind its cultural treasures.[4] Te Papa charges an entrance fee of $35 for international visitors (as of September 2024) but has free entry for all New Zealanders.[5][6] Some temporary exhibitions are ticketed, but may have occasional free days.[7]\nHistory"
+  },
+  {
+   "id": "P2",
+   "url": "https://www.google.com/travel/hotels/entity/ChYIsLS2wc7_p6CaARoJL20vMDRrMGtrEAQ",
+   "title": "Museum of New Zealand Te Papa Tongarewa",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 111,
+   "text": "The Museum of New Zealand Te Papa Tongarewa is New Zealand's national museum and is located in Wellington. Usually known as Te Papa, it opened in 1998 after the merging of the National Museum of New Zealand and the National Art Gallery. An average of more than 1.1 million people visit every year, making it the 58th-most-visited art gallery in the world in 2023. Te Papa operates under a bicultural philosophy and emphasises the living stories behind its cultural treasures. Te Papa charges an entrance fee of $35 for international visitors but has free entry for all New Zealanders. Some temporary exhibitions are ticketed, but may have occasional free days. Wikipedia"
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Te_Papa",
+   "title": "Te Papa - Wikipedia",
+   "start": 21892,
+   "context": "References",
+   "header": "",
+   "words": 148,
+   "text": "- ↑ Museum of New Zealand Te Papa Tongarewa Souvenir Guide. Wellington, New Zealand: Te Papa Press. 2017. pp. 6–7. ISBN 9780994136220.\n- ↑ \"Te Papa to charge $35 entry fee for international visitors from September\". RNZ. 16 August 2024. Retrieved 3 October 2024.\n- ↑ \"New charge for overseas visitors to Te Papa met with positive response\". RNZ. 17 September 2024. Retrieved 3 October 2024.\n- ↑ \"See Te Papa's masterpieces for free\". scoop.co.nz. 2011. Archived from the original on 27 January 2011. Retrieved 17 October 2011. Wellingtonians have the opportunity to see Te Papa's latest temporary exhibition – The European Masters – on Thursday 3 February for free, thanks to Wellington City Council's sponsorship of the museum.\n- ↑ \"Object: Colonial Museum | Collections Online – Museum of New Zealand Te Papa Tongarewa\". collections.tepapa.govt.nz. Archived from the original on 18 June 2015. Retrieved 18 June 2015."
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Te_Papa",
+   "title": "Te Papa - Wikipedia",
+   "start": 22811,
+   "context": "References",
+   "header": "",
+   "words": 148,
+   "text": "- ↑ \"Our history\". Museum of New Zealand Te Papa Tongarewa, Wellington, NZ. 10 February 2016. Archived from the original on 18 February 2022. Retrieved 8 January 2021.\n- ↑ \"National Art Gallery and Dominion Museum | The Governor-General of New Zealand Te Kawana Tianara o Aotearoa\". gg.govt.nz. 1934. Archived from the original on 22 May 2010. Retrieved 18 October 2011. 14 Apr 1934\n- ↑ \"National Art Gallery Wellington – Te Ara: The Encyclopedia of New Zealand\". Te Ara: The Encyclopedia of New Zealand. 2011. Archived from the original on 23 October 2012. Retrieved 18 October 2011.\n- ↑ \"Reporter's diary\". The Press (Christchurch). 11 September 1985. p. 2.\n- ↑ \"Museum of New Zealand Te Papa Tongarewa Act 1992 No 19 (as at 25 January 2005), Public Act – New Zealand Legislation\". legislation.govt.nz. 2011. Archived from the original on 27 January 2012. Retrieved 28 July 2011."
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Wellington",
+   "title": "Wellington - Wikipedia",
+   "start": 53635,
+   "context": "",
+   "header": "",
+   "words": 123,
+   "text": "Visual arts\n[edit]\nFrom 1936 to 1992, Wellington was home to the National Art Gallery of New Zealand, when it was amalgamated into Museum of New Zealand Te Papa Tongarewa. Wellington is home to the New Zealand Academy of Fine Arts and the Arts Foundation of New Zealand. The city's arts centre, Toi Pōneke, is a nexus of creative projects, collaborations, and multi-disciplinary production. Arts Programmes and Services Manager Eric Vaughn Holowacz and a small team based in the Abel Smith Street facility have produced ambitious initiatives such as Opening Notes, Drive by Art, and public art projects. The city is home to the experimental arts publication White Fungus. The Learning Connexion provides art classes. Other visual art galleries include the City Gallery."
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Wellington",
+   "title": "Wellington - Wikipedia",
+   "start": 36567,
+   "context": "",
+   "header": "",
+   "words": 147,
+   "text": "Te Ngākau Civic Square is surrounded by the Town Hall and council offices, the Michael Fowler Centre, the Wellington Central Library, the City-to-Sea Bridge, and the City Gallery.\nAs it is the capital city, there are many notable government buildings. The Executive Wing of New Zealand Parliament Buildings, on the corner of Lambton Quay and Molesworth Street, was constructed between 1969 and 1981 and is commonly referred to as the Beehive. Across the road is the largest wooden building in the Southern Hemisphere,[126] part of the old Government Buildings which now houses part of Victoria University of Wellington's Law Faculty.\n\nA modernist building housing the Museum of New Zealand Te Papa Tongarewa lies on the waterfront, on Cable Street. It is strengthened using base isolation[127] – essentially seating the entire building on supports made from lead, steel and rubber that slow down the effect of an earthquake."
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Colossal_squid",
+   "title": "Colossal squid - Wikipedia",
+   "start": 16973,
+   "context": "References",
+   "header": "",
+   "words": 124,
+   "text": "- ↑ \"Colossal Squid\". Oceana. Retrieved 12 February 2024.\n- 1 2 \"The eyes of the colossal squid\". Museum of New Zealand Te Papa Tongarewa, Wellington, NZ. 29 December 2016. Retrieved 15 September 2022.\n- 1 2 3 4 5 Jereb, P. & Roper, C.F.E. (2010). Cephalopods of the World. Food and Agriculture Organization of the U.N. Vol. 2. United Nations. pp. 6–10.\n- 1 2 \"Hooks and suckers\". Te Papa (blog). 30 April 2008. Retrieved 30 September 2011 – via Blog.tepapa.govt.nz.\n- 1 2 3 4 5 6 Nilsson, Dan-Eric; Warrant, Eric J.; Johnsen, Sönke; Hanlon, Roger & Shashar, Nadav (24 April 2012). \"A Unique Advantage for Giant Eyes in Giant Squid\". Current Biology. 22 (8): 683–688. Bibcode:2012CBio...22..683N. doi:10.1016/j.cub.2012.02.031. PMID 22425154. S2CID 6119783."
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Colossal_squid",
+   "title": "Colossal squid - Wikipedia",
+   "start": 25937,
+   "context": "Further reading",
+   "header": "",
+   "words": 123,
+   "text": "- (in Russian) Klumov, S.K. & V.L. Yukhov 1975. Mesonychoteuthis hamiltoni Robson, 1925 (Cephalopoda, Oegopsida). Antarktika Doklady Komission 14: 159–189. [English translation: TT 81–59176, Al Ahram Center for Scientific Translations]\n- McSweeny, E.S. (1970). \"Description of the juvenile form of the Antarctic squid Mesonychoteuthis hamiltoni Robson\". Malacologia. 10: 323–332.\n- Rodhouse, P.G.; Clarke, M.R. (1985). \"Growth and distribution of young Mesonychoteuthis hamiltoni Robson (Mollusca: Cephalopoda): an Antarctic squid\". Vie Milieu. 35 (3–4): 223–230.\nExternal links\n[edit]\n\n\n- \"CephBase: Colossal squid\". Archived from the original on 17 August 2005.\n- Tree of Life web project: Mesonychoteuthis hamiltoni\n- Museum of New Zealand Te Papa Tongarewa(Te Papa) Colossal Squid Specimen Information\n- Museum of New Zealand Te Papa Tongarewa(Te Papa) Colossal Squid Images and Video"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nIn what month and year did the Museum of New Zealand Te Papa Tongarewa open in Wellington?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Te Papa - Wikipedia)\nThe Museum of New Zealand Te Papa Tongarewa is New Zealand's national museum and is located in Wellington. Usually known as Te Papa (Māori for 'the treasure box'), it opened in 1998 after the merging of the National Museum of New Zealand and the National Art Gallery.[3] An average of more than 1.1 million people visit every year, making it the 58th-most-visited art gallery in the world in 2023. Te Papa operates under a bicultural philosophy and emphasises the living stories behind its cultural treasures.[4] Te Papa charges an entrance fee of $35 for international visitors (as of September 2024) but has free entry for all New Zealanders.[5][6] Some temporary exhibitions are ticketed, but may have occasional free days.[7]\nHistory\n\n[P2] (from Museum of New Zealand Te Papa Tongarewa)\nThe Museum of New Zealand Te Papa Tongarewa is New Zealand's national museum and is located in Wellington. Usually known as Te Papa, it opened in 1998 after the merging of the National Museum of New Zealand and the National Art Gallery. An average of more than 1.1 million people visit every year, making it the 58th-most-visited art gallery in the world in 2023. Te Papa operates under a bicultural philosophy and emphasises the living stories behind its cultural treasures. Te Papa charges an entrance fee of $35 for international visitors but has free entry for all New Zealanders. Some temporary exhibitions are ticketed, but may have occasional free days. Wikipedia\n\n[P3] (from Te Papa - Wikipedia; References)\n- ↑ Museum of New Zealand Te Papa Tongarewa Souvenir Guide. Wellington, New Zealand: Te Papa Press. 2017. pp. 6–7. ISBN 9780994136220.\n- ↑ \"Te Papa to charge $35 entry fee for international visitors from September\". RNZ. 16 August 2024. Retrieved 3 October 2024.\n- ↑ \"New charge for overseas visitors to Te Papa met with positive response\". RNZ. 17 September 2024. Retrieved 3 October 2024.\n- ↑ \"See Te Papa's masterpieces for free\". scoop.co.nz. 2011. Archived from the original on 27 January 2011. Retrieved 17 October 2011. Wellingtonians have the opportunity to see Te Papa's latest temporary exhibition – The European Masters – on Thursday 3 February for free, thanks to Wellington City Council's sponsorship of the museum.\n- ↑ \"Object: Colonial Museum | Collections Online – Museum of New Zealand Te Papa Tongarewa\". collections.tepapa.govt.nz. Archived from the original on 18 June 2015. Retrieved 18 June 2015.\n\n[P4] (from Te Papa - Wikipedia; References)\n- ↑ \"Our history\". Museum of New Zealand Te Papa Tongarewa, Wellington, NZ. 10 February 2016. Archived from the original on 18 February 2022. Retrieved 8 January 2021.\n- ↑ \"National Art Gallery and Dominion Museum | The Governor-General of New Zealand Te Kawana Tianara o Aotearoa\". gg.govt.nz. 1934. Archived from the original on 22 May 2010. Retrieved 18 October 2011. 14 Apr 1934\n- ↑ \"National Art Gallery Wellington – Te Ara: The Encyclopedia of New Zealand\". Te Ara: The Encyclopedia of New Zealand. 2011. Archived from the original on 23 October 2012. Retrieved 18 October 2011.\n- ↑ \"Reporter's diary\". The Press (Christchurch). 11 September 1985. p. 2.\n- ↑ \"Museum of New Zealand Te Papa Tongarewa Act 1992 No 19 (as at 25 January 2005), Public Act – New Zealand Legislation\". legislation.govt.nz. 2011. Archived from the original on 27 January 2012. Retrieved 28 July 2011.\n\n[P5] (from Wellington - Wikipedia)\nVisual arts\n[edit]\nFrom 1936 to 1992, Wellington was home to the National Art Gallery of New Zealand, when it was amalgamated into Museum of New Zealand Te Papa Tongarewa. Wellington is home to the New Zealand Academy of Fine Arts and the Arts Foundation of New Zealand. The city's arts centre, Toi Pōneke, is a nexus of creative projects, collaborations, and multi-disciplinary production. Arts Programmes and Services Manager Eric Vaughn Holowacz and a small team based in the Abel Smith Street facility have produced ambitious initiatives such as Opening Notes, Drive by Art, and public art projects. The city is home to the experimental arts publication White Fungus. The Learning Connexion provides art classes. Other visual art galleries include the City Gallery.\n\n[P6] (from Wellington - Wikipedia)\nTe Ngākau Civic Square is surrounded by the Town Hall and council offices, the Michael Fowler Centre, the Wellington Central Library, the City-to-Sea Bridge, and the City Gallery.\nAs it is the capital city, there are many notable government buildings. The Executive Wing of New Zealand Parliament Buildings, on the corner of Lambton Quay and Molesworth Street, was constructed between 1969 and 1981 and is commonly referred to as the Beehive. Across the road is the largest wooden building in the Southern Hemisphere,[126] part of the old Government Buildings which now houses part of Victoria University of Wellington's Law Faculty.\n\nA modernist building housing the Museum of New Zealand Te Papa Tongarewa lies on the waterfront, on Cable Street. It is strengthened using base isolation[127] – essentially seating the entire building on supports made from lead, steel and rubber that slow down the effect of an earthquake.\n\n[P7] (from Colossal squid - Wikipedia; References)\n- ↑ \"Colossal Squid\". Oceana. Retrieved 12 February 2024.\n- 1 2 \"The eyes of the colossal squid\". Museum of New Zealand Te Papa Tongarewa, Wellington, NZ. 29 December 2016. Retrieved 15 September 2022.\n- 1 2 3 4 5 Jereb, P. & Roper, C.F.E. (2010). Cephalopods of the World. Food and Agriculture Organization of the U.N. Vol. 2. United Nations. pp. 6–10.\n- 1 2 \"Hooks and suckers\". Te Papa (blog). 30 April 2008. Retrieved 30 September 2011 – via Blog.tepapa.govt.nz.\n- 1 2 3 4 5 6 Nilsson, Dan-Eric; Warrant, Eric J.; Johnsen, Sönke; Hanlon, Roger & Shashar, Nadav (24 April 2012). \"A Unique Advantage for Giant Eyes in Giant Squid\". Current Biology. 22 (8): 683–688. Bibcode:2012CBio...22..683N. doi:10.1016/j.cub.2012.02.031. PMID 22425154. S2CID 6119783.\n\n[P8] (from Colossal squid - Wikipedia; Further reading)\n- (in Russian) Klumov, S.K. & V.L. Yukhov 1975. Mesonychoteuthis hamiltoni Robson, 1925 (Cephalopoda, Oegopsida). Antarktika Doklady Komission 14: 159–189. [English translation: TT 81–59176, Al Ahram Center for Scientific Translations]\n- McSweeny, E.S. (1970). \"Description of the juvenile form of the Antarctic squid Mesonychoteuthis hamiltoni Robson\". Malacologia. 10: 323–332.\n- Rodhouse, P.G.; Clarke, M.R. (1985). \"Growth and distribution of young Mesonychoteuthis hamiltoni Robson (Mollusca: Cephalopoda): an Antarctic squid\". Vie Milieu. 35 (3–4): 223–230.\nExternal links\n[edit]\n\n\n- \"CephBase: Colossal squid\". Archived from the original on 17 August 2005.\n- Tree of Life web project: Mesonychoteuthis hamiltoni\n- Museum of New Zealand Te Papa Tongarewa(Te Papa) Colossal Squid Specimen Information\n- Museum of New Zealand Te Papa Tongarewa(Te Papa) Colossal Squid Images and Video\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2395,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1843,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 55.8
+}

@@ -9,6 +9,10 @@ Save the fixtures (network only, no model; run once per question set):
         --log evals/baseline/2026-12-13/web30.llm.jsonl.gz --out evals/fixtures/web30
     uv run python evals/discovery_fixtures.py capture --questions evals/frames_sample.jsonl --out evals/fixtures/frames
 
+--wikimedia-gap 6 sends the Wikipedia and Wikidata API calls one at a time, 6 s apart, and waits out
+a 429 (as evals/dump_round_inputs.py does): without it a burst of searches gets HTTP 429 and the
+search is saved without Wikipedia's results.
+
 For each question it searches the question as written and the planner's queries from the
 baseline log (when given), with your configured search providers, reads every page found, and
 writes one JSON file: the queries and their results, the page texts, and the sentences that state
@@ -141,7 +145,7 @@ async def measure(
     questions whose answer was on a page read but in no passage sent; `words`, the words of the
     passages sent, summed per query set. "unsearched" counts the questions with a query the fixture
     holds no search for: their numbers are a floor (`capture --add-queries` fills them in)."""
-    from retriever.evidence import select_passages
+    from retriever.evidence import select_passages, shown_text
 
     counts = {which: dict.fromkeys(STEPS, 0) | {"questions": 0, "unsearched": 0} for which in QUERY_SETS}
     for f in fixtures:
@@ -159,7 +163,7 @@ async def measure(
             counts[which]["pages"] += on_pages
             passages = await select_passages(focus, docs, settings, rerank_query=model_query) if docs else []
             if words is not None:
-                words[which] = words.get(which, 0) + sum(len(p.text.replace("|", " ").split()) for p in passages)
+                words[which] = words.get(which, 0) + sum(len(shown_text(p).replace("|", " ").split()) for p in passages)
             if any(states(p.text, expected, aliases) for p in passages):
                 counts[which]["passages"] += 1
             elif lost is not None:
@@ -270,10 +274,12 @@ async def capture(questions: list[dict], logged: dict[str, list[str]], out: Path
     # save every provider's results, ddgs included, so that any subset can be measured later
     settings = settings.model_copy(update={"ddgs_primary": "always"})
     async with httpx.AsyncClient(headers={"User-Agent": settings.user_agent}, follow_redirects=True) as http:
-        for item in questions:
-            expected = item.get("expected_any") or []
-            if not expected:
-                continue
+        todo = [item for item in questions if item.get("expected_any")]
+        print(f"Capturing {len(todo)} questions to {out}: every search result is read, so a question takes a "
+              f"minute or more.", flush=True)
+        for n, item in enumerate(todo, 1):
+            expected = item["expected_any"]
+            print(f"[{n}/{len(todo)}] {item['id']} started: {item['question']}", flush=True)
             ctx = RunContext(settings=settings, question=item["question"])
             ctx.http = http
             ctx.extras["raw_pages"] = {}  # what each server sent (fetch.py), for the cleaning audit
@@ -305,8 +311,8 @@ async def capture(questions: list[dict], logged: dict[str, list[str]], out: Path
             with gzip.open(out / f"{item['id']}.raw.json.gz", "wt", encoding="utf-8") as fh:
                 json.dump(raw, fh, ensure_ascii=False)
             found = sum(bool(v) for v in fixture["answer_sentences"].values())
-            print(f"{item['id']}: {len(queries)} queries, {len(pages)} of {len(urls)} pages read, answer on {found}, "
-                  f"{fixture['seconds']}s")
+            print(f"[{n}/{len(todo)}] {item['id']}: {len(queries)} queries, {len(pages)} of {len(urls)} pages read, "
+                  f"answer on {found}, {fixture['seconds']}s", flush=True)
 
 
 async def search_every_provider(ctx, query: str, tries: int = 4, wait: float = 30.0) -> tuple[list, list[str]]:
@@ -400,6 +406,14 @@ async def capture_missing(folder: Path, which: str, settings, tries: int = 4, wa
     return report
 
 
+def pace_wikimedia(gap: float) -> None:
+    """Wikipedia answers HTTP 429 to a burst of searches, and capture saves a search a provider failed
+    as that provider finding nothing: pace the Wikimedia API calls as the round-input dump does."""
+    from dump_round_inputs import WikimediaPacer, install_wikimedia_pacing
+
+    install_wikimedia_pacing(WikimediaPacer(gap))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = parser.add_subparsers(dest="command", required=True)
@@ -407,6 +421,9 @@ def main() -> None:
     cap.add_argument("--questions", type=Path, help="questions to capture afresh")
     cap.add_argument("--log", type=Path, help="a baseline model-call log, for the planner's queries")
     cap.add_argument("--out", type=Path, required=True)
+    cap.add_argument("--wikimedia-gap", type=float, default=0,
+                     help="send Wikipedia and Wikidata API calls one at a time, this many seconds apart, and wait "
+                     "out a 429 (evals/dump_round_inputs.py's pacer); 0: as retriever sends them")
     cap.add_argument("--add-queries", choices=QUERY_SETS,
                      help="instead: search only this set's queries the fixtures in --out lack, and read only new pages")
     rec = sub.add_parser("recall", help="measure passage recall on saved fixtures (offline)")
@@ -424,6 +441,8 @@ def main() -> None:
 
     settings = load_settings()
     if args.command == "capture":
+        if args.wikimedia_gap:
+            pace_wikimedia(args.wikimedia_gap)
         if args.add_queries:
             print("\n".join(asyncio.run(capture_missing(args.out, args.add_queries, settings))) or "nothing missing")
             return

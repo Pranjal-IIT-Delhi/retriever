@@ -1,0 +1,728 @@
+{
+ "id": "exp-bloom",
+ "question": "How does a Bloom filter work, and why can it give false positives?",
+ "category": "explain",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "How does a Bloom filter work, and why can it give false positives?",
+  "Bloom filter work give false positives"
+ ],
+ "search_calls": [
+  {
+   "provider": "tavily",
+   "query": "How does a Bloom filter work, and why can it give false positives?",
+   "outcome": "HTTPStatusError",
+   "results": null,
+   "seconds": 0.484,
+   "error": "Client error '432 ' for url 'https://api.tavily.com/search'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/432"
+  },
+  {
+   "provider": "tavily",
+   "query": "Bloom filter work give false positives",
+   "outcome": "HTTPStatusError",
+   "results": null,
+   "seconds": 0.546,
+   "error": "Client error '432 ' for url 'https://api.tavily.com/search'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/432"
+  },
+  {
+   "provider": "exa",
+   "query": "How does a Bloom filter work, and why can it give false positives?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.078,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "Bloom filter work give false positives",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.171,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "How does a Bloom filter work, and why can it give false positives?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.578,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Bloom filter work give false positives",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.14,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "How does a Bloom filter work, and why can it give false positives?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 11.453,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Bloom filter work give false positives",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 17.531,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "tavily": 2,
+  "exa": 2,
+  "jina": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 12.0,
+ "search_results": {
+  "How does a Bloom filter work, and why can it give false positives?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Bloom_filter",
+    "title": "Bloom filter",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.engineering.upenn.edu/~cit5920/knowledge/probability/hashing-hash-tables-and-bloom-filters/",
+    "title": "Hashing, Hash Tables, and Bloom Filters | CIT 5920",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.engineering.upenn.edu/~cit5920/knowledge/probability/bloom-filters-with-several-hash-functions/",
+    "title": "Bloom Filters with Several Hash Functions | CIT 5920",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=903775",
+    "title": "A New Analysis of the False-Positive Rate of a Bloom Filter",
+    "provider": "jina"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Bloom_filters_in_bioinformatics",
+    "title": "Bloom filters in bioinformatics",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://medium.com/@sanjeets1900/bloom-filter-demistified-what-and-hows-db55464c2ae0",
+    "title": "Bloom Filter Demistified: What and How's | by Sanjeet Shukla",
+    "provider": "jina"
+   }
+  ],
+  "Bloom filter work give false positives": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Bloom_filter",
+    "title": "Bloom filter",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.engineering.upenn.edu/~cit5920/knowledge/probability/hashing-hash-tables-and-bloom-filters/",
+    "title": "Hashing, Hash Tables, and Bloom Filters | CIT 5920",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.engineering.upenn.edu/~cit5920/knowledge/probability/bloom-filters-with-several-hash-functions/",
+    "title": "Bloom Filters with Several Hash Functions | CIT 5920",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://cstheory.stackexchange.com/questions/6596/a-probabilistic-set-with-no-false-positives",
+    "title": "A probabilistic set with no false positives?",
+    "provider": "jina"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Bloom_filters_in_bioinformatics",
+    "title": "Bloom filters in bioinformatics",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=903775",
+    "title": "A New Analysis of the False-Positive Rate of a Bloom Filter",
+    "provider": "jina"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://en.wikipedia.org/wiki/Bloom_filter",
+   "site": "en.wikipedia.org",
+   "title": "Bloom filter",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 62534
+  },
+  {
+   "rank": 2,
+   "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=903775",
+   "site": "tsapps.nist.gov",
+   "title": "A New Analysis of the False-Positive Rate of a Bloom Filter",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 22925
+  },
+  {
+   "rank": 3,
+   "url": "https://medium.com/@sanjeets1900/bloom-filter-demistified-what-and-hows-db55464c2ae0",
+   "site": "medium.com",
+   "title": "Bloom Filter Demistified: What and How's | by Sanjeet Shukla",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 10112
+  },
+  {
+   "rank": 4,
+   "url": "https://www.engineering.upenn.edu/~cit5920/knowledge/probability/bloom-filters-with-several-hash-functions/",
+   "site": "engineering.upenn.edu",
+   "title": "Bloom Filters with Several Hash Functions | CIT 5920",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 3115
+  },
+  {
+   "rank": 5,
+   "url": "https://cstheory.stackexchange.com/questions/6596/a-probabilistic-set-with-no-false-positives",
+   "site": "cstheory.stackexchange.com",
+   "title": "A probabilistic set with no false positives?",
+   "verdict": "not needed",
+   "note": "trying the Jina Reader",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 6,
+   "url": "https://en.wikipedia.org/wiki/Bloom_filters_in_bioinformatics",
+   "site": "en.wikipedia.org",
+   "title": "Bloom filters in bioinformatics",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 10750
+  },
+  {
+   "rank": 7,
+   "url": "https://www.engineering.upenn.edu/~cit5920/knowledge/probability/hashing-hash-tables-and-bloom-filters/",
+   "site": "engineering.upenn.edu",
+   "title": "Hashing, Hash Tables, and Bloom Filters | CIT 5920",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 9231
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=903775",
+   "title": "A New Analysis of the False-Positive Rate of a Bloom Filter",
+   "start": 1605,
+   "context": "",
+   "header": "",
+   "words": 125,
+   "text": "An object is tested for set membership by inputting it to the same group of k hash functions. If all k generated array \npositions are set to 1, then the object is probably a member. Non-member objects may coincidentally map to set bit \npositions in the Bloom filter array, thus false positives are possible. False negatives are not possible. The probability \nof a false positive – or false positive rate – of a Bloom filter is a function of the randomness of the values generated \nby the hash functions and of m, n, and k (n is the number of objects mapped into the Bloom filter). Given the \nwidespread application of Bloom filters, a thorough and correct understanding of the false positive rate is needed."
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Bloom_filter",
+   "title": "Bloom filter - Wikipedia",
+   "start": 110,
+   "context": "",
+   "header": "",
+   "words": 90,
+   "text": "In computing, a Bloom filter is a space-efficient probabilistic data structure, conceived by Burton Howard Bloom in 1970, that is used to test whether an element is a member of a set. False positive matches are possible, but false negatives are not – in other words, a query returns either \"possibly in set\" or \"definitely not in set\". Elements can be added to the set, but not removed (though this can be addressed with the counting Bloom filter variant); the more items added, the larger the probability of false positives."
+  },
+  {
+   "id": "P3",
+   "url": "https://medium.com/@sanjeets1900/bloom-filter-demistified-what-and-hows-db55464c2ae0",
+   "title": "Bloom Filter Demistified: What and How’s",
+   "start": 2168,
+   "context": "",
+   "header": "",
+   "words": 143,
+   "text": "When sould we use bloom filter?\n- Space efficiency is crucial.\n- Quick lookups are needed.\n- Some probability of false positives is tolerable.\n- But false negatives are not acceptable.\nHow Does a Bloom Filter Work?\n- Initialization: A Bloom filter starts with a bit array whose all elements are initialized to zeros. \nThe size of the array is determined by the expected number of elements and the desired false positive rate (more on this later).\n- Hash Functions: It uses multiple independent hash functions. These hash functions produce multiple indices, those indices are used to insert a number in the bit array at the position of indices.\n- Insertion: For each element that we want to search, each hash function gives an index in the bit array. Then we insert a value 1 at the position returned by each hash function."
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Bloom_filters_in_bioinformatics",
+   "title": "Bloom filters in bioinformatics - Wikipedia",
+   "start": 3821,
+   "context": "",
+   "header": "",
+   "words": 185,
+   "text": "Using a Bloom filter to store the de Bruijn graph complicates the graph traversal step to build the assembly, since edge information is not encoded in the Bloom filter. Graph traversal is accomplished by querying the Bloom filter for any of the four possible subsequent k-mers from the current node. For example, if the current node is for the k-mer ACT, then the next node must be for one of the k-mers CTA, CTG, CTC or CTT. If a query k-mer exists in the Bloom filter, then the k-mer is added to the path. Therefore, there are two sources for false positives in querying the Bloom filter when traversing the de Bruijn graph. There is the probability that one or more of the three false k-mers exist elsewhere in the sequencing set to return a false positive, and there is the aforementioned inherent false positive rate of the Bloom filter itself. The assembly tools that use Bloom filters must account for these sources of false positives in their methods. ABySS 2[8] and Minia[9] are examples of assemblers that uses this approach for de novo assembly."
+  },
+  {
+   "id": "P5",
+   "url": "https://medium.com/@sanjeets1900/bloom-filter-demistified-what-and-hows-db55464c2ae0",
+   "title": "Bloom Filter Demistified: What and How’s",
+   "start": 707,
+   "context": "",
+   "header": "",
+   "words": 124,
+   "text": "Bloom filter is a probabilistic data structure used to test whether an element is present in a set. It is highly efficient in terms of memory and speed, making it useful in large-scale systems. However, Bloom filters can sometimes yield false positives (saying an element is in the set when it isn’t), but they never produce false negatives (if the filter says an element isn’t in the set, it’s guaranteed not to be there).\n- Memory Efficiency: Bloom filters need less memory compared to storing all the elements in a set, especially in cases where the set is large. Instead of storing the actual elements, they store a compact bit array [0 0 0 0 0] that represents the set, making it very space-efficient."
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Bloom_filters_in_bioinformatics",
+   "title": "Bloom filters in bioinformatics - Wikipedia",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 169,
+   "text": "Bloom filters in bioinformatics\nBloom filters are space-efficient probabilistic data structures used to test whether an element is a part of a set. Bloom filters require much less space than other data structures for representing sets, however the downside of Bloom filters is that there is a false positive rate when querying the data structure. Since multiple elements may have the same hash values for a number of hash functions, then there is a probability that querying for a non-existent element may return a positive if another element with the same hash values has been added to the Bloom filter. Assuming that the hash function has equal probability of selecting any index of the Bloom filter, the false positive rate of querying a Bloom filter is a function of the number of bits, number of hash functions and number of elements of the Bloom filter. This allows the user to manage the risk of a getting a false positive by compromising on the space benefits of the Bloom filter."
+  },
+  {
+   "id": "P7",
+   "url": "https://www.engineering.upenn.edu/~cit5920/knowledge/probability/hashing-hash-tables-and-bloom-filters/",
+   "title": "Hashing, Hash Tables, and Bloom Filters",
+   "start": 5486,
+   "context": "",
+   "header": "",
+   "words": 133,
+   "text": "false-positive rate from 1 000 bits of memory, regardless of how large the items themselves are.\nThe filter never gives a false negative: an inserted item’s bit was set to 1 when it was\ninserted, and bits are never cleared, so a query for that item always finds a 1. Real Bloom\nfilters use h hash functions per item, setting h bits on insert and requiring all h to be\n1 on query; their false-positive probability is on Bloom Filters with Several Hash Functions.\nGuided exercise — derive the renaming yourself. A Bloom filter with a single hash function\nuses an array of m bits, all initially 0. Inserting an item sets the bit at the item’s hash\nposition to 1. Assume each item hashes to a uniformly random position, independently of the"
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Bloom_filter",
+   "title": "Bloom filter - Wikipedia",
+   "start": 12593,
+   "context": "",
+   "header": "",
+   "words": 90,
+   "text": "- Unlike a standard hash table using open addressing for collision resolution, a Bloom filter of a fixed size can represent a set with an arbitrarily large number of elements; adding an element never fails due to the data structure \"filling up\". However, the false positive rate increases steadily as elements are added until all bits in the filter are set to 1, at which point all queries yield a positive result. With open addressing hashing, false positives are never produced, but performance steadily deteriorates until it approaches linear search."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nHow does a Bloom filter work, and why can it give false positives?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from A New Analysis of the False-Positive Rate of a Bloom Filter)\nAn object is tested for set membership by inputting it to the same group of k hash functions. If all k generated array \npositions are set to 1, then the object is probably a member. Non-member objects may coincidentally map to set bit \npositions in the Bloom filter array, thus false positives are possible. False negatives are not possible. The probability \nof a false positive – or false positive rate – of a Bloom filter is a function of the randomness of the values generated \nby the hash functions and of m, n, and k (n is the number of objects mapped into the Bloom filter). Given the \nwidespread application of Bloom filters, a thorough and correct understanding of the false positive rate is needed.\n\n[P2] (from Bloom filter - Wikipedia)\nIn computing, a Bloom filter is a space-efficient probabilistic data structure, conceived by Burton Howard Bloom in 1970, that is used to test whether an element is a member of a set. False positive matches are possible, but false negatives are not – in other words, a query returns either \"possibly in set\" or \"definitely not in set\". Elements can be added to the set, but not removed (though this can be addressed with the counting Bloom filter variant); the more items added, the larger the probability of false positives.\n\n[P3] (from Bloom Filter Demistified: What and How’s)\nWhen sould we use bloom filter?\n- Space efficiency is crucial.\n- Quick lookups are needed.\n- Some probability of false positives is tolerable.\n- But false negatives are not acceptable.\nHow Does a Bloom Filter Work?\n- Initialization: A Bloom filter starts with a bit array whose all elements are initialized to zeros. \nThe size of the array is determined by the expected number of elements and the desired false positive rate (more on this later).\n- Hash Functions: It uses multiple independent hash functions. These hash functions produce multiple indices, those indices are used to insert a number in the bit array at the position of indices.\n- Insertion: For each element that we want to search, each hash function gives an index in the bit array. Then we insert a value 1 at the position returned by each hash function.\n\n[P4] (from Bloom filters in bioinformatics - Wikipedia)\nUsing a Bloom filter to store the de Bruijn graph complicates the graph traversal step to build the assembly, since edge information is not encoded in the Bloom filter. Graph traversal is accomplished by querying the Bloom filter for any of the four possible subsequent k-mers from the current node. For example, if the current node is for the k-mer ACT, then the next node must be for one of the k-mers CTA, CTG, CTC or CTT. If a query k-mer exists in the Bloom filter, then the k-mer is added to the path. Therefore, there are two sources for false positives in querying the Bloom filter when traversing the de Bruijn graph. There is the probability that one or more of the three false k-mers exist elsewhere in the sequencing set to return a false positive, and there is the aforementioned inherent false positive rate of the Bloom filter itself. The assembly tools that use Bloom filters must account for these sources of false positives in their methods. ABySS 2[8] and Minia[9] are examples of assemblers that uses this approach for de novo assembly.\n\n[P5] (from Bloom Filter Demistified: What and How’s)\nBloom filter is a probabilistic data structure used to test whether an element is present in a set. It is highly efficient in terms of memory and speed, making it useful in large-scale systems. However, Bloom filters can sometimes yield false positives (saying an element is in the set when it isn’t), but they never produce false negatives (if the filter says an element isn’t in the set, it’s guaranteed not to be there).\n- Memory Efficiency: Bloom filters need less memory compared to storing all the elements in a set, especially in cases where the set is large. Instead of storing the actual elements, they store a compact bit array [0 0 0 0 0] that represents the set, making it very space-efficient.\n\n[P6] (from Bloom filters in bioinformatics - Wikipedia)\nBloom filters in bioinformatics\nBloom filters are space-efficient probabilistic data structures used to test whether an element is a part of a set. Bloom filters require much less space than other data structures for representing sets, however the downside of Bloom filters is that there is a false positive rate when querying the data structure. Since multiple elements may have the same hash values for a number of hash functions, then there is a probability that querying for a non-existent element may return a positive if another element with the same hash values has been added to the Bloom filter. Assuming that the hash function has equal probability of selecting any index of the Bloom filter, the false positive rate of querying a Bloom filter is a function of the number of bits, number of hash functions and number of elements of the Bloom filter. This allows the user to manage the risk of a getting a false positive by compromising on the space benefits of the Bloom filter.\n\n[P7] (from Hashing, Hash Tables, and Bloom Filters)\nfalse-positive rate from 1 000 bits of memory, regardless of how large the items themselves are.\nThe filter never gives a false negative: an inserted item’s bit was set to 1 when it was\ninserted, and bits are never cleared, so a query for that item always finds a 1. Real Bloom\nfilters use h hash functions per item, setting h bits on insert and requiring all h to be\n1 on query; their false-positive probability is on Bloom Filters with Several Hash Functions.\nGuided exercise — derive the renaming yourself. A Bloom filter with a single hash function\nuses an array of m bits, all initially 0. Inserting an item sets the bit at the item’s hash\nposition to 1. Assume each item hashes to a uniformly random position, independently of the\n\n[P8] (from Bloom filter - Wikipedia)\n- Unlike a standard hash table using open addressing for collision resolution, a Bloom filter of a fixed size can represent a set with an arbitrarily large number of elements; adding an element never fails due to the data structure \"filling up\". However, the false positive rate increases steadily as elements are added until all bits in the filter are set to 1, at which point all queries yield a positive result. With open addressing hashing, false positives are never produced, but performance steadily deteriorates until it approaches linear search.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 1962,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1410,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [
+  "search tavily (How does a Bloom filter work, and why can it give false posi): HTTPStatusError Client error '432 ' for url 'https://api.tavily.com/search'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/432",
+  "search tavily (Bloom filter work give false positives): HTTPStatusError Client error '432 ' for url 'https://api.tavily.com/search'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/432"
+ ],
+ "seconds": 30.9
+}

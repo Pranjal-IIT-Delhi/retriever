@@ -1,0 +1,745 @@
+{
+ "id": "gen-085",
+ "question": "In the Köppen climate classification, how much precipitation must even the driest month receive for a climate to be classed as tropical rainforest (Af)?",
+ "category": "table",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "In the Köppen climate classification, how much precipitation must even the driest month receive for a climate to be classed as tropical rainforest (Af)?",
+  "Köppen climate classification much precipitation even driest receive climate classed tropical rainforest Af"
+ ],
+ "search_calls": [
+  {
+   "provider": "jina",
+   "query": "Köppen climate classification much precipitation even driest receive climate classed tropical rainforest Af",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.672,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Köppen climate classification much precipitation even driest receive climate classed tropical rainforest Af",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.953,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "In the Köppen climate classification, how much precipitation must even the driest month receive for a climate to be classed as tropical rainforest (Af)?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.171,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "In the Köppen climate classification, how much precipitation must even the driest month receive for a climate to be classed as tropical rainforest (Af)?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.235,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "Köppen climate classification much precipitation even driest receive climate classed tropical rainforest Af",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.422,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "In the Köppen climate classification, how much precipitation must even the driest month receive for a climate to be classed as tropical rainforest (Af)?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.61,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "In the Köppen climate classification, how much precipitation must even the driest month receive for a climate to be classed as tropical rainforest (Af)?",
+   "outcome": "results",
+   "results": 5,
+   "seconds": 4.953,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Köppen climate classification much precipitation even driest receive climate classed tropical rainforest Af",
+   "outcome": "results",
+   "results": 5,
+   "seconds": 10.906,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "jina": 2,
+  "tavily": 2,
+  "exa": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 10.1,
+ "search_results": {
+  "In the Köppen climate classification, how much precipitation must even the driest month receive for a climate to be classed as tropical rainforest (Af)?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/K%C3%B6ppen_climate_classification",
+    "title": "Köppen climate classification",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://hanschen.org/koppen",
+    "title": "Köppen climate classification - Chalmers Climate Dynamics Group",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://geographyworlds.com/blog/tropical-rainforest-climate",
+    "title": "Tropical Rainforest Climate (Af): Temperature, Rainfall and Where It Is Found | Geography Worlds",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://kids.britannica.com/scholars/article/K%C3%B6ppen-climate-classification/475323",
+    "title": "Köppen climate classification\n                    \n                \n                - Scholars | Britannica Kids | Encyclopedia",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://earthhow.com/koppen-climate-classification#comment-20359",
+    "title": "What Are the 5 Koppen Climate Classification Types? - Earth How",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.noaa.gov/jetstream/global/climate-zones/jetstream-max-addition-k-ppen-geiger-climate-subdivisions",
+    "title": "JetStream Max: Addition Köppen-Geiger Climate Subdivisions",
+    "provider": "jina"
+   }
+  ],
+  "Köppen climate classification much precipitation even driest receive climate classed tropical rainforest Af": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/K%C3%B6ppen_climate_classification",
+    "title": "Köppen climate classification",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.noaa.gov/jetstream/global/climate-zones/jetstream-max-addition-k-ppen-geiger-climate-subdivisions",
+    "title": "JetStream Max: Addition Köppen-Geiger Climate Subdivisions | National Oceanic and Atmospheric Administration",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://geographyworlds.com/blog/tropical-rainforest-climate",
+    "title": "Tropical Rainforest Climate (Af): Temperature, Rainfall and Where It Is Found | Geography Worlds",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://encyclopedia.thefreedictionary.com/K%C3%B6ppen+climate+classification",
+    "title": "Köppen climate classification | encyclopedia article by TheFreeDictionary",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://open.maricopa.edu/hazards/chapter/10-3/",
+    "title": "12.3 Köppen Classification System – Dynamic Planet",
+    "provider": "jina"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/Iquitos",
+    "title": "Iquitos",
+    "provider": "wikipedia"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://en.wikipedia.org/wiki/K%C3%B6ppen_climate_classification",
+   "site": "en.wikipedia.org",
+   "title": "Köppen climate classification",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 44338
+  },
+  {
+   "rank": 2,
+   "url": "https://geographyworlds.com/blog/tropical-rainforest-climate",
+   "site": "geographyworlds.com",
+   "title": "Tropical Rainforest Climate (Af): Temperature, Rainfall and Where It Is Found | Geography Worlds",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 8823
+  },
+  {
+   "rank": 3,
+   "url": "https://encyclopedia.thefreedictionary.com/K%C3%B6ppen+climate+classification",
+   "site": "encyclopedia.thefreedictionary.com",
+   "title": "Köppen climate classification | encyclopedia article by TheFreeDictionary",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 10194
+  },
+  {
+   "rank": 4,
+   "url": "https://earthhow.com/koppen-climate-classification#comment-20359",
+   "site": "earthhow.com",
+   "title": "What Are the 5 Koppen Climate Classification Types? - Earth How",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 6375
+  },
+  {
+   "rank": 5,
+   "url": "https://open.maricopa.edu/hazards/chapter/10-3/",
+   "site": "open.maricopa.edu",
+   "title": "12.3 Köppen Classification System – Dynamic Planet",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 14368
+  },
+  {
+   "rank": 6,
+   "url": "https://kids.britannica.com/scholars/article/K%C3%B6ppen-climate-classification/475323",
+   "site": "kids.britannica.com",
+   "title": "Köppen climate classification\n                    \n                \n                - Scholars | Britannica Kids | Encyclopedia",
+   "verdict": "blocked",
+   "note": "HTTP 403",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/Iquitos",
+   "site": "en.wikipedia.org",
+   "title": "Iquitos",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 8,
+   "url": "https://hanschen.org/koppen",
+   "site": "hanschen.org",
+   "title": "Köppen climate classification - Chalmers Climate Dynamics Group",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 9,
+   "url": "https://www.noaa.gov/jetstream/global/climate-zones/jetstream-max-addition-k-ppen-geiger-climate-subdivisions",
+   "site": "noaa.gov",
+   "title": "JetStream Max: Addition Köppen-Geiger Climate Subdivisions | National Oceanic and Atmospheric Administration",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 4300
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://geographyworlds.com/blog/tropical-rainforest-climate",
+   "title": "Tropical Rainforest Climate (Af): Temperature, Rainfall and Where It Is Found | Geography Worlds",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 121,
+   "text": "A tropical rainforest climate is hot, humid and wet all year round, with no cold season and no real dry season. In the Köppen climate classification it is labelled Af, and it has two defining rules: every month averages at least 18 °C, and even the driest month gets at least 60 mm of rain. In practice, average temperatures stay around 25 to 28 °C in every month, and most places get 1,800 to 3,000 mm of rain a year or more. The climate is found mainly within about 10 degrees of the equator: in the Amazon basin, the Congo basin, the Malay Archipelago, Papua New Guinea and parts of the Caribbean and Central American coasts.\nWhat the Letters Af Mean"
+  },
+  {
+   "id": "P2",
+   "url": "https://geographyworlds.com/blog/tropical-rainforest-climate",
+   "title": "Tropical Rainforest Climate (Af): Temperature, Rainfall and Where It Is Found | Geography Worlds",
+   "start": 654,
+   "context": "",
+   "header": "",
+   "words": 130,
+   "text": "Wladimir Köppen's classification, first published in 1884 and refined until the 1930s, sorts the world's climates by temperature and rainfall. Group A contains the tropical climates, where every month averages at least 18 °C, warm enough that there is no winter in the ordinary sense. Within group A, the second letter depends on how much rain falls in the driest month. Af, where f comes from the German feucht, \"moist\", means every month gets at least 60 mm. Am, the tropical monsoon climate, has a short dry season but so much rain in the wet season that forest still grows. Aw, the tropical savanna climate, has a long dry season, and grassland with scattered trees replaces forest. The whole system is explained in our guide to the Köppen climate classification."
+  },
+  {
+   "id": "P3",
+   "url": "https://earthhow.com/koppen-climate-classification#comment-20359",
+   "title": "What Are the 5 Koppen Climate Classification Types? - Earth How",
+   "start": 1697,
+   "context": "",
+   "header": "",
+   "words": 89,
+   "text": "| Climate Type | Criteria | \n| Tropical (A) | The lowest mean monthly temperature is greater than 18°C. | \n| Tropical rainforest (Af) | Precipitation in the driest month is at least 6 cm or greater. | \n| Tropical monsoon (Am) | Precipitation in the driest month is less than 6 cm but more than 4% of total annual precipitation. | \n| Tropical wet and dry savannah (Aw) | Precipitation in the driest month is less than 10 cm and less than 4% of total annual precipitation. |"
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/K%C3%B6ppen_climate_classification",
+   "title": "Köppen climate classification - Wikipedia",
+   "start": 2549,
+   "context": "",
+   "header": "",
+   "words": 149,
+   "text": "The Köppen climate classification scheme divides climates into five main climate groups: A (tropical), B (arid), C (temperate), D (continental), and E (polar).[12] The second letter indicates the seasonal precipitation type, while the third letter indicates the level of heat.[13] Summers are defined as the six-month period that is warmer either from April to September or October to March, while winter is the six-month period that is cooler.[9][11]\nGroup A: Tropical climates\n[edit]\nTropical climates have an average temperature of 18 °C (64.4 °F) or higher every month of the year, with significant precipitation.[9][11]\n- Af = Tropical rainforest climate; average precipitation of at least 60 mm (2.4 in) in every month.\n- Am = Tropical monsoon climate; driest month (which nearly always occurs at or soon after the \"winter\" solstice for that side of the equator) with precipitation less than 60 mm (2.4 in), but at least .[9][11]"
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/K%C3%B6ppen_climate_classification",
+   "title": "Köppen climate classification - Wikipedia",
+   "start": 24713,
+   "context": "",
+   "header": "",
+   "words": 126,
+   "text": "Group C: Temperate/mesothermal climates\n[edit]\n\nIn the Köppen climate system, temperate climates are defined as having an average temperature above 0 °C (32 °F) (or −3 °C (26.6 °F), as noted previously) in their coldest month but below 18 °C (64.4 °F). The average temperature of −3 °C (26.6 °F) roughly coincides with the equatorward limit of frozen ground and snow cover lasting for a month or more.\nThe second letter indicates the precipitation pattern—w indicates dry winters (driest winter month average precipitation less than one-tenth wettest summer month average precipitation). s indicates at least three times as much rain in the wettest month of winter as in the driest month of summer. f means significant precipitation in all seasons (neither above-mentioned set of conditions fulfilled).[9]"
+  },
+  {
+   "id": "P6",
+   "url": "https://encyclopedia.thefreedictionary.com/K%C3%B6ppen+climate+classification",
+   "title": "Köppen climate classification | encyclopedia article by TheFreeDictionary",
+   "start": 7449,
+   "context": "",
+   "header": "",
+   "words": 125,
+   "text": "- *Aw* or *As* = Tropical wet and dry or savanna climate; with the driest month having precipitation less than 60 mm (2.4 in) and less than ![{\\textstyle 100-\\left({\\frac {Total\\ Annual\\ Precipitation\\ (mm)}{25}}\\right)}](//img.tfd.com/wiki/math/d4/603c8fdbbab7d84e5380dae2671b4c3b691307ec.svg).[\\[1\\]](https://encyclopedia.thefreedictionary.com/K%C3%B6ppen+climate+classification/K%C3%B6ppen+climate+classification#cite_note-Beck-1)[\\[10\\]](https://encyclopedia.thefreedictionary.com/K%C3%B6ppen+climate+classification/K%C3%B6ppen+climate+classification#cite_note-Peel-10)\n\n**Group B: Dry climates**\n\nThis type of climate is defined by little precipitation.\n\nThe threshold in millimeters is determined by multiplying the average annual temperature in [Celsius](https://encyclopedia.thefreedictionary.com/K%C3%B6ppen+climate+classification/Celsius) by 20, then adding:\n\n(a) 280 if 70% or more of the total precipitation is in the spring and summer months (April–September in the Northern Hemisphere, or October–March in the Southern), or\n\n(b) 140 if 30%–70% of the total precipitation is received during the spring and summer, or\n\n(c) 0 if less than 30% of the total precipitation is received during the spring and summer."
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/K%C3%B6ppen_climate_classification",
+   "title": "Köppen climate classification - Wikipedia",
+   "start": 7651,
+   "context": "",
+   "header": "",
+   "words": 147,
+   "text": "- Csa = Hot-summer Mediterranean climate; coldest month averaging above 0 °C (32 °F) (or −3 °C (26.6 °F)), at least one month's average temperature above 22 °C (71.6 °F), and at least four months averaging above 10 °C (50 °F). At least three times as much precipitation in the wettest month of winter as in the driest month of summer, and the driest month of summer receives less than 40 mm (1.6 in).[9]\n- Csb = Warm-summer Mediterranean climate; coldest month averaging above 0 °C (32 °F) (or −3 °C (26.6 °F)), all months with average temperatures below 22 °C (71.6 °F), and at least four months averaging above 10 °C (50 °F). At least three times as much precipitation in the wettest month of winter as in the driest month of summer, and the driest month of summer receives less than 40 mm (1.6 in).[9]"
+  },
+  {
+   "id": "P8",
+   "url": "https://earthhow.com/koppen-climate-classification#comment-20359",
+   "title": "What Are the 5 Koppen Climate Classification Types? - Earth How",
+   "start": 4914,
+   "context": "",
+   "header": "",
+   "words": 71,
+   "text": "| Climate Type | Criteria | \n| Continental dry summer (Ds) | Precipitation in the driest month of summer is less than 1/3 the amount in the wettest winter month. | \n| Continental dry winter (Dw) | Precipitation in the driest month of winter is less than 1/10 of the amount in the wettest summer month. | \n| Continental humid (Df) | Does not satisfy Ds or Dw climate types. |"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nIn the Köppen climate classification, how much precipitation must even the driest month receive for a climate to be classed as tropical rainforest (Af)?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Tropical Rainforest Climate (Af): Temperature, Rainfall and Where It Is Found | Geography Worlds)\nA tropical rainforest climate is hot, humid and wet all year round, with no cold season and no real dry season. In the Köppen climate classification it is labelled Af, and it has two defining rules: every month averages at least 18 °C, and even the driest month gets at least 60 mm of rain. In practice, average temperatures stay around 25 to 28 °C in every month, and most places get 1,800 to 3,000 mm of rain a year or more. The climate is found mainly within about 10 degrees of the equator: in the Amazon basin, the Congo basin, the Malay Archipelago, Papua New Guinea and parts of the Caribbean and Central American coasts.\nWhat the Letters Af Mean\n\n[P2] (from Tropical Rainforest Climate (Af): Temperature, Rainfall and Where It Is Found | Geography Worlds)\nWladimir Köppen's classification, first published in 1884 and refined until the 1930s, sorts the world's climates by temperature and rainfall. Group A contains the tropical climates, where every month averages at least 18 °C, warm enough that there is no winter in the ordinary sense. Within group A, the second letter depends on how much rain falls in the driest month. Af, where f comes from the German feucht, \"moist\", means every month gets at least 60 mm. Am, the tropical monsoon climate, has a short dry season but so much rain in the wet season that forest still grows. Aw, the tropical savanna climate, has a long dry season, and grassland with scattered trees replaces forest. The whole system is explained in our guide to the Köppen climate classification.\n\n[P3] (from What Are the 5 Koppen Climate Classification Types? - Earth How)\n| Climate Type | Criteria | \n| Tropical (A) | The lowest mean monthly temperature is greater than 18°C. | \n| Tropical rainforest (Af) | Precipitation in the driest month is at least 6 cm or greater. | \n| Tropical monsoon (Am) | Precipitation in the driest month is less than 6 cm but more than 4% of total annual precipitation. | \n| Tropical wet and dry savannah (Aw) | Precipitation in the driest month is less than 10 cm and less than 4% of total annual precipitation. |\n\n[P4] (from Köppen climate classification - Wikipedia)\nThe Köppen climate classification scheme divides climates into five main climate groups: A (tropical), B (arid), C (temperate), D (continental), and E (polar).[12] The second letter indicates the seasonal precipitation type, while the third letter indicates the level of heat.[13] Summers are defined as the six-month period that is warmer either from April to September or October to March, while winter is the six-month period that is cooler.[9][11]\nGroup A: Tropical climates\n[edit]\nTropical climates have an average temperature of 18 °C (64.4 °F) or higher every month of the year, with significant precipitation.[9][11]\n- Af = Tropical rainforest climate; average precipitation of at least 60 mm (2.4 in) in every month.\n- Am = Tropical monsoon climate; driest month (which nearly always occurs at or soon after the \"winter\" solstice for that side of the equator) with precipitation less than 60 mm (2.4 in), but at least .[9][11]\n\n[P5] (from Köppen climate classification - Wikipedia)\nGroup C: Temperate/mesothermal climates\n[edit]\n\nIn the Köppen climate system, temperate climates are defined as having an average temperature above 0 °C (32 °F) (or −3 °C (26.6 °F), as noted previously) in their coldest month but below 18 °C (64.4 °F). The average temperature of −3 °C (26.6 °F) roughly coincides with the equatorward limit of frozen ground and snow cover lasting for a month or more.\nThe second letter indicates the precipitation pattern—w indicates dry winters (driest winter month average precipitation less than one-tenth wettest summer month average precipitation). s indicates at least three times as much rain in the wettest month of winter as in the driest month of summer. f means significant precipitation in all seasons (neither above-mentioned set of conditions fulfilled).[9]\n\n[P6] (from Köppen climate classification | encyclopedia article by TheFreeDictionary)\n- *Aw* or *As* = Tropical wet and dry or savanna climate; with the driest month having precipitation less than 60 mm (2.4 in) and less than ![{\\textstyle 100-\\left({\\frac {Total\\ Annual\\ Precipitation\\ (mm)}{25}}\\right)}](//img.tfd.com/wiki/math/d4/603c8fdbbab7d84e5380dae2671b4c3b691307ec.svg).[\\[1\\]](https://encyclopedia.thefreedictionary.com/K%C3%B6ppen+climate+classification/K%C3%B6ppen+climate+classification#cite_note-Beck-1)[\\[10\\]](https://encyclopedia.thefreedictionary.com/K%C3%B6ppen+climate+classification/K%C3%B6ppen+climate+classification#cite_note-Peel-10)\n\n**Group B: Dry climates**\n\nThis type of climate is defined by little precipitation.\n\nThe threshold in millimeters is determined by multiplying the average annual temperature in [Celsius](https://encyclopedia.thefreedictionary.com/K%C3%B6ppen+climate+classification/Celsius) by 20, then adding:\n\n(a) 280 if 70% or more of the total precipitation is in the spring and summer months (April–September in the Northern Hemisphere, or October–March in the Southern), or\n\n(b) 140 if 30%–70% of the total precipitation is received during the spring and summer, or\n\n(c) 0 if less than 30% of the total precipitation is received during the spring and summer.\n\n[P7] (from Köppen climate classification - Wikipedia)\n- Csa = Hot-summer Mediterranean climate; coldest month averaging above 0 °C (32 °F) (or −3 °C (26.6 °F)), at least one month's average temperature above 22 °C (71.6 °F), and at least four months averaging above 10 °C (50 °F). At least three times as much precipitation in the wettest month of winter as in the driest month of summer, and the driest month of summer receives less than 40 mm (1.6 in).[9]\n- Csb = Warm-summer Mediterranean climate; coldest month averaging above 0 °C (32 °F) (or −3 °C (26.6 °F)), all months with average temperatures below 22 °C (71.6 °F), and at least four months averaging above 10 °C (50 °F). At least three times as much precipitation in the wettest month of winter as in the driest month of summer, and the driest month of summer receives less than 40 mm (1.6 in).[9]\n\n[P8] (from What Are the 5 Koppen Climate Classification Types? - Earth How)\n| Climate Type | Criteria | \n| Continental dry summer (Ds) | Precipitation in the driest month of summer is less than 1/3 the amount in the wettest winter month. | \n| Continental dry winter (Dw) | Precipitation in the driest month of winter is less than 1/10 of the amount in the wettest summer month. | \n| Continental humid (Df) | Does not satisfy Ds or Dw climate types. |\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2281,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1729,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 16.8
+}

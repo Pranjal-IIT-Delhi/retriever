@@ -1,0 +1,717 @@
+{
+ "id": "cmp-http3",
+ "question": "What are the main differences between HTTP/2 and HTTP/3?",
+ "category": "compare",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "What are the main differences between HTTP/2 and HTTP/3?",
+  "main differences between HTTP/2 HTTP/3"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "main differences between HTTP/2 HTTP/3",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.062,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "What are the main differences between HTTP/2 and HTTP/3?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.187,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "main differences between HTTP/2 HTTP/3",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.234,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "main differences between HTTP/2 HTTP/3",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.328,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "main differences between HTTP/2 HTTP/3",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.359,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "What are the main differences between HTTP/2 and HTTP/3?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.484,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "What are the main differences between HTTP/2 and HTTP/3?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.609,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "What are the main differences between HTTP/2 and HTTP/3?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.672,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "main differences between HTTP/2 HTTP/3": [
+   {
+    "rank": 1,
+    "url": "https://ably.com/topic/http-2-vs-http-3",
+    "title": "HTTP/2 vs HTTP/3: A look at key differences and similarities",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://flaviocopes.com/http2-http3",
+    "title": "HTTP/2 and HTTP/3: what changed and why it matters",
+    "provider": "tavily"
+   },
+   {
+    "rank": 3,
+    "url": "https://http3-explained.haxx.se/en/h3/h3-h2",
+    "title": "Comparison with HTTP/2 | HTTP/3 explained",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.dev-toolbox.tech/tools/http-protocol-comparison/examples/http2-vs-http3-key-differences",
+    "title": "HTTP/2 vs HTTP/3: Key Differences Explained | DevToolbox",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.logicmonitor.com/deep-dive/http3-vs-http2/introduction",
+    "title": "HTTP/2 vs. HTTP/3",
+    "provider": "jina"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/HTTP/2",
+    "title": "HTTP/2",
+    "provider": "wikipedia"
+   }
+  ],
+  "What are the main differences between HTTP/2 and HTTP/3?": [
+   {
+    "rank": 1,
+    "url": "https://ably.com/topic/http-2-vs-http-3",
+    "title": "HTTP/2 vs HTTP/3: A look at key differences and similarities",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://http3-explained.haxx.se/en/h3/h3-h2",
+    "title": "Comparison with HTTP/2 | HTTP/3 explained",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.dev-toolbox.tech/tools/http-protocol-comparison/examples/http2-vs-http3-key-differences",
+    "title": "HTTP/2 vs HTTP/3: Key Differences Explained | DevToolbox",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.logicmonitor.com/deep-dive/http3-vs-http2/introduction",
+    "title": "HTTP/2 vs. HTTP/3",
+    "provider": "jina"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/HTTP/2",
+    "title": "HTTP/2",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.linkedin.com/pulse/understanding-differences-between-http2-http3-net-esmail-mahmoudian-bmcof",
+    "title": "Understanding the Differences Between HTTP/2 and HTTP/3 in .NET",
+    "provider": "tavily"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.linkedin.com/pulse/understanding-differences-between-http2-http3-net-esmail-mahmoudian-bmcof",
+   "site": "linkedin.com",
+   "title": "Understanding the Differences Between HTTP/2 and HTTP/3 in .NET",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 8058
+  },
+  {
+   "rank": 2,
+   "url": "https://flaviocopes.com/http2-http3",
+   "site": "flaviocopes.com",
+   "title": "HTTP/2 and HTTP/3: what changed and why it matters",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 27776
+  },
+  {
+   "rank": 3,
+   "url": "https://www.logicmonitor.com/deep-dive/http3-vs-http2/introduction",
+   "site": "logicmonitor.com",
+   "title": "HTTP/2 vs. HTTP/3",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 20569
+  },
+  {
+   "rank": 4,
+   "url": "https://ably.com/topic/http-2-vs-http-3",
+   "site": "ably.com",
+   "title": "HTTP/2 vs HTTP/3: A look at key differences and similarities",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 18718
+  },
+  {
+   "rank": 5,
+   "url": "https://http3-explained.haxx.se/en/h3/h3-h2",
+   "site": "http3-explained.haxx.se",
+   "title": "Comparison with HTTP/2 | HTTP/3 explained",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1530
+  },
+  {
+   "rank": 6,
+   "url": "https://www.dev-toolbox.tech/tools/http-protocol-comparison/examples/http2-vs-http3-key-differences",
+   "site": "dev-toolbox.tech",
+   "title": "HTTP/2 vs HTTP/3: Key Differences Explained | DevToolbox",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2310
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/HTTP/2",
+   "site": "en.wikipedia.org",
+   "title": "HTTP/2",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 26680
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://www.linkedin.com/pulse/understanding-differences-between-http2-http3-net-esmail-mahmoudian-bmcof",
+   "title": "Understanding the Differences Between HTTP/2 and HTTP/3 in .NET",
+   "start": 0,
+   "context": "",
+   "words": 162,
+   "text": "Understanding the Differences Between HTTP/2 and HTTP/3 in .NET\nIntroduction\nIn the ever-evolving landscape of web development, understanding the differences between HTTP/2 and HTTP/3 is crucial for developers, especially those working with .NET. Both protocols aim to improve web performance, but they do so in different ways. This article explores the key differences between HTTP/2 and HTTP/3 and their impact on .NET applications.\nHTTP/2: The Evolution of HTTP/1.1\nHTTP/2 was designed to address the inefficiencies of HTTP/1.1, which required a new connection for each request. By allowing multiple requests and responses over a single connection, HTTP/2 significantly improved speed and efficiency. It introduced features like header compression and server push to enhance performance.\nHTTP/3: The Next Generation\nHTTP/3 builds on the foundation laid by HTTP/2 but introduces several improvements. The most notable change is the adoption of the QUIC transport protocol, which replaces TCP with UDP. This change reduces latency and avoids head-of-line blocking issues, leading to faster and more reliable connections."
+  },
+  {
+   "id": "P2",
+   "url": "https://www.dev-toolbox.tech/tools/http-protocol-comparison/examples/http2-vs-http3-key-differences",
+   "title": "HTTP/2 vs HTTP/3: Key Differences Explained",
+   "start": 0,
+   "context": "",
+   "words": 337,
+   "text": "HTTP/2 vs HTTP/3: Key Differences Explained\nUnderstand the fundamental differences between HTTP/2 and HTTP/3, including transport protocol, head-of-line blocking, and connection setup. A comprehensive guide for web developers.\nDetailed Explanation\nHTTP/2 vs HTTP/3: What Changed and Why\nHTTP/2 and HTTP/3 represent two generations of the same evolution: making the web faster and more efficient. While they share the same semantics (headers, methods, status codes), they differ fundamentally in how data is transported.\nTransport Layer: TCP vs QUIC\nHTTP/2 runs on TCP, the same reliable transport protocol used since the early internet. TCP guarantees in-order delivery of bytes, which is both its strength and its weakness for multiplexed protocols.\nHTTP/3 runs on QUIC, a new transport protocol built on top of UDP. QUIC provides its own reliability, congestion control, and encryption — essentially replacing both TCP and TLS as separate layers.\nHTTP/2 stack:          HTTP/3 stack:\n┌───────────┐      ┌───────────┐\n│  HTTP/2   │      │  HTTP/3   │\n├───────────┤      ├───────────┤\n│  TLS 1.2+ │      │  QUIC     │\n├───────────┤      │ (TLS 1.3) │\n│   TCP     │      ├───────────┤\n└───────────┘      │   UDP     │\n                   └───────────┘\nHead-of-Line Blocking\nThe most impactful difference is how each protocol handles packet loss. In HTTP/2, a single lost TCP packet blocks all streams because TCP delivers bytes in order. In HTTP/3, QUIC streams are independent — a lost packet on stream A does not block streams B, C, or D.\nConnection Setup\nHTTP/2 requires a TCP handshake (1 RTT) plus a TLS handshake (1-2 RTT). HTTP/3 combines transport and crypto into QUIC, achieving 1-RTT connections on first visit and 0-RTT on subsequent visits.\nHeader Compression\nHTTP/2 uses HPACK, which maintains a shared dynamic table. HTTP/3 uses QPACK, which is redesigned to work correctly even when packets arrive out of order (a necessity since QUIC does not guarantee in-order delivery across streams).\nUse Case\nThis comparison is essential for any team evaluating whether to adopt HTTP/3. Understanding these differences helps you predict performance improvements, plan server infrastructure changes (UDP port 443, QUIC-capable load balancers), and set realistic expectations for mobile and high-latency users."
+  },
+  {
+   "id": "P3",
+   "url": "https://http3-explained.haxx.se/en/h3/h3-h2",
+   "title": "Comparison with HTTP/2 | HTTP/3 explained",
+   "start": 0,
+   "context": "",
+   "words": 251,
+   "text": "Comparison with HTTP/2\nHTTP/3 is designed for QUIC, which is a transport protocol that handles streams by itself.\nHTTP/2 is designed for TCP, and therefore handles streams in the HTTP layer.\nSimilarities\nThe two protocols offer clients virtually identical feature sets.\n- Both protocols offer server push support\n- Both protocols have header compression, and QPACK and HPACK are similar in design.\n- Both protocols offer multiplexing over a single connection using streams\nDifferences\nThe differences are in the details and primarily there thanks to HTTP/3's use of QUIC:\n- HTTP/3 has better and more likely to work early data support thanks to QUIC's 0-RTT handshakes, while TCP Fast Open and TLS usually sends less data and often faces problems.\n- HTTP/3 has much faster handshakes thanks to QUIC vs TCP + TLS.\n- HTTP/3 does not exist in an insecure or unencrypted version. HTTP/2 can be implemented and used without HTTPS - even if this is rare on the Internet.\n- HTTP/2 can be negotiated directly in a TLS handshake with the ALPN extension, while HTTP/3 is over QUIC so it needs an Alt-Svc: header response first to inform the client about this fact.\n- The base HTTP/3 specification doesn't define prioritization itself. The HTTP/2 approach to prioritization has been deemed too complicated and is deprecated by the latest revision of the HTTP/2 specification RFC 9113. A simpler alternative, the Extensible Prioritization Scheme for HTTP (RFC 9218), has been published separately, which can be used in both HTTP/2 and HTTP/3."
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/HTTP/2",
+   "title": "HTTP/2 - Wikipedia",
+   "start": 205,
+   "context": "",
+   "words": 137,
+   "text": "HTTP/2 (originally named HTTP/2.0) is a major revision of the HTTP network protocol used by the World Wide Web. It was derived from the earlier experimental SPDY protocol, originally developed by Google.[1][2] HTTP/2 was developed by the HTTP Working Group (also called httpbis, where \"bis\" means \"twice\" in Latin) of the Internet Engineering Task Force (IETF).[3][4][5] HTTP/2 was the first new version of HTTP since HTTP/1.1, which was standardized in RFC 2068 in 1997. The Working Group presented HTTP/2 to the Internet Engineering Steering Group (IESG) for consideration as a Proposed Standard in December 2014,[6][7] and IESG approved it to publish as Proposed Standard on February 17, 2015 (and was updated in February 2020 in regard to TLS 1.3 and again in June 2022). The initial HTTP/2 specification was published as RFC 7540 on May 14, 2015.[8]"
+  },
+  {
+   "id": "P5",
+   "url": "https://ably.com/topic/http-2-vs-http-3",
+   "title": "HTTP/2 vs HTTP/3: A look at key differences and similarities",
+   "start": 7354,
+   "context": "",
+   "words": 140,
+   "text": "In terms of syntax and semantic structure, HTTP/3 is similar to HTTP/2. HTTP/3 engages in the same kinds of request/response message exchanges, with a data format that contains methods, headers, status codes, and body. However, a significant difference HTTP/3 introduces is in the stacking order of protocol layers on top of UDP, as shown in the following diagram.\n\nSource: Kinsta\nThe following table compares the features and capabilities of HTTP/2 with HTTP/3:\n\n\nAn overview of HTTP/2\nHTTP/2 is an extension of HTTP/1.1, not a replacement for it. The application semantics remain the same, with the same HTTP methods, status codes, URIs, and header fields.\nEvery HTTP/2 connection starts as HTTP/1.1 and the connection upgrades if the client supports HTTP/2. HTTP/2 uses a single TCP connection between the client and the server, which remains open for the duration of the interaction."
+  },
+  {
+   "id": "P6",
+   "url": "https://www.logicmonitor.com/deep-dive/http3-vs-http2/introduction",
+   "title": "HTTP/2 vs. HTTP/3",
+   "start": 3495,
+   "context": "",
+   "words": 123,
+   "text": "The rest of this article explores these differences in detail.\nProtocol\nThe main distinction between HTTP/2 and HTTP/3 lies in their underlying transport protocols, TCP and QUIC. HTTP/2 over TCP, the backbone of Internet communication for decades, offers reliable, ordered delivery of a byte stream between applications. However, it has particular challenges.\nHTTP/2 TCP limitations\nMost TCP flavors implemented nowadays ensure data integrity by requiring that packets be processed in order. In any case, independent of the TCP flavor, the application layer won’t be able to read the results being transmitted until they are received in sequence. If a packet is lost, subsequent packets must wait until the missing packet is retransmitted and received. This causes delays and head-of-line blocking in multiplexed connections."
+  },
+  {
+   "id": "P7",
+   "url": "https://flaviocopes.com/http2-http3",
+   "title": "HTTP/2 and HTTP/3: what changed and why it matters",
+   "start": 786,
+   "context": "",
+   "words": 124,
+   "text": "That’s the short summary, though it doesn’t show why those changes matter when a real page loads. We’ll start with the problem HTTP/1.1 ran into, follow one page load through all three versions, and wrap up with the choices you should make on a modern site.\nHere’s a quick look at how the three versions compare:\nWhat is the difference between HTTP/2 and HTTP/3?\nThe main difference between HTTP/2 and HTTP/3 is the transport underneath. HTTP/2 multiplexes many requests over one TCP connection, so a single lost packet can stall every stream sharing it. HTTP/3 runs the same HTTP over QUIC on top of UDP, where a lost packet normally stalls only the stream it belongs to, and QUIC also sets up connections faster."
+  },
+  {
+   "id": "P8",
+   "url": "https://www.linkedin.com/pulse/understanding-differences-between-http2-http3-net-esmail-mahmoudian-bmcof",
+   "title": "Understanding the Differences Between HTTP/2 and HTTP/3 in .NET",
+   "start": 1122,
+   "context": "",
+   "words": 136,
+   "text": "Key Differences\n          \n      \n        \n    Transport Protocol: HTTP/2 uses TCP, while HTTP/3 uses QUIC.\n    Connection Establishment: HTTP/2 relies on the TCP three-way handshake, which can add latency. HTTP/3 combines cryptographic and transport handshakes, reducing connection establishment time.\n    Multiplexing: Both protocols support multiplexing, but HTTP/3 optimizes this capability further.\n    Security: HTTP/2 encourages TLS for encryption but does not require it. HTTP/3 incorporates TLS 1.3 by default, enhancing security.\n    Error Recovery: HTTP/3 introduces novel error recovery features like forward error correction (FEC), minimizing congestion and packet loss.\n    Mobility: HTTP/3 supports connection migration, making it more suitable for mobile networks.\n      \nImpact on .NET Applications\nFor .NET developers, the transition from HTTP/2 to HTTP/3 means improved performance and reliability for web applications. The faster connection setup and enhanced security features of HTTP/3 can lead to better user experiences and more efficient resource utilization."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhat are the main differences between HTTP/2 and HTTP/3?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Understanding the Differences Between HTTP/2 and HTTP/3 in .NET)\nUnderstanding the Differences Between HTTP/2 and HTTP/3 in .NET\nIntroduction\nIn the ever-evolving landscape of web development, understanding the differences between HTTP/2 and HTTP/3 is crucial for developers, especially those working with .NET. Both protocols aim to improve web performance, but they do so in different ways. This article explores the key differences between HTTP/2 and HTTP/3 and their impact on .NET applications.\nHTTP/2: The Evolution of HTTP/1.1\nHTTP/2 was designed to address the inefficiencies of HTTP/1.1, which required a new connection for each request. By allowing multiple requests and responses over a single connection, HTTP/2 significantly improved speed and efficiency. It introduced features like header compression and server push to enhance performance.\nHTTP/3: The Next Generation\nHTTP/3 builds on the foundation laid by HTTP/2 but introduces several improvements. The most notable change is the adoption of the QUIC transport protocol, which replaces TCP with UDP. This change reduces latency and avoids head-of-line blocking issues, leading to faster and more reliable connections.\n\n[P2] (from HTTP/2 vs HTTP/3: Key Differences Explained)\nHTTP/2 vs HTTP/3: Key Differences Explained\nUnderstand the fundamental differences between HTTP/2 and HTTP/3, including transport protocol, head-of-line blocking, and connection setup. A comprehensive guide for web developers.\nDetailed Explanation\nHTTP/2 vs HTTP/3: What Changed and Why\nHTTP/2 and HTTP/3 represent two generations of the same evolution: making the web faster and more efficient. While they share the same semantics (headers, methods, status codes), they differ fundamentally in how data is transported.\nTransport Layer: TCP vs QUIC\nHTTP/2 runs on TCP, the same reliable transport protocol used since the early internet. TCP guarantees in-order delivery of bytes, which is both its strength and its weakness for multiplexed protocols.\nHTTP/3 runs on QUIC, a new transport protocol built on top of UDP. QUIC provides its own reliability, congestion control, and encryption — essentially replacing both TCP and TLS as separate layers.\nHTTP/2 stack:          HTTP/3 stack:\n┌───────────┐      ┌───────────┐\n│  HTTP/2   │      │  HTTP/3   │\n├───────────┤      ├───────────┤\n│  TLS 1.2+ │      │  QUIC     │\n├───────────┤      │ (TLS 1.3) │\n│   TCP     │      ├───────────┤\n└───────────┘      │   UDP     │\n                   └───────────┘\nHead-of-Line Blocking\nThe most impactful difference is how each protocol handles packet loss. In HTTP/2, a single lost TCP packet blocks all streams because TCP delivers bytes in order. In HTTP/3, QUIC streams are independent — a lost packet on stream A does not block streams B, C, or D.\nConnection Setup\nHTTP/2 requires a TCP handshake (1 RTT) plus a TLS handshake (1-2 RTT). HTTP/3 combines transport and crypto into QUIC, achieving 1-RTT connections on first visit and 0-RTT on subsequent visits.\nHeader Compression\nHTTP/2 uses HPACK, which maintains a shared dynamic table. HTTP/3 uses QPACK, which is redesigned to work correctly even when packets arrive out of order (a necessity since QUIC does not guarantee in-order delivery across streams).\nUse Case\nThis comparison is essential for any team evaluating whether to adopt HTTP/3. Understanding these differences helps you predict performance improvements, plan server infrastructure changes (UDP port 443, QUIC-capable load balancers), and set realistic expectations for mobile and high-latency users.\n\n[P3] (from Comparison with HTTP/2 | HTTP/3 explained)\nComparison with HTTP/2\nHTTP/3 is designed for QUIC, which is a transport protocol that handles streams by itself.\nHTTP/2 is designed for TCP, and therefore handles streams in the HTTP layer.\nSimilarities\nThe two protocols offer clients virtually identical feature sets.\n- Both protocols offer server push support\n- Both protocols have header compression, and QPACK and HPACK are similar in design.\n- Both protocols offer multiplexing over a single connection using streams\nDifferences\nThe differences are in the details and primarily there thanks to HTTP/3's use of QUIC:\n- HTTP/3 has better and more likely to work early data support thanks to QUIC's 0-RTT handshakes, while TCP Fast Open and TLS usually sends less data and often faces problems.\n- HTTP/3 has much faster handshakes thanks to QUIC vs TCP + TLS.\n- HTTP/3 does not exist in an insecure or unencrypted version. HTTP/2 can be implemented and used without HTTPS - even if this is rare on the Internet.\n- HTTP/2 can be negotiated directly in a TLS handshake with the ALPN extension, while HTTP/3 is over QUIC so it needs an Alt-Svc: header response first to inform the client about this fact.\n- The base HTTP/3 specification doesn't define prioritization itself. The HTTP/2 approach to prioritization has been deemed too complicated and is deprecated by the latest revision of the HTTP/2 specification RFC 9113. A simpler alternative, the Extensible Prioritization Scheme for HTTP (RFC 9218), has been published separately, which can be used in both HTTP/2 and HTTP/3.\n\n[P4] (from HTTP/2 - Wikipedia)\nHTTP/2 (originally named HTTP/2.0) is a major revision of the HTTP network protocol used by the World Wide Web. It was derived from the earlier experimental SPDY protocol, originally developed by Google.[1][2] HTTP/2 was developed by the HTTP Working Group (also called httpbis, where \"bis\" means \"twice\" in Latin) of the Internet Engineering Task Force (IETF).[3][4][5] HTTP/2 was the first new version of HTTP since HTTP/1.1, which was standardized in RFC 2068 in 1997. The Working Group presented HTTP/2 to the Internet Engineering Steering Group (IESG) for consideration as a Proposed Standard in December 2014,[6][7] and IESG approved it to publish as Proposed Standard on February 17, 2015 (and was updated in February 2020 in regard to TLS 1.3 and again in June 2022). The initial HTTP/2 specification was published as RFC 7540 on May 14, 2015.[8]\n\n[P5] (from HTTP/2 vs HTTP/3: A look at key differences and similarities)\nIn terms of syntax and semantic structure, HTTP/3 is similar to HTTP/2. HTTP/3 engages in the same kinds of request/response message exchanges, with a data format that contains methods, headers, status codes, and body. However, a significant difference HTTP/3 introduces is in the stacking order of protocol layers on top of UDP, as shown in the following diagram.\n\nSource: Kinsta\nThe following table compares the features and capabilities of HTTP/2 with HTTP/3:\n\n\nAn overview of HTTP/2\nHTTP/2 is an extension of HTTP/1.1, not a replacement for it. The application semantics remain the same, with the same HTTP methods, status codes, URIs, and header fields.\nEvery HTTP/2 connection starts as HTTP/1.1 and the connection upgrades if the client supports HTTP/2. HTTP/2 uses a single TCP connection between the client and the server, which remains open for the duration of the interaction.\n\n[P6] (from HTTP/2 vs. HTTP/3)\nThe rest of this article explores these differences in detail.\nProtocol\nThe main distinction between HTTP/2 and HTTP/3 lies in their underlying transport protocols, TCP and QUIC. HTTP/2 over TCP, the backbone of Internet communication for decades, offers reliable, ordered delivery of a byte stream between applications. However, it has particular challenges.\nHTTP/2 TCP limitations\nMost TCP flavors implemented nowadays ensure data integrity by requiring that packets be processed in order. In any case, independent of the TCP flavor, the application layer won’t be able to read the results being transmitted until they are received in sequence. If a packet is lost, subsequent packets must wait until the missing packet is retransmitted and received. This causes delays and head-of-line blocking in multiplexed connections.\n\n[P7] (from HTTP/2 and HTTP/3: what changed and why it matters)\nThat’s the short summary, though it doesn’t show why those changes matter when a real page loads. We’ll start with the problem HTTP/1.1 ran into, follow one page load through all three versions, and wrap up with the choices you should make on a modern site.\nHere’s a quick look at how the three versions compare:\nWhat is the difference between HTTP/2 and HTTP/3?\nThe main difference between HTTP/2 and HTTP/3 is the transport underneath. HTTP/2 multiplexes many requests over one TCP connection, so a single lost packet can stall every stream sharing it. HTTP/3 runs the same HTTP over QUIC on top of UDP, where a lost packet normally stalls only the stream it belongs to, and QUIC also sets up connections faster.\n\n[P8] (from Understanding the Differences Between HTTP/2 and HTTP/3 in .NET)\nKey Differences\n          \n      \n        \n    Transport Protocol: HTTP/2 uses TCP, while HTTP/3 uses QUIC.\n    Connection Establishment: HTTP/2 relies on the TCP three-way handshake, which can add latency. HTTP/3 combines cryptographic and transport handshakes, reducing connection establishment time.\n    Multiplexing: Both protocols support multiplexing, but HTTP/3 optimizes this capability further.\n    Security: HTTP/2 encourages TLS for encryption but does not require it. HTTP/3 incorporates TLS 1.3 by default, enhancing security.\n    Error Recovery: HTTP/3 introduces novel error recovery features like forward error correction (FEC), minimizing congestion and packet loss.\n    Mobility: HTTP/3 supports connection migration, making it more suitable for mobile networks.\n      \nImpact on .NET Applications\nFor .NET developers, the transition from HTTP/2 to HTTP/3 means improved performance and reliability for web applications. The faster connection setup and enhanced security features of HTTP/3 can lead to better user experiences and more efficient resource utilization.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2800,
+ "input_tokens_system": 552,
+ "input_tokens_user": 2248,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 8.7
+}

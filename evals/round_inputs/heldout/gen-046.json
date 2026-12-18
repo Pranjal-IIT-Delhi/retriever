@@ -1,0 +1,737 @@
+{
+ "id": "gen-046",
+ "question": "Why was Napoleon Bonaparte so much shorter than the average Frenchman of his time?",
+ "category": "false_premise",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Why was Napoleon Bonaparte so much shorter than the average Frenchman of his time?",
+  "Napoleon Bonaparte so much shorter average Frenchman time"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "Napoleon Bonaparte so much shorter average Frenchman time",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.906,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Why was Napoleon Bonaparte so much shorter than the average Frenchman of his time?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.625,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "Napoleon Bonaparte so much shorter average Frenchman time",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.625,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "Why was Napoleon Bonaparte so much shorter than the average Frenchman of his time?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.64,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Why was Napoleon Bonaparte so much shorter than the average Frenchman of his time?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.921,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Napoleon Bonaparte so much shorter average Frenchman time",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.265,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Why was Napoleon Bonaparte so much shorter than the average Frenchman of his time?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.312,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Napoleon Bonaparte so much shorter average Frenchman time",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.343,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "Why was Napoleon Bonaparte so much shorter than the average Frenchman of his time?": [
+   {
+    "rank": 1,
+    "url": "https://www.britannica.com/story/was-napoleon-short",
+    "title": "Was Napoleon Short?",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.history.com/articles/napoleon-complex-short",
+    "title": "Was Napoleon Short? Origins of the 'Napoleon Complex'",
+    "provider": "jina"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/B8F7544790B7B9E29E34758BA34054DF/S0022050700012900a.pdf/parental_consumption_decisions_and_child_health_during_the_early_french_fertility_decline_17901914.pdf",
+    "title": "Parental Consumption Decisions and Child Health During the Early French Fertility Decline, 1790-1914",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.urdupoint.com/did-you-know/en/napoleon-was-not-short-myth.html",
+    "title": "Did You Know Napoleon Was Taller than the Average Frenchman of His Time?",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Napol%C3%A9on_%281927_film%29",
+    "title": "Napoléon (1927 film)",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://shs.hal.science/halshs-04299879v1",
+    "title": "Received wisdom versus reality: height, nutrition, and urbanization in mid-nineteenth-century France  - HAL-SHS - Sciences de l'Homme et de la Société",
+    "provider": "exa"
+   }
+  ],
+  "Napoleon Bonaparte so much shorter average Frenchman time": [
+   {
+    "rank": 1,
+    "url": "https://www.history.com/articles/napoleon-complex-short",
+    "title": "Was Napoleon Short? Origins of the 'Napoleon Complex' | HISTORY",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://kids.britannica.com/scholars/article/Was-Napoleon-Short/649778",
+    "title": "Was Napoleon Short?\n                    \n                \n                - Scholars | Britannica Kids | Encyclopedia",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://proofengine.info/proofs/napoleon-bonaparte-stood-shorter-than-the-average",
+    "title": "Napoleon Bonaparte stood shorter than the... — Proof Engine",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.reddit.com/r/AskHistorians/comments/1o8e6at/if_napoleon_was_above_average_height_for_his_time/",
+    "title": "If Napoleon was “above average height for his time,” why did even the ...",
+    "provider": "jina"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Napol%C3%A9on_%281927_film%29",
+    "title": "Napoléon (1927 film)",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.britannica.com/story/was-napoleon-short",
+    "title": "Was Napoleon Short?",
+    "provider": "jina"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.urdupoint.com/did-you-know/en/napoleon-was-not-short-myth.html",
+   "site": "urdupoint.com",
+   "title": "Did You Know Napoleon Was Taller than the Average Frenchman of His Time?",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 2,
+   "url": "https://www.britannica.com/story/was-napoleon-short",
+   "site": "britannica.com",
+   "title": "Was Napoleon Short?",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 5297
+  },
+  {
+   "rank": 3,
+   "url": "https://proofengine.info/proofs/napoleon-bonaparte-stood-shorter-than-the-average",
+   "site": "proofengine.info",
+   "title": "Napoleon Bonaparte stood shorter than the... — Proof Engine",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 39019
+  },
+  {
+   "rank": 4,
+   "url": "https://www.history.com/articles/napoleon-complex-short",
+   "site": "history.com",
+   "title": "Was Napoleon Short? Origins of the 'Napoleon Complex' | HISTORY",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 6352
+  },
+  {
+   "rank": 5,
+   "url": "https://www.reddit.com/r/AskHistorians/comments/1o8e6at/if_napoleon_was_above_average_height_for_his_time/",
+   "site": "reddit.com",
+   "title": "If Napoleon was “above average height for his time,” why did even the ...",
+   "verdict": "read",
+   "note": "",
+   "via": "Jina Reader",
+   "chars": 240
+  },
+  {
+   "rank": 6,
+   "url": "https://kids.britannica.com/scholars/article/Was-Napoleon-Short/649778",
+   "site": "kids.britannica.com",
+   "title": "Was Napoleon Short?\n                    \n                \n                - Scholars | Britannica Kids | Encyclopedia",
+   "verdict": "blocked",
+   "note": "HTTP 403",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/Napol%C3%A9on_%281927_film%29",
+   "site": "en.wikipedia.org",
+   "title": "Napoléon (1927 film)",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 46617
+  },
+  {
+   "rank": 8,
+   "url": "https://shs.hal.science/halshs-04299879v1",
+   "site": "shs.hal.science",
+   "title": "Received wisdom versus reality: height, nutrition, and urbanization in mid-nineteenth-century France  - HAL-SHS - Sciences de l'Homme et de la Société",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1070
+  },
+  {
+   "rank": 9,
+   "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/B8F7544790B7B9E29E34758BA34054DF/S0022050700012900a.pdf/parental_consumption_decisions_and_child_health_during_the_early_french_fertility_decline_17901914.pdf",
+   "site": "cambridge.org",
+   "title": "Parental Consumption Decisions and Child Health During the Early French Fertility Decline, 1790-1914",
+   "verdict": "failed",
+   "note": "OSError",
+   "via": "",
+   "chars": 0
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://proofengine.info/proofs/napoleon-bonaparte-stood-shorter-than-the-average",
+   "title": "DISPROVED: Napoleon Bonaparte stood shorter than the average Frenchman of his era.",
+   "start": 18403,
+   "context": "",
+   "words": 120,
+   "text": "Source: proof.py JSON summary\nCite this proof\nProof Engine. (2026). Claim Verification: “Napoleon Bonaparte stood shorter than the average Frenchman of his era.” — Disproved. https://proofengine.info/proofs/napoleon-bonaparte-stood-shorter-than-the-average/\nProof Engine. \"Claim Verification: “Napoleon Bonaparte stood shorter than the average Frenchman of his era.” — Disproved.\" 2026. https://proofengine.info/proofs/napoleon-bonaparte-stood-shorter-than-the-average/.\n@misc{proofengine_napoleon_bonaparte_stood_shorter_than_the_average,\n  title   = {Claim Verification: “Napoleon Bonaparte stood shorter than the average Frenchman of his era.” — Disproved},\n  author  = {{Proof Engine}},\n  year    = {2026},\n  url     = {https://proofengine.info/proofs/napoleon-bonaparte-stood-shorter-than-the-average/},\n  note    = {Verdict: DISPROVED. Generated by proof-engine v1.16.0},\n}\nTY  - DATA\nTI  - Claim Verification: “Napoleon Bonaparte stood shorter than the average Frenchman of his era.” — Disproved\nAU  - Proof Engine\nPY  - 2026\nUR  - https://proofengine.info/proofs/napoleon-bonaparte-stood-shorter-than-the-average/\nN1  - Verdict: DISPROVED. Generated by proof-engine v1.16.0"
+  },
+  {
+   "id": "P2",
+   "url": "https://www.history.com/articles/napoleon-complex-short",
+   "title": "Was Napoleon Short? Origins of the 'Napoleon Complex' | HISTORY",
+   "start": 0,
+   "context": "",
+   "words": 180,
+   "text": "By: Una McIlvenna\nWas Napoleon Short? Origins of the ‘Napoleon Complex’\nA prominent cartoonist's mocking depiction of the French emperor managed to stick through the centuries.\nOne of the world’s most instantly recognizable cultural icons, Napoleon Bonaparte is usually depicted with one hand in his waistcoat—and short and aggressive. His supposedly small stature and fiery temper has inspired the term the Napoleon Complex, a popular belief that short men tend to compensate for their lack of height through domineering behavior and aggression.\nBut was Napoleon really short?\nIn fact, he was probably of average height. According to pre–metric system French measures, he was a diminutive 5′2.” But the French inch (pouce) of the time was 2.7 cm, while the Imperial inch was shorter, at 2.54 cm. Three French sources—his valet Constant, General Gourgaud, and his personal physician Francesco Antommarchi—said that Napoleon's height was just over ‘5 pieds 2 pouces’ (5’2”). Applying the French measurements of the time, that equals around 1.67 meters, or just under 5’6”, which is a little above average for a French man in the early 1800s**.**"
+  },
+  {
+   "id": "P3",
+   "url": "https://www.britannica.com/story/was-napoleon-short",
+   "title": "Was Napoleon Short? | Britannica",
+   "start": 3943,
+   "context": "",
+   "words": 161,
+   "text": "Though it’s hard to say if and why the British invented the short Napoleon trope, there is some truth in Cruikshank’s representation: Napoleon was probably significantly shorter than his troops. Several sources note that his elite guards were taller than most Frenchmen, and thus Napoleon had the appearance of being shorter than he really was. Yet interpretations of Napoleon’s death certificate estimate that his height when he died was between 5’2” and 5’7” (1.58 and 1.7 meters). The discrepancy is often explained by the disparity between the 19th-century French inch, which was 2.71 cm, and the current inch measurement, which is 2.54 cm. Sources consequently estimate that Napoleon was probably closer to 5’6” or 5’7” (1.68 or 1.7 meters) than to 5’2”. Although the range may seem short by 21st-century standards, it was typical in the 19th century, when most Frenchmen stood between 5’2” and 5’6” (1.58 and 1.68 meters) tall. Napoleon was thus average or taller, no matter the interpretation."
+  },
+  {
+   "id": "P4",
+   "url": "https://proofengine.info/proofs/napoleon-bonaparte-stood-shorter-than-the-average",
+   "title": "DISPROVED: Napoleon Bonaparte stood shorter than the average Frenchman of his era.",
+   "start": 12250,
+   "context": "",
+   "words": 146,
+   "text": "Source: proof.py JSON summary\nThe natural-language claim asserts that Napoleon Bonaparte's height was less than the average height of French men during his lifetime (1769-1821). The formal interpretation operationalizes this as a strict inequality: Napoleon's height in centimeters < average French male height in centimeters for the late 18th/early 19th century.\nThe key interpretive decision is the unit conversion: Napoleon's height was recorded as \"5 pieds 2 pouces\" in pre-metric French units. The French pouce was 2.71 cm vs the English inch at 2.54 cm, so \"5'2\" in French units converts to approximately 167-170 cm — not the 157 cm that a naive English conversion yields.\nFormalization scope: The natural-language claim maps faithfully to the formal interpretation. \"Stood shorter\" is operationalized as strict less-than; \"his era\" is interpreted as the late 18th to early 19th century, matching Napoleon's adult life. No aspects are narrowed or excluded."
+  },
+  {
+   "id": "P5",
+   "url": "https://proofengine.info/proofs/napoleon-bonaparte-stood-shorter-than-the-average",
+   "title": "DISPROVED: Napoleon Bonaparte stood shorter than the average Frenchman of his era.",
+   "start": 20781,
+   "context": "",
+   "words": 121,
+   "text": "from scripts.extract_values import parse_number_from_quote\n# ── 1. CLAIM INTERPRETATION (Rule 4) ────────────────────────────────\nCLAIM_NATURAL = \"Napoleon Bonaparte stood shorter than the average Frenchman of his era.\"\nCLAIM_FORMAL = {\n    \"subject\": \"Napoleon Bonaparte's height\",\n    \"property\": \"comparison of Napoleon's height to average French male height of his era (late 18th/early 19th century)\",\n    \"operator\": \"<\",\n    \"operator_note\": (\n        \"'stood shorter than' is interpreted as strictly less than: \"\n        \"Napoleon's height < average French male height. Napoleon lived 1769-1821; \"\n        \"'his era' is interpreted as the late 18th to early 19th century. \"\n        \"Heights are compared in centimeters. If Napoleon's height is equal to \"\n        \"or greater than the average, the claim is DISPROVED. \"\n        \"Napoleon's height was recorded in pre-metric French units (pieds and pouces). \""
+  },
+  {
+   "id": "P6",
+   "url": "https://www.britannica.com/story/was-napoleon-short",
+   "title": "Was Napoleon Short? | Britannica",
+   "start": 0,
+   "context": "",
+   "words": 209,
+   "text": "Was Napoleon short?\nAt the beginning of the 19th century, Charles IV, king of Spain, commissioned the preeminent artist Jacques-Louis David to commemorate Napoleon’s successful campaign against Austria at the Battle of Marengo with a painting. David’s finished work, Napoleon Crossing the Alps (1801), portrays the general sitting astride a rearing stallion on a rocky cliff. His hair and cape billow theatrically in the wind as he sternly gazes at the viewer and gestures toward the summit, apparently summoning his troops. When Napoleon saw the dashing portrait, he was flattered and commissioned David to paint three more just like it. Napoleon was no stranger to propaganda. He knew the importance of shaping, if not magnifying, his reputation, and among his efforts were censoring the French press when he was emperor and dictating his life story during his exile. Yet, there was one particularly pesky aspect of his legacy that Napoleon could not control: word that he was short. The rumor was rampant during his lifetime and persisted centuries after his death. In the 21st century, people may not be able to say exactly why Napoleon was so important, but they can usually say that he was short. Alas, the one thing everyone remembers about Napoleon probably isn’t even true!"
+  },
+  {
+   "id": "P7",
+   "url": "https://www.britannica.com/story/was-napoleon-short",
+   "title": "Was Napoleon Short? | Britannica",
+   "start": 4944,
+   "context": "",
+   "words": 54,
+   "text": "Although Napoleon’s death certificate seems to suggest that he was probably taller than the typical 19th-century Frenchman, English cartoons, his nickname, and other hearsay left a lasting impression that the emperor was short. It was an impression that continued into the 21st century and one which no heroic painting by Jacques-Louis David could undo."
+  },
+  {
+   "id": "P8",
+   "url": "https://www.history.com/articles/napoleon-complex-short",
+   "title": "Was Napoleon Short? Origins of the 'Napoleon Complex' | HISTORY",
+   "start": 1145,
+   "context": "",
+   "words": 95,
+   "text": "British Cartoonist James Gillray's Famous Depictions\nThe Rise of Napoleon\nIn the wake of the French Revolution, a young Napoleon Bonaparte begins a meteoric rise to power.\nSo if Napoleon was of average height, where does the legend of his small stature come from? It was, in fact, largely the work of one man: the British cartoonist James Gillray (1756-1815). Gillray’s caricatural depictions of the French general were so popular and influential that at the end of his life Napoleon said that Gillray “did more than all the armies of Europe to bring me down.”"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhy was Napoleon Bonaparte so much shorter than the average Frenchman of his time?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from DISPROVED: Napoleon Bonaparte stood shorter than the average Frenchman of his era.)\nSource: proof.py JSON summary\nCite this proof\nProof Engine. (2026). Claim Verification: “Napoleon Bonaparte stood shorter than the average Frenchman of his era.” — Disproved. https://proofengine.info/proofs/napoleon-bonaparte-stood-shorter-than-the-average/\nProof Engine. \"Claim Verification: “Napoleon Bonaparte stood shorter than the average Frenchman of his era.” — Disproved.\" 2026. https://proofengine.info/proofs/napoleon-bonaparte-stood-shorter-than-the-average/.\n@misc{proofengine_napoleon_bonaparte_stood_shorter_than_the_average,\n  title   = {Claim Verification: “Napoleon Bonaparte stood shorter than the average Frenchman of his era.” — Disproved},\n  author  = {{Proof Engine}},\n  year    = {2026},\n  url     = {https://proofengine.info/proofs/napoleon-bonaparte-stood-shorter-than-the-average/},\n  note    = {Verdict: DISPROVED. Generated by proof-engine v1.16.0},\n}\nTY  - DATA\nTI  - Claim Verification: “Napoleon Bonaparte stood shorter than the average Frenchman of his era.” — Disproved\nAU  - Proof Engine\nPY  - 2026\nUR  - https://proofengine.info/proofs/napoleon-bonaparte-stood-shorter-than-the-average/\nN1  - Verdict: DISPROVED. Generated by proof-engine v1.16.0\n\n[P2] (from Was Napoleon Short? Origins of the 'Napoleon Complex' | HISTORY)\nBy: Una McIlvenna\nWas Napoleon Short? Origins of the ‘Napoleon Complex’\nA prominent cartoonist's mocking depiction of the French emperor managed to stick through the centuries.\nOne of the world’s most instantly recognizable cultural icons, Napoleon Bonaparte is usually depicted with one hand in his waistcoat—and short and aggressive. His supposedly small stature and fiery temper has inspired the term the Napoleon Complex, a popular belief that short men tend to compensate for their lack of height through domineering behavior and aggression.\nBut was Napoleon really short?\nIn fact, he was probably of average height. According to pre–metric system French measures, he was a diminutive 5′2.” But the French inch (pouce) of the time was 2.7 cm, while the Imperial inch was shorter, at 2.54 cm. Three French sources—his valet Constant, General Gourgaud, and his personal physician Francesco Antommarchi—said that Napoleon's height was just over ‘5 pieds 2 pouces’ (5’2”). Applying the French measurements of the time, that equals around 1.67 meters, or just under 5’6”, which is a little above average for a French man in the early 1800s**.**\n\n[P3] (from Was Napoleon Short? | Britannica)\nThough it’s hard to say if and why the British invented the short Napoleon trope, there is some truth in Cruikshank’s representation: Napoleon was probably significantly shorter than his troops. Several sources note that his elite guards were taller than most Frenchmen, and thus Napoleon had the appearance of being shorter than he really was. Yet interpretations of Napoleon’s death certificate estimate that his height when he died was between 5’2” and 5’7” (1.58 and 1.7 meters). The discrepancy is often explained by the disparity between the 19th-century French inch, which was 2.71 cm, and the current inch measurement, which is 2.54 cm. Sources consequently estimate that Napoleon was probably closer to 5’6” or 5’7” (1.68 or 1.7 meters) than to 5’2”. Although the range may seem short by 21st-century standards, it was typical in the 19th century, when most Frenchmen stood between 5’2” and 5’6” (1.58 and 1.68 meters) tall. Napoleon was thus average or taller, no matter the interpretation.\n\n[P4] (from DISPROVED: Napoleon Bonaparte stood shorter than the average Frenchman of his era.)\nSource: proof.py JSON summary\nThe natural-language claim asserts that Napoleon Bonaparte's height was less than the average height of French men during his lifetime (1769-1821). The formal interpretation operationalizes this as a strict inequality: Napoleon's height in centimeters < average French male height in centimeters for the late 18th/early 19th century.\nThe key interpretive decision is the unit conversion: Napoleon's height was recorded as \"5 pieds 2 pouces\" in pre-metric French units. The French pouce was 2.71 cm vs the English inch at 2.54 cm, so \"5'2\" in French units converts to approximately 167-170 cm — not the 157 cm that a naive English conversion yields.\nFormalization scope: The natural-language claim maps faithfully to the formal interpretation. \"Stood shorter\" is operationalized as strict less-than; \"his era\" is interpreted as the late 18th to early 19th century, matching Napoleon's adult life. No aspects are narrowed or excluded.\n\n[P5] (from DISPROVED: Napoleon Bonaparte stood shorter than the average Frenchman of his era.)\nfrom scripts.extract_values import parse_number_from_quote\n# ── 1. CLAIM INTERPRETATION (Rule 4) ────────────────────────────────\nCLAIM_NATURAL = \"Napoleon Bonaparte stood shorter than the average Frenchman of his era.\"\nCLAIM_FORMAL = {\n    \"subject\": \"Napoleon Bonaparte's height\",\n    \"property\": \"comparison of Napoleon's height to average French male height of his era (late 18th/early 19th century)\",\n    \"operator\": \"<\",\n    \"operator_note\": (\n        \"'stood shorter than' is interpreted as strictly less than: \"\n        \"Napoleon's height < average French male height. Napoleon lived 1769-1821; \"\n        \"'his era' is interpreted as the late 18th to early 19th century. \"\n        \"Heights are compared in centimeters. If Napoleon's height is equal to \"\n        \"or greater than the average, the claim is DISPROVED. \"\n        \"Napoleon's height was recorded in pre-metric French units (pieds and pouces). \"\n\n[P6] (from Was Napoleon Short? | Britannica)\nWas Napoleon short?\nAt the beginning of the 19th century, Charles IV, king of Spain, commissioned the preeminent artist Jacques-Louis David to commemorate Napoleon’s successful campaign against Austria at the Battle of Marengo with a painting. David’s finished work, Napoleon Crossing the Alps (1801), portrays the general sitting astride a rearing stallion on a rocky cliff. His hair and cape billow theatrically in the wind as he sternly gazes at the viewer and gestures toward the summit, apparently summoning his troops. When Napoleon saw the dashing portrait, he was flattered and commissioned David to paint three more just like it. Napoleon was no stranger to propaganda. He knew the importance of shaping, if not magnifying, his reputation, and among his efforts were censoring the French press when he was emperor and dictating his life story during his exile. Yet, there was one particularly pesky aspect of his legacy that Napoleon could not control: word that he was short. The rumor was rampant during his lifetime and persisted centuries after his death. In the 21st century, people may not be able to say exactly why Napoleon was so important, but they can usually say that he was short. Alas, the one thing everyone remembers about Napoleon probably isn’t even true!\n\n[P7] (from Was Napoleon Short? | Britannica)\nAlthough Napoleon’s death certificate seems to suggest that he was probably taller than the typical 19th-century Frenchman, English cartoons, his nickname, and other hearsay left a lasting impression that the emperor was short. It was an impression that continued into the 21st century and one which no heroic painting by Jacques-Louis David could undo.\n\n[P8] (from Was Napoleon Short? Origins of the 'Napoleon Complex' | HISTORY)\nBritish Cartoonist James Gillray's Famous Depictions\nThe Rise of Napoleon\nIn the wake of the French Revolution, a young Napoleon Bonaparte begins a meteoric rise to power.\nSo if Napoleon was of average height, where does the legend of his small stature come from? It was, in fact, largely the work of one man: the British cartoonist James Gillray (1756-1815). Gillray’s caricatural depictions of the French general were so popular and influential that at the end of his life Napoleon said that Gillray “did more than all the armies of Europe to bring me down.”\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2474,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1922,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 15.2
+}

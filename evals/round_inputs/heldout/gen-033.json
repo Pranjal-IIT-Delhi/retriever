@@ -1,0 +1,737 @@
+{
+ "id": "gen-033",
+ "question": "What is the International Morse code for the letter Q?",
+ "category": "table",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "What is the International Morse code for the letter Q?",
+  "International Morse code letter Q"
+ ],
+ "search_calls": [
+  {
+   "provider": "exa",
+   "query": "What is the International Morse code for the letter Q?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.86,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "What is the International Morse code for the letter Q?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.86,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "International Morse code letter Q",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.0,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "International Morse code letter Q",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.219,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "International Morse code letter Q",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.313,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "What is the International Morse code for the letter Q?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.329,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "International Morse code letter Q",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.907,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "What is the International Morse code for the letter Q?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.938,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "exa": 2,
+  "wikipedia": 2,
+  "tavily": 2,
+  "jina": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "International Morse code letter Q": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Morse_code",
+    "title": "Morse code",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://morsecode.is/letters/q",
+    "title": "\"Q\" Letter in Morse Code — --.- | MorseCode.is",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://morsezone.com/blog/q-in-morse-code",
+    "title": "Q in Morse Code: ––·– (Dash Dash Dot Dash) | MorseZone",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Q_code",
+    "title": "Q code",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://justmorsecode.com/q-in-morse-code/",
+    "title": "Q in Morse Code | Morse Tools",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://morsetranslators.online/international-morse-code",
+    "title": "International Morse Code: ITU Standard Explained",
+    "provider": "tavily"
+   }
+  ],
+  "What is the International Morse code for the letter Q?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Morse_code",
+    "title": "Morse code",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.qsl.net/n2vls/morse.html",
+    "title": "International Morse Code",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://morsezone.com/blog/q-in-morse-code",
+    "title": "Q in Morse Code: ––·– (Dash Dash Dot Dash) | MorseZone",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Q_code",
+    "title": "Q code",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.acom-bg.com/sites/default/files/manuals/ACOM%20Quick%20Guide%20The%20most%20used%20codes,%20terms,%20and%20abbreviations%20in%20amateur%20radio%20practice%20GB%2002_2022.pdf",
+    "title": "ACOM Quick Guide The most used codes, terms, and abbreviations in amateur radio practice",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://morsecodee.com/es/letters/letter-q-in-morse-code",
+    "title": "Letra Q en codigo Morse - Morse Codee",
+    "provider": "tavily"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.qsl.net/n2vls/morse.html",
+   "site": "qsl.net",
+   "title": "International Morse Code",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1609
+  },
+  {
+   "rank": 2,
+   "url": "https://morsezone.com/blog/q-in-morse-code",
+   "site": "morsezone.com",
+   "title": "Q in Morse Code: ––·– (Dash Dash Dot Dash) | MorseZone",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 9356
+  },
+  {
+   "rank": 3,
+   "url": "https://morsecode.is/letters/q",
+   "site": "morsecode.is",
+   "title": "\"Q\" Letter in Morse Code — --.- | MorseCode.is",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2146
+  },
+  {
+   "rank": 4,
+   "url": "https://justmorsecode.com/q-in-morse-code/",
+   "site": "justmorsecode.com",
+   "title": "Q in Morse Code | Morse Tools",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 11626
+  },
+  {
+   "rank": 5,
+   "url": "https://morsetranslators.online/international-morse-code",
+   "site": "morsetranslators.online",
+   "title": "International Morse Code: ITU Standard Explained",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 10115
+  },
+  {
+   "rank": 6,
+   "url": "https://en.wikipedia.org/wiki/Morse_code",
+   "site": "en.wikipedia.org",
+   "title": "Morse code",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 70496
+  },
+  {
+   "rank": 7,
+   "url": "https://morsecodee.com/es/letters/letter-q-in-morse-code",
+   "site": "morsecodee.com",
+   "title": "Letra Q en codigo Morse - Morse Codee",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 4085
+  },
+  {
+   "rank": 8,
+   "url": "https://en.wikipedia.org/wiki/Q_code",
+   "site": "en.wikipedia.org",
+   "title": "Q code",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 74260
+  },
+  {
+   "rank": 9,
+   "url": "https://www.acom-bg.com/sites/default/files/manuals/ACOM%20Quick%20Guide%20The%20most%20used%20codes,%20terms,%20and%20abbreviations%20in%20amateur%20radio%20practice%20GB%2002_2022.pdf",
+   "site": "acom-bg.com",
+   "title": "ACOM Quick Guide The most used codes, terms, and abbreviations in amateur radio practice",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://justmorsecode.com/q-in-morse-code/",
+   "title": "Q in Morse Code | Morse Tools",
+   "start": 1452,
+   "context": "",
+   "words": 66,
+   "text": "In International Morse Code, the letter Q is written − − · − — two dashes, one dot, one final dash. In plain text you'll see it as `--.-`; spoken aloud it is “dah-dah-di-dah.” Four elements make it one of the longer letter patterns in the code, tied with several neighbors and exceeded only by the four-element-plus group that includes the digits on the numbers page."
+  },
+  {
+   "id": "P2",
+   "url": "https://morsezone.com/blog/q-in-morse-code",
+   "title": "Q in Morse Code: ––·– (Dash Dash Dot Dash) | MorseZone",
+   "start": 7591,
+   "context": "",
+   "words": 134,
+   "text": "### What is Q in Morse code?\n\nQ in International Morse Code is **––·–** — dash dash dot dash, spoken as \"dah-dah-di-dah\".\n\n### How do you pronounce Q in Morse code?\n\nSay \"dah-dah-di-dah\", or use the mnemonic \"GOD SAVE THE QUEEN\", whose syllables match the long-long-short-long rhythm exactly.\n\n### Why does a train horn sound like the letter Q?\n\nRailroad rules require a long-long-short-long horn signal (Rule 14(l)) before grade crossings, and that rhythm is identical to the Morse letter Q. It is a safety warning, not a coincidence of music.\n\n### What are Q codes in ham radio?\n\nQ codes are three-letter brevity signals starting with Q — such as QSO (contact), QTH (location) and QSL (acknowledgment) — used by amateur radio operators, aviation and maritime services to communicate clearly across language barriers."
+  },
+  {
+   "id": "P3",
+   "url": "https://justmorsecode.com/q-in-morse-code/",
+   "title": "Q in Morse Code | Morse Tools",
+   "start": 0,
+   "context": "",
+   "words": 140,
+   "text": "Q in Morse Code | Morse Tools\n\n# Q in Morse Code\n\n## How to remember Q\n\nDAH-DAH-di-DAH — the rarest letter gets a quirky hook: two longs, a tick, one more long.\n\nNATO phonetic: Quebec · English frequency rank: #27.\n\nQuick answer\n\n- Q in International Morse Code is − − · − (dash-dash-dot-dash), pronounced “dah-dah-di-dah”: two long signals, one short, one long.\n- Q is the second-rarest letter in English — only Z is rarer — which is exactly why it carries one of the longest letter codes.\n- Q's mirror twin is F (· · − ·): swap every dot for a dash and every dash for a dot, and Q becomes F.\n- The Q-code system (QSO, QTH, QRM) turned this rare letter into the busiest prefix in amateur radio. Hear it with the translator above."
+  },
+  {
+   "id": "P4",
+   "url": "https://morsezone.com/blog/q-in-morse-code",
+   "title": "Q in Morse Code: ––·– (Dash Dash Dot Dash) | MorseZone",
+   "start": 0,
+   "context": "",
+   "words": 127,
+   "text": "**Q in Morse code is ––·– (dash dash dot dash).** It is one of the few letters with a four-signal pattern, which makes it one of the most rhythmically distinctive characters in International Morse Code. In this guide you will learn how to send it, how to say it out loud, why it matters so much in amateur radio, and where you have already heard it in real life — every time a train approaches a crossing.\n\n## What is Q in Morse code?\n\nThe letter Q is written as **––·–**: two dashes, a dot, then a dash. Spoken aloud by operators, it becomes **\"dah-dah-di-dah\"**. Radio operators use \"dit\" for a dot and \"dah\" for a dash, because those syllables mimic the actual sound of the signals."
+  },
+  {
+   "id": "P5",
+   "url": "https://morsetranslators.online/international-morse-code",
+   "title": "International Morse Code: ITU Standard Explained",
+   "start": 986,
+   "context": "",
+   "words": 105,
+   "text": "**Direct answer:** International Morse Code is the single worldwide standard for sending text as short and long signals — dots and dashes — defined and maintained by the International Telecommunication Union (ITU) in its Recommendation ITU-R M.1677-1. Every letter, digit and punctuation mark has one fixed pattern, and every operator, beacon and device that uses Morse today uses this standard, so a message sent in one country reads identically in any other. Try it right now in the [free Morse code translator on our homepage](https://morsetranslators.online/) — type any word and you are hearing the ITU standard, at speeds from 5 to 40 words per minute."
+  },
+  {
+   "id": "P6",
+   "url": "https://justmorsecode.com/q-in-morse-code/",
+   "title": "Q in Morse Code | Morse Tools",
+   "start": 732,
+   "context": "",
+   "words": 125,
+   "text": "Q is the alphabet's odd duck: almost never used, impossible to ignore. In written English it appears roughly once in every thousand letters — yet in radio shorthand it is everywhere, because the international Q-code system hangs three-letter abbreviations on that single dah-dah-di-dah pattern. No other letter lives at such extremes of frequency and fame.\n\nThis page covers the exact code for Q, how to say it, tap it, and flash it, why the designers punished the rarest letters with the longest patterns, how Q relates to F and the other dash-first letters, and how Q-codes gave this letter a second career. Morse is a sound skill first — press Play above and read along.\n\n## What is the Morse code for the letter Q?"
+  },
+  {
+   "id": "P7",
+   "url": "https://morsezone.com/blog/q-in-morse-code",
+   "title": "Q in Morse Code: ––·– (Dash Dash Dot Dash) | MorseZone",
+   "start": 687,
+   "context": "",
+   "words": 129,
+   "text": "Like every character in International Morse Code, Q follows strict timing rules that keep the pattern readable:\n\n- A **dot** lasts 1 time unit\n- A **dash** lasts 3 time units\n- The gap **between signals inside one letter** is 1 unit\n- The gap **between letters** is 3 units\n- The gap **between words** is 7 units\n\nSo Q sounds like: *dah* (pause) *dah* (pause) *dit* (pause) *dah* — long, long, short, long. Q belongs to the four-signal family of the alphabet, alongside B, C, F, H, J, L, P, V, X, Y and Z. You can see the whole family in our [full Morse code alphabet chart](https://morsezone.com/blog/morse-code-alphabet-chart/), which groups every letter by signal count so you can learn them in rhythm families instead of A to Z."
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Morse_code",
+   "title": "Morse code - Wikipedia",
+   "start": 54168,
+   "context": "",
+   "words": 93,
+   "text": "- Spanish letter Ñ in Spanish Morse is ▄▄▄ ▄▄▄ ▄ ▄▄▄ ▄▄▄ ; it is a unique code specific to the Spanish language (although also used elsewhere for equivalent Ń), and is not used in either International Morse nor in Gerke Morse.\n- For the Greek letter Ψ, Greek Morse code uses the International Morse code for Q, ▄▄▄ ▄▄▄ ▄ ▄▄▄ , which has no corresponding letter in modern Greek. Except for the code being otherwise unused, the choice is arbitrary: Ψ and Q have no historical, phonetic, or shape relationship."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhat is the International Morse code for the letter Q?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Q in Morse Code | Morse Tools)\nIn International Morse Code, the letter Q is written − − · − — two dashes, one dot, one final dash. In plain text you'll see it as `--.-`; spoken aloud it is “dah-dah-di-dah.” Four elements make it one of the longer letter patterns in the code, tied with several neighbors and exceeded only by the four-element-plus group that includes the digits on the numbers page.\n\n[P2] (from Q in Morse Code: ––·– (Dash Dash Dot Dash) | MorseZone)\n### What is Q in Morse code?\n\nQ in International Morse Code is **––·–** — dash dash dot dash, spoken as \"dah-dah-di-dah\".\n\n### How do you pronounce Q in Morse code?\n\nSay \"dah-dah-di-dah\", or use the mnemonic \"GOD SAVE THE QUEEN\", whose syllables match the long-long-short-long rhythm exactly.\n\n### Why does a train horn sound like the letter Q?\n\nRailroad rules require a long-long-short-long horn signal (Rule 14(l)) before grade crossings, and that rhythm is identical to the Morse letter Q. It is a safety warning, not a coincidence of music.\n\n### What are Q codes in ham radio?\n\nQ codes are three-letter brevity signals starting with Q — such as QSO (contact), QTH (location) and QSL (acknowledgment) — used by amateur radio operators, aviation and maritime services to communicate clearly across language barriers.\n\n[P3] (from Q in Morse Code | Morse Tools)\nQ in Morse Code | Morse Tools\n\n# Q in Morse Code\n\n## How to remember Q\n\nDAH-DAH-di-DAH — the rarest letter gets a quirky hook: two longs, a tick, one more long.\n\nNATO phonetic: Quebec · English frequency rank: #27.\n\nQuick answer\n\n- Q in International Morse Code is − − · − (dash-dash-dot-dash), pronounced “dah-dah-di-dah”: two long signals, one short, one long.\n- Q is the second-rarest letter in English — only Z is rarer — which is exactly why it carries one of the longest letter codes.\n- Q's mirror twin is F (· · − ·): swap every dot for a dash and every dash for a dot, and Q becomes F.\n- The Q-code system (QSO, QTH, QRM) turned this rare letter into the busiest prefix in amateur radio. Hear it with the translator above.\n\n[P4] (from Q in Morse Code: ––·– (Dash Dash Dot Dash) | MorseZone)\n**Q in Morse code is ––·– (dash dash dot dash).** It is one of the few letters with a four-signal pattern, which makes it one of the most rhythmically distinctive characters in International Morse Code. In this guide you will learn how to send it, how to say it out loud, why it matters so much in amateur radio, and where you have already heard it in real life — every time a train approaches a crossing.\n\n## What is Q in Morse code?\n\nThe letter Q is written as **––·–**: two dashes, a dot, then a dash. Spoken aloud by operators, it becomes **\"dah-dah-di-dah\"**. Radio operators use \"dit\" for a dot and \"dah\" for a dash, because those syllables mimic the actual sound of the signals.\n\n[P5] (from International Morse Code: ITU Standard Explained)\n**Direct answer:** International Morse Code is the single worldwide standard for sending text as short and long signals — dots and dashes — defined and maintained by the International Telecommunication Union (ITU) in its Recommendation ITU-R M.1677-1. Every letter, digit and punctuation mark has one fixed pattern, and every operator, beacon and device that uses Morse today uses this standard, so a message sent in one country reads identically in any other. Try it right now in the [free Morse code translator on our homepage](https://morsetranslators.online/) — type any word and you are hearing the ITU standard, at speeds from 5 to 40 words per minute.\n\n[P6] (from Q in Morse Code | Morse Tools)\nQ is the alphabet's odd duck: almost never used, impossible to ignore. In written English it appears roughly once in every thousand letters — yet in radio shorthand it is everywhere, because the international Q-code system hangs three-letter abbreviations on that single dah-dah-di-dah pattern. No other letter lives at such extremes of frequency and fame.\n\nThis page covers the exact code for Q, how to say it, tap it, and flash it, why the designers punished the rarest letters with the longest patterns, how Q relates to F and the other dash-first letters, and how Q-codes gave this letter a second career. Morse is a sound skill first — press Play above and read along.\n\n## What is the Morse code for the letter Q?\n\n[P7] (from Q in Morse Code: ––·– (Dash Dash Dot Dash) | MorseZone)\nLike every character in International Morse Code, Q follows strict timing rules that keep the pattern readable:\n\n- A **dot** lasts 1 time unit\n- A **dash** lasts 3 time units\n- The gap **between signals inside one letter** is 1 unit\n- The gap **between letters** is 3 units\n- The gap **between words** is 7 units\n\nSo Q sounds like: *dah* (pause) *dah* (pause) *dit* (pause) *dah* — long, long, short, long. Q belongs to the four-signal family of the alphabet, alongside B, C, F, H, J, L, P, V, X, Y and Z. You can see the whole family in our [full Morse code alphabet chart](https://morsezone.com/blog/morse-code-alphabet-chart/), which groups every letter by signal count so you can learn them in rhythm families instead of A to Z.\n\n[P8] (from Morse code - Wikipedia)\n- Spanish letter Ñ in Spanish Morse is ▄▄▄ ▄▄▄ ▄ ▄▄▄ ▄▄▄ ; it is a unique code specific to the Spanish language (although also used elsewhere for equivalent Ń), and is not used in either International Morse nor in Gerke Morse.\n- For the Greek letter Ψ, Greek Morse code uses the International Morse code for Q, ▄▄▄ ▄▄▄ ▄ ▄▄▄ , which has no corresponding letter in modern Greek. Except for the code being otherwise unused, the choice is arbitrary: Ψ and Q have no historical, phonetic, or shape relationship.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2000,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1448,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 7.9
+}

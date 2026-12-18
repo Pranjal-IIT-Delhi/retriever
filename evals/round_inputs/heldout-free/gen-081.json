@@ -1,0 +1,711 @@
+{
+ "id": "gen-081",
+ "question": "In what year did Iceland's general assembly, the Althing, first meet at Thingvellir?",
+ "category": "long_tail",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "In what year did Iceland's general assembly, the Althing, first meet at Thingvellir?",
+  "Iceland's general assembly Althing first meet Thingvellir"
+ ],
+ "search_calls": [
+  {
+   "provider": "ddgs",
+   "query": "In what year did Iceland's general assembly, the Althing, first meet at Thingvellir?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.118,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "Iceland's general assembly Althing first meet Thingvellir",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.298,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "In what year did Iceland's general assembly, the Althing, first meet at Thingvellir?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 48.699,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Iceland's general assembly Althing first meet Thingvellir",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 54.74,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "ddgs": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 8,
+ "wikimedia_wait_seconds": 54.0,
+ "search_results": {
+  "In what year did Iceland's general assembly, the Althing, first meet at Thingvellir?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Thing_%28assembly%29",
+    "title": "Thing (assembly)",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/Althing",
+    "title": "Althing - Wikipedia",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Constitution_of_Iceland",
+    "title": "Constitution of Iceland",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://whc.unesco.org/en/list/1152/",
+    "title": "Þingvellir National Park - UNESCO World Heritage Centre",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Iceland",
+    "title": "Iceland",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.britannica.com/topic/Althing",
+    "title": "Althing | History & Facts | Britannica",
+    "provider": "ddgs"
+   }
+  ],
+  "Iceland's general assembly Althing first meet Thingvellir": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Thing_%28assembly%29",
+    "title": "Thing (assembly)",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.britannica.com/place/Iceland/History",
+    "title": "Iceland - Viking Settlement, Geothermal Energy, Volcanic... | Britannica",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Constitution_of_Iceland",
+    "title": "Constitution of Iceland",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.worldhistory.org/image/9849/logberg---althing-meeting-place-at-thingvellir-ice/",
+    "title": "Logberg – Althing Meeting Place at Thingvellir, Iceland",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Iceland",
+    "title": "Iceland",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.icelandprotravel.com/thingvellir-national-park.html",
+    "title": "þingvellir National Park",
+    "provider": "ddgs"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.worldhistory.org/image/9849/logberg---althing-meeting-place-at-thingvellir-ice/",
+   "site": "worldhistory.org",
+   "title": "Logberg – Althing Meeting Place at Thingvellir, Iceland",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 2,
+   "url": "https://whc.unesco.org/en/list/1152/",
+   "site": "whc.unesco.org",
+   "title": "Þingvellir National Park - UNESCO World Heritage Centre",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 3,
+   "url": "https://www.britannica.com/topic/Althing",
+   "site": "britannica.com",
+   "title": "Althing | History & Facts | Britannica",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 4,
+   "url": "https://en.wikipedia.org/wiki/Constitution_of_Iceland",
+   "site": "en.wikipedia.org",
+   "title": "Constitution of Iceland",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 7995
+  },
+  {
+   "rank": 5,
+   "url": "https://www.icelandprotravel.com/thingvellir-national-park.html",
+   "site": "icelandprotravel.com",
+   "title": "þingvellir National Park",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 6,
+   "url": "https://en.wikipedia.org/wiki/Althing",
+   "site": "en.wikipedia.org",
+   "title": "Althing - Wikipedia",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 13983
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/Iceland",
+   "site": "en.wikipedia.org",
+   "title": "Iceland",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 139175
+  },
+  {
+   "rank": 8,
+   "url": "https://en.wikipedia.org/wiki/Thing_%28assembly%29",
+   "site": "en.wikipedia.org",
+   "title": "Thing (assembly)",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 30983
+  },
+  {
+   "rank": 9,
+   "url": "https://www.britannica.com/place/Iceland/History",
+   "site": "britannica.com",
+   "title": "Iceland - Viking Settlement, Geothermal Energy, Volcanic... | Britannica",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Althing",
+   "title": "Althing - Wikipedia",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 117,
+   "text": "The Alþingi (Icelandic:[ˈalˌθiɲcɪ]; Icelandic for 'general meeting', anglicised as Althing or Althingi) is the national legislature of Iceland, which is also known in the English language as the Icelandic Parliament or as the Parliament of Iceland. Established in 930, it is the oldest legislature in the world.[1][2]\nThe original Althing was founded in 930 at Þingvellir ('thing fields' or 'assembly fields', anglicised as Thingvellir), about 45 kilometres (28mi) east of what later became the country's capital, Reykjavík. The present parliament building, the Alþingishús, was built in 1881 of hewn Icelandic stone.[3] The unicameral parliament has 63 members, and is elected every four years based on party-list proportional representation.[4]Þórunn Sveinbjarnardóttir became speaker of the Althing in February 2025."
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Althing",
+   "title": "Althing - Wikipedia",
+   "start": 7110,
+   "context": "",
+   "header": "",
+   "words": 81,
+   "text": "A royal decree providing for the establishment of a new Althing was issued on 8 March 1843. Elections were held the following year and the assembly finally met on 1 July 1845 in Reykjavík. Some Icelandic nationalists (the Fjölnir group) did not want Reykjavík as the location for the newly established Althing due to the perception that the city was too influenced by Danes. Jón Sigurðsson claimed that the situating of the Althing in Reykjavík would help make the city Icelandic.[12][5]"
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Althing",
+   "title": "Althing - Wikipedia",
+   "start": 820,
+   "context": "",
+   "header": "",
+   "words": 121,
+   "text": "After Iceland's union with Norway in 1262, the Althing lost its legislative power,[5] which was not restored until 1904, when Iceland gained home rule from Denmark. For 641 years, the Althing did not serve as the parliament of Iceland; ultimate power rested with the Norwegian, and subsequently, Danish throne.[5] Even after Iceland's union with Norway in 1262, the Althing still held its sessions at Þingvellir until 1800, when it was discontinued. It was restored in 1845 by royal decree and moved to Reykjavík.[6] The restored unicameral legislature first came together in 1845, and after 1874 operated in two chambers with an additional third chamber taking on a greater role as the decades passed, until 1991, when Althing became once again unicameral.[7]"
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Iceland",
+   "title": "Iceland - Wikipedia",
+   "start": 12003,
+   "context": "",
+   "header": "",
+   "words": 151,
+   "text": "In 1874, Denmark granted Iceland a constitution and limited home rule. That was expanded in 1904, and Hannes Hafstein served as the first Minister for Iceland in the Danish cabinet.\n1918–1944: independence and the Kingdom of Iceland\n\nThe Danish–Icelandic Act of Union, an agreement with Denmark signed on 1 December 1918 and valid for 25 years, recognised Iceland as a fully sovereign and independent state in a personal union with Denmark. The Government of Iceland established an embassy in Copenhagen and requested that Denmark carry out on its behalf certain defence and foreign affairs matters, subject to consultation with the Althing. Danish embassies around the world displayed two coats of arms and two flags: those of the Kingdom of Denmark and those of the Kingdom of Iceland. Iceland's legal position became comparable to those of countries belonging to the Commonwealth of Nations, such as Canada, whose sovereign is King Charles III."
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Iceland",
+   "title": "Iceland - Wikipedia",
+   "start": 2482,
+   "context": "",
+   "header": "",
+   "words": 139,
+   "text": "According to the Landnámabók, an ancient manuscript, the settlement of Iceland began in 874 AD, when the Norwegian chieftain Ingólfr Arnarson became the island's first permanent settler.[13] In following centuries, Norwegians and to a lesser extent other Scandinavians, migrated to Iceland, bringing with them thralls (i.e., slaves or serfs) of Gaelic origin. The island was governed as an independent commonwealth under the native parliament, the Althing, one of the world's oldest functioning legislative assemblies. After a period of civil strife, Iceland acceded to Norwegian rule in the 13th century. In 1397, Iceland followed Norway's integration into the Kalmar Union along with the kingdoms of Denmark and Sweden, coming under de facto Danish rule upon its dissolution in 1523. The Danish kingdom introduced Lutheranism by force in 1550,[14] and the Treaty of Kiel formally retained Iceland within Denmark in 1814."
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Thing_%28assembly%29",
+   "title": "Thing (assembly) - Wikipedia",
+   "start": 13537,
+   "context": "",
+   "header": "",
+   "words": 160,
+   "text": "Besides the Althing, there were local assembly districts in each of the four quarters of Iceland, and each year a Spring Assembly (vorþing) was brought together by three goðis who lived in each local assembly district (samþingsgoðar). The four quarters also had courts (fjórðungsdómar) that met at the Althing after a constitutional reform around 965. The goðis appointed the judges for these courts from the farmers in their districts.[26]\nGreenland\n[edit]\nIn the early twentieth century, scholars identified two potential Greenlandic thing sites at Brattahlíð in Eiríksfjörður and Garðar in Einarsfjörður; both are located in the Eastern Settlement of Greenland. These two sites were located through written sources and archeological evidence. Between these two Greenlandic sites, several overlapping characteristics support the hypothesis that these booth sites are assemblies. However, not all \"assembly features\" previously seen in Scandinavia appear at every assembly site, and there are also characteristics that have either not been recorded in Greenland or are unique to Greenland."
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Constitution_of_Iceland",
+   "title": "Constitution of Iceland - Wikipedia",
+   "start": 1068,
+   "context": "",
+   "header": "",
+   "words": 173,
+   "text": "This change was not well-received with Icelanders, as it in reality translated to reduced autonomy for Iceland. Before 1849, Icelanders had officially ruled themselves as they happened to see fit in domestic matters. But now those matters were falling under the control of parliaments over which Icelanders had no influence. The Danes were reluctant to meet the demands of Icelanders for self-government as set forth during the National Assembly of 1851, in the belief that it would weaken Denmark's control in Schleswig and Holstein. But when said region was annexed by Prussia in 1867, new conditions were created and stöðulögin (\"the laws of standing\") were passed 1871, which determined the standing of Iceland in relation to the Danish state. In 1874, on the millennial anniversary of the settlement in Iceland, Christian IX became king of Denmark and attended the festivities of the watershed occasion. This opportunity was used to give Iceland its own separate constitution. This constitution was called Stjórnarskrá um hin sérstaklegu málefni Íslands, and was the basis of Iceland's current constitution.[2]"
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Thing_%28assembly%29",
+   "title": "Thing (assembly) - Wikipedia",
+   "start": 19682,
+   "context": "",
+   "header": "",
+   "words": 192,
+   "text": "Place names\n[edit]\nThe assembly of things were typically held at a specially designated place, often a field or common, like Þingvellir, the old location of the Icelandic Alþing. The parliament of the Isle of Man is still named after the meeting place of the thing, Tynwald, which etymologically is the same word as þingvellir; there is still an annual public assembly at Tynwald Hill each July 5, where the new Manx laws are read out and petitions delivered. Other equivalent place names can be found across northern Europe: in Scotland, there is Dingwall in the Scottish Highlands and Tingwall, occurring both in Orkney and Shetland, and further south there is Tinwald, in Dumfries and Galloway and – in England – Thingwall, a village on the Wirral Peninsula. In Sweden, there are several places named Tingvalla, the modern Swedish form of Þingvellir, and the Norwegian equivalent is found in the place name Tingvoll. In Dublin, Ireland, the Thingmote was a raised mound, 40 foot high and 240 foot in circumference, where the Norsemen assembled and made their laws. It stood south of the river, where Saint Andrew's Church now stands, until 1685.[31]"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nIn what year did Iceland's general assembly, the Althing, first meet at Thingvellir?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Althing - Wikipedia)\nThe Alþingi (Icelandic:[ˈalˌθiɲcɪ]; Icelandic for 'general meeting', anglicised as Althing or Althingi) is the national legislature of Iceland, which is also known in the English language as the Icelandic Parliament or as the Parliament of Iceland. Established in 930, it is the oldest legislature in the world.[1][2]\nThe original Althing was founded in 930 at Þingvellir ('thing fields' or 'assembly fields', anglicised as Thingvellir), about 45 kilometres (28mi) east of what later became the country's capital, Reykjavík. The present parliament building, the Alþingishús, was built in 1881 of hewn Icelandic stone.[3] The unicameral parliament has 63 members, and is elected every four years based on party-list proportional representation.[4]Þórunn Sveinbjarnardóttir became speaker of the Althing in February 2025.\n\n[P2] (from Althing - Wikipedia)\nA royal decree providing for the establishment of a new Althing was issued on 8 March 1843. Elections were held the following year and the assembly finally met on 1 July 1845 in Reykjavík. Some Icelandic nationalists (the Fjölnir group) did not want Reykjavík as the location for the newly established Althing due to the perception that the city was too influenced by Danes. Jón Sigurðsson claimed that the situating of the Althing in Reykjavík would help make the city Icelandic.[12][5]\n\n[P3] (from Althing - Wikipedia)\nAfter Iceland's union with Norway in 1262, the Althing lost its legislative power,[5] which was not restored until 1904, when Iceland gained home rule from Denmark. For 641 years, the Althing did not serve as the parliament of Iceland; ultimate power rested with the Norwegian, and subsequently, Danish throne.[5] Even after Iceland's union with Norway in 1262, the Althing still held its sessions at Þingvellir until 1800, when it was discontinued. It was restored in 1845 by royal decree and moved to Reykjavík.[6] The restored unicameral legislature first came together in 1845, and after 1874 operated in two chambers with an additional third chamber taking on a greater role as the decades passed, until 1991, when Althing became once again unicameral.[7]\n\n[P4] (from Iceland - Wikipedia)\nIn 1874, Denmark granted Iceland a constitution and limited home rule. That was expanded in 1904, and Hannes Hafstein served as the first Minister for Iceland in the Danish cabinet.\n1918–1944: independence and the Kingdom of Iceland\n\nThe Danish–Icelandic Act of Union, an agreement with Denmark signed on 1 December 1918 and valid for 25 years, recognised Iceland as a fully sovereign and independent state in a personal union with Denmark. The Government of Iceland established an embassy in Copenhagen and requested that Denmark carry out on its behalf certain defence and foreign affairs matters, subject to consultation with the Althing. Danish embassies around the world displayed two coats of arms and two flags: those of the Kingdom of Denmark and those of the Kingdom of Iceland. Iceland's legal position became comparable to those of countries belonging to the Commonwealth of Nations, such as Canada, whose sovereign is King Charles III.\n\n[P5] (from Iceland - Wikipedia)\nAccording to the Landnámabók, an ancient manuscript, the settlement of Iceland began in 874 AD, when the Norwegian chieftain Ingólfr Arnarson became the island's first permanent settler.[13] In following centuries, Norwegians and to a lesser extent other Scandinavians, migrated to Iceland, bringing with them thralls (i.e., slaves or serfs) of Gaelic origin. The island was governed as an independent commonwealth under the native parliament, the Althing, one of the world's oldest functioning legislative assemblies. After a period of civil strife, Iceland acceded to Norwegian rule in the 13th century. In 1397, Iceland followed Norway's integration into the Kalmar Union along with the kingdoms of Denmark and Sweden, coming under de facto Danish rule upon its dissolution in 1523. The Danish kingdom introduced Lutheranism by force in 1550,[14] and the Treaty of Kiel formally retained Iceland within Denmark in 1814.\n\n[P6] (from Thing (assembly) - Wikipedia)\nBesides the Althing, there were local assembly districts in each of the four quarters of Iceland, and each year a Spring Assembly (vorþing) was brought together by three goðis who lived in each local assembly district (samþingsgoðar). The four quarters also had courts (fjórðungsdómar) that met at the Althing after a constitutional reform around 965. The goðis appointed the judges for these courts from the farmers in their districts.[26]\nGreenland\n[edit]\nIn the early twentieth century, scholars identified two potential Greenlandic thing sites at Brattahlíð in Eiríksfjörður and Garðar in Einarsfjörður; both are located in the Eastern Settlement of Greenland. These two sites were located through written sources and archeological evidence. Between these two Greenlandic sites, several overlapping characteristics support the hypothesis that these booth sites are assemblies. However, not all \"assembly features\" previously seen in Scandinavia appear at every assembly site, and there are also characteristics that have either not been recorded in Greenland or are unique to Greenland.\n\n[P7] (from Constitution of Iceland - Wikipedia)\nThis change was not well-received with Icelanders, as it in reality translated to reduced autonomy for Iceland. Before 1849, Icelanders had officially ruled themselves as they happened to see fit in domestic matters. But now those matters were falling under the control of parliaments over which Icelanders had no influence. The Danes were reluctant to meet the demands of Icelanders for self-government as set forth during the National Assembly of 1851, in the belief that it would weaken Denmark's control in Schleswig and Holstein. But when said region was annexed by Prussia in 1867, new conditions were created and stöðulögin (\"the laws of standing\") were passed 1871, which determined the standing of Iceland in relation to the Danish state. In 1874, on the millennial anniversary of the settlement in Iceland, Christian IX became king of Denmark and attended the festivities of the watershed occasion. This opportunity was used to give Iceland its own separate constitution. This constitution was called Stjórnarskrá um hin sérstaklegu málefni Íslands, and was the basis of Iceland's current constitution.[2]\n\n[P8] (from Thing (assembly) - Wikipedia)\nPlace names\n[edit]\nThe assembly of things were typically held at a specially designated place, often a field or common, like Þingvellir, the old location of the Icelandic Alþing. The parliament of the Isle of Man is still named after the meeting place of the thing, Tynwald, which etymologically is the same word as þingvellir; there is still an annual public assembly at Tynwald Hill each July 5, where the new Manx laws are read out and petitions delivered. Other equivalent place names can be found across northern Europe: in Scotland, there is Dingwall in the Scottish Highlands and Tingwall, occurring both in Orkney and Shetland, and further south there is Tinwald, in Dumfries and Galloway and – in England – Thingwall, a village on the Wirral Peninsula. In Sweden, there are several places named Tingvalla, the modern Swedish form of Þingvellir, and the Norwegian equivalent is found in the place name Tingvoll. In Dublin, Ireland, the Thingmote was a raised mound, 40 foot high and 240 foot in circumference, where the Norsemen assembled and made their laws. It stood south of the river, where Saint Andrew's Church now stands, until 1685.[31]\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2284,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1732,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 59.4
+}

@@ -1,0 +1,735 @@
+{
+ "id": "gen-008",
+ "question": "In the original Bitcoin white paper, roughly how large did Satoshi Nakamoto say a block header with no transactions would be?",
+ "category": "document",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "In the original Bitcoin white paper, roughly how large did Satoshi Nakamoto say a block header with no transactions would be?",
+  "original Bitcoin white paper roughly large Satoshi Nakamoto say block header no transactions"
+ ],
+ "search_calls": [
+  {
+   "provider": "exa",
+   "query": "In the original Bitcoin white paper, roughly how large did Satoshi Nakamoto say a block header with no transactions would be?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.063,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "original Bitcoin white paper roughly large Satoshi Nakamoto say block header no transactions",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.422,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "original Bitcoin white paper roughly large Satoshi Nakamoto say block header no transactions",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.61,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "In the original Bitcoin white paper, roughly how large did Satoshi Nakamoto say a block header with no transactions would be?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.907,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "In the original Bitcoin white paper, roughly how large did Satoshi Nakamoto say a block header with no transactions would be?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 3.016,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "original Bitcoin white paper roughly large Satoshi Nakamoto say block header no transactions",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 4.938,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "In the original Bitcoin white paper, roughly how large did Satoshi Nakamoto say a block header with no transactions would be?",
+   "outcome": "empty",
+   "results": 0,
+   "seconds": 14.094,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "original Bitcoin white paper roughly large Satoshi Nakamoto say block header no transactions",
+   "outcome": "empty",
+   "results": 0,
+   "seconds": 20.813,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 12.0,
+ "search_results": {
+  "In the original Bitcoin white paper, roughly how large did Satoshi Nakamoto say a block header with no transactions would be?": [
+   {
+    "rank": 1,
+    "url": "https://bitcoin.org/bitcoin.pdf",
+    "title": "Bitcoin: A Peer-to-Peer Electronic Cash System",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://bortlesboat.github.io/bitcoin-protocol-guide/satoshi-quotes.html",
+    "title": "Satoshi's Words - Bitcoin Protocol Guide",
+    "provider": "tavily"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.ussc.gov/sites/default/files/pdf/training/annual-national-training-seminar/2018/Emerging_Tech_Bitcoin_Crypto.pdf",
+    "title": "Bitcoin: A Peer-to-Peer Electronic Cash System",
+    "provider": "jina"
+   },
+   {
+    "rank": 4,
+    "url": "https://nakamotoinstitute.org/library/bitcoin/",
+    "title": "Bitcoin: A Peer-to-Peer Electronic Cash System | Satoshi Nakamoto Institute",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://coinstats.app/news/1b922137f7a53cd7d7bde21780b4f97a78fc8cda91e742f97ad24ca7ca2cbe0d_Bitcoin-whitepaper-explained-what-Satoshi-Nakamoto-described-on-nine-pages-in-2008",
+    "title": "Bitcoin whitepaper explained: what Satoshi Nakamoto described on nine pages in 2008 | CoinStats",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://satoshi.nakamotoinstitute.org/quotes/bitcoin-design/",
+    "title": "The Quotable Satoshi - Bitcoin Design | Satoshi Nakamoto Institute",
+    "provider": "exa"
+   }
+  ],
+  "original Bitcoin white paper roughly large Satoshi Nakamoto say block header no transactions": [
+   {
+    "rank": 1,
+    "url": "https://bitcoin.org/bitcoin.pdf",
+    "title": "Bitcoin: A Peer-to-Peer Electronic Cash System",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.ussc.gov/sites/default/files/pdf/training/annual-national-training-seminar/2018/Emerging_Tech_Bitcoin_Crypto.pdf",
+    "title": "Bitcoin: A Peer-to-Peer Electronic Cash System",
+    "provider": "jina"
+   },
+   {
+    "rank": 3,
+    "url": "https://phemex.com/academy/bitcoin-whitepaper",
+    "title": "What Is the Bitcoin Whitepaper? Satoshi's 2008 Paper",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://nakamotoinstitute.org/library/bitcoin/",
+    "title": "Bitcoin: A Peer-to-Peer Electronic Cash System | Satoshi Nakamoto Institute",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.spark.money/tools/bitcoin-whitepaper-section-guide",
+    "title": "Bitcoin Whitepaper Section-by-Section Guide | Spark",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://satoshi.nakamotoinstitute.org/quotes/bitcoin-design/",
+    "title": "The Quotable Satoshi - Bitcoin Design | Satoshi Nakamoto Institute",
+    "provider": "exa"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://coinstats.app/news/1b922137f7a53cd7d7bde21780b4f97a78fc8cda91e742f97ad24ca7ca2cbe0d_Bitcoin-whitepaper-explained-what-Satoshi-Nakamoto-described-on-nine-pages-in-2008",
+   "site": "coinstats.app",
+   "title": "Bitcoin whitepaper explained: what Satoshi Nakamoto described on nine pages in 2008 | CoinStats",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 19726
+  },
+  {
+   "rank": 2,
+   "url": "https://phemex.com/academy/bitcoin-whitepaper",
+   "site": "phemex.com",
+   "title": "What Is the Bitcoin Whitepaper? Satoshi's 2008 Paper",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 3,
+   "url": "https://bortlesboat.github.io/bitcoin-protocol-guide/satoshi-quotes.html",
+   "site": "bortlesboat.github.io",
+   "title": "Satoshi's Words - Bitcoin Protocol Guide",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 26889
+  },
+  {
+   "rank": 4,
+   "url": "https://www.ussc.gov/sites/default/files/pdf/training/annual-national-training-seminar/2018/Emerging_Tech_Bitcoin_Crypto.pdf",
+   "site": "ussc.gov",
+   "title": "Bitcoin: A Peer-to-Peer Electronic Cash System",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 5,
+   "url": "https://www.spark.money/tools/bitcoin-whitepaper-section-guide",
+   "site": "spark.money",
+   "title": "Bitcoin Whitepaper Section-by-Section Guide | Spark",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 21179
+  },
+  {
+   "rank": 6,
+   "url": "https://satoshi.nakamotoinstitute.org/quotes/bitcoin-design/",
+   "site": "satoshi.nakamotoinstitute.org",
+   "title": "The Quotable Satoshi - Bitcoin Design | Satoshi Nakamoto Institute",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 12876
+  },
+  {
+   "rank": 7,
+   "url": "https://bitcoin.org/bitcoin.pdf",
+   "site": "bitcoin.org",
+   "title": "Bitcoin: A Peer-to-Peer Electronic Cash System",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 21246
+  },
+  {
+   "rank": 8,
+   "url": "https://nakamotoinstitute.org/library/bitcoin/",
+   "site": "nakamotoinstitute.org",
+   "title": "Bitcoin: A Peer-to-Peer Electronic Cash System | Satoshi Nakamoto Institute",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 20691
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://coinstats.app/news/1b922137f7a53cd7d7bde21780b4f97a78fc8cda91e742f97ad24ca7ca2cbe0d_Bitcoin-whitepaper-explained-what-Satoshi-Nakamoto-described-on-nine-pages-in-2008",
+   "title": "Bitcoin whitepaper explained: what Satoshi Nakamoto described on nine pages in 2008 | CoinStats",
+   "start": 9970,
+   "context": "",
+   "header": "",
+   "words": 121,
+   "text": "The calculation in the whitepaper is one of the finest passages in the text. A block header without transactions is about 80 bytes. With one block every ten minutes, that comes to 80 bytes times 6 times 24 times 365, or 4.2 megabytes per year. Satoshi points out that computers in 2008 typically shipped with 2 gigabytes of RAM and that Moore's law predicted growth of 1.2 gigabytes per year. Storage would therefore not be a problem even if all block headers had to be kept in memory. For the block headers that still holds true today. The full blockchain with all transactions, on the other hand, has grown many times over, because pruning old data is hardly used in practice."
+  },
+  {
+   "id": "P2",
+   "url": "https://bortlesboat.github.io/bitcoin-protocol-guide/satoshi-quotes.html",
+   "title": "Keyboard shortcuts",
+   "start": 8666,
+   "context": "",
+   "header": "",
+   "words": 123,
+   "text": "White Paper — Section 7 (Reclaiming Disk Space)\n“A block header with no transactions would be about 80 bytes. If we suppose blocks are generated every 10 minutes, 80 bytes * 6 * 24 * 365 = 4.2MB per year. With computer systems typically selling with 2GB of RAM as of 2008, and Moore’s Law predicting current growth of 1.2GB per year, storage should not be a problem even if the block headers must be kept in memory.”\nSource: Bitcoin white paper, Section 7 “Reclaiming Disk Space” (October 2008) https://bitcoin.org/bitcoin.pdf\nWhy it matters: Satoshi’s own scaling analysis. He assumed Moore’s Law would handle growth. His 4.2MB/year figure for headers-only storage shows he was thinking explicitly about long-term node resource requirements from day one."
+  },
+  {
+   "id": "P3",
+   "url": "https://bortlesboat.github.io/bitcoin-protocol-guide/satoshi-quotes.html",
+   "title": "Keyboard shortcuts",
+   "start": 24377,
+   "context": "",
+   "header": "",
+   "words": 125,
+   "text": "Source: BitcoinTalk (quoted in “The Quotable Satoshi,” Nakamoto Institute) https://satoshi.nakamotoinstitute.org/quotes/bitcoin-design/\nWhy it matters: Satoshi worked on Bitcoin’s design for at least two years before the white paper. The ratio of design to coding work (“much more designing than coding”) explains why the protocol had such unusual conceptual coherence at launch.\nBitcoinTalk — On the 20-Year Horizon (2010)\n“I’m sure that in 20 years there will either be very large transaction volume or no volume.”\nSource: BitcoinTalk (quoted in multiple sources, original post 2010) https://bitcointalk.org/index.php?topic=400623.0\nWhy it matters: Satoshi was not naive about Bitcoin’s prospects. He explicitly acknowledged it could fail entirely. This binary framing — massive adoption or zero — shows he understood Bitcoin needed network effects to survive; there was no stable middle ground."
+  },
+  {
+   "id": "P4",
+   "url": "https://www.spark.money/tools/bitcoin-whitepaper-section-guide",
+   "title": "Bitcoin Whitepaper Section-by-Section Guide",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 164,
+   "text": "Bitcoin Whitepaper Section-by-Section Guide\nAnnotated guide to the Bitcoin whitepaper: each of the 12 sections explained in plain language with modern context and relevance to Bitcoin in 2026.\nOverview\n\"Bitcoin: A Peer-to-Peer Electronic Cash System\" was published by Satoshi Nakamoto on October 31, 2008, on the Cryptography Mailing List at metzdowd.com. At just 9 pages and roughly 3,400 words, it introduced a system for electronic transactions without relying on trusted third parties. The paper cites only 8 references, three of which are by Stuart Haber and W. Scott Stornetta (timestamping pioneers), one by Adam Back (Hashcash), and one by Ralph Merkle (Merkle trees).\nSeveral terms now central to the Bitcoin vocabulary never appear in the original text. The word \"blockchain\" is absent: Satoshi used \"chain of blocks\" and \"timestamp server.\" The words \"mining,\" \"wallet,\" \"decentralized,\" and \"cryptocurrency\" are likewise missing. The 21 million supply cap is not mentioned. What the paper does describe, with remarkable precision, is the core protocol that still runs today."
+  },
+  {
+   "id": "P5",
+   "url": "https://www.spark.money/tools/bitcoin-whitepaper-section-guide",
+   "title": "Bitcoin Whitepaper Section-by-Section Guide",
+   "start": 19686,
+   "context": "",
+   "header": "",
+   "words": 162,
+   "text": "Why was the Bitcoin whitepaper published on Halloween?\nSatoshi Nakamoto posted the whitepaper to the Cryptography Mailing List on October 31, 2008. Whether the Halloween date was intentional is unknown, as Satoshi never commented on the choice. The timing was notable: the paper appeared two weeks after the U.S. Emergency Economic Stabilization Act authorized a bank bailout, and the genesis block (mined January 3, 2009) later embedded a Times headline about bank bailouts in its coinbase transaction.\nHow does the whitepaper relate to modern Bitcoin development?\nThe whitepaper established the foundation, but Bitcoin development has continued through the Bitcoin Improvement Proposal (BIP) process. SegWit (BIP 141, activated 2017) and Taproot (BIP 341, activated 2021) are the most significant protocol upgrades, both implemented as soft forks compatible with the original design. Layer 2 protocols like the Lightning Network and Spark extend Bitcoin's capabilities beyond the base layer. For the full list of Bitcoin opcodes underlying the scripting system, see our Bitcoin Opcode Reference."
+  },
+  {
+   "id": "P6",
+   "url": "https://satoshi.nakamotoinstitute.org/quotes/bitcoin-design/",
+   "title": "The Quotable Satoshi - Bitcoin Design | Satoshi Nakamoto Institute",
+   "start": 2387,
+   "context": "",
+   "header": "",
+   "words": 148,
+   "text": "Date:\nA block header with no transactions would be about 80 bytes. If we suppose blocks are generated every 10 minutes, 80 bytes * 6 * 24 * 365 = 4.2MB per year. With computer systems typically selling with 2GB of RAM as of 2008, and Moore's Law predicting current growth of 1.2GB per year, storage should not be a problem even if the block headers must be kept in memory.\nBitcoin: A Peer-to-Peer Electronic Cash System\nDate:\nOnce the latest transaction in a coin is buried under enough blocks, the spent transactions before it can be discarded to save disk space. To facilitate this without breaking the block's hash, transactions are hashed in a Merkle Tree, with only the root included in the block's hash. Old blocks can then be compacted by stubbing off branches of the tree. The interior hashes do not need to be stored."
+  },
+  {
+   "id": "P7",
+   "url": "https://coinstats.app/news/1b922137f7a53cd7d7bde21780b4f97a78fc8cda91e742f97ad24ca7ca2cbe0d_Bitcoin-whitepaper-explained-what-Satoshi-Nakamoto-described-on-nine-pages-in-2008",
+   "title": "Bitcoin whitepaper explained: what Satoshi Nakamoto described on nine pages in 2008 | CoinStats",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 169,
+   "text": "Bitcoin whitepaper explained: what Satoshi Nakamoto described on nine pages in 2008\n Cryptoticker.io\n\nThe Bitcoin whitepaper is a nine-page document titled “Bitcoin: A Peer-to-Peer Electronic Cash System”, published on October 31, 2008 by a person or group using the name Satoshi Nakamoto. In twelve short sections it describes how digital money can work without a bank: an open network of computers puts all payments into a fixed order, and computing work ensures that nobody can falsify that order after the fact. Every single bitcoin you buy, hold or send today still rests on these nine pages.\nOn October 31, 2026, the paper turned 18. Anyone who holds bitcoin today essentially owns what Satoshi sketched out back then: an entry in a public ledger that can only be spent by whoever holds the matching private key. This article goes through the whitepaper section by section, explains the technical terms in plain language and shows what still applies in exactly the same way in 2026 and what was only added later."
+  },
+  {
+   "id": "P8",
+   "url": "https://coinstats.app/news/1b922137f7a53cd7d7bde21780b4f97a78fc8cda91e742f97ad24ca7ca2cbe0d_Bitcoin-whitepaper-explained-what-Satoshi-Nakamoto-described-on-nine-pages-in-2008",
+   "title": "Bitcoin whitepaper explained: what Satoshi Nakamoto described on nine pages in 2008 | CoinStats",
+   "start": 1019,
+   "context": "",
+   "header": "",
+   "words": 169,
+   "text": "What is the Bitcoin whitepaper? Nine pages from October 31, 2008\nA whitepaper is a technical position paper that presents an idea before a finished product exists. Satoshi Nakamoto announced the Bitcoin whitepaper in a short post on the Cryptography mailing list, a distribution list for cryptographers, computer scientists and privacy advocates. The first sentence of the message reads: “I've been working on a new electronic cash system that's fully peer-to-peer, with no trusted third party.”\nPeer-to-peer means that participants are connected directly to each other and no central server controls the network. The file itself was hosted at bitcoin.org then, as it is now. The document runs to nine pages, structured into an abstract, twelve numbered sections and a reference list of eight sources. The only contact given in the paper is an email address at a free webmail provider. Who is behind the name has still not been established; we have collected the known theories and suspects in a separate article on the search for Satoshi Nakamoto."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nIn the original Bitcoin white paper, roughly how large did Satoshi Nakamoto say a block header with no transactions would be?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Bitcoin whitepaper explained: what Satoshi Nakamoto described on nine pages in 2008 | CoinStats)\nThe calculation in the whitepaper is one of the finest passages in the text. A block header without transactions is about 80 bytes. With one block every ten minutes, that comes to 80 bytes times 6 times 24 times 365, or 4.2 megabytes per year. Satoshi points out that computers in 2008 typically shipped with 2 gigabytes of RAM and that Moore's law predicted growth of 1.2 gigabytes per year. Storage would therefore not be a problem even if all block headers had to be kept in memory. For the block headers that still holds true today. The full blockchain with all transactions, on the other hand, has grown many times over, because pruning old data is hardly used in practice.\n\n[P2] (from Keyboard shortcuts)\nWhite Paper — Section 7 (Reclaiming Disk Space)\n“A block header with no transactions would be about 80 bytes. If we suppose blocks are generated every 10 minutes, 80 bytes * 6 * 24 * 365 = 4.2MB per year. With computer systems typically selling with 2GB of RAM as of 2008, and Moore’s Law predicting current growth of 1.2GB per year, storage should not be a problem even if the block headers must be kept in memory.”\nSource: Bitcoin white paper, Section 7 “Reclaiming Disk Space” (October 2008) https://bitcoin.org/bitcoin.pdf\nWhy it matters: Satoshi’s own scaling analysis. He assumed Moore’s Law would handle growth. His 4.2MB/year figure for headers-only storage shows he was thinking explicitly about long-term node resource requirements from day one.\n\n[P3] (from Keyboard shortcuts)\nSource: BitcoinTalk (quoted in “The Quotable Satoshi,” Nakamoto Institute) https://satoshi.nakamotoinstitute.org/quotes/bitcoin-design/\nWhy it matters: Satoshi worked on Bitcoin’s design for at least two years before the white paper. The ratio of design to coding work (“much more designing than coding”) explains why the protocol had such unusual conceptual coherence at launch.\nBitcoinTalk — On the 20-Year Horizon (2010)\n“I’m sure that in 20 years there will either be very large transaction volume or no volume.”\nSource: BitcoinTalk (quoted in multiple sources, original post 2010) https://bitcointalk.org/index.php?topic=400623.0\nWhy it matters: Satoshi was not naive about Bitcoin’s prospects. He explicitly acknowledged it could fail entirely. This binary framing — massive adoption or zero — shows he understood Bitcoin needed network effects to survive; there was no stable middle ground.\n\n[P4] (from Bitcoin Whitepaper Section-by-Section Guide)\nBitcoin Whitepaper Section-by-Section Guide\nAnnotated guide to the Bitcoin whitepaper: each of the 12 sections explained in plain language with modern context and relevance to Bitcoin in 2026.\nOverview\n\"Bitcoin: A Peer-to-Peer Electronic Cash System\" was published by Satoshi Nakamoto on October 31, 2008, on the Cryptography Mailing List at metzdowd.com. At just 9 pages and roughly 3,400 words, it introduced a system for electronic transactions without relying on trusted third parties. The paper cites only 8 references, three of which are by Stuart Haber and W. Scott Stornetta (timestamping pioneers), one by Adam Back (Hashcash), and one by Ralph Merkle (Merkle trees).\nSeveral terms now central to the Bitcoin vocabulary never appear in the original text. The word \"blockchain\" is absent: Satoshi used \"chain of blocks\" and \"timestamp server.\" The words \"mining,\" \"wallet,\" \"decentralized,\" and \"cryptocurrency\" are likewise missing. The 21 million supply cap is not mentioned. What the paper does describe, with remarkable precision, is the core protocol that still runs today.\n\n[P5] (from Bitcoin Whitepaper Section-by-Section Guide)\nWhy was the Bitcoin whitepaper published on Halloween?\nSatoshi Nakamoto posted the whitepaper to the Cryptography Mailing List on October 31, 2008. Whether the Halloween date was intentional is unknown, as Satoshi never commented on the choice. The timing was notable: the paper appeared two weeks after the U.S. Emergency Economic Stabilization Act authorized a bank bailout, and the genesis block (mined January 3, 2009) later embedded a Times headline about bank bailouts in its coinbase transaction.\nHow does the whitepaper relate to modern Bitcoin development?\nThe whitepaper established the foundation, but Bitcoin development has continued through the Bitcoin Improvement Proposal (BIP) process. SegWit (BIP 141, activated 2017) and Taproot (BIP 341, activated 2021) are the most significant protocol upgrades, both implemented as soft forks compatible with the original design. Layer 2 protocols like the Lightning Network and Spark extend Bitcoin's capabilities beyond the base layer. For the full list of Bitcoin opcodes underlying the scripting system, see our Bitcoin Opcode Reference.\n\n[P6] (from The Quotable Satoshi - Bitcoin Design | Satoshi Nakamoto Institute)\nDate:\nA block header with no transactions would be about 80 bytes. If we suppose blocks are generated every 10 minutes, 80 bytes * 6 * 24 * 365 = 4.2MB per year. With computer systems typically selling with 2GB of RAM as of 2008, and Moore's Law predicting current growth of 1.2GB per year, storage should not be a problem even if the block headers must be kept in memory.\nBitcoin: A Peer-to-Peer Electronic Cash System\nDate:\nOnce the latest transaction in a coin is buried under enough blocks, the spent transactions before it can be discarded to save disk space. To facilitate this without breaking the block's hash, transactions are hashed in a Merkle Tree, with only the root included in the block's hash. Old blocks can then be compacted by stubbing off branches of the tree. The interior hashes do not need to be stored.\n\n[P7] (from Bitcoin whitepaper explained: what Satoshi Nakamoto described on nine pages in 2008 | CoinStats)\nBitcoin whitepaper explained: what Satoshi Nakamoto described on nine pages in 2008\n Cryptoticker.io\n\nThe Bitcoin whitepaper is a nine-page document titled “Bitcoin: A Peer-to-Peer Electronic Cash System”, published on October 31, 2008 by a person or group using the name Satoshi Nakamoto. In twelve short sections it describes how digital money can work without a bank: an open network of computers puts all payments into a fixed order, and computing work ensures that nobody can falsify that order after the fact. Every single bitcoin you buy, hold or send today still rests on these nine pages.\nOn October 31, 2026, the paper turned 18. Anyone who holds bitcoin today essentially owns what Satoshi sketched out back then: an entry in a public ledger that can only be spent by whoever holds the matching private key. This article goes through the whitepaper section by section, explains the technical terms in plain language and shows what still applies in exactly the same way in 2026 and what was only added later.\n\n[P8] (from Bitcoin whitepaper explained: what Satoshi Nakamoto described on nine pages in 2008 | CoinStats)\nWhat is the Bitcoin whitepaper? Nine pages from October 31, 2008\nA whitepaper is a technical position paper that presents an idea before a finished product exists. Satoshi Nakamoto announced the Bitcoin whitepaper in a short post on the Cryptography mailing list, a distribution list for cryptographers, computer scientists and privacy advocates. The first sentence of the message reads: “I've been working on a new electronic cash system that's fully peer-to-peer, with no trusted third party.”\nPeer-to-peer means that participants are connected directly to each other and no central server controls the network. The file itself was hosted at bitcoin.org then, as it is now. The document runs to nine pages, structured into an abstract, twelve numbered sections and a reference list of eight sources. The only contact given in the paper is an email address at a free webmail provider. Who is behind the name has still not been established; we have collected the known theories and suspects in a separate article on the search for Satoshi Nakamoto.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2362,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1810,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 34.8
+}

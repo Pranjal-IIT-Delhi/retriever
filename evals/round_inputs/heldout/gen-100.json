@@ -1,0 +1,737 @@
+{
+ "id": "gen-100",
+ "question": "How many medals in total did Kenya win at the Paris 2024 Olympic Games?",
+ "category": "near_miss",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "How many medals in total did Kenya win at the Paris 2024 Olympic Games?",
+  "many medals total Kenya win Paris 2024 Olympic Games"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "How many medals in total did Kenya win at the Paris 2024 Olympic Games?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.0,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "How many medals in total did Kenya win at the Paris 2024 Olympic Games?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.141,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "many medals total Kenya win Paris 2024 Olympic Games",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.187,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "many medals total Kenya win Paris 2024 Olympic Games",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.391,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "many medals total Kenya win Paris 2024 Olympic Games",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.562,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "How many medals in total did Kenya win at the Paris 2024 Olympic Games?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.641,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "How many medals in total did Kenya win at the Paris 2024 Olympic Games?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.578,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "many medals total Kenya win Paris 2024 Olympic Games",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.609,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "How many medals in total did Kenya win at the Paris 2024 Olympic Games?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/2024_Summer_Olympics_medal_table",
+    "title": "2024 Summer Olympics medal table",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.espn.com/olympics/summer/2024/medals/_/countryId/42",
+    "title": "2024 Paris Kenya Olympic Medal Tracker - ESPN",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.olympics.com/en/olympic-games/paris-2024/medals",
+    "title": "Paris 2024 - Olympic Results by Discipline",
+    "provider": "jina"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.bbc.co.uk/sport/olympics/paris-2024/medals",
+    "title": "Olympic Medal Table - Paris 2024 gold, silver & bronze tally",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://citizen.digital/article/kenya-leads-africa-in-2024-paris-olympics-medals-n347569",
+    "title": "Kenya leads Africa in 2024 Paris Olympics medals",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/2016_Summer_Olympics_medal_table",
+    "title": "2016 Summer Olympics medal table",
+    "provider": "wikipedia"
+   }
+  ],
+  "many medals total Kenya win Paris 2024 Olympic Games": [
+   {
+    "rank": 1,
+    "url": "https://www.bbc.co.uk/sport/olympics/paris-2024/medals",
+    "title": "Olympic Medal Table - Paris 2024 gold, silver & bronze tally",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/Kenya_at_the_2024_Summer_Olympics",
+    "title": "Kenya at the 2024 Summer Olympics",
+    "provider": "jina"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/2024_Summer_Olympics_medal_table",
+    "title": "2024 Summer Olympics medal table",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.espn.com/olympics/summer/2024/medals/_/countryId/42",
+    "title": "2024 Paris Kenya Olympic Medal Tracker - ESPN",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://woldcnews.com/playlist/gold-silver-bronze-medalist-from-countries-in-africa-at-the-paris-2024-olympics",
+    "title": "2024 Olympic Medalist From Countries in Africa",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/Great_Britain_at_the_2024_Summer_Olympics",
+    "title": "Great Britain at the 2024 Summer Olympics",
+    "provider": "wikipedia"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://en.wikipedia.org/wiki/Kenya_at_the_2024_Summer_Olympics",
+   "site": "en.wikipedia.org",
+   "title": "Kenya at the 2024 Summer Olympics",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 15334
+  },
+  {
+   "rank": 2,
+   "url": "https://www.olympics.com/en/olympic-games/paris-2024/medals",
+   "site": "olympics.com",
+   "title": "Paris 2024 - Olympic Results by Discipline",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 3,
+   "url": "https://citizen.digital/article/kenya-leads-africa-in-2024-paris-olympics-medals-n347569",
+   "site": "citizen.digital",
+   "title": "Kenya leads Africa in 2024 Paris Olympics medals",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1270
+  },
+  {
+   "rank": 4,
+   "url": "https://www.espn.com/olympics/summer/2024/medals/_/countryId/42",
+   "site": "espn.com",
+   "title": "2024 Paris Kenya Olympic Medal Tracker - ESPN",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 1015
+  },
+  {
+   "rank": 5,
+   "url": "https://woldcnews.com/playlist/gold-silver-bronze-medalist-from-countries-in-africa-at-the-paris-2024-olympics",
+   "site": "woldcnews.com",
+   "title": "2024 Olympic Medalist From Countries in Africa",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 5588
+  },
+  {
+   "rank": 6,
+   "url": "https://en.wikipedia.org/wiki/2024_Summer_Olympics_medal_table",
+   "site": "en.wikipedia.org",
+   "title": "2024 Summer Olympics medal table",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 14030
+  },
+  {
+   "rank": 7,
+   "url": "https://www.bbc.co.uk/sport/olympics/paris-2024/medals",
+   "site": "bbc.co.uk",
+   "title": "Olympic Medal Table - Paris 2024 gold, silver & bronze tally",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 7562
+  },
+  {
+   "rank": 8,
+   "url": "https://en.wikipedia.org/wiki/Great_Britain_at_the_2024_Summer_Olympics",
+   "site": "en.wikipedia.org",
+   "title": "Great Britain at the 2024 Summer Olympics",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 99712
+  },
+  {
+   "rank": 9,
+   "url": "https://en.wikipedia.org/wiki/2016_Summer_Olympics_medal_table",
+   "site": "en.wikipedia.org",
+   "title": "2016 Summer Olympics medal table",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 18393
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://citizen.digital/article/kenya-leads-africa-in-2024-paris-olympics-medals-n347569",
+   "title": "Kenya leads Africa in 2024 Paris Olympics medals",
+   "start": 0,
+   "context": "",
+   "words": 214,
+   "text": "Kenya leads Africa in 2024 Paris Olympics medals\n- Kenya with four gold medals, two silver medals and five bronze medals was ranked position 17 out of the over 180 nations which participated in the 2024 Paris Olympics.\nGold medallist Kenya's Faith Kipyegon celebrates with the national flag after competing in the women's 1500m final of the athletics event at the Paris 2024 Olympic Games at Stade de France in Saint-Denis, north of Paris, on August 10, 2024. (Photo by Martin BERNETTI / AFP)\n \nAudio By Vocalize\nKenyan athletes’ sterling performance at\nthe Olympics has once again earned the country the number one position in the\ncontinent after garnering a total of 11 medals.\nKenya with four gold medals, two silver\nmedals and five bronze medals was ranked position 17 out of the over 180\nnations which participated in the 2024 Paris Olympics. \nThe performance was an improvement from the\n2020 Tokyo Olympics, which was held in 2021, where Kenya ranked 19th after\nwinning four gold medals, four silver medals and two bronze medals. \nChina ranked top globally after winning 40\ngold medals, 27 silver medals and 24 bronze medals, it was followed by the United\nStates of America, Japan, Australia and the host France, who closed the top\nfive performers in the Olympics."
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Kenya_at_the_2024_Summer_Olympics",
+   "title": "Kenya at the 2024 Summer Olympics - Wikipedia",
+   "start": 537,
+   "context": "",
+   "words": 17,
+   "text": "Kenya competed at the 2024 Summer Olympics in Paris from 26 July to 11 August 2024.\nMedalists"
+  },
+  {
+   "id": "P3",
+   "url": "https://woldcnews.com/playlist/gold-silver-bronze-medalist-from-countries-in-africa-at-the-paris-2024-olympics",
+   "title": "Gold, Silver & Bronze Medalist From Countries in Africa At The Paris 2024 Olympics",
+   "start": 577,
+   "context": "",
+   "words": 130,
+   "text": "As shared on africanews.com, Kenya lead in winning 11 medals adding to the continents total of 38 medals at the Paris 2024 Olympics. Kenyan athletes excelled in both marathon events, thanks to Hellen Obiri (photographed above) and Benson Kipruto, who both won bronze medals. Egypt brought a diverse range of talents competing in; modern pentathlon with Ahmed Elgendy who secured the Gold medal, weightlifting with Sara Ahmed (photographed below) earning a silver medal and Fencing with Mohamed Elsayed who brought home a bonze medal.\n\nSource: Xinhua News Agency / Getty (Photo of Silver Medalist Sara Ahmed)\nContinue reading for the countries on the continent of Africa who scored medals in this year’s games!\nAlso See:\nGold, Silver & Bronze Medalist From Countries in The Caribbean At The Paris 2024 Olympics"
+  },
+  {
+   "id": "P4",
+   "url": "https://woldcnews.com/playlist/gold-silver-bronze-medalist-from-countries-in-africa-at-the-paris-2024-olympics",
+   "title": "Gold, Silver & Bronze Medalist From Countries in Africa At The Paris 2024 Olympics",
+   "start": 1387,
+   "context": "",
+   "words": 121,
+   "text": "Get Breaking News & Exclusive Content in Your Inbox:\n1. Kenya\n\nKenya, located in East Africa, debuted in the 1956 Olympics but boycotted in 1976 and 1980 games. This year Kenya won a total of 11 medals; 4 Gold, 2 Silver and 2 Bronze, landing them the 17th spot for the countries with the most medals at the 2024 Olympics.\n(Photo of Kenya’s Bronze Medalist Benson Kipruto)\n2. Algeria\n\nAlgeria, located in North Africa, debuted in the 1964 Olympics but boycotted in 1976 games. This year Algeria won a total of 3 medals; 2 Gold and 1 Bronze, landing them the 39th spot for the countries with the most medals at the 2024 Olympics.\n(Photo of Algeria’s Gold Medalist Kaylia Nemour)"
+  },
+  {
+   "id": "P5",
+   "url": "https://www.espn.com/olympics/summer/2024/medals/_/countryId/42",
+   "title": "2024 Paris Kenya Olympic Medal Tracker - ESPN",
+   "start": 0,
+   "context": "",
+   "words": 199,
+   "text": "2024 Paris Kenya Olympic Medal Tracker - ESPN\n\n## Top Kenya Medal Leaders\n\nKenya\n\nTotal: 11\n\n4\n\n2\n\n5\n\n11 Total Medals\n\nGold\n\n| Event | Athlete(s) | Result |\n| --- | --- | --- |\n| Athletics - Women's 5000m, Final | Beatrice Chebet | 14:28.56 |\n| Athletics - Women's 10000m, Final | Beatrice Chebet | 30:43.25 |\n| Athletics - Men's 800m, Final | Emmanuel Wanyonyi | 1:41.19 |\n| Athletics - Women's 1500m, Final | Faith Kipyegon | 3:51.29 |\n\nSilver\n\n| Event | Athlete(s) | Result |\n| --- | --- | --- |\n| Athletics - Women's 5000m, Final | Faith Kipyegon | 14:29:60 |\n| Athletics - Men's 5000m, Final | Ronald Kwemoi | 13:15.04 |\n\nBronze\n\n| Event | Athlete(s) | Result |\n| --- | --- | --- |\n| Athletics - Women's 800m, Final | Mary Moraa | 1:57.42 |\n| Athletics - Women's 3000m Steeplechase, Final | Faith Cherotich | 8:55.15 |\n| Athletics - Men's 3000m Steeplechase, Final | Abraham Kibiwot | 8:06.47 |\n| Athletics - Men's Marathon | Benson Kipruto | 2:07:00 |\n| Athletics - Women's Marathon | Hellen Obiri | 2:23:10 |"
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/2024_Summer_Olympics_medal_table",
+   "title": "2024 Summer Olympics medal table - Wikipedia",
+   "start": 6382,
+   "context": "References",
+   "words": 149,
+   "text": "- ↑ \"Where and when are the next Olympics? Paris 2024 dates, schedule, Opening Ceremony, top athletes, Team USA, competition and more\". NBC Olympics. 16 July 2024. Archived from the original on 29 July 2024. Retrieved 2 August 2024.\n- ↑ Cunningham, Mary; Johnston, Taylor (30 July 2024). \"How many athletes compete in the Olympics, and more details by the numbers for the 2024 Paris Games\". CBS News. Archived from the original on 2 August 2024. Retrieved 2 August 2024.\n- ↑ \"Olympic organizers to release tens of thousands of new tickets for the Paris Games\". USA Today. Associated Press. 7 February 2024. Archived from the original on 2 August 2024. Retrieved 2 August 2024.\n- ↑ \"Gender equality and youth at the heart of the Paris 2024 Olympic Sports Programme\". International Olympic Committee. 7 December 2020. Archived from the original on 26 July 2024. Retrieved 2 August 2024."
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Kenya_at_the_2024_Summer_Olympics",
+   "title": "Kenya at the 2024 Summer Olympics - Wikipedia",
+   "start": 0,
+   "context": "",
+   "words": 106,
+   "text": "Kenya at the 2024 Summer Olympics\n| Kenya at the 2024 Summer Olympics |  | \n|---|---|\n|  |  | \n| IOC code | KEN | \n| NOC | National Olympic Committee of Kenya | \n| Website | teamkenya.or.ke | \n| in Paris, France 26 July 2024 – 11 August 2024 |  | \n| Competitors | 75 (40 men and 34 women) in 6 sports | \n| Flag bearers (opening) | Trizah Atuka & Ferdinand Omanyala | \n| Flag bearers (closing) | Eliud Kipchoge & Faith Kipyegon | \n| Officials | Shadrack Maluki | \n| Medals Ranked 17th |  | \n| Summer Olympics appearances (overview) |  |"
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Kenya_at_the_2024_Summer_Olympics",
+   "title": "Kenya at the 2024 Summer Olympics - Wikipedia",
+   "start": 13457,
+   "context": "",
+   "words": 131,
+   "text": "References\n[edit]\n- ↑ \"Paris 2024: Kenya's Beatrice Chebet wins 5000 m gold as Kipyegon gets silver\". BBC Sport. 5 August 2024. Retrieved 6 August 2024.\n- ↑ \"Athletics at Paris 2024: The entry standards\". International Olympic Committee. 20 December 2022. Retrieved 27 December 2022.\n- ↑ Bhattacharya, Soumik. \"Kenya's Athletics Team for Paris Olympics 2024: Full list of qualified athletes from Olympic Trials ft. Ferdinand Omanyala\". MSN.\n- ↑ \"Kenya win Africa Men's Sevens to earn Paris 2024 rugby place\". Inside The Games. 17 September 2023. Retrieved 18 September 2023.\n- ↑ Mumbi, Wambui (3 July 2024). \"Shujaa Squad Announced for the 2024 Paris Olympics\". Kenya Rugby. Retrieved 3 July 2024.\n- ↑ worldrugby.org. \"Kenya - Rugby Sevens Olympic Games Paris 2024 | World Rugby\". www.world.rugby. Retrieved 19 July 2024."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nHow many medals in total did Kenya win at the Paris 2024 Olympic Games?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Kenya leads Africa in 2024 Paris Olympics medals)\nKenya leads Africa in 2024 Paris Olympics medals\n- Kenya with four gold medals, two silver medals and five bronze medals was ranked position 17 out of the over 180 nations which participated in the 2024 Paris Olympics.\nGold medallist Kenya's Faith Kipyegon celebrates with the national flag after competing in the women's 1500m final of the athletics event at the Paris 2024 Olympic Games at Stade de France in Saint-Denis, north of Paris, on August 10, 2024. (Photo by Martin BERNETTI / AFP)\n \nAudio By Vocalize\nKenyan athletes’ sterling performance at\nthe Olympics has once again earned the country the number one position in the\ncontinent after garnering a total of 11 medals.\nKenya with four gold medals, two silver\nmedals and five bronze medals was ranked position 17 out of the over 180\nnations which participated in the 2024 Paris Olympics. \nThe performance was an improvement from the\n2020 Tokyo Olympics, which was held in 2021, where Kenya ranked 19th after\nwinning four gold medals, four silver medals and two bronze medals. \nChina ranked top globally after winning 40\ngold medals, 27 silver medals and 24 bronze medals, it was followed by the United\nStates of America, Japan, Australia and the host France, who closed the top\nfive performers in the Olympics.\n\n[P2] (from Kenya at the 2024 Summer Olympics - Wikipedia)\nKenya competed at the 2024 Summer Olympics in Paris from 26 July to 11 August 2024.\nMedalists\n\n[P3] (from Gold, Silver & Bronze Medalist From Countries in Africa At The Paris 2024 Olympics)\nAs shared on africanews.com, Kenya lead in winning 11 medals adding to the continents total of 38 medals at the Paris 2024 Olympics. Kenyan athletes excelled in both marathon events, thanks to Hellen Obiri (photographed above) and Benson Kipruto, who both won bronze medals. Egypt brought a diverse range of talents competing in; modern pentathlon with Ahmed Elgendy who secured the Gold medal, weightlifting with Sara Ahmed (photographed below) earning a silver medal and Fencing with Mohamed Elsayed who brought home a bonze medal.\n\nSource: Xinhua News Agency / Getty (Photo of Silver Medalist Sara Ahmed)\nContinue reading for the countries on the continent of Africa who scored medals in this year’s games!\nAlso See:\nGold, Silver & Bronze Medalist From Countries in The Caribbean At The Paris 2024 Olympics\n\n[P4] (from Gold, Silver & Bronze Medalist From Countries in Africa At The Paris 2024 Olympics)\nGet Breaking News & Exclusive Content in Your Inbox:\n1. Kenya\n\nKenya, located in East Africa, debuted in the 1956 Olympics but boycotted in 1976 and 1980 games. This year Kenya won a total of 11 medals; 4 Gold, 2 Silver and 2 Bronze, landing them the 17th spot for the countries with the most medals at the 2024 Olympics.\n(Photo of Kenya’s Bronze Medalist Benson Kipruto)\n2. Algeria\n\nAlgeria, located in North Africa, debuted in the 1964 Olympics but boycotted in 1976 games. This year Algeria won a total of 3 medals; 2 Gold and 1 Bronze, landing them the 39th spot for the countries with the most medals at the 2024 Olympics.\n(Photo of Algeria’s Gold Medalist Kaylia Nemour)\n\n[P5] (from 2024 Paris Kenya Olympic Medal Tracker - ESPN)\n2024 Paris Kenya Olympic Medal Tracker - ESPN\n\n## Top Kenya Medal Leaders\n\nKenya\n\nTotal: 11\n\n4\n\n2\n\n5\n\n11 Total Medals\n\nGold\n\n| Event | Athlete(s) | Result |\n| --- | --- | --- |\n| Athletics - Women's 5000m, Final | Beatrice Chebet | 14:28.56 |\n| Athletics - Women's 10000m, Final | Beatrice Chebet | 30:43.25 |\n| Athletics - Men's 800m, Final | Emmanuel Wanyonyi | 1:41.19 |\n| Athletics - Women's 1500m, Final | Faith Kipyegon | 3:51.29 |\n\nSilver\n\n| Event | Athlete(s) | Result |\n| --- | --- | --- |\n| Athletics - Women's 5000m, Final | Faith Kipyegon | 14:29:60 |\n| Athletics - Men's 5000m, Final | Ronald Kwemoi | 13:15.04 |\n\nBronze\n\n| Event | Athlete(s) | Result |\n| --- | --- | --- |\n| Athletics - Women's 800m, Final | Mary Moraa | 1:57.42 |\n| Athletics - Women's 3000m Steeplechase, Final | Faith Cherotich | 8:55.15 |\n| Athletics - Men's 3000m Steeplechase, Final | Abraham Kibiwot | 8:06.47 |\n| Athletics - Men's Marathon | Benson Kipruto | 2:07:00 |\n| Athletics - Women's Marathon | Hellen Obiri | 2:23:10 |\n\n[P6] (from 2024 Summer Olympics medal table - Wikipedia; References)\n- ↑ \"Where and when are the next Olympics? Paris 2024 dates, schedule, Opening Ceremony, top athletes, Team USA, competition and more\". NBC Olympics. 16 July 2024. Archived from the original on 29 July 2024. Retrieved 2 August 2024.\n- ↑ Cunningham, Mary; Johnston, Taylor (30 July 2024). \"How many athletes compete in the Olympics, and more details by the numbers for the 2024 Paris Games\". CBS News. Archived from the original on 2 August 2024. Retrieved 2 August 2024.\n- ↑ \"Olympic organizers to release tens of thousands of new tickets for the Paris Games\". USA Today. Associated Press. 7 February 2024. Archived from the original on 2 August 2024. Retrieved 2 August 2024.\n- ↑ \"Gender equality and youth at the heart of the Paris 2024 Olympic Sports Programme\". International Olympic Committee. 7 December 2020. Archived from the original on 26 July 2024. Retrieved 2 August 2024.\n\n[P7] (from Kenya at the 2024 Summer Olympics - Wikipedia)\nKenya at the 2024 Summer Olympics\n| Kenya at the 2024 Summer Olympics |  | \n|---|---|\n|  |  | \n| IOC code | KEN | \n| NOC | National Olympic Committee of Kenya | \n| Website | teamkenya.or.ke | \n| in Paris, France 26 July 2024 – 11 August 2024 |  | \n| Competitors | 75 (40 men and 34 women) in 6 sports | \n| Flag bearers (opening) | Trizah Atuka & Ferdinand Omanyala | \n| Flag bearers (closing) | Eliud Kipchoge & Faith Kipyegon | \n| Officials | Shadrack Maluki | \n| Medals Ranked 17th |  | \n| Summer Olympics appearances (overview) |  |\n\n[P8] (from Kenya at the 2024 Summer Olympics - Wikipedia)\nReferences\n[edit]\n- ↑ \"Paris 2024: Kenya's Beatrice Chebet wins 5000 m gold as Kipyegon gets silver\". BBC Sport. 5 August 2024. Retrieved 6 August 2024.\n- ↑ \"Athletics at Paris 2024: The entry standards\". International Olympic Committee. 20 December 2022. Retrieved 27 December 2022.\n- ↑ Bhattacharya, Soumik. \"Kenya's Athletics Team for Paris Olympics 2024: Full list of qualified athletes from Olympic Trials ft. Ferdinand Omanyala\". MSN.\n- ↑ \"Kenya win Africa Men's Sevens to earn Paris 2024 rugby place\". Inside The Games. 17 September 2023. Retrieved 18 September 2023.\n- ↑ Mumbi, Wambui (3 July 2024). \"Shujaa Squad Announced for the 2024 Paris Olympics\". Kenya Rugby. Retrieved 3 July 2024.\n- ↑ worldrugby.org. \"Kenya - Rugby Sevens Olympic Games Paris 2024 | World Rugby\". www.world.rugby. Retrieved 19 July 2024.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2404,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1852,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 15.2
+}

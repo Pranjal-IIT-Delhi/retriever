@@ -1,0 +1,681 @@
+{
+ "id": "gen-019",
+ "question": "Under the EU Artificial Intelligence Act, what is the maximum fixed-amount fine for breaching the ban on prohibited AI practices?",
+ "category": "long_tail",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Under the EU Artificial Intelligence Act, what is the maximum fixed-amount fine for breaching the ban on prohibited AI practices?",
+  "Under EU Artificial Intelligence Act maximum fixed-amount fine breaching ban prohibited AI practices"
+ ],
+ "search_calls": [
+  {
+   "provider": "ddgs",
+   "query": "Under the EU Artificial Intelligence Act, what is the maximum fixed-amount fine for breaching the ban on prohibited AI practices?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.112,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "Under EU Artificial Intelligence Act maximum fixed-amount fine breaching ban prohibited AI practices",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.187,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Under the EU Artificial Intelligence Act, what is the maximum fixed-amount fine for breaching the ban on prohibited AI practices?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 48.854,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Under EU Artificial Intelligence Act maximum fixed-amount fine breaching ban prohibited AI practices",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 107.129,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "ddgs": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 9,
+ "wikimedia_wait_seconds": 106.0,
+ "search_results": {
+  "Under the EU Artificial Intelligence Act, what is the maximum fixed-amount fine for breaching the ban on prohibited AI practices?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Artificial_Intelligence_Act",
+    "title": "Artificial Intelligence Act",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://artificialintelligenceact.eu/assessment/eu-ai-act-compliance-checker/",
+    "title": "EU AI Act Compliance Checker | EU Artificial Intelligence Act",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/X_%28social_network%29",
+    "title": "X (social network)",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.euaiact.com/",
+    "title": "EU AI Act - EU Artificial Intelligence Act",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Criticism_of_Amazon",
+    "title": "Criticism of Amazon",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+    "title": "AI Act | Shaping Europe’s digital future",
+    "provider": "ddgs"
+   }
+  ],
+  "Under EU Artificial Intelligence Act maximum fixed-amount fine breaching ban prohibited AI practices": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Artificial_Intelligence_Act",
+    "title": "Artificial Intelligence Act",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.euaiact.com/",
+    "title": "EU AI Act - EU Artificial Intelligence Act",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/X_%28social_network%29",
+    "title": "X (social network)",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+    "title": "AI Act | Shaping Europe’s digital future",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Criticism_of_Amazon",
+    "title": "Criticism of Amazon",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://phoenixnap.com/blog/eu-ai-act",
+    "title": "The EU AI Act Explained",
+    "provider": "ddgs"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://artificialintelligenceact.eu/assessment/eu-ai-act-compliance-checker/",
+   "site": "artificialintelligenceact.eu",
+   "title": "EU AI Act Compliance Checker | EU Artificial Intelligence Act",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 2,
+   "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+   "site": "digital-strategy.ec.europa.eu",
+   "title": "AI Act | Shaping Europe’s digital future",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 3,
+   "url": "https://phoenixnap.com/blog/eu-ai-act",
+   "site": "phoenixnap.com",
+   "title": "The EU AI Act Explained",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 4,
+   "url": "https://www.euaiact.com/",
+   "site": "euaiact.com",
+   "title": "EU AI Act - EU Artificial Intelligence Act",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 5,
+   "url": "https://en.wikipedia.org/wiki/Artificial_Intelligence_Act",
+   "site": "en.wikipedia.org",
+   "title": "Artificial Intelligence Act",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 37959
+  },
+  {
+   "rank": 6,
+   "url": "https://en.wikipedia.org/wiki/Criticism_of_Amazon",
+   "site": "en.wikipedia.org",
+   "title": "Criticism of Amazon",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 209905
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/X_%28social_network%29",
+   "site": "en.wikipedia.org",
+   "title": "X (social network)",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 190718
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Artificial_Intelligence_Act",
+   "title": "Artificial Intelligence Act - Wikipedia",
+   "start": 14160,
+   "context": "",
+   "header": "",
+   "words": 126,
+   "text": "[edit]\nNon-compliance with the prohibitions in Article 5 is subject to administrative fines of up to EUR 35,000,000 or, if the offender is an undertaking, up to 7% of its total worldwide annual turnover, whichever is higher. Other operator obligations may be sanctioned with fines of up to EUR 15,000,000 or 3% of worldwide annual turnover, whichever is higher; providing incorrect, incomplete or misleading information may be fined up to EUR 7,500,000 or 1% of worldwide annual turnover. For SMEs, including start-ups, the applicable cap is the lower of the relevant percentage or the fixed amount. For providers of general-purpose AI models, the Commission may impose separate fines up to EUR 15,000,000 or 3% of worldwide annual turnover in the specific cases listed in Article 101.[1]"
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Artificial_Intelligence_Act",
+   "title": "Artificial Intelligence Act - Wikipedia",
+   "start": 782,
+   "context": "",
+   "header": "",
+   "words": 139,
+   "text": "The Artificial Intelligence Act (AI Act)[1] is a European Union regulation concerning artificial intelligence (AI). It establishes a common regulatory and legal framework for AI within the European Union (EU).[2] The regulation entered into force on 1 August 2024,[3] with provisions that shall come into operation gradually over the following 6 to 36 months.[4]\nIt covers most AI systems across a wide range of sectors, with exemptions for AI used only for military, national security, research purposes, or for non-professional use.[5] As a form of product regulation, it does not create individual rights; instead, it places duties on AI providers and on organisations that use AI in a professional context.[6][7]\nThe Act classifies non-exempt AI applications by their risk of causing harm. There are four levels – unacceptable, high, limited, minimal – plus an additional category for general-purpose AI.[8]"
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Artificial_Intelligence_Act",
+   "title": "Artificial Intelligence Act - Wikipedia",
+   "start": 24345,
+   "context": "",
+   "header": "",
+   "words": 178,
+   "text": "Legal scholars have argued that compliance-based frameworks such as the EU AI Act may be insufficient to prevent harm, as optimizing systems can satisfy formal requirements while producing prohibited outcomes — a phenomenon described as the 'Synthetic Outlaw' problem, in which the gap between nominal compliance and actual impact remains ungoverned.[68]\nSee also\n[edit]\nNotes\n[edit]\n- ↑ Defined in the regulation[1] in Article 3, §48: \"'national competent authority' means a notifying authority or a market surveillance authority; as regards AI systems put into service or used by Union institutions, agencies, offices and bodies, references to national competent authorities or market surveillance authorities in this Regulation shall be construed as references to the European Data Protection Supervisor\"\nReferences\n[edit]\n- 1 2 3 4 5 6 Regulation (EU) 2024/1689 of the European Parliament and of the Council of 13 June 2024 laying down harmonised rules on artificial intelligence and amending Regulations (EC) No 300/2008, (EU) No 167/2013, (EU) No 168/2013, (EU) 2018/858, (EU) 2018/1139 and (EU) 2019/2144 and Directives 2014/90/EU, (EU) 2016/797 and (EU) 2020/1828 (Artificial Intelligence Act)"
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/X_%28social_network%29",
+   "title": "X (social network) - Wikipedia",
+   "start": 143509,
+   "context": "References",
+   "header": "",
+   "words": 123,
+   "text": "- ↑ Vranica, Suzanne; Mattioli, Dana; Toonkel, Jessica (June 10, 2025). \"X's Sales Pitch: Give Us Your Ad Business or We'll Sue\". The Wall Street Journal. Retrieved June 13, 2025.\n- 1 2 Milmo, Dan (May 26, 2022). \"Twitter fined $150m for handing users' contact details to advertisers\". The Guardian. Archived from the original on July 11, 2022. Retrieved May 27, 2022.\n- ↑ Zakrzewski, Cat (May 25, 2022). \"Twitter to pay $150 million fine over deceptively collected data\". The Washington Post. Archived from the original on November 21, 2023. Retrieved November 17, 2023.\n- ↑ Chan, Kelvin (December 5, 2025). \"EU hits Elon Musk's X with 120 million euro fine for breaching bloc's social media law\". AP News. Retrieved December 8, 2025."
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Criticism_of_Amazon",
+   "title": "Criticism of Amazon - Wikipedia",
+   "start": 17232,
+   "context": "",
+   "header": "",
+   "words": 56,
+   "text": "Antitrust complaints\n[edit]\nThe European Commission began an investigation in June 2015 of clauses in Amazon's e-book distribution agreements, which may have breached EU antitrust law by making it harder for other e-book platforms to compete. The investigation ended in May 2017, when the commission rendered binding Amazon's commitments not to use or enforce the clauses.[99]"
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/X_%28social_network%29",
+   "title": "X (social network) - Wikipedia",
+   "start": 83675,
+   "context": "",
+   "header": "",
+   "words": 100,
+   "text": "In March 2022, shortly after Russia's censorship of Twitter, a Tor onion service link was created by the platform to allow people to access the website, even in countries with heavy Internet censorship.[479][480] In 2025, India ordered X to block 8,000 accounts to users within India, under threat of fines. X criticized the government's orders and encouraged affected users to seek legal recourse.[481] X uses Age Verify with ID or Photo Selfie for users to access sensitive content like pornography in the UK, EU and EEA to comply with Online Safety Act 2023 and EU's Digital Service.[482]\nModeration of tweets"
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Criticism_of_Amazon",
+   "title": "Criticism of Amazon - Wikipedia",
+   "start": 73442,
+   "context": "",
+   "header": "",
+   "words": 165,
+   "text": "In December 2022, OSHA fined Amazon $29,008 for injury record-keeping violations.[327] The agency fined Amazon $60,269 the following month for unsafe conditions in three warehouses, including falling boxes and un-ergonomic and exhausting lifting requirements which resulted in serious lower-back injuries.[328] The fines were low compared to the company's profits, but were the maximum allowed for general duty clause violations of the Occupational Safety and Health Act.[329] In June 2023, Bernie Sanders began a Senate investigation into \"dangerous and illegal\" working conditions at Amazon's fulfillment centers.[330]\nIn February 2024, California Occupational Safety and Health Administration fined Amazon $14,625 for not giving air freight workers adequate shade and water on very hot summer days in 2023.[331]\nIn June 2024, the California Labor Commissioner’s Office fined Amazon $5.9 million, after an investigation of two warehouses east of Los Angeles revealed 59,017 violations of California's 2022 Warehouse Quotas law, which requires employers to disclose productivity quotas to employees and prohibits employers from requiring warehouse workers to meet unsafe quotas.[332]"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nUnder the EU Artificial Intelligence Act, what is the maximum fixed-amount fine for breaching the ban on prohibited AI practices?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Artificial Intelligence Act - Wikipedia)\n[edit]\nNon-compliance with the prohibitions in Article 5 is subject to administrative fines of up to EUR 35,000,000 or, if the offender is an undertaking, up to 7% of its total worldwide annual turnover, whichever is higher. Other operator obligations may be sanctioned with fines of up to EUR 15,000,000 or 3% of worldwide annual turnover, whichever is higher; providing incorrect, incomplete or misleading information may be fined up to EUR 7,500,000 or 1% of worldwide annual turnover. For SMEs, including start-ups, the applicable cap is the lower of the relevant percentage or the fixed amount. For providers of general-purpose AI models, the Commission may impose separate fines up to EUR 15,000,000 or 3% of worldwide annual turnover in the specific cases listed in Article 101.[1]\n\n[P2] (from Artificial Intelligence Act - Wikipedia)\nThe Artificial Intelligence Act (AI Act)[1] is a European Union regulation concerning artificial intelligence (AI). It establishes a common regulatory and legal framework for AI within the European Union (EU).[2] The regulation entered into force on 1 August 2024,[3] with provisions that shall come into operation gradually over the following 6 to 36 months.[4]\nIt covers most AI systems across a wide range of sectors, with exemptions for AI used only for military, national security, research purposes, or for non-professional use.[5] As a form of product regulation, it does not create individual rights; instead, it places duties on AI providers and on organisations that use AI in a professional context.[6][7]\nThe Act classifies non-exempt AI applications by their risk of causing harm. There are four levels – unacceptable, high, limited, minimal – plus an additional category for general-purpose AI.[8]\n\n[P3] (from Artificial Intelligence Act - Wikipedia)\nLegal scholars have argued that compliance-based frameworks such as the EU AI Act may be insufficient to prevent harm, as optimizing systems can satisfy formal requirements while producing prohibited outcomes — a phenomenon described as the 'Synthetic Outlaw' problem, in which the gap between nominal compliance and actual impact remains ungoverned.[68]\nSee also\n[edit]\nNotes\n[edit]\n- ↑ Defined in the regulation[1] in Article 3, §48: \"'national competent authority' means a notifying authority or a market surveillance authority; as regards AI systems put into service or used by Union institutions, agencies, offices and bodies, references to national competent authorities or market surveillance authorities in this Regulation shall be construed as references to the European Data Protection Supervisor\"\nReferences\n[edit]\n- 1 2 3 4 5 6 Regulation (EU) 2024/1689 of the European Parliament and of the Council of 13 June 2024 laying down harmonised rules on artificial intelligence and amending Regulations (EC) No 300/2008, (EU) No 167/2013, (EU) No 168/2013, (EU) 2018/858, (EU) 2018/1139 and (EU) 2019/2144 and Directives 2014/90/EU, (EU) 2016/797 and (EU) 2020/1828 (Artificial Intelligence Act)\n\n[P4] (from X (social network) - Wikipedia; References)\n- ↑ Vranica, Suzanne; Mattioli, Dana; Toonkel, Jessica (June 10, 2025). \"X's Sales Pitch: Give Us Your Ad Business or We'll Sue\". The Wall Street Journal. Retrieved June 13, 2025.\n- 1 2 Milmo, Dan (May 26, 2022). \"Twitter fined $150m for handing users' contact details to advertisers\". The Guardian. Archived from the original on July 11, 2022. Retrieved May 27, 2022.\n- ↑ Zakrzewski, Cat (May 25, 2022). \"Twitter to pay $150 million fine over deceptively collected data\". The Washington Post. Archived from the original on November 21, 2023. Retrieved November 17, 2023.\n- ↑ Chan, Kelvin (December 5, 2025). \"EU hits Elon Musk's X with 120 million euro fine for breaching bloc's social media law\". AP News. Retrieved December 8, 2025.\n\n[P5] (from Criticism of Amazon - Wikipedia)\nAntitrust complaints\n[edit]\nThe European Commission began an investigation in June 2015 of clauses in Amazon's e-book distribution agreements, which may have breached EU antitrust law by making it harder for other e-book platforms to compete. The investigation ended in May 2017, when the commission rendered binding Amazon's commitments not to use or enforce the clauses.[99]\n\n[P6] (from X (social network) - Wikipedia)\nIn March 2022, shortly after Russia's censorship of Twitter, a Tor onion service link was created by the platform to allow people to access the website, even in countries with heavy Internet censorship.[479][480] In 2025, India ordered X to block 8,000 accounts to users within India, under threat of fines. X criticized the government's orders and encouraged affected users to seek legal recourse.[481] X uses Age Verify with ID or Photo Selfie for users to access sensitive content like pornography in the UK, EU and EEA to comply with Online Safety Act 2023 and EU's Digital Service.[482]\nModeration of tweets\n\n[P7] (from Criticism of Amazon - Wikipedia)\nIn December 2022, OSHA fined Amazon $29,008 for injury record-keeping violations.[327] The agency fined Amazon $60,269 the following month for unsafe conditions in three warehouses, including falling boxes and un-ergonomic and exhausting lifting requirements which resulted in serious lower-back injuries.[328] The fines were low compared to the company's profits, but were the maximum allowed for general duty clause violations of the Occupational Safety and Health Act.[329] In June 2023, Bernie Sanders began a Senate investigation into \"dangerous and illegal\" working conditions at Amazon's fulfillment centers.[330]\nIn February 2024, California Occupational Safety and Health Administration fined Amazon $14,625 for not giving air freight workers adequate shade and water on very hot summer days in 2023.[331]\nIn June 2024, the California Labor Commissioner’s Office fined Amazon $5.9 million, after an investigation of two warehouses east of Los Angeles revealed 59,017 violations of California's 2022 Warehouse Quotas law, which requires employers to disclose productivity quotas to employees and prohibits employers from requiring warehouse workers to meet unsafe quotas.[332]\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2006,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1454,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 114.6
+}

@@ -1,0 +1,737 @@
+{
+ "id": "gen-134",
+ "question": "In the Globally Harmonized System (GHS) of chemical labelling, what symbol does the pictogram coded GHS07 show?",
+ "category": "table",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "In the Globally Harmonized System (GHS) of chemical labelling, what symbol does the pictogram coded GHS07 show?",
+  "Globally Harmonized System GHS chemical labelling symbol pictogram coded GHS07 show"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "Globally Harmonized System GHS chemical labelling symbol pictogram coded GHS07 show",
+   "outcome": "empty",
+   "results": 0,
+   "seconds": 0.766,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "Globally Harmonized System GHS chemical labelling symbol pictogram coded GHS07 show",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.109,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "In the Globally Harmonized System (GHS) of chemical labelling, what symbol does the pictogram coded GHS07 show?",
+   "outcome": "empty",
+   "results": 0,
+   "seconds": 1.172,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "In the Globally Harmonized System (GHS) of chemical labelling, what symbol does the pictogram coded GHS07 show?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.172,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Globally Harmonized System GHS chemical labelling symbol pictogram coded GHS07 show",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.844,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Globally Harmonized System GHS chemical labelling symbol pictogram coded GHS07 show",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 3.547,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "In the Globally Harmonized System (GHS) of chemical labelling, what symbol does the pictogram coded GHS07 show?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 3.578,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "In the Globally Harmonized System (GHS) of chemical labelling, what symbol does the pictogram coded GHS07 show?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 3.656,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "Globally Harmonized System GHS chemical labelling symbol pictogram coded GHS07 show": [
+   {
+    "rank": 1,
+    "url": "https://www.safeworkaustralia.gov.au/safety-topic/hazards/chemicals/classifying-chemicals/using-ghs",
+    "title": "- Using the GHS | Safe Work Australia",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://pubchem.ncbi.nlm.nih.gov/ghs/",
+    "title": "GHS Classification (Rev.11, 2025) Summary - PubChem",
+    "provider": "jina"
+   },
+   {
+    "rank": 3,
+    "url": "https://chementors.com/sds-basics-ghs-hazard-pictograms-for-sds-and-labels",
+    "title": "SDS BASICS: GHS HAZARD PICTOGRAMS FOR SDS AND LABELS",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/GHS_hazard_pictograms",
+    "title": "GHS hazard pictograms",
+    "provider": "jina"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.baua.de/EN/Topics/Chemicals-biological-agents/Hazardous-substances/Classification-and-labelling/Labelling-elements/Hazard-pictograms-and-signal-words",
+    "title": "BAuA  -  Labelling Elements - Hazard Pictograms and Signal Words  -  Federal Institute for Occupational Safety and Health",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.domeba.com/en/ghs-symbols",
+    "title": "GHS symbols - All 9 at a glance",
+    "provider": "tavily"
+   }
+  ],
+  "In the Globally Harmonized System (GHS) of chemical labelling, what symbol does the pictogram coded GHS07 show?": [
+   {
+    "rank": 1,
+    "url": "https://www.safeworkaustralia.gov.au/safety-topic/hazards/chemicals/classifying-chemicals/using-ghs",
+    "title": "- Using the GHS | Safe Work Australia",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://chementors.com/sds-basics-ghs-hazard-pictograms-for-sds-and-labels",
+    "title": "SDS BASICS: GHS HAZARD PICTOGRAMS FOR SDS AND LABELS",
+    "provider": "tavily"
+   },
+   {
+    "rank": 3,
+    "url": "https://ghspictograms.com/compliance/un-ghs",
+    "title": "Globally Harmonized System (UN GHS): Complete Guide 2026 | GHS Pictograms",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://unece.org/transport/dangerous-goods/ghs-pictograms",
+    "title": "GHS pictograms",
+    "provider": "jina"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.baua.de/EN/Topics/Chemicals-biological-agents/Hazardous-substances/Classification-and-labelling/Labelling-elements/Hazard-pictograms-and-signal-words",
+    "title": "BAuA  -  Labelling Elements - Hazard Pictograms and Signal Words  -  Federal Institute for Occupational Safety and Health",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://unece.org/DAM/trans/doc/2012/dgac10c4/UN-SCEGHS-24-INF19e.pdf",
+    "title": "UN/SCEGHS/19/INF",
+    "provider": "exa"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://chementors.com/sds-basics-ghs-hazard-pictograms-for-sds-and-labels",
+   "site": "chementors.com",
+   "title": "SDS BASICS: GHS HAZARD PICTOGRAMS FOR SDS AND LABELS",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 12649
+  },
+  {
+   "rank": 2,
+   "url": "https://ghspictograms.com/compliance/un-ghs",
+   "site": "ghspictograms.com",
+   "title": "Globally Harmonized System (UN GHS): Complete Guide 2026 | GHS Pictograms",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 27447
+  },
+  {
+   "rank": 3,
+   "url": "https://pubchem.ncbi.nlm.nih.gov/ghs/",
+   "site": "pubchem.ncbi.nlm.nih.gov",
+   "title": "GHS Classification (Rev.11, 2025) Summary - PubChem",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 32757
+  },
+  {
+   "rank": 4,
+   "url": "https://www.domeba.com/en/ghs-symbols",
+   "site": "domeba.com",
+   "title": "GHS symbols - All 9 at a glance",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 9936
+  },
+  {
+   "rank": 5,
+   "url": "https://unece.org/DAM/trans/doc/2012/dgac10c4/UN-SCEGHS-24-INF19e.pdf",
+   "site": "unece.org",
+   "title": "UN/SCEGHS/19/INF",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 5079
+  },
+  {
+   "rank": 6,
+   "url": "https://www.safeworkaustralia.gov.au/safety-topic/hazards/chemicals/classifying-chemicals/using-ghs",
+   "site": "safeworkaustralia.gov.au",
+   "title": "- Using the GHS | Safe Work Australia",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://unece.org/transport/dangerous-goods/ghs-pictograms",
+   "site": "unece.org",
+   "title": "GHS pictograms",
+   "verdict": "blocked",
+   "note": "HTTP 403",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 8,
+   "url": "https://en.wikipedia.org/wiki/GHS_hazard_pictograms",
+   "site": "en.wikipedia.org",
+   "title": "GHS hazard pictograms",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 7989
+  },
+  {
+   "rank": 9,
+   "url": "https://www.baua.de/EN/Topics/Chemicals-biological-agents/Hazardous-substances/Classification-and-labelling/Labelling-elements/Hazard-pictograms-and-signal-words",
+   "site": "baua.de",
+   "title": "BAuA  -  Labelling Elements - Hazard Pictograms and Signal Words  -  Federal Institute for Occupational Safety and Health",
+   "verdict": "blocked",
+   "note": "HTTP 403",
+   "via": "",
+   "chars": 0
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://www.domeba.com/en/ghs-symbols",
+   "title": "GHS symbols - All 9 at a glance",
+   "start": 0,
+   "context": "",
+   "words": 144,
+   "text": "GHS symbols at a glance – uniform labelling of hazardous substances\nHandling chemicals involves risks. To minimize these risks, a labeling system was developed, the so-called Global Harmonized System (GHS). A key element of this system are the hazard pictograms, which provide information about the potential dangers of chemicals at a glance. These pictograms, uniform and internationally understandable, play a crucial role in preventing accidents and damage to health. In this article, we explain the meaning of these symbols, their specific warnings and how they contribute to protecting people and the environment worldwide.\nIntroduction to the Global Harmonized System (GHS)\nThe Global Harmonized System (GHS) is intended to standardize the handling of chemicals at an international level. It defines criteria for the allocation of hazardous substances into certain categories. It also regulates details regarding their placement on packaging and integration into safety data sheets."
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/GHS_hazard_pictograms",
+   "title": "GHS hazard pictograms - Wikipedia",
+   "start": 0,
+   "context": "",
+   "words": 133,
+   "text": "GHS hazard pictograms\nHazard pictograms form part of the international Globally Harmonized System of Classification and Labelling of Chemicals (GHS). Two sets of pictograms are included within the GHS: one for the labelling of containers and for workplace hazard warnings, and a second for use during the transport of dangerous goods. Either one or the other is chosen, depending on the target audience, but the two are not used together for the same hazard.[1] The two sets of pictograms use the same symbols for the same hazards, although certain symbols are not required for transport pictograms. Transport pictograms come in a wider variety of colors and may contain additional information such as a subcategory number.\nHazard pictograms are one of the key elements for the labelling of containers under the GHS, along with:[2]"
+  },
+  {
+   "id": "P3",
+   "url": "https://ghspictograms.com/compliance/un-ghs",
+   "title": "Globally Harmonized System (UN GHS): Complete Guide 2026 | GHS Pictograms",
+   "start": 836,
+   "context": "",
+   "words": 170,
+   "text": "GHS by country: regulation name, UN GHS revision aligned, deadlines. EU CLP, US OSHA HCS 2024, Canada WHMIS, Japan, China, Indonesia, GCC, more.\nRead article →\nThe Globally Harmonized System of Classification and Labelling of Chemicals (UN GHS) is the worldwide framework that defines how chemicals are classified, labeled, and described in Safety Data Sheets. Published by the United Nations Economic Commission for Europe (UNECE) and updated every two years, it standardizes hazard communication across borders so that a flammable liquid in Tokyo, Riyadh, or São Paulo is identified by the same pictogram, signal word, and hazard statement.\nThis guide is for compliance specialists, EHS managers, regulatory affairs professionals, and anyone tasked with classifying or labeling chemicals for international trade. It explains what the GHS is, how the Purple Book is structured, the changes introduced in the latest Revision 11 (September 2025), and which national regulations implement the system in each major market — from EU CLP and US OSHA HCS to China’s GB 30000 series and Indonesia’s Kemenperin rules."
+  },
+  {
+   "id": "P4",
+   "url": "https://unece.org/DAM/trans/doc/2012/dgac10c4/UN-SCEGHS-24-INF19e.pdf",
+   "title": "UN/SCEGHS/19/INF",
+   "start": 0,
+   "context": "",
+   "words": 142,
+   "text": "Committee of Experts on the Transport of Dangerous Goods and on the Globally Harmonized System of Classification and Labelling of Chemicals\n\nSub-Committee of Experts on the Globally Harmonized \nSystem of Classification and Labelling of Chemicals 4 December 2012 \nTwenty–fourth session \nGeneva, 12 – 14 December 2012 \nItem 2 (e) of the provisional agenda \nUpdating of the Globally Harmonized System of \nClassification and Labelling of chemicals (GHS): \nMiscellaneous proposals \n\n## GHS pictogram codes for sectors other than transport\n\nTransmitted by the expert from the United Kingdom\n\n## Issue\n\n1. Working document ST/SG/AC.10/C.4/2012/21 proposed a scheme for codifying the GHS pictograms other than those prescribed by the United Nations Recommendations on the Transport of Dangerous Goods, Model Regulations. However, since preparing this paper the expert from the United Kingdom has been made aware of information indicating that a different scheme may be more appropriate."
+  },
+  {
+   "id": "P5",
+   "url": "https://chementors.com/sds-basics-ghs-hazard-pictograms-for-sds-and-labels",
+   "title": "GHS Hazard Pictograms: All 9 Symbols and Meanings | Chementors",
+   "start": 835,
+   "context": "",
+   "words": 116,
+   "text": "This guide shows all nine pictograms, what each one means, the rules for using them on EU labels and SDSs, and what is changing for labels between 2026 and 2028. The pictograms come from the Globally Harmonized System of Classification and Labelling of Chemicals (GHS) developed by the United Nations. In Spanish-speaking countries the GHS is called the SGA (Sistema Globalmente Armonizado), but the pictograms and their codes are the same.\nThe 9 GHS hazard pictograms at a glance\nPictograms fall into three groups: physical hazards (GHS01 to GHS05), health hazards (GHS05 to GHS08) and environmental hazards (GHS09). GHS05 appears in two groups because it covers both corrosion of metals and damage to skin and eyes."
+  },
+  {
+   "id": "P6",
+   "url": "https://ghspictograms.com/compliance/un-ghs",
+   "title": "Globally Harmonized System (UN GHS): Complete Guide 2026 | GHS Pictograms",
+   "start": 0,
+   "context": "",
+   "words": 121,
+   "text": "Regulatory pillar · United Nations Globally Harmonized System\nGlobally Harmonized System (UN GHS): Complete Guide 2026\nThe Globally Harmonized System (GHS) is the UN framework for chemical hazard classification. Rev 11 changes, structure, country adoption explained.\nIn this pillar\nAll articles\nSorted by publication date — most recent first.\nAbout UN GHS\nUnited Nations Globally Harmonized System in full — scope, core requirements, regulatory history, GHS alignment, deadlines, labels, SDS structure and enforcement.\nRead on this page ↓ Evergreen\nUN GHS Rev 11 (2025): All Changes Explained\nUN GHS Revision 11 published September 2025: new global warming hazard class, aerosol classification refinements, non-animal sensitization tests, full Rev 10 deltas.\nRead article → Reference\nGHS by Country: Globally Harmonized System Map 2026"
+  },
+  {
+   "id": "P7",
+   "url": "https://ghspictograms.com/compliance/un-ghs",
+   "title": "Globally Harmonized System (UN GHS): Complete Guide 2026 | GHS Pictograms",
+   "start": 26270,
+   "context": "Sources",
+   "words": 122,
+   "text": "- Safe Work Australia — Globally Harmonized System and the model WHS laws\n- Health Canada — WHMIS Hazardous Products Regulations\n- PHMSA — Global Harmonization of Hazard Classification and Labeling Systems\n- PubChem (NIH) — GHS Classification Summary\n- UN Document ST/SG/AC.10/30/Rev.11 — Globally Harmonized System of Classification and Labelling of Chemicals, Eleventh Revised Edition (UN, Geneva, 2025)\nElsewhere in this section\nExplore the other pillars\nOSHA Hazard Communication Standard\nUS workplace chemical safety regulation aligning with GHS.\nCLP\nEU Classification, Labelling and Packaging Regulation\nEU regulation 1272/2008 implementing GHS for the European market.\nSDS\nSafety Data Sheets\n16-section document format communicating chemical hazards.\nREACH\nRegistration, Evaluation, Authorisation and Restriction of Chemicals\nEU regulation for chemical registration, evaluation, authorisation and restriction."
+  },
+  {
+   "id": "P8",
+   "url": "https://unece.org/DAM/trans/doc/2012/dgac10c4/UN-SCEGHS-24-INF19e.pdf",
+   "title": "UN/SCEGHS/19/INF",
+   "start": 980,
+   "context": "",
+   "words": 27,
+   "text": "2. This information includes: (a) A system of coding GHS01, GHS02, GHS03, etc up to GHS09, is adopted in the International Uniform Chemical Information Database (IUCLID) to"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nIn the Globally Harmonized System (GHS) of chemical labelling, what symbol does the pictogram coded GHS07 show?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from GHS symbols - All 9 at a glance)\nGHS symbols at a glance – uniform labelling of hazardous substances\nHandling chemicals involves risks. To minimize these risks, a labeling system was developed, the so-called Global Harmonized System (GHS). A key element of this system are the hazard pictograms, which provide information about the potential dangers of chemicals at a glance. These pictograms, uniform and internationally understandable, play a crucial role in preventing accidents and damage to health. In this article, we explain the meaning of these symbols, their specific warnings and how they contribute to protecting people and the environment worldwide.\nIntroduction to the Global Harmonized System (GHS)\nThe Global Harmonized System (GHS) is intended to standardize the handling of chemicals at an international level. It defines criteria for the allocation of hazardous substances into certain categories. It also regulates details regarding their placement on packaging and integration into safety data sheets.\n\n[P2] (from GHS hazard pictograms - Wikipedia)\nGHS hazard pictograms\nHazard pictograms form part of the international Globally Harmonized System of Classification and Labelling of Chemicals (GHS). Two sets of pictograms are included within the GHS: one for the labelling of containers and for workplace hazard warnings, and a second for use during the transport of dangerous goods. Either one or the other is chosen, depending on the target audience, but the two are not used together for the same hazard.[1] The two sets of pictograms use the same symbols for the same hazards, although certain symbols are not required for transport pictograms. Transport pictograms come in a wider variety of colors and may contain additional information such as a subcategory number.\nHazard pictograms are one of the key elements for the labelling of containers under the GHS, along with:[2]\n\n[P3] (from Globally Harmonized System (UN GHS): Complete Guide 2026 | GHS Pictograms)\nGHS by country: regulation name, UN GHS revision aligned, deadlines. EU CLP, US OSHA HCS 2024, Canada WHMIS, Japan, China, Indonesia, GCC, more.\nRead article →\nThe Globally Harmonized System of Classification and Labelling of Chemicals (UN GHS) is the worldwide framework that defines how chemicals are classified, labeled, and described in Safety Data Sheets. Published by the United Nations Economic Commission for Europe (UNECE) and updated every two years, it standardizes hazard communication across borders so that a flammable liquid in Tokyo, Riyadh, or São Paulo is identified by the same pictogram, signal word, and hazard statement.\nThis guide is for compliance specialists, EHS managers, regulatory affairs professionals, and anyone tasked with classifying or labeling chemicals for international trade. It explains what the GHS is, how the Purple Book is structured, the changes introduced in the latest Revision 11 (September 2025), and which national regulations implement the system in each major market — from EU CLP and US OSHA HCS to China’s GB 30000 series and Indonesia’s Kemenperin rules.\n\n[P4] (from UN/SCEGHS/19/INF)\nCommittee of Experts on the Transport of Dangerous Goods and on the Globally Harmonized System of Classification and Labelling of Chemicals\n\nSub-Committee of Experts on the Globally Harmonized \nSystem of Classification and Labelling of Chemicals 4 December 2012 \nTwenty–fourth session \nGeneva, 12 – 14 December 2012 \nItem 2 (e) of the provisional agenda \nUpdating of the Globally Harmonized System of \nClassification and Labelling of chemicals (GHS): \nMiscellaneous proposals \n\n## GHS pictogram codes for sectors other than transport\n\nTransmitted by the expert from the United Kingdom\n\n## Issue\n\n1. Working document ST/SG/AC.10/C.4/2012/21 proposed a scheme for codifying the GHS pictograms other than those prescribed by the United Nations Recommendations on the Transport of Dangerous Goods, Model Regulations. However, since preparing this paper the expert from the United Kingdom has been made aware of information indicating that a different scheme may be more appropriate.\n\n[P5] (from GHS Hazard Pictograms: All 9 Symbols and Meanings | Chementors)\nThis guide shows all nine pictograms, what each one means, the rules for using them on EU labels and SDSs, and what is changing for labels between 2026 and 2028. The pictograms come from the Globally Harmonized System of Classification and Labelling of Chemicals (GHS) developed by the United Nations. In Spanish-speaking countries the GHS is called the SGA (Sistema Globalmente Armonizado), but the pictograms and their codes are the same.\nThe 9 GHS hazard pictograms at a glance\nPictograms fall into three groups: physical hazards (GHS01 to GHS05), health hazards (GHS05 to GHS08) and environmental hazards (GHS09). GHS05 appears in two groups because it covers both corrosion of metals and damage to skin and eyes.\n\n[P6] (from Globally Harmonized System (UN GHS): Complete Guide 2026 | GHS Pictograms)\nRegulatory pillar · United Nations Globally Harmonized System\nGlobally Harmonized System (UN GHS): Complete Guide 2026\nThe Globally Harmonized System (GHS) is the UN framework for chemical hazard classification. Rev 11 changes, structure, country adoption explained.\nIn this pillar\nAll articles\nSorted by publication date — most recent first.\nAbout UN GHS\nUnited Nations Globally Harmonized System in full — scope, core requirements, regulatory history, GHS alignment, deadlines, labels, SDS structure and enforcement.\nRead on this page ↓ Evergreen\nUN GHS Rev 11 (2025): All Changes Explained\nUN GHS Revision 11 published September 2025: new global warming hazard class, aerosol classification refinements, non-animal sensitization tests, full Rev 10 deltas.\nRead article → Reference\nGHS by Country: Globally Harmonized System Map 2026\n\n[P7] (from Globally Harmonized System (UN GHS): Complete Guide 2026 | GHS Pictograms; Sources)\n- Safe Work Australia — Globally Harmonized System and the model WHS laws\n- Health Canada — WHMIS Hazardous Products Regulations\n- PHMSA — Global Harmonization of Hazard Classification and Labeling Systems\n- PubChem (NIH) — GHS Classification Summary\n- UN Document ST/SG/AC.10/30/Rev.11 — Globally Harmonized System of Classification and Labelling of Chemicals, Eleventh Revised Edition (UN, Geneva, 2025)\nElsewhere in this section\nExplore the other pillars\nOSHA Hazard Communication Standard\nUS workplace chemical safety regulation aligning with GHS.\nCLP\nEU Classification, Labelling and Packaging Regulation\nEU regulation 1272/2008 implementing GHS for the European market.\nSDS\nSafety Data Sheets\n16-section document format communicating chemical hazards.\nREACH\nRegistration, Evaluation, Authorisation and Restriction of Chemicals\nEU regulation for chemical registration, evaluation, authorisation and restriction.\n\n[P8] (from UN/SCEGHS/19/INF)\n2. This information includes: (a) A system of coding GHS01, GHS02, GHS03, etc up to GHS09, is adopted in the International Uniform Chemical Information Database (IUCLID) to\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2164,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1612,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 9.4
+}

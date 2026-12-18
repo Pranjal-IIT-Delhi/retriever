@@ -1,0 +1,727 @@
+{
+ "id": "simpleqa-4223",
+ "question": "Who received the SIGMOD Edgar F. Codd Innovations Award in 1995?",
+ "category": "simpleqa",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Who received the SIGMOD Edgar F. Codd Innovations Award in 1995?",
+  "received SIGMOD Edgar F Codd Innovations Award 1995"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "Who received the SIGMOD Edgar F. Codd Innovations Award in 1995?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.031,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Who received the SIGMOD Edgar F. Codd Innovations Award in 1995?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.094,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "received SIGMOD Edgar F Codd Innovations Award 1995",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.359,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "received SIGMOD Edgar F Codd Innovations Award 1995",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.453,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "Who received the SIGMOD Edgar F. Codd Innovations Award in 1995?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.547,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "received SIGMOD Edgar F Codd Innovations Award 1995",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.656,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "received SIGMOD Edgar F Codd Innovations Award 1995",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.125,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Who received the SIGMOD Edgar F. Codd Innovations Award in 1995?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 5.781,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "tavily": 2,
+  "exa": 2,
+  "jina": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "received SIGMOD Edgar F Codd Innovations Award 1995": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/SIGMOD_Edgar_F._Codd_Innovations_Award",
+    "title": "SIGMOD Edgar F. Codd Innovations Award",
+    "provider": "tavily"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.sigmod.org/sigmod-awards/sigmod-edgar-f-codd-innovations-award/",
+    "title": "SIGMOD Edgar F. Codd Innovations Award",
+    "provider": "jina"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.sigmod.org/sigmod-awards/people/david-dewitt/",
+    "title": "David DeWitt — 1995 SIGMOD Edgar F. Codd Innovations Award – ACM SIGMOD",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.sigmod.org/dan-suciu-2022-sigmod-edgar-f-codd-innovations-award/",
+    "title": "Dan Suciu — 2022 SIGMOD Edgar F. Codd Innovations Award",
+    "provider": "jina"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/SIGMOD",
+    "title": "SIGMOD",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.comp.nus.edu.sg/~dbsystem/news/2020-06-03-sigmod-codd-award",
+    "title": "Beng Chin Ooi — 2020 SIGMOD Edgar F. Codd Innovations Award – DB System News",
+    "provider": "tavily"
+   }
+  ],
+  "Who received the SIGMOD Edgar F. Codd Innovations Award in 1995?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/SIGMOD_Edgar_F._Codd_Innovations_Award",
+    "title": "SIGMOD Edgar F. Codd Innovations Award",
+    "provider": "tavily"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.sigmod.org/sigmod-awards/sigmod-edgar-f-codd-innovations-award/",
+    "title": "SIGMOD Edgar F. Codd Innovations Award",
+    "provider": "jina"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.sigmod.org/sigmod-awards/people/david-dewitt/",
+    "title": "David DeWitt — 1995 SIGMOD Edgar F. Codd Innovations Award – ACM SIGMOD",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/SIGMOD",
+    "title": "SIGMOD",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/w/index.php?title=SIGMOD_Edgar_F._Codd_Innovations_Award&oldid=1301274859",
+    "title": "SIGMOD Edgar F. Codd Innovations Award - Wikipedia",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.sigmod.org/sigmod-awards/",
+    "title": "SIGMOD Awards",
+    "provider": "jina"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.sigmod.org/sigmod-awards/people/david-dewitt/",
+   "site": "sigmod.org",
+   "title": "David DeWitt — 1995 SIGMOD Edgar F. Codd Innovations Award – ACM SIGMOD",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 349
+  },
+  {
+   "rank": 2,
+   "url": "https://www.sigmod.org/sigmod-awards/sigmod-edgar-f-codd-innovations-award/",
+   "site": "sigmod.org",
+   "title": "SIGMOD Edgar F. Codd Innovations Award",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1988
+  },
+  {
+   "rank": 3,
+   "url": "https://en.wikipedia.org/wiki/SIGMOD_Edgar_F._Codd_Innovations_Award",
+   "site": "en.wikipedia.org",
+   "title": "SIGMOD Edgar F. Codd Innovations Award",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2326
+  },
+  {
+   "rank": 4,
+   "url": "https://www.sigmod.org/sigmod-awards/",
+   "site": "sigmod.org",
+   "title": "SIGMOD Awards",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1499
+  },
+  {
+   "rank": 5,
+   "url": "https://www.comp.nus.edu.sg/~dbsystem/news/2020-06-03-sigmod-codd-award",
+   "site": "comp.nus.edu.sg",
+   "title": "Beng Chin Ooi — 2020 SIGMOD Edgar F. Codd Innovations Award – DB System News",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1607
+  },
+  {
+   "rank": 6,
+   "url": "https://en.wikipedia.org/wiki/SIGMOD",
+   "site": "en.wikipedia.org",
+   "title": "SIGMOD",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 4177
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/w/index.php?title=SIGMOD_Edgar_F._Codd_Innovations_Award&oldid=1301274859",
+   "site": "en.wikipedia.org",
+   "title": "SIGMOD Edgar F. Codd Innovations Award - Wikipedia",
+   "verdict": "duplicate",
+   "note": "same page as https://en.wikipedia.org/wiki/SIGMOD_Edgar_F._Codd_Innovations_Award",
+   "via": "",
+   "chars": 2112
+  },
+  {
+   "rank": 8,
+   "url": "https://www.sigmod.org/dan-suciu-2022-sigmod-edgar-f-codd-innovations-award/",
+   "site": "sigmod.org",
+   "title": "Dan Suciu — 2022 SIGMOD Edgar F. Codd Innovations Award",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1310
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://www.comp.nus.edu.sg/~dbsystem/news/2020-06-03-sigmod-codd-award",
+   "title": "Beng Chin Ooi — 2020 SIGMOD Edgar F. Codd Innovations Award – DB System News",
+   "start": 0,
+   "context": "",
+   "words": 229,
+   "text": "Beng Chin Ooi — 2020 SIGMOD Edgar F. Codd Innovations Award\n2020 SIGMOD Edgar F. Codd Innovations Award\n      \n    \n   \nProfessor Beng Chin Ooi is the recipient of the 2020 ACM SIGMOD Edgar F. Codd Innovations Award for his innovative research and for devising and deploying innovative large-scale systems to manage and analyze data.\n“The award recognizes both his groundbreaking research and his success in building end-to-end solutions, from data cleaning, through data curation with human-in-loop (crowdsourcing) and big data processing, all the way to complex (machine learning and deep learning based) data analytics.”\nThe SIGMOD Edgar F. Codd Innovations Award is for innovative and highly significant contributions of enduring value to the development, understanding, or use of data systems. The award has been given since 1992.\nPrevious winners of the Innovations Award are: Michael Stonebraker (1992), James Gray (1993), Philip Bernstein (1994), David DeWitt (1995), C. Mohan (1996), David Maier (1997), Serge Abiteboul (1998), Hector Garcia-Molina (1999), Rakesh Agrawal (2000), Rudolf Bayer (2001), Patricia Selinger (2002), Donald Chamberlin (2003), Ronald Fagin (2004), Michael Carey (2005), Jeffrey Ullman (2006), Jennifer Widom (2007), Moshe Vardi (2008), Masaru Kitsuregawa (2009), Umeshwar Dayal (2010), Surajit Chaudhuri (2011), Bruce Lindasy (2012), Stefano Ceri (2013), Martin Kersten (2014), Laura Haas (2015), Gerhard Weikum (2016), and Goetz Graefe (2017), Raghu Ramakrishnan (2018), Anastasia Ailamaki (2019).\nProf Ooi will receive the award at the annual ACM SIGMOD/PODS Conference."
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/SIGMOD_Edgar_F._Codd_Innovations_Award",
+   "title": "SIGMOD Edgar F. Codd Innovations Award - Wikipedia",
+   "start": 0,
+   "context": "",
+   "words": 438,
+   "text": "SIGMOD Edgar F. Codd Innovations Award\nThe ACM SIGMOD Edgar F. Codd Innovations Award is a lifetime research achievement award given by the ACM Special Interest Group on Management of Data, at its yearly flagship conference (also called SIGMOD). According to its homepage, it is given \"for innovative and highly significant contributions of enduring value to the development, understanding, or use of database systems and databases\".[1] The award has been given since 1992.\nUntil 2003, this award was known as the “SIGMOD Innovations Award.” In 2004, SIGMOD, with the unanimous approval of ACM Council, decided to rename the award to honor Dr. E.F. (Ted) Codd (1923 – 2003) who invented the relational data model and was responsible for the significant development of the database field as a scientific discipline.\nRecipients\n[edit]\n| Year | Name | \n|---|---|\n| 2026 | H. V. Jagadish[2] | \n| 2025 | Carlo Zaniolo[3] | \n| 2024 | Samuel Madden[4] | \n| 2023 | Joseph M. Hellerstein | \n| 2022 | Dan Suciu | \n| 2021 | Alon Halevy | \n| 2020 | Beng Chin Ooi | \n| 2019 | Anastasia Ailamaki | \n| 2018 | Raghu Ramakrishnan | \n| 2017 | Goetz Graefe | \n| 2016 | Gerhard Weikum | \n| 2015 | Laura M. Haas[5] | \n| 2014 | Martin L. Kersten[6] | \n| 2013 | Stefano Ceri | \n| 2012 | Bruce Lindsay | \n| 2011 | Surajit Chaudhuri | \n| 2010 | Umeshwar Dayal Archived 2012-11-16 at the Wayback Machine | \n| 2009 | Masaru Kitsuregawa | \n| 2008 | Moshe Y. Vardi | \n| 2007 | Jennifer Widom | \n| 2006 | Jeffrey D. Ullman | \n| 2005 | Michael Carey | \n| 2004 | Ronald Fagin | \n| 2003 | Don Chamberlin | \n| 2002 | Patricia Selinger | \n| 2001 | Rudolf Bayer | \n| 2000 | Rakesh Agrawal | \n| 1999 | Hector Garcia-Molina | \n| 1998 | Serge Abiteboul | \n| 1997 | David Maier | \n| 1996 | C. Mohan | \n| 1995 | David DeWitt | \n| 1994 | Philip Bernstein | \n| 1993 | Jim Gray | \n| 1992 | Michael Stonebraker | \nSee also\n[edit]\nReferences\n[edit]\n- ↑ \"SIGMOD Awards – SIGMOD Website\".\n- ↑ \"H.V. Jagadish — 2026 SIGMOD Edgar F. Codd Innovations Award\".\n- ↑ \"Carlo Zaniolo — 2025 SIGMOD Edgar F. Codd Innovations Award\".\n- ↑ \"SIGMOD 2024 Awards\".\n- ↑ Dr. Laura Haas is the recipient of the 2015 SIGMOD Edgar F. Codd Innovation Award, SIGMOD, retrieved 2015-06-21.\n- ↑ \"International innovation award to Martin Kersten\". CWI Amsterdam. 26 June 2014. Retrieved 26 June 2014."
+  },
+  {
+   "id": "P3",
+   "url": "https://www.sigmod.org/sigmod-awards/",
+   "title": "SIGMOD Awards",
+   "start": 0,
+   "context": "",
+   "words": 246,
+   "text": "In 1992, ACM SIGMOD started the Annual SIGMOD Innovations Award and SIGMOD Contributions Award as part of its Awards Program. In 1999, a test-of-time award was introduced to honor a paper from ten years prior. In 2004, SIGMOD, with the unanimous approval of ACM Council, renamed the Innovations Award in honor of Dr. Edgar F. (Ted) Codd (1923 – 2003), who invented the relational data model that led to the significant development of the database field as a scientific discipline. In 2015, the System award was devised to recognize impactful systems (as opposed to papers). Finally, in 2025, ACM SIGMOD announced a new mentorship award, which was named after Hector Garcia-Molina. More details about each award are below.\nThe recipients will receive the awards at the annual ACM SIGMOD/PODS Conference in all cases. If the award is shared among multiple recipients, each will receive a plaque (up to 10 plaques per award), but the monetary prize will be shared.\nNominations are open all year. SIGMOD accepts award nominations on a continuous basis, with an annual cut-off date of February 15. See the Ongoing Call for SIGMOD Award Nominations for what to submit and how. (The 2026 call for nominations is kept for reference.) Click on the links below to navigate to a specific award, its committee (if applicable), and its recipients.\nSIG-level awards\nConference-level awards\n- SIGMOD Best Paper Award\n- SIGMOD Best Demonstration Award\n- SIGMOD Best Artifact Award\n- SIGMOD Distinguished AEs and PCs"
+  },
+  {
+   "id": "P4",
+   "url": "https://www.sigmod.org/dan-suciu-2022-sigmod-edgar-f-codd-innovations-award/",
+   "title": "Dan Suciu — 2022 SIGMOD Edgar F. Codd Innovations Award",
+   "start": 0,
+   "context": "",
+   "words": 213,
+   "text": "The 2022 ACM SIGMOD Edgar F. Codd Innovations Award goes to Dan Suciu for lasting contributions to the foundations of novel data management trends.\nDetails: Dan Suciu is a Microsoft Endowed Professor in Computer Science and Engineering at the University of Washington. He received his Ph.D. from the University of Pennsylvania in 1995 (under Val Tannen), was a principal member of the technical staff at AT&T Labs and joined the University of Washington in 2000. Suciu has made contributions to query optimization, parallel data processing, probabilistic data, query explanation, data pricing, and data privacy. He is a co-author of two books, and has co-authored two surveys, on parallel query processing and on probabilistic data respectively. Suciu received several best paper awards and test of time awards at PODS, SIGMOD, VLDB, and ICDT, and is a Fellow of the ACM. Suciu is currently a member of the PODS Executive Committee, is serving as an associate editor for the Journal of the ACM and has served in the past as associate editor for ACM TODS, the VLDB Journal, Information Systems, and other journals. Suciu’s PhD students Gerome Miklau, Christopher Re and Paris Koutris received the ACM SIGMOD Best Dissertation Award in 2006, 2010, and 2016 respectively, and Nilesh Dalvi was a runner up in 2008."
+  },
+  {
+   "id": "P5",
+   "url": "https://www.sigmod.org/sigmod-awards/sigmod-edgar-f-codd-innovations-award/",
+   "title": "SIGMOD Edgar F. Codd Innovations Award",
+   "start": 0,
+   "context": "",
+   "words": 308,
+   "text": "Inventor of the relational data model, who was responsible for the significant development of the database field as a scientific discipline. Known until 2003 as the SIGMOD Innovations Award, the award was renamed in his honor in 2004, with the unanimous approval of ACM Council.\nBackground: The SIGMOD Edgar F. Codd Innovations Award is for innovative and highly significant innovations of enduring value to the development, understanding, or use of data systems. The award is given annually (if there is at least one qualified candidate) and consists of a plaque plus an honorarium of $10,000.\nEligibility: Anyone except the current elected officers of SIGMOD (Chair, Vice Chair, and Treasurer), and members of the SIGMOD Awards Committee. Awards should be for innovations not already honored by a major ACM Award (e.g., the Turing Award, a SIGMOD Edgar F. Codd Innovations Award, or a SIGMOD Contributions Award). A candidate can be considered for multiple awards as long as each is for a distinct innovation.\nNomination: Anyone in the field can nominate one or more persons (self-nominations are excluded). Nominations should include a CV of the nominee, a proposed citation (up to 25 words), a succinct (100-250 words) description of the innovation, and a detailed statement to justify the nomination. Along with the nomination, up to three additional supporting letters should be submitted. Such letters should not be simple endorsements of the nomination, but convey additional factual information. The Awards Committee will evaluate all nominations and decide on zero or more winners. The Awards Committee itself is free to identify candidates for the award and is not required to pick among submitted nominations. The committee will automatically re-consider previously submitted nominations from the past two years. However, nominators are welcome to revise the supporting documents for such candidates if they so wish.\nPrevious winners of the Innovations Award are listed below."
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/SIGMOD",
+   "title": "SIGMOD - Wikipedia",
+   "start": 1226,
+   "context": "",
+   "words": 131,
+   "text": "In association with SIGACT and SIGAI, SIGMOD also sponsors the annual ACM Symposium on Principles of Database Systems (PODS) conference on the theoretical aspects of database systems. PODS began in 1982, and has been held jointly with the SIGMOD conference since 1991.[6]\nEach year, the group gives out several awards to contributions to the field of data management. The most important of these is the SIGMOD Edgar F. Codd Innovations Award (named after the computer scientist Edgar F. Codd), which is awarded to \"innovative and highly significant contributions of enduring value to the development, understanding, or use of database systems and databases\". Additionally, SIGMOD presents a Best Paper Award[7] to recognize the highest quality paper at each conference, and Jim Gray Dissertation Award to the best Ph.D. thesis in data management."
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/SIGMOD",
+   "title": "SIGMOD - Wikipedia",
+   "start": 292,
+   "context": "",
+   "words": 149,
+   "text": "SIGMOD is the Association for Computing Machinery's Special Interest Group on Management of Data, which specializes in large-scale data management problems and databases.\nThe annual ACM SIGMOD Conference, which began in 1975, is considered one of the most important in the field,[1] and received an A* ranking over all edition of the CORE Conference Ranking system.[2] While traditionally this conference had always been held within North America, it took place in Paris in 2004, Beijing in 2007, Athens in 2011, Melbourne in 2015, Amsterdam in 2019, Santiago de Chile in 2024 and Berlin in 2025. The acceptance rate of the ACM SIGMOD Conference, averaged from 1996 to 2012, was 18%, and it was 17% in 2012.[3] Important publications of database systems appear first at SIGMOD, for example, the PostgreSQL database system created by Michael Stonebraker was presented in 1986,[4] for which he received the ACM Turing Award in 2014.[5]"
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/SIGMOD",
+   "title": "SIGMOD - Wikipedia",
+   "start": 0,
+   "context": "",
+   "words": 55,
+   "text": "SIGMOD\n| Special Interest Group on Management of Data |  | \n|---|---|\n| Abbreviation | SIGMOD | \n| Discipline | databases and information systems | \n| Publication details |  | \n| Publisher | ACM DL | \n| History | 1975– | \n| Frequency | annual | \n|  | yes | \n| Website | https://sigmod.org |"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWho received the SIGMOD Edgar F. Codd Innovations Award in 1995?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Beng Chin Ooi — 2020 SIGMOD Edgar F. Codd Innovations Award – DB System News)\nBeng Chin Ooi — 2020 SIGMOD Edgar F. Codd Innovations Award\n2020 SIGMOD Edgar F. Codd Innovations Award\n      \n    \n   \nProfessor Beng Chin Ooi is the recipient of the 2020 ACM SIGMOD Edgar F. Codd Innovations Award for his innovative research and for devising and deploying innovative large-scale systems to manage and analyze data.\n“The award recognizes both his groundbreaking research and his success in building end-to-end solutions, from data cleaning, through data curation with human-in-loop (crowdsourcing) and big data processing, all the way to complex (machine learning and deep learning based) data analytics.”\nThe SIGMOD Edgar F. Codd Innovations Award is for innovative and highly significant contributions of enduring value to the development, understanding, or use of data systems. The award has been given since 1992.\nPrevious winners of the Innovations Award are: Michael Stonebraker (1992), James Gray (1993), Philip Bernstein (1994), David DeWitt (1995), C. Mohan (1996), David Maier (1997), Serge Abiteboul (1998), Hector Garcia-Molina (1999), Rakesh Agrawal (2000), Rudolf Bayer (2001), Patricia Selinger (2002), Donald Chamberlin (2003), Ronald Fagin (2004), Michael Carey (2005), Jeffrey Ullman (2006), Jennifer Widom (2007), Moshe Vardi (2008), Masaru Kitsuregawa (2009), Umeshwar Dayal (2010), Surajit Chaudhuri (2011), Bruce Lindasy (2012), Stefano Ceri (2013), Martin Kersten (2014), Laura Haas (2015), Gerhard Weikum (2016), and Goetz Graefe (2017), Raghu Ramakrishnan (2018), Anastasia Ailamaki (2019).\nProf Ooi will receive the award at the annual ACM SIGMOD/PODS Conference.\n\n[P2] (from SIGMOD Edgar F. Codd Innovations Award - Wikipedia)\nSIGMOD Edgar F. Codd Innovations Award\nThe ACM SIGMOD Edgar F. Codd Innovations Award is a lifetime research achievement award given by the ACM Special Interest Group on Management of Data, at its yearly flagship conference (also called SIGMOD). According to its homepage, it is given \"for innovative and highly significant contributions of enduring value to the development, understanding, or use of database systems and databases\".[1] The award has been given since 1992.\nUntil 2003, this award was known as the “SIGMOD Innovations Award.” In 2004, SIGMOD, with the unanimous approval of ACM Council, decided to rename the award to honor Dr. E.F. (Ted) Codd (1923 – 2003) who invented the relational data model and was responsible for the significant development of the database field as a scientific discipline.\nRecipients\n[edit]\n| Year | Name | \n|---|---|\n| 2026 | H. V. Jagadish[2] | \n| 2025 | Carlo Zaniolo[3] | \n| 2024 | Samuel Madden[4] | \n| 2023 | Joseph M. Hellerstein | \n| 2022 | Dan Suciu | \n| 2021 | Alon Halevy | \n| 2020 | Beng Chin Ooi | \n| 2019 | Anastasia Ailamaki | \n| 2018 | Raghu Ramakrishnan | \n| 2017 | Goetz Graefe | \n| 2016 | Gerhard Weikum | \n| 2015 | Laura M. Haas[5] | \n| 2014 | Martin L. Kersten[6] | \n| 2013 | Stefano Ceri | \n| 2012 | Bruce Lindsay | \n| 2011 | Surajit Chaudhuri | \n| 2010 | Umeshwar Dayal Archived 2012-11-16 at the Wayback Machine | \n| 2009 | Masaru Kitsuregawa | \n| 2008 | Moshe Y. Vardi | \n| 2007 | Jennifer Widom | \n| 2006 | Jeffrey D. Ullman | \n| 2005 | Michael Carey | \n| 2004 | Ronald Fagin | \n| 2003 | Don Chamberlin | \n| 2002 | Patricia Selinger | \n| 2001 | Rudolf Bayer | \n| 2000 | Rakesh Agrawal | \n| 1999 | Hector Garcia-Molina | \n| 1998 | Serge Abiteboul | \n| 1997 | David Maier | \n| 1996 | C. Mohan | \n| 1995 | David DeWitt | \n| 1994 | Philip Bernstein | \n| 1993 | Jim Gray | \n| 1992 | Michael Stonebraker | \nSee also\n[edit]\nReferences\n[edit]\n- ↑ \"SIGMOD Awards – SIGMOD Website\".\n- ↑ \"H.V. Jagadish — 2026 SIGMOD Edgar F. Codd Innovations Award\".\n- ↑ \"Carlo Zaniolo — 2025 SIGMOD Edgar F. Codd Innovations Award\".\n- ↑ \"SIGMOD 2024 Awards\".\n- ↑ Dr. Laura Haas is the recipient of the 2015 SIGMOD Edgar F. Codd Innovation Award, SIGMOD, retrieved 2015-06-21.\n- ↑ \"International innovation award to Martin Kersten\". CWI Amsterdam. 26 June 2014. Retrieved 26 June 2014.\n\n[P3] (from SIGMOD Awards)\nIn 1992, ACM SIGMOD started the Annual SIGMOD Innovations Award and SIGMOD Contributions Award as part of its Awards Program. In 1999, a test-of-time award was introduced to honor a paper from ten years prior. In 2004, SIGMOD, with the unanimous approval of ACM Council, renamed the Innovations Award in honor of Dr. Edgar F. (Ted) Codd (1923 – 2003), who invented the relational data model that led to the significant development of the database field as a scientific discipline. In 2015, the System award was devised to recognize impactful systems (as opposed to papers). Finally, in 2025, ACM SIGMOD announced a new mentorship award, which was named after Hector Garcia-Molina. More details about each award are below.\nThe recipients will receive the awards at the annual ACM SIGMOD/PODS Conference in all cases. If the award is shared among multiple recipients, each will receive a plaque (up to 10 plaques per award), but the monetary prize will be shared.\nNominations are open all year. SIGMOD accepts award nominations on a continuous basis, with an annual cut-off date of February 15. See the Ongoing Call for SIGMOD Award Nominations for what to submit and how. (The 2026 call for nominations is kept for reference.) Click on the links below to navigate to a specific award, its committee (if applicable), and its recipients.\nSIG-level awards\nConference-level awards\n- SIGMOD Best Paper Award\n- SIGMOD Best Demonstration Award\n- SIGMOD Best Artifact Award\n- SIGMOD Distinguished AEs and PCs\n\n[P4] (from Dan Suciu — 2022 SIGMOD Edgar F. Codd Innovations Award)\nThe 2022 ACM SIGMOD Edgar F. Codd Innovations Award goes to Dan Suciu for lasting contributions to the foundations of novel data management trends.\nDetails: Dan Suciu is a Microsoft Endowed Professor in Computer Science and Engineering at the University of Washington. He received his Ph.D. from the University of Pennsylvania in 1995 (under Val Tannen), was a principal member of the technical staff at AT&T Labs and joined the University of Washington in 2000. Suciu has made contributions to query optimization, parallel data processing, probabilistic data, query explanation, data pricing, and data privacy. He is a co-author of two books, and has co-authored two surveys, on parallel query processing and on probabilistic data respectively. Suciu received several best paper awards and test of time awards at PODS, SIGMOD, VLDB, and ICDT, and is a Fellow of the ACM. Suciu is currently a member of the PODS Executive Committee, is serving as an associate editor for the Journal of the ACM and has served in the past as associate editor for ACM TODS, the VLDB Journal, Information Systems, and other journals. Suciu’s PhD students Gerome Miklau, Christopher Re and Paris Koutris received the ACM SIGMOD Best Dissertation Award in 2006, 2010, and 2016 respectively, and Nilesh Dalvi was a runner up in 2008.\n\n[P5] (from SIGMOD Edgar F. Codd Innovations Award)\nInventor of the relational data model, who was responsible for the significant development of the database field as a scientific discipline. Known until 2003 as the SIGMOD Innovations Award, the award was renamed in his honor in 2004, with the unanimous approval of ACM Council.\nBackground: The SIGMOD Edgar F. Codd Innovations Award is for innovative and highly significant innovations of enduring value to the development, understanding, or use of data systems. The award is given annually (if there is at least one qualified candidate) and consists of a plaque plus an honorarium of $10,000.\nEligibility: Anyone except the current elected officers of SIGMOD (Chair, Vice Chair, and Treasurer), and members of the SIGMOD Awards Committee. Awards should be for innovations not already honored by a major ACM Award (e.g., the Turing Award, a SIGMOD Edgar F. Codd Innovations Award, or a SIGMOD Contributions Award). A candidate can be considered for multiple awards as long as each is for a distinct innovation.\nNomination: Anyone in the field can nominate one or more persons (self-nominations are excluded). Nominations should include a CV of the nominee, a proposed citation (up to 25 words), a succinct (100-250 words) description of the innovation, and a detailed statement to justify the nomination. Along with the nomination, up to three additional supporting letters should be submitted. Such letters should not be simple endorsements of the nomination, but convey additional factual information. The Awards Committee will evaluate all nominations and decide on zero or more winners. The Awards Committee itself is free to identify candidates for the award and is not required to pick among submitted nominations. The committee will automatically re-consider previously submitted nominations from the past two years. However, nominators are welcome to revise the supporting documents for such candidates if they so wish.\nPrevious winners of the Innovations Award are listed below.\n\n[P6] (from SIGMOD - Wikipedia)\nIn association with SIGACT and SIGAI, SIGMOD also sponsors the annual ACM Symposium on Principles of Database Systems (PODS) conference on the theoretical aspects of database systems. PODS began in 1982, and has been held jointly with the SIGMOD conference since 1991.[6]\nEach year, the group gives out several awards to contributions to the field of data management. The most important of these is the SIGMOD Edgar F. Codd Innovations Award (named after the computer scientist Edgar F. Codd), which is awarded to \"innovative and highly significant contributions of enduring value to the development, understanding, or use of database systems and databases\". Additionally, SIGMOD presents a Best Paper Award[7] to recognize the highest quality paper at each conference, and Jim Gray Dissertation Award to the best Ph.D. thesis in data management.\n\n[P7] (from SIGMOD - Wikipedia)\nSIGMOD is the Association for Computing Machinery's Special Interest Group on Management of Data, which specializes in large-scale data management problems and databases.\nThe annual ACM SIGMOD Conference, which began in 1975, is considered one of the most important in the field,[1] and received an A* ranking over all edition of the CORE Conference Ranking system.[2] While traditionally this conference had always been held within North America, it took place in Paris in 2004, Beijing in 2007, Athens in 2011, Melbourne in 2015, Amsterdam in 2019, Santiago de Chile in 2024 and Berlin in 2025. The acceptance rate of the ACM SIGMOD Conference, averaged from 1996 to 2012, was 18%, and it was 17% in 2012.[3] Important publications of database systems appear first at SIGMOD, for example, the PostgreSQL database system created by Michael Stonebraker was presented in 1986,[4] for which he received the ACM Turing Award in 2014.[5]\n\n[P8] (from SIGMOD - Wikipedia)\nSIGMOD\n| Special Interest Group on Management of Data |  | \n|---|---|\n| Abbreviation | SIGMOD | \n| Discipline | databases and information systems | \n| Publication details |  | \n| Publisher | ACM DL | \n| History | 1975– | \n| Frequency | annual | \n|  | yes | \n| Website | https://sigmod.org |\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 3363,
+ "input_tokens_system": 552,
+ "input_tokens_user": 2811,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 9.1
+}

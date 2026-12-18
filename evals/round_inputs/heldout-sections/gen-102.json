@@ -1,0 +1,735 @@
+{
+ "id": "gen-102",
+ "question": "In what year was the Tata Iron and Steel Company (now Tata Steel) established?",
+ "category": "long_tail",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "In what year was the Tata Iron and Steel Company (now Tata Steel) established?",
+  "Tata Iron Steel Company now Tata Steel established"
+ ],
+ "search_calls": [
+  {
+   "provider": "exa",
+   "query": "Tata Iron Steel Company now Tata Steel established",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.078,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "In what year was the Tata Iron and Steel Company (now Tata Steel) established?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.094,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Tata Iron Steel Company now Tata Steel established",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.485,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Tata Iron Steel Company now Tata Steel established",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.172,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "In what year was the Tata Iron and Steel Company (now Tata Steel) established?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 3.563,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "In what year was the Tata Iron and Steel Company (now Tata Steel) established?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 4.375,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "In what year was the Tata Iron and Steel Company (now Tata Steel) established?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 6.906,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Tata Iron Steel Company now Tata Steel established",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 10.391,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 9.5,
+ "search_results": {
+  "In what year was the Tata Iron and Steel Company (now Tata Steel) established?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Tata_Steel",
+    "title": "Tata Steel",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.tatasteel.com/newsroom/press-releases/india/2020/tata-steel-celebrates-its-114th-foundation-day/",
+    "title": "Tata Steel celebrates its 114th Foundation Day",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://thebusinessblaze.com/tata-steel-company-profile",
+    "title": "Tata Steel Company Profile & Other Details - The Business Blaze",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Tata_Group",
+    "title": "Tata Group",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.tatasteel.com/newsroom/press-releases/india/2007/tata-steel-a-100-years-and-still-counting/",
+    "title": "Tata Steel... A 100 Years And Still Counting...",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.slideshare.net/slideshow/tata-iron-and-steel-companyby-aagman-saini/42990597",
+    "title": "Tata iron and steel company(by aagman saini) | PPTX",
+    "provider": "tavily"
+   }
+  ],
+  "Tata Iron Steel Company now Tata Steel established": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Tata_Steel",
+    "title": "Tata Steel",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.tatasteel.com/newsroom/press-releases/india/2007/tata-steel-a-100-years-and-still-counting/",
+    "title": "Tata Steel... A 100 Years And Still Counting...",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.studymode.com/subjects/core-competence-tata-steel-page1.html",
+    "title": "Core competence tata steel Free Essays | Studymode",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Tata_Group",
+    "title": "Tata Group",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.tatasteel.com/media/18166/b1-moa-aoa-of-tata-steel-limited.pdf",
+    "title": "TATA STEEL LIMITED",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.slideshare.net/slideshow/tata-iron-and-steel-companyby-aagman-saini/42990597",
+    "title": "Tata iron and steel company(by aagman saini) | PPTX",
+    "provider": "tavily"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://en.wikipedia.org/wiki/Tata_Group",
+   "site": "en.wikipedia.org",
+   "title": "Tata Group",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 33072
+  },
+  {
+   "rank": 2,
+   "url": "https://thebusinessblaze.com/tata-steel-company-profile",
+   "site": "thebusinessblaze.com",
+   "title": "Tata Steel Company Profile & Other Details - The Business Blaze",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 2856
+  },
+  {
+   "rank": 3,
+   "url": "https://www.slideshare.net/slideshow/tata-iron-and-steel-companyby-aagman-saini/42990597",
+   "site": "slideshare.net",
+   "title": "Tata iron and steel company(by aagman saini) | PPTX",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 7042
+  },
+  {
+   "rank": 4,
+   "url": "https://www.tatasteel.com/newsroom/press-releases/india/2020/tata-steel-celebrates-its-114th-foundation-day/",
+   "site": "tatasteel.com",
+   "title": "Tata Steel celebrates its 114th Foundation Day",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 4572
+  },
+  {
+   "rank": 5,
+   "url": "https://www.studymode.com/subjects/core-competence-tata-steel-page1.html",
+   "site": "studymode.com",
+   "title": "Core competence tata steel Free Essays | Studymode",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 4450
+  },
+  {
+   "rank": 6,
+   "url": "https://en.wikipedia.org/wiki/Tata_Steel",
+   "site": "en.wikipedia.org",
+   "title": "Tata Steel",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://www.tatasteel.com/media/18166/b1-moa-aoa-of-tata-steel-limited.pdf",
+   "site": "tatasteel.com",
+   "title": "TATA STEEL LIMITED",
+   "verdict": "failed",
+   "note": "PDF too large",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 8,
+   "url": "https://www.tatasteel.com/newsroom/press-releases/india/2007/tata-steel-a-100-years-and-still-counting/",
+   "site": "tatasteel.com",
+   "title": "Tata Steel... A 100 Years And Still Counting...",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://www.tatasteel.com/newsroom/press-releases/india/2020/tata-steel-celebrates-its-114th-foundation-day/",
+   "title": "Tata Steel celebrates its 114th Foundation Day",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 127,
+   "text": "Tata Steel celebrates its 114th Foundation Day\n~ The Company was established on August 26, 1907 ~\nTata Steel today celebrated its 114th Foundation Day with much fervour. 113 years ago, on August 26, 1907, Tata Steel was registered in India as Tata Iron and Steel Company (TISCO). In 1908, the construction of the Jamshedpur Works began and the steel production started on February 16, 1912.\nOn the occasion, T. V. Narendran, CEO & MD, Tata Steel, said, “We are here today because our predecessors created a tomorrow. There is a responsibility for us to create a tomorrow and leave a legacy behind for future generations. I want Tata Steel to be seen as an organisation that is leading the way and setting the trend on sustainability.”"
+  },
+  {
+   "id": "P2",
+   "url": "https://thebusinessblaze.com/tata-steel-company-profile",
+   "title": "Tata Steel Company Profile & Other Details - The Business Blaze",
+   "start": 1047,
+   "context": "",
+   "header": "",
+   "words": 153,
+   "text": "### **History**\n\nJamsetji Nusserwanji Tata formed the Tata Iron and Steel Company (TISCO), which Sir Dorabji Tata officially established on August 26, 1907. As a division of Jamsetji’s Tata Group, TISCO started producing steel in 1912 and pig iron in 1911. Manufacturing of the first steel ingot began on February 16, 1912. The business advanced quickly between 1914 and 1918 when the First World War broke out. Tata Steel was the most profitable business in the Tata Group as of November 2021.\n\nThe group’s consolidated turnover for the fiscal year that ended on March 31, 2023, was US$31 billion (excluding SEA activities). With an annual capacity of 21.6 million tonnes, it is the largest steel firm in India (measured by domestic production), after Steel Authority of India Ltd. (SAIL) as the only three Indian steel companies with their iron ore mines, Tata Steel, SAIL, and Jindal Steel and Power enjoy a price advantage."
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Tata_Group",
+   "title": "Tata Group - Wikipedia",
+   "start": 1905,
+   "context": "",
+   "header": "",
+   "words": 159,
+   "text": "1868–1939\n[edit]\nIn 1870, with ₹21,000 of capital, he founded a trading company.[6] Further, he bought a bankrupt oil mill at Chinchpokli and converted it into a cotton mill,[7] under the name Empress Mill, which he sold for a profit after two years. In 1874, he set up another cotton mill at Nagpur named Empress Mill. During his lifetime, in 1903, the company opened the Taj Mahal Hotel at Colaba waterfront as the first hotel with electricity in British India.\nAfter Jamsetji's 1904 death, his older son Dorabji Tata became chairman.[6] Sir Dorabji established the Tata Iron and Steel Company (TISCO), now known as Tata Steel in 1907. Marking the group's global ambitions, Tata Limited opened its first overseas office in London. Following the founder's goals, Western India's first hydro plant was brought to life, giving birth to Tata Power. Fulfilling yet another dream, the Indian Institute of Science was established, admitting its first group of students in 1911."
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Tata_Group",
+   "title": "Tata Group - Wikipedia",
+   "start": 817,
+   "context": "",
+   "header": "",
+   "words": 151,
+   "text": "The Tata Group (/ˈtɑːtɑː/) is an Indian multinational conglomerate headquartered in Mumbai.[2][3] Established in 1868, it is India's largest conglomerate.[4]\nTata Group comprises numerous affiliate companies, with Tata Sons as the holding company and promoter. As of October 2025, there are more than 20 publicly listed Tata Group affiliate companies, with a combined market capitalisation of ₹31.17 trillion (US$330 billion).[5]\nHistory\n[edit]\n\n\nDuring the cotton boom in Bombay triggered by the American Civil War, Jamsetji Nusserwanji Tata and his father became involved with the Asiatic Banking Corporation. However, when the market declined, the firm faced significant financial difficulties. In 1868, the family’s fortunes improved substantially after securing a share in a profitable contract to supply the commissariat for Napier's expedition to Abyssinia. Throughout his career, Tata remained focused on four major aspirations: establishing an iron and steel company, building a landmark hotel, founding a world-class educational institution, and developing hydroelectric power."
+  },
+  {
+   "id": "P5",
+   "url": "https://www.tatasteel.com/newsroom/press-releases/india/2020/tata-steel-celebrates-its-114th-foundation-day/",
+   "title": "Tata Steel celebrates its 114th Foundation Day",
+   "start": 735,
+   "context": "",
+   "header": "",
+   "words": 147,
+   "text": "The origin of Tata Steel lies in J N Tata’s endeavour to usher industrialisation and therefore economic independence for India. After the death of the J. N. Tata - founder of Tata group, his eldest son Sir Dorabji Tata took over the mantle to unfold the vision of his father. Sir Dorabji Tata gave shape to the vision of India, strengthened by Steel and Power. He appealed to the nation to be part of the grand plan to build a steel plant in India. He inspired 8000 Indians to join him in the journey to industrialisation. The response to the call for a ‘Swadeshi’ (Indian) entity was overwhelming, and within three weeks the entire amount was raised. On August 26, 1907, after a period of due diligence, Tata Steel was registered in India as Tata Iron and Steel Company (TISCO) with an original capital of Rs 2,31,75,000."
+  },
+  {
+   "id": "P6",
+   "url": "https://www.slideshare.net/slideshow/tata-iron-and-steel-companyby-aagman-saini/42990597",
+   "title": "Tata iron and steel company(by aagman saini) | PPTX",
+   "start": 949,
+   "context": "",
+   "header": "",
+   "words": 112,
+   "text": "Introduction  ](https://image.slidesharecdn.com/tataironandsteelcompany-141224094235-conversion-gate02/85/Tata-iron-and-steel-company-by-aagman-saini-2-320.jpg)![Jamshedji Nusserwanji Tata was born on march 3 1839 in Navsari, Gujarat, India. He was a pioneer in the field of modern history. He is regarded as the ‘Father of Indian modern history’ as he founded the ‘Tata group of companies’. Jamshedji Nusserwanji Tata  ](https://image.slidesharecdn.com/tataironandsteelcompany-141224094235-conversion-gate02/85/Tata-iron-and-steel-company-by-aagman-saini-3-320.jpg)![The Tata iron and steel company was established by Dorabaji Tata on 26 august 1907 as a part of his father’s Tata group. In 1939 it operated the largest steel plant in British empire. The company launched a major modernization and expansion program in 1951. In 1990 it set up a subsidiary Tat Inc. in New York. In 2005 its name changed from TISCO to TATA STEEL."
+  },
+  {
+   "id": "P7",
+   "url": "https://www.slideshare.net/slideshow/tata-iron-and-steel-companyby-aagman-saini/42990597",
+   "title": "Tata iron and steel company(by aagman saini) | PPTX",
+   "start": 5362,
+   "context": "30 slides21 views",
+   "header": "",
+   "words": 141,
+   "text": "- 3\\. [Jamshedji Nusserwanji Tata](https://www.slideshare.net/slideshow/tata-iron-and-steel-companyby-aagman-saini/42990597#3)was born on march 3 1839 in Navsari, Gujarat, India. He was a pioneer in the field of modern history. He is regarded as the ‘Father of Indian modern history’ as he founded the ‘Tata group of companies’. Jamshedji Nusserwanji Tata\n- 4\\. [The Tata iron](https://www.slideshare.net/slideshow/tata-iron-and-steel-companyby-aagman-saini/42990597#4)and steel company was established by Dorabaji Tata on 26 august 1907 as a part of his father’s Tata group. In 1939 it operated the largest steel plant in British empire. The company launched a major modernization and expansion program in 1951. In 1990 it set up a subsidiary Tat Inc. in New York. In 2005 its name changed from TISCO to TATA STEEL. History\n- 5\\.\n- 6\\.\n- 7\\. [Tata steel is](https://www.slideshare.net/slideshow/tata-iron-and-steel-companyby-aagman-saini/42990597#7)established to set up India’s first iron and steel plant in Jamshedpur. The plant started production in 1912. Production"
+  },
+  {
+   "id": "P8",
+   "url": "https://www.slideshare.net/slideshow/tata-iron-and-steel-companyby-aagman-saini/42990597",
+   "title": "Tata iron and steel company(by aagman saini) | PPTX",
+   "start": 4374,
+   "context": "",
+   "header": "",
+   "words": 124,
+   "text": "- 1\\. [Tata iron and](https://www.slideshare.net/slideshow/tata-iron-and-steel-companyby-aagman-saini/42990597#1)steel company Efforts by: Aagman Saini\n- 2\\. [Tata Steel Limited](https://www.slideshare.net/slideshow/tata-iron-and-steel-companyby-aagman-saini/42990597#2)(formerly known Tata Iron and Steel Company Limited (TISCO) is an Indian multinational steel-making company . It was the 12th largest steel producing company in the world, and the second largest private-sector steel company in India. Tata Steel has manufacturing operations in 26 countries, including Australia, China, India, the Netherlands, Singapore, Thailand and the United Kingdom, and employs around 80,500 people. Its largest plant is located in Jamshedpur, Jharkhand. It was ranked 471st in the 2013 Fortune Global 500 ranking of the world's biggest corporations. It was the seventh most valuable Indian brand of 2013. On February 12, 2012 Tata Steel completed 100 years of steel making in India. Introduction"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nIn what year was the Tata Iron and Steel Company (now Tata Steel) established?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Tata Steel celebrates its 114th Foundation Day)\nTata Steel celebrates its 114th Foundation Day\n~ The Company was established on August 26, 1907 ~\nTata Steel today celebrated its 114th Foundation Day with much fervour. 113 years ago, on August 26, 1907, Tata Steel was registered in India as Tata Iron and Steel Company (TISCO). In 1908, the construction of the Jamshedpur Works began and the steel production started on February 16, 1912.\nOn the occasion, T. V. Narendran, CEO & MD, Tata Steel, said, “We are here today because our predecessors created a tomorrow. There is a responsibility for us to create a tomorrow and leave a legacy behind for future generations. I want Tata Steel to be seen as an organisation that is leading the way and setting the trend on sustainability.”\n\n[P2] (from Tata Steel Company Profile & Other Details - The Business Blaze)\n### **History**\n\nJamsetji Nusserwanji Tata formed the Tata Iron and Steel Company (TISCO), which Sir Dorabji Tata officially established on August 26, 1907. As a division of Jamsetji’s Tata Group, TISCO started producing steel in 1912 and pig iron in 1911. Manufacturing of the first steel ingot began on February 16, 1912. The business advanced quickly between 1914 and 1918 when the First World War broke out. Tata Steel was the most profitable business in the Tata Group as of November 2021.\n\nThe group’s consolidated turnover for the fiscal year that ended on March 31, 2023, was US$31 billion (excluding SEA activities). With an annual capacity of 21.6 million tonnes, it is the largest steel firm in India (measured by domestic production), after Steel Authority of India Ltd. (SAIL) as the only three Indian steel companies with their iron ore mines, Tata Steel, SAIL, and Jindal Steel and Power enjoy a price advantage.\n\n[P3] (from Tata Group - Wikipedia)\n1868–1939\n[edit]\nIn 1870, with ₹21,000 of capital, he founded a trading company.[6] Further, he bought a bankrupt oil mill at Chinchpokli and converted it into a cotton mill,[7] under the name Empress Mill, which he sold for a profit after two years. In 1874, he set up another cotton mill at Nagpur named Empress Mill. During his lifetime, in 1903, the company opened the Taj Mahal Hotel at Colaba waterfront as the first hotel with electricity in British India.\nAfter Jamsetji's 1904 death, his older son Dorabji Tata became chairman.[6] Sir Dorabji established the Tata Iron and Steel Company (TISCO), now known as Tata Steel in 1907. Marking the group's global ambitions, Tata Limited opened its first overseas office in London. Following the founder's goals, Western India's first hydro plant was brought to life, giving birth to Tata Power. Fulfilling yet another dream, the Indian Institute of Science was established, admitting its first group of students in 1911.\n\n[P4] (from Tata Group - Wikipedia)\nThe Tata Group (/ˈtɑːtɑː/) is an Indian multinational conglomerate headquartered in Mumbai.[2][3] Established in 1868, it is India's largest conglomerate.[4]\nTata Group comprises numerous affiliate companies, with Tata Sons as the holding company and promoter. As of October 2025, there are more than 20 publicly listed Tata Group affiliate companies, with a combined market capitalisation of ₹31.17 trillion (US$330 billion).[5]\nHistory\n[edit]\n\n\nDuring the cotton boom in Bombay triggered by the American Civil War, Jamsetji Nusserwanji Tata and his father became involved with the Asiatic Banking Corporation. However, when the market declined, the firm faced significant financial difficulties. In 1868, the family’s fortunes improved substantially after securing a share in a profitable contract to supply the commissariat for Napier's expedition to Abyssinia. Throughout his career, Tata remained focused on four major aspirations: establishing an iron and steel company, building a landmark hotel, founding a world-class educational institution, and developing hydroelectric power.\n\n[P5] (from Tata Steel celebrates its 114th Foundation Day)\nThe origin of Tata Steel lies in J N Tata’s endeavour to usher industrialisation and therefore economic independence for India. After the death of the J. N. Tata - founder of Tata group, his eldest son Sir Dorabji Tata took over the mantle to unfold the vision of his father. Sir Dorabji Tata gave shape to the vision of India, strengthened by Steel and Power. He appealed to the nation to be part of the grand plan to build a steel plant in India. He inspired 8000 Indians to join him in the journey to industrialisation. The response to the call for a ‘Swadeshi’ (Indian) entity was overwhelming, and within three weeks the entire amount was raised. On August 26, 1907, after a period of due diligence, Tata Steel was registered in India as Tata Iron and Steel Company (TISCO) with an original capital of Rs 2,31,75,000.\n\n[P6] (from Tata iron and steel company(by aagman saini) | PPTX)\nIntroduction  ](https://image.slidesharecdn.com/tataironandsteelcompany-141224094235-conversion-gate02/85/Tata-iron-and-steel-company-by-aagman-saini-2-320.jpg)![Jamshedji Nusserwanji Tata was born on march 3 1839 in Navsari, Gujarat, India. He was a pioneer in the field of modern history. He is regarded as the ‘Father of Indian modern history’ as he founded the ‘Tata group of companies’. Jamshedji Nusserwanji Tata  ](https://image.slidesharecdn.com/tataironandsteelcompany-141224094235-conversion-gate02/85/Tata-iron-and-steel-company-by-aagman-saini-3-320.jpg)![The Tata iron and steel company was established by Dorabaji Tata on 26 august 1907 as a part of his father’s Tata group. In 1939 it operated the largest steel plant in British empire. The company launched a major modernization and expansion program in 1951. In 1990 it set up a subsidiary Tat Inc. in New York. In 2005 its name changed from TISCO to TATA STEEL.\n\n[P7] (from Tata iron and steel company(by aagman saini) | PPTX; 30 slides21 views)\n- 3\\. [Jamshedji Nusserwanji Tata](https://www.slideshare.net/slideshow/tata-iron-and-steel-companyby-aagman-saini/42990597#3)was born on march 3 1839 in Navsari, Gujarat, India. He was a pioneer in the field of modern history. He is regarded as the ‘Father of Indian modern history’ as he founded the ‘Tata group of companies’. Jamshedji Nusserwanji Tata\n- 4\\. [The Tata iron](https://www.slideshare.net/slideshow/tata-iron-and-steel-companyby-aagman-saini/42990597#4)and steel company was established by Dorabaji Tata on 26 august 1907 as a part of his father’s Tata group. In 1939 it operated the largest steel plant in British empire. The company launched a major modernization and expansion program in 1951. In 1990 it set up a subsidiary Tat Inc. in New York. In 2005 its name changed from TISCO to TATA STEEL. History\n- 5\\.\n- 6\\.\n- 7\\. [Tata steel is](https://www.slideshare.net/slideshow/tata-iron-and-steel-companyby-aagman-saini/42990597#7)established to set up India’s first iron and steel plant in Jamshedpur. The plant started production in 1912. Production\n\n[P8] (from Tata iron and steel company(by aagman saini) | PPTX)\n- 1\\. [Tata iron and](https://www.slideshare.net/slideshow/tata-iron-and-steel-companyby-aagman-saini/42990597#1)steel company Efforts by: Aagman Saini\n- 2\\. [Tata Steel Limited](https://www.slideshare.net/slideshow/tata-iron-and-steel-companyby-aagman-saini/42990597#2)(formerly known Tata Iron and Steel Company Limited (TISCO) is an Indian multinational steel-making company . It was the 12th largest steel producing company in the world, and the second largest private-sector steel company in India. Tata Steel has manufacturing operations in 26 countries, including Australia, China, India, the Netherlands, Singapore, Thailand and the United Kingdom, and employs around 80,500 people. Its largest plant is located in Jamshedpur, Jharkhand. It was ranked 471st in the 2013 Fortune Global 500 ranking of the world's biggest corporations. It was the seventh most valuable Indian brand of 2013. On February 12, 2012 Tata Steel completed 100 years of steel making in India. Introduction\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2592,
+ "input_tokens_system": 552,
+ "input_tokens_user": 2040,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 15.1
+}

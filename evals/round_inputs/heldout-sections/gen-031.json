@@ -1,0 +1,735 @@
+{
+ "id": "gen-031",
+ "question": "What are the dimensions in millimetres of a B5 sheet of paper under the ISO 216 standard?",
+ "category": "table",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "What are the dimensions in millimetres of a B5 sheet of paper under the ISO 216 standard?",
+  "dimensions millimetres B5 sheet paper under ISO 216 standard"
+ ],
+ "search_calls": [
+  {
+   "provider": "tavily",
+   "query": "What are the dimensions in millimetres of a B5 sheet of paper under the ISO 216 standard?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.094,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "dimensions millimetres B5 sheet paper under ISO 216 standard",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.172,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "dimensions millimetres B5 sheet paper under ISO 216 standard",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.297,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "What are the dimensions in millimetres of a B5 sheet of paper under the ISO 216 standard?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.516,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "What are the dimensions in millimetres of a B5 sheet of paper under the ISO 216 standard?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.156,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "dimensions millimetres B5 sheet paper under ISO 216 standard",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.922,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "What are the dimensions in millimetres of a B5 sheet of paper under the ISO 216 standard?",
+   "outcome": "results",
+   "results": 3,
+   "seconds": 13.531,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "dimensions millimetres B5 sheet paper under ISO 216 standard",
+   "outcome": "results",
+   "results": 3,
+   "seconds": 19.75,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "tavily": 2,
+  "exa": 2,
+  "jina": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 12.0,
+ "search_results": {
+  "What are the dimensions in millimetres of a B5 sheet of paper under the ISO 216 standard?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/International_standard_paper_sizes",
+    "title": "International standard paper sizes",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://scholarsail.com/blog/paper-sizes-chart",
+    "title": "Paper Sizes: A4, Letter, Legal, A5, A3 and B5 Dimensions",
+    "provider": "tavily"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.papersizes.org/b-paper-sizes.htm",
+    "title": "B Paper Sizes - B0, B1, B2, B3, B4, B5, B6, B7, B8, B9, B10",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://cdn.standards.iteh.ai/samples/36631/c0883203ea25445c9992bb09343620c5/ISO-216-2007.pdf",
+    "title": "INTERNATIONAL STANDARD",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Paper_size",
+    "title": "Paper size",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://colourgraphics.com/blog/paper-weights-sizes",
+    "title": "Paper Weights & Sizes Explained | Colour Graphics",
+    "provider": "tavily"
+   }
+  ],
+  "dimensions millimetres B5 sheet paper under ISO 216 standard": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/International_standard_paper_sizes",
+    "title": "International standard paper sizes",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://scholarsail.com/blog/paper-sizes-chart",
+    "title": "Paper Sizes: A4, Letter, Legal, A5, A3 and B5 Dimensions",
+    "provider": "tavily"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Paper_size",
+    "title": "Paper size",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.papersizes.org/b-paper-sizes.htm",
+    "title": "Dimensions Of B Series Paper Sizes",
+    "provider": "jina"
+   },
+   {
+    "rank": 5,
+    "url": "https://papersizes.guide/b/b5",
+    "title": "B5 Paper Size: 176 × 250 mm (17.6 × 25 cm, 6.93 × 9.84 in)",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://garfnet.org.uk/cms/tables/general/iso-216-din-476-iso-269-paper-sizes-table/",
+    "title": "ISO 216 (DIN 476) \"A\", \"B\" & ISO 269 \"C\" series paper sizes table - GarfNet",
+    "provider": "exa"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://papersizes.guide/b/b5",
+   "site": "papersizes.guide",
+   "title": "B5 Paper Size: 176 × 250 mm (17.6 × 25 cm, 6.93 × 9.84 in)",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 3808
+  },
+  {
+   "rank": 2,
+   "url": "https://scholarsail.com/blog/paper-sizes-chart",
+   "site": "scholarsail.com",
+   "title": "Paper Sizes: A4, Letter, Legal, A5, A3 and B5 Dimensions",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 27945
+  },
+  {
+   "rank": 3,
+   "url": "https://www.papersizes.org/b-paper-sizes.htm",
+   "site": "papersizes.org",
+   "title": "B Paper Sizes - B0, B1, B2, B3, B4, B5, B6, B7, B8, B9, B10",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 4427
+  },
+  {
+   "rank": 4,
+   "url": "https://colourgraphics.com/blog/paper-weights-sizes",
+   "site": "colourgraphics.com",
+   "title": "Paper Weights & Sizes Explained | Colour Graphics",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 8777
+  },
+  {
+   "rank": 5,
+   "url": "https://en.wikipedia.org/wiki/Paper_size",
+   "site": "en.wikipedia.org",
+   "title": "Paper size",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 88661
+  },
+  {
+   "rank": 6,
+   "url": "https://garfnet.org.uk/cms/tables/general/iso-216-din-476-iso-269-paper-sizes-table/",
+   "site": "garfnet.org.uk",
+   "title": "ISO 216 (DIN 476) \"A\", \"B\" & ISO 269 \"C\" series paper sizes table - GarfNet",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2096
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/International_standard_paper_sizes",
+   "site": "en.wikipedia.org",
+   "title": "International standard paper sizes",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 17304
+  },
+  {
+   "rank": 8,
+   "url": "https://cdn.standards.iteh.ai/samples/36631/c0883203ea25445c9992bb09343620c5/ISO-216-2007.pdf",
+   "site": "cdn.standards.iteh.ai",
+   "title": "INTERNATIONAL STANDARD",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://scholarsail.com/blog/paper-sizes-chart",
+   "title": "Paper Sizes Chart & Names: A4, Letter, B5 & A0–A8",
+   "start": 10025,
+   "context": "",
+   "header": "",
+   "words": 132,
+   "text": "B5 Paper Size\nA B5 sheet is 176 x 250 mm (6.93 x 9.84 inches) under ISO 216, or 182 x 257 mm (7.17 x 10.12 inches) under the Japanese JIS standard. Both sit between A4 and A5.\nThe difference matters when buying paper to fit a cover or binder. Notebooks and loose-leaf refills made in Japan and labelled B5 are normally the JIS size, and a JIS B5 refill is 6 mm wider and 7 mm taller than an ISO B5 cover expects. Check the millimetre figure on the packaging rather than the label.\nCompare ISO B5 and JIS B5 to see both refill sizes on the same portrait overlay.\nB5 is a popular size for lecture notebooks because it gives more writing width than A5 without the bulk of A4."
+  },
+  {
+   "id": "P2",
+   "url": "https://papersizes.guide/b/b5",
+   "title": "B5 Paper Size: 176 × 250 mm (17.6 × 25 cm, 6.93 × 9.84 in)",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 122,
+   "text": "B5 paper size\nISO B series · ISO 216\n176 × 250 mm\n17.6 × 25 cm 6.93 × 9.84 in ≈ 6 15/16 × 9 13/16 in\n- Aspect ratio\n- 1:√2\n- Area\n- 440 cm² (68.2 in²)\n- Pixels @ 300 dpi\n- 2,079 × 2,953\n- Also called\n- ISO B5 (not JIS B5)\n- Used in\n- Worldwide except North America\nB5 is 176 × 250 mm, half of B4 and between A5 and A4. At 6.93 × 9.84 inches it is a common size for notebooks, paperbacks and textbooks.\nB5 dimensions in every unit\nB5 size in inches, cm and mm\nB5 is 6.93 × 9.84 inches, or 17.6 × 25 cm (176 × 250 mm)."
+  },
+  {
+   "id": "P3",
+   "url": "https://scholarsail.com/blog/paper-sizes-chart",
+   "title": "Paper Sizes Chart & Names: A4, Letter, B5 & A0–A8",
+   "start": 1365,
+   "context": "",
+   "header": "",
+   "words": 134,
+   "text": "Standard paper sizes come from two systems. Most of the world uses the ISO 216 series, where A4 is the everyday sheet; the United States, Canada and parts of Latin America use Letter, Legal and Tabloid, sizes defined in inches rather than millimetres. The two systems do not line up, which is why a document laid out for one prints slightly wrong on the other.\nThis page gives the dimensions of every standard sheet in millimetres, centimetres and inches, explains how each series is built, compares A4 with Letter directly, lists the paper size in pixels at common resolutions, and says which sizes suit notes, printed flashcards and posters.\nSummary\n- A4 is 210 x 297 mm, or 8.27 x 11.69 inches. It is the standard office and school sheet everywhere outside North America."
+  },
+  {
+   "id": "P4",
+   "url": "https://scholarsail.com/blog/paper-sizes-chart",
+   "title": "Paper Sizes Chart & Names: A4, Letter, B5 & A0–A8",
+   "start": 6524,
+   "context": "",
+   "header": "",
+   "words": 35,
+   "text": "A Series Paper Dimensions\nThese are the ISO 216 A-series measurements from A0 (841 x 1189 mm) down to A8 (52 x 74 mm), where each step halves the area of the sheet above it."
+  },
+  {
+   "id": "P5",
+   "url": "https://www.papersizes.org/b-paper-sizes.htm",
+   "title": "B Paper Sizes - B0, B1, B2, B3, B4, B5, B6, B7, B8, B9, B10",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 67,
+   "text": "Dimensions Of B Series Paper Sizes\nThe dimensions of the B series paper sizes, as defined by ISO 216, are given in the table below in both millimetres and inches (cm measurements can be obtained by dividing the mm value by 10). The B Series paper size chart is a visual explanation of how the B paper sizes relate to each other.\n \nB Series Paper Sizes Chart."
+  },
+  {
+   "id": "P6",
+   "url": "https://papersizes.guide/b/b5",
+   "title": "B5 Paper Size: 176 × 250 mm (17.6 × 25 cm, 6.93 × 9.84 in)",
+   "start": 2240,
+   "context": "",
+   "header": "",
+   "words": 141,
+   "text": "At 300 dpi B5 is 2079 × 2953 pixels.\nSee B5 vs A4 for the two drawn to scale. Folded in half, B5 gives B6 at 125 × 176 mm.\nWhere B5 comes from\nB5 is B0 folded five times, the geometric mean of A5 and A4. It comes from Walter Porstmann's DIN 476 of 1922, based on the √2 ratio Lichtenberg described in 1786, and was adopted worldwide in ISO 216 in 1975.\nB5 is the classic notebook and paperback size in Europe and, in its JIS form, in Japan. JIS B5 is 182 × 257 mm, taken from the Japanese B series whose B0 sheet is 1.5 square metres; most Japanese school notebooks and many binders use it. ISO B5 is 6 mm narrower and 7 mm shorter, so refills and covers for the two do not match exactly."
+  },
+  {
+   "id": "P7",
+   "url": "https://colourgraphics.com/blog/paper-weights-sizes",
+   "title": "Paper Weights & Sizes Explained",
+   "start": 696,
+   "context": "",
+   "header": "",
+   "words": 121,
+   "text": "Sometimes you might come across a paper size you aren’t familiar with, or you may need to choose the right sized paper for poster printing or artwork. Below, we discuss the differences in standards and show you the size conversions for the most common paper standards.\nIS0 216 – International Standard\nThe international standard is known as the ISO 216 standard (previously known as DIN 476). This system was first imagined in 1786 by German scientist Georg Christoph Lichtenberg[ii], and some of the ISO formats we know today (A2, A3, B4 & B5) were developed later on in France. Today, the most common ISO standard that we use is A4. The measurements for the standard are based on the following: –"
+  },
+  {
+   "id": "P8",
+   "url": "https://papersizes.guide/b/b5",
+   "title": "B5 Paper Size: 176 × 250 mm (17.6 × 25 cm, 6.93 × 9.84 in)",
+   "start": 1360,
+   "context": "",
+   "header": "",
+   "words": 174,
+   "text": "What B5 is used for\n- Notebooks and exercise books\n- Paperback novels and textbooks\n- Magazines and journals\n- Booklets and manuals\n- Loose-leaf binders in Japan and Europe\nSizes around B5\nEnvelopes that fit\nFlat or folded, these envelopes take a B5 sheet.\nPrinting on B5\nOffice printers take B5 from the multipurpose tray, and many models have it in the driver's size list. It is commonly stocked in Japan, Korea and China (mostly as JIS B5) and is available from stationers in Europe. Booklet printing runs two B5 pages on a B4 sheet, or slightly reduced on A4.\nDesktop printers leave a 4 to 5 mm unprintable edge. Add 3 mm bleed per side for trimmed work, giving 182 × 256 mm. A5 scales to B5 at 119% and B5 to A5 at 84%; B5 to A4 is 119% and A4 to B5 is 84%. A B5 page laid on A4 leaves 34 mm spare width and 47 mm spare height, so an A4 printer can print B5 with crop marks."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhat are the dimensions in millimetres of a B5 sheet of paper under the ISO 216 standard?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Paper Sizes Chart & Names: A4, Letter, B5 & A0–A8)\nB5 Paper Size\nA B5 sheet is 176 x 250 mm (6.93 x 9.84 inches) under ISO 216, or 182 x 257 mm (7.17 x 10.12 inches) under the Japanese JIS standard. Both sit between A4 and A5.\nThe difference matters when buying paper to fit a cover or binder. Notebooks and loose-leaf refills made in Japan and labelled B5 are normally the JIS size, and a JIS B5 refill is 6 mm wider and 7 mm taller than an ISO B5 cover expects. Check the millimetre figure on the packaging rather than the label.\nCompare ISO B5 and JIS B5 to see both refill sizes on the same portrait overlay.\nB5 is a popular size for lecture notebooks because it gives more writing width than A5 without the bulk of A4.\n\n[P2] (from B5 Paper Size: 176 × 250 mm (17.6 × 25 cm, 6.93 × 9.84 in))\nB5 paper size\nISO B series · ISO 216\n176 × 250 mm\n17.6 × 25 cm 6.93 × 9.84 in ≈ 6 15/16 × 9 13/16 in\n- Aspect ratio\n- 1:√2\n- Area\n- 440 cm² (68.2 in²)\n- Pixels @ 300 dpi\n- 2,079 × 2,953\n- Also called\n- ISO B5 (not JIS B5)\n- Used in\n- Worldwide except North America\nB5 is 176 × 250 mm, half of B4 and between A5 and A4. At 6.93 × 9.84 inches it is a common size for notebooks, paperbacks and textbooks.\nB5 dimensions in every unit\nB5 size in inches, cm and mm\nB5 is 6.93 × 9.84 inches, or 17.6 × 25 cm (176 × 250 mm).\n\n[P3] (from Paper Sizes Chart & Names: A4, Letter, B5 & A0–A8)\nStandard paper sizes come from two systems. Most of the world uses the ISO 216 series, where A4 is the everyday sheet; the United States, Canada and parts of Latin America use Letter, Legal and Tabloid, sizes defined in inches rather than millimetres. The two systems do not line up, which is why a document laid out for one prints slightly wrong on the other.\nThis page gives the dimensions of every standard sheet in millimetres, centimetres and inches, explains how each series is built, compares A4 with Letter directly, lists the paper size in pixels at common resolutions, and says which sizes suit notes, printed flashcards and posters.\nSummary\n- A4 is 210 x 297 mm, or 8.27 x 11.69 inches. It is the standard office and school sheet everywhere outside North America.\n\n[P4] (from Paper Sizes Chart & Names: A4, Letter, B5 & A0–A8)\nA Series Paper Dimensions\nThese are the ISO 216 A-series measurements from A0 (841 x 1189 mm) down to A8 (52 x 74 mm), where each step halves the area of the sheet above it.\n\n[P5] (from B Paper Sizes - B0, B1, B2, B3, B4, B5, B6, B7, B8, B9, B10)\nDimensions Of B Series Paper Sizes\nThe dimensions of the B series paper sizes, as defined by ISO 216, are given in the table below in both millimetres and inches (cm measurements can be obtained by dividing the mm value by 10). The B Series paper size chart is a visual explanation of how the B paper sizes relate to each other.\n \nB Series Paper Sizes Chart.\n\n[P6] (from B5 Paper Size: 176 × 250 mm (17.6 × 25 cm, 6.93 × 9.84 in))\nAt 300 dpi B5 is 2079 × 2953 pixels.\nSee B5 vs A4 for the two drawn to scale. Folded in half, B5 gives B6 at 125 × 176 mm.\nWhere B5 comes from\nB5 is B0 folded five times, the geometric mean of A5 and A4. It comes from Walter Porstmann's DIN 476 of 1922, based on the √2 ratio Lichtenberg described in 1786, and was adopted worldwide in ISO 216 in 1975.\nB5 is the classic notebook and paperback size in Europe and, in its JIS form, in Japan. JIS B5 is 182 × 257 mm, taken from the Japanese B series whose B0 sheet is 1.5 square metres; most Japanese school notebooks and many binders use it. ISO B5 is 6 mm narrower and 7 mm shorter, so refills and covers for the two do not match exactly.\n\n[P7] (from Paper Weights & Sizes Explained)\nSometimes you might come across a paper size you aren’t familiar with, or you may need to choose the right sized paper for poster printing or artwork. Below, we discuss the differences in standards and show you the size conversions for the most common paper standards.\nIS0 216 – International Standard\nThe international standard is known as the ISO 216 standard (previously known as DIN 476). This system was first imagined in 1786 by German scientist Georg Christoph Lichtenberg[ii], and some of the ISO formats we know today (A2, A3, B4 & B5) were developed later on in France. Today, the most common ISO standard that we use is A4. The measurements for the standard are based on the following: –\n\n[P8] (from B5 Paper Size: 176 × 250 mm (17.6 × 25 cm, 6.93 × 9.84 in))\nWhat B5 is used for\n- Notebooks and exercise books\n- Paperback novels and textbooks\n- Magazines and journals\n- Booklets and manuals\n- Loose-leaf binders in Japan and Europe\nSizes around B5\nEnvelopes that fit\nFlat or folded, these envelopes take a B5 sheet.\nPrinting on B5\nOffice printers take B5 from the multipurpose tray, and many models have it in the driver's size list. It is commonly stocked in Japan, Korea and China (mostly as JIS B5) and is available from stationers in Europe. Booklet printing runs two B5 pages on a B4 sheet, or slightly reduced on A4.\nDesktop printers leave a 4 to 5 mm unprintable edge. Add 3 mm bleed per side for trimmed work, giving 182 × 256 mm. A5 scales to B5 at 119% and B5 to A5 at 84%; B5 to A4 is 119% and A4 to B5 is 84%. A B5 page laid on A4 leaves 34 mm spare width and 47 mm spare height, so an A4 printer can print B5 with crop marks.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2141,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1589,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 25.6
+}

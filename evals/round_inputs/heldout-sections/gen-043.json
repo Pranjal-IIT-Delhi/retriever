@@ -1,0 +1,755 @@
+{
+ "id": "gen-043",
+ "question": "In what year did the composer of the music of Finland's national anthem die?",
+ "category": "multi_hop",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "In what year did the composer of the music of Finland's national anthem die?",
+  "composer music Finland's national anthem die"
+ ],
+ "search_calls": [
+  {
+   "provider": "exa",
+   "query": "composer music Finland's national anthem die",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.859,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "In what year did the composer of the music of Finland's national anthem die?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.062,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "In what year did the composer of the music of Finland's national anthem die?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.078,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "composer music Finland's national anthem die",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.093,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "In what year did the composer of the music of Finland's national anthem die?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.859,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "composer music Finland's national anthem die",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 3.14,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "In what year did the composer of the music of Finland's national anthem die?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 14.015,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "composer music Finland's national anthem die",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 20.109,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 12.0,
+ "search_results": {
+  "In what year did the composer of the music of Finland's national anthem die?": [
+   {
+    "rank": 1,
+    "url": "https://www.uppslagsverket.fi/sv/view-170045-PaciusFredrik",
+    "title": "Svenska - Uppslagsverket Finland",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/Maamme",
+    "title": "Maamme",
+    "provider": "jina"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/List_of_national_anthems",
+    "title": "List of national anthems",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.allmusic.com/artist/fredrik-pacius-mn0001762225",
+    "title": "Fredrik Pacius — Biography, Discography, Albums & Expert Reviews | AllMusic",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://walkerhomeschoolblog.wordpress.com/2017/11/04/fredrik-pacius-and-the-finnish-national-anthem",
+    "title": "Fredrik Pacius and the Finnish National Anthem | walkerhomeschoolblog",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://finland.fi/facts-stats-and-info/the-finnish-national-anthem/",
+    "title": "The Finnish national anthem",
+    "provider": "jina"
+   }
+  ],
+  "composer music Finland's national anthem die": [
+   {
+    "rank": 1,
+    "url": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/pacius-fredrik-actually-friedrich",
+    "title": "Pacius, Fredrik (actually, Friedrich) | Encyclopedia.com",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.hamhelsinki.fi/en/sculptures/maamme-laulun-mm-monument-commemorating-the-finnish-national-anthem",
+    "title": "Monument commemorating the Finnish national anthem - HAM",
+    "provider": "tavily"
+   },
+   {
+    "rank": 3,
+    "url": "https://finland.fi/facts-stats-and-info/the-finnish-national-anthem/",
+    "title": "The Finnish national anthem",
+    "provider": "jina"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/List_of_national_anthems",
+    "title": "List of national anthems",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://kids.britannica.com/students/article/Fredrik-Pacius/341463",
+    "title": "Fredrik Pacius\n                    \n                \n                - Students | Britannica Kids | Homework Help",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.swedishfinnhistoricalsociety.org/2020/08/02/the-national-anthem-of-finland/",
+    "title": "The National Anthem of Finland",
+    "provider": "jina"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.swedishfinnhistoricalsociety.org/2020/08/02/the-national-anthem-of-finland/",
+   "site": "swedishfinnhistoricalsociety.org",
+   "title": "The National Anthem of Finland",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2781
+  },
+  {
+   "rank": 2,
+   "url": "https://walkerhomeschoolblog.wordpress.com/2017/11/04/fredrik-pacius-and-the-finnish-national-anthem",
+   "site": "walkerhomeschoolblog.wordpress.com",
+   "title": "Fredrik Pacius and the Finnish National Anthem | walkerhomeschoolblog",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 3829
+  },
+  {
+   "rank": 3,
+   "url": "https://www.hamhelsinki.fi/en/sculptures/maamme-laulun-mm-monument-commemorating-the-finnish-national-anthem",
+   "site": "hamhelsinki.fi",
+   "title": "Monument commemorating the Finnish national anthem - HAM",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1819
+  },
+  {
+   "rank": 4,
+   "url": "https://kids.britannica.com/students/article/Fredrik-Pacius/341463",
+   "site": "kids.britannica.com",
+   "title": "Fredrik Pacius\n                    \n                \n                - Students | Britannica Kids | Homework Help",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 1000
+  },
+  {
+   "rank": 5,
+   "url": "https://en.wikipedia.org/wiki/Maamme",
+   "site": "en.wikipedia.org",
+   "title": "Maamme",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 19005
+  },
+  {
+   "rank": 6,
+   "url": "https://finland.fi/facts-stats-and-info/the-finnish-national-anthem/",
+   "site": "finland.fi",
+   "title": "The Finnish national anthem",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 4025
+  },
+  {
+   "rank": 7,
+   "url": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/pacius-fredrik-actually-friedrich",
+   "site": "encyclopedia.com",
+   "title": "Pacius, Fredrik (actually, Friedrich) | Encyclopedia.com",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1421
+  },
+  {
+   "rank": 8,
+   "url": "https://www.allmusic.com/artist/fredrik-pacius-mn0001762225",
+   "site": "allmusic.com",
+   "title": "Fredrik Pacius — Biography, Discography, Albums & Expert Reviews | AllMusic",
+   "verdict": "blocked",
+   "note": "HTTP 403",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 9,
+   "url": "https://www.uppslagsverket.fi/sv/view-170045-PaciusFredrik",
+   "site": "uppslagsverket.fi",
+   "title": "Svenska - Uppslagsverket Finland",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2854
+  },
+  {
+   "rank": 10,
+   "url": "https://en.wikipedia.org/wiki/List_of_national_anthems",
+   "site": "en.wikipedia.org",
+   "title": "List of national anthems",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 37681
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://walkerhomeschoolblog.wordpress.com/2017/11/04/fredrik-pacius-and-the-finnish-national-anthem",
+   "title": "Fredrik Pacius and the Finnish National Anthem",
+   "start": 1908,
+   "context": "",
+   "header": "",
+   "words": 61,
+   "text": "The current Finnish language text of the national anthem is usually attributed to the 1889 translation of Ensign Stål by Paavo Cajander, but in fact originates from the 1867 translation by Julius Krohn. Pacius’s other compositions also include a violin concerto, a symphony, a string quartet and several other operas. Pacius died in Helsinki, Finland, on January 8, 1891, aged 81."
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Maamme",
+   "title": "Maamme - Wikipedia",
+   "start": 1556,
+   "context": "",
+   "header": "",
+   "words": 133,
+   "text": "In the 1880s and the 1920s, there were more attempts to replace it with a Finnish language version but these ceased by the 1930s.[7] Some Finns have proposed that the Finnish national anthem be set as \"Finlandia\" by Jean Sibelius,[8] with lyrics by V.A. Koskenniemi (Finnish) and Joel Rundt (Swedish).\nIt is said that Pacius composed the tune in four days. It was popular throughout the 19th century but established its current position only after Pacius' death.[9]\nStatus and usage\n[edit]\nThere is no law regarding an official national anthem in Finland, in the way the coat of arms and flag of Finland are legally defined. Instead, its position has been established gradually by convention over the years.[4] In 2018, \"Maamme\" was described by the Government of Finland as the \"Finnish national anthem\".[10]"
+  },
+  {
+   "id": "P3",
+   "url": "https://www.hamhelsinki.fi/en/sculptures/maamme-laulun-mm-monument-commemorating-the-finnish-national-anthem",
+   "title": "Monument commemorating the Finnish national anthem - HAM",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 274,
+   "text": "Monument commemorating the Finnish national anthem\nArtist Erik Bryggman, Viktor Jansson\nKumtähdenkenttä, Toukola, Helsinki\nThe Finnish national anthem was first sung by students on May 13, 1848, under the direction of the composer, Fredrik Pacius. On April 13, 1948, this monument was unveiled to commemorate the 100th anniversary of it’s first performance.\nThe monument is a collaborative work by Erik Bryggman (1891-1955) and Viktor Jansson (1886-1958). The monument’s wall, pool and floral arrangements were designed by Erik Bryggman, an architect, whose roots were in sensuous Neo-Classicism and who combined severe Modernism with lyrical ambience. Viktor Jansson (1886-1958) is known for his numerous public sculptures characterized by architectural Classicism and created the bronze medallions, positioned on the wall.\nThe four bronze medallions depict Fredrik Pacius, Johan Ludvig Runeberg, Zacharias Topelius and Fredrik Cygnaeus.\nFredrik Pacius was a German-born composer and conductor who spent most of his life living and working in Finland. He composed the music to the poem ‘Maamme’ by Johan Ludvig Runeberg, which later came to be Finland’s national anthem. Pacius has been called the “Father of Finnish music”.\nZacharias Topelius’s novels became part of the national awakening in Finland from the 1850s and was the founder of the Finnish historic novel. His works have been translated into 20 languages.\nFredrik Cygnaeus, an active promoter of Finland’s national culture was also Professor of aesthetics and modern literature at the University of Helsinki. He was also a well-reputed statesman, historian, poet, chairman of the student body, art collector, and pioneer of art of art and literature criticism.\nThe work belongs to the City of Helsinki’s art collection, which is managed and curated by HAM."
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Maamme",
+   "title": "Maamme - Wikipedia",
+   "start": 444,
+   "context": "",
+   "header": "",
+   "words": 179,
+   "text": "\"Maamme\" (Finnish: [ˈmɑːmːe]), known by its original Swedish title as \"Vårt land\" (Finland Swedish: [ˈvoːrt ˈlɑnːd]) and in English as \"Our Land\", is the de facto national anthem of Finland.[1][2] The music was composed by the German immigrant Fredrik Pacius, with original Swedish lyrics by Johan Ludvig Runeberg. It was first performed on 13 May 1848.[3] Originally, it was written for the 500th anniversary of Porvoo, and for that occasion it was Runeberg himself who wrote the music.\nThe melody of \"Maamme\" is also used for two other anthems: the Estonian anthem \"Mu isamaa, mu õnn ja rõõm\" (\"My Fatherland, My Happiness and Joy\")[4] and the Livonian anthem \"Min izāmō\" (\"My Fatherland\").\nHistory\n[edit]\n\n\nThe original poem, written in 1846 but not printed until 1848, had 11 stanzas and formed the prologue to the verse cycle The Tales of Ensign Stål (\"Fänrik Ståhls sägner\"), a classic example of Romantic nationalism. The current Finnish language text is usually attributed to the 1889 translation of Ensign Stål by Paavo Cajander, but in fact, originates from the 1867 translation by Julius Krohn.[5][6]"
+  },
+  {
+   "id": "P5",
+   "url": "https://finland.fi/facts-stats-and-info/the-finnish-national-anthem/",
+   "title": "The Finnish national anthem",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 178,
+   "text": "The Finnish national anthem, with words by Johan Ludvig Runeberg and music by Fredrik Pacius, was first performed in 1848 by students celebrating Flora Day (May 13) in a meadow belonging to Kumtähti Manor in Helsinki.\nJ.L. Runeberg, headmaster of Borgå Lyceum in Porvoo, had written the original text in Swedish, called “Vårt land” (Our Land), two years earlier. The poem was published in autumn 1846 as the prologue to Runeberg’s Fänrik Ståls sägner (The Tales of Ensign Stål), a collection of 35 heroic ballads set in the days of the War of Finland in 1808–09. As a result of this war, Sweden ceded Finland to Russia in the 1809 Treaty of Hamina.\nRuneberg’s aim was to stir Finnish patriotic feeling with his epic. He is said to have been inspired to write “Vårt land” by Mihaly Vörösmarty’s “Szózat,” the Hungarian national anthem published in 1836. Until well into the 20th century, Finns responded strongly to the idealistic and political idealism of Fänrik Ståls sägner and “Vårt land.” Runeberg was promptly elevated to the status of national poet."
+  },
+  {
+   "id": "P6",
+   "url": "https://kids.britannica.com/students/article/Fredrik-Pacius/341463",
+   "title": "Fredrik Pacius\n                    \n                \n                - Students | Britannica Kids | Homework Help",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 155,
+   "text": "Fredrik Pacius - Students | Britannica Kids | Homework Help \n\n# Fredrik Pacius\n\nThe instrumental version of the national anthem of Finland, composed by Fredrik Pacius.\n\n (1809–91). Regarded as the Father of Finnish Music, German-born composer and violinist Fredrik Pacius combined German Romanticism with Finnish folk music in his compositions. His musical setting of Johan Ludvig Runeberg’s Swedish poem Vårt land (1846; Our Land), known in Finnish as “Maamme,” was adopted as Finland’s national anthem. The song was later also adopted as the national anthem of Estonia.\n\nPacius was born on March 19, 1809, in Hamburg, Germany. He studied violin with Louis Spohr and composition with Moritz Hauptmann in Kassel. Pacius played violin with the court orchestra in Stockholm, Sweden, from 1828 to 1834 before moving to Helsinki in 1835 to lecture on music at Helsinki University. He revitalized the city’s musical culture, organizing a student choir, which he conducted, an orchestra, and large-scale sy"
+  },
+  {
+   "id": "P7",
+   "url": "https://walkerhomeschoolblog.wordpress.com/2017/11/04/fredrik-pacius-and-the-finnish-national-anthem",
+   "title": "Fredrik Pacius and the Finnish National Anthem",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 157,
+   "text": "Fredrik (Friedrich) Pacius (March 19, 1809 – January 8, 1891) was a German composer and conductor who lived most of his life in Finland and has been called the “Father of Finnish music.” Pacius was born on March 19, 1809, in Hamburg, Germany. He was appointed music teacher at the University of Helsinki in 1834. In Helsinki he founded a musical society, the student choir Akademiska Sångföreningen, and an orchestra. In 1848 Pacius wrote the music to the poem “Vårt land” (Swedish) or “Maamme” (Finnish for “our land”) by Johan Ludvig Runeberg, which was to become Finland’s national anthem. The original poem, written in 1846 but not printed until 1848, had 11 stanzas and formed the prologue to the verse cycle The Tales of Ensign Stål (“Fänrik Ståhls Sägner”), a classic example of Romantic nationalism. It was performed for the first time on May 13, 1848. It is said that Pacius composed the tune in four days."
+  },
+  {
+   "id": "P8",
+   "url": "https://www.swedishfinnhistoricalsociety.org/2020/08/02/the-national-anthem-of-finland/",
+   "title": "The National Anthem of Finland - Swedish Finn Historical Society",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 47,
+   "text": "By June Pelo, citing the Internet as her source of information.\nThe Finnish national anthem, with words by Johan Ludvig Runeberg and music by Fredrik Pacius, was first performed in 1848 by students celebrating ‘Flora Day’ (May 13) in a meadow belonging to Kumtähti Manor in Helsinki."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nIn what year did the composer of the music of Finland's national anthem die?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Fredrik Pacius and the Finnish National Anthem)\nThe current Finnish language text of the national anthem is usually attributed to the 1889 translation of Ensign Stål by Paavo Cajander, but in fact originates from the 1867 translation by Julius Krohn. Pacius’s other compositions also include a violin concerto, a symphony, a string quartet and several other operas. Pacius died in Helsinki, Finland, on January 8, 1891, aged 81.\n\n[P2] (from Maamme - Wikipedia)\nIn the 1880s and the 1920s, there were more attempts to replace it with a Finnish language version but these ceased by the 1930s.[7] Some Finns have proposed that the Finnish national anthem be set as \"Finlandia\" by Jean Sibelius,[8] with lyrics by V.A. Koskenniemi (Finnish) and Joel Rundt (Swedish).\nIt is said that Pacius composed the tune in four days. It was popular throughout the 19th century but established its current position only after Pacius' death.[9]\nStatus and usage\n[edit]\nThere is no law regarding an official national anthem in Finland, in the way the coat of arms and flag of Finland are legally defined. Instead, its position has been established gradually by convention over the years.[4] In 2018, \"Maamme\" was described by the Government of Finland as the \"Finnish national anthem\".[10]\n\n[P3] (from Monument commemorating the Finnish national anthem - HAM)\nMonument commemorating the Finnish national anthem\nArtist Erik Bryggman, Viktor Jansson\nKumtähdenkenttä, Toukola, Helsinki\nThe Finnish national anthem was first sung by students on May 13, 1848, under the direction of the composer, Fredrik Pacius. On April 13, 1948, this monument was unveiled to commemorate the 100th anniversary of it’s first performance.\nThe monument is a collaborative work by Erik Bryggman (1891-1955) and Viktor Jansson (1886-1958). The monument’s wall, pool and floral arrangements were designed by Erik Bryggman, an architect, whose roots were in sensuous Neo-Classicism and who combined severe Modernism with lyrical ambience. Viktor Jansson (1886-1958) is known for his numerous public sculptures characterized by architectural Classicism and created the bronze medallions, positioned on the wall.\nThe four bronze medallions depict Fredrik Pacius, Johan Ludvig Runeberg, Zacharias Topelius and Fredrik Cygnaeus.\nFredrik Pacius was a German-born composer and conductor who spent most of his life living and working in Finland. He composed the music to the poem ‘Maamme’ by Johan Ludvig Runeberg, which later came to be Finland’s national anthem. Pacius has been called the “Father of Finnish music”.\nZacharias Topelius’s novels became part of the national awakening in Finland from the 1850s and was the founder of the Finnish historic novel. His works have been translated into 20 languages.\nFredrik Cygnaeus, an active promoter of Finland’s national culture was also Professor of aesthetics and modern literature at the University of Helsinki. He was also a well-reputed statesman, historian, poet, chairman of the student body, art collector, and pioneer of art of art and literature criticism.\nThe work belongs to the City of Helsinki’s art collection, which is managed and curated by HAM.\n\n[P4] (from Maamme - Wikipedia)\n\"Maamme\" (Finnish: [ˈmɑːmːe]), known by its original Swedish title as \"Vårt land\" (Finland Swedish: [ˈvoːrt ˈlɑnːd]) and in English as \"Our Land\", is the de facto national anthem of Finland.[1][2] The music was composed by the German immigrant Fredrik Pacius, with original Swedish lyrics by Johan Ludvig Runeberg. It was first performed on 13 May 1848.[3] Originally, it was written for the 500th anniversary of Porvoo, and for that occasion it was Runeberg himself who wrote the music.\nThe melody of \"Maamme\" is also used for two other anthems: the Estonian anthem \"Mu isamaa, mu õnn ja rõõm\" (\"My Fatherland, My Happiness and Joy\")[4] and the Livonian anthem \"Min izāmō\" (\"My Fatherland\").\nHistory\n[edit]\n\n\nThe original poem, written in 1846 but not printed until 1848, had 11 stanzas and formed the prologue to the verse cycle The Tales of Ensign Stål (\"Fänrik Ståhls sägner\"), a classic example of Romantic nationalism. The current Finnish language text is usually attributed to the 1889 translation of Ensign Stål by Paavo Cajander, but in fact, originates from the 1867 translation by Julius Krohn.[5][6]\n\n[P5] (from The Finnish national anthem)\nThe Finnish national anthem, with words by Johan Ludvig Runeberg and music by Fredrik Pacius, was first performed in 1848 by students celebrating Flora Day (May 13) in a meadow belonging to Kumtähti Manor in Helsinki.\nJ.L. Runeberg, headmaster of Borgå Lyceum in Porvoo, had written the original text in Swedish, called “Vårt land” (Our Land), two years earlier. The poem was published in autumn 1846 as the prologue to Runeberg’s Fänrik Ståls sägner (The Tales of Ensign Stål), a collection of 35 heroic ballads set in the days of the War of Finland in 1808–09. As a result of this war, Sweden ceded Finland to Russia in the 1809 Treaty of Hamina.\nRuneberg’s aim was to stir Finnish patriotic feeling with his epic. He is said to have been inspired to write “Vårt land” by Mihaly Vörösmarty’s “Szózat,” the Hungarian national anthem published in 1836. Until well into the 20th century, Finns responded strongly to the idealistic and political idealism of Fänrik Ståls sägner and “Vårt land.” Runeberg was promptly elevated to the status of national poet.\n\n[P6] (from Fredrik Pacius\n                    \n                \n                - Students | Britannica Kids | Homework Help)\nFredrik Pacius - Students | Britannica Kids | Homework Help \n\n# Fredrik Pacius\n\nThe instrumental version of the national anthem of Finland, composed by Fredrik Pacius.\n\n (1809–91). Regarded as the Father of Finnish Music, German-born composer and violinist Fredrik Pacius combined German Romanticism with Finnish folk music in his compositions. His musical setting of Johan Ludvig Runeberg’s Swedish poem Vårt land (1846; Our Land), known in Finnish as “Maamme,” was adopted as Finland’s national anthem. The song was later also adopted as the national anthem of Estonia.\n\nPacius was born on March 19, 1809, in Hamburg, Germany. He studied violin with Louis Spohr and composition with Moritz Hauptmann in Kassel. Pacius played violin with the court orchestra in Stockholm, Sweden, from 1828 to 1834 before moving to Helsinki in 1835 to lecture on music at Helsinki University. He revitalized the city’s musical culture, organizing a student choir, which he conducted, an orchestra, and large-scale sy\n\n[P7] (from Fredrik Pacius and the Finnish National Anthem)\nFredrik (Friedrich) Pacius (March 19, 1809 – January 8, 1891) was a German composer and conductor who lived most of his life in Finland and has been called the “Father of Finnish music.” Pacius was born on March 19, 1809, in Hamburg, Germany. He was appointed music teacher at the University of Helsinki in 1834. In Helsinki he founded a musical society, the student choir Akademiska Sångföreningen, and an orchestra. In 1848 Pacius wrote the music to the poem “Vårt land” (Swedish) or “Maamme” (Finnish for “our land”) by Johan Ludvig Runeberg, which was to become Finland’s national anthem. The original poem, written in 1846 but not printed until 1848, had 11 stanzas and formed the prologue to the verse cycle The Tales of Ensign Stål (“Fänrik Ståhls Sägner”), a classic example of Romantic nationalism. It was performed for the first time on May 13, 1848. It is said that Pacius composed the tune in four days.\n\n[P8] (from The National Anthem of Finland - Swedish Finn Historical Society)\nBy June Pelo, citing the Internet as her source of information.\nThe Finnish national anthem, with words by Johan Ludvig Runeberg and music by Fredrik Pacius, was first performed in 1848 by students celebrating ‘Flora Day’ (May 13) in a meadow belonging to Kumtähti Manor in Helsinki.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2512,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1960,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 26.5
+}

@@ -1,0 +1,711 @@
+{
+ "id": "gen-048",
+ "question": "Why does chopping an onion make your eyes water?",
+ "category": "explain",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Why does chopping an onion make your eyes water?",
+  "chopping onion make eyes water"
+ ],
+ "search_calls": [
+  {
+   "provider": "ddgs",
+   "query": "chopping onion make eyes water",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.281,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "Why does chopping an onion make your eyes water?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.826,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "chopping onion make eyes water",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 42.677,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Why does chopping an onion make your eyes water?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 48.559,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "ddgs": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 7,
+ "wikimedia_wait_seconds": 48.0,
+ "search_results": {
+  "chopping onion make eyes water": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Onion",
+    "title": "Onion",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://consumer.everwell.com/video/why-do-onions-make-our-eyes-water/",
+    "title": "Why Do Onions Make Our Eyes Water? – Everwell Health and...",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Head_cheese",
+    "title": "Head cheese",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://parents.azureedge.net/how-do-onions-make-your-eyes-water",
+    "title": "Why Do Onions Make You Cry? | Highlights for Children",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Dolma",
+    "title": "Dolma",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.huffingtonpost.co.uk/entry/why-some-onions-make-you-cry-more_uk_68592b12e4b0fc41bba28a87",
+    "title": "So THAT's Why Some Onions Make You Cry More than Others",
+    "provider": "ddgs"
+   }
+  ],
+  "Why does chopping an onion make your eyes water?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Onion",
+    "title": "Onion",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.healthline.com/health/why-do-onions-make-you-cry",
+    "title": "Why Do Onions Make You Cry? Enzymes, Treatments & More",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Head_cheese",
+    "title": "Head cheese",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.jagranjosh.com/general-knowledge/science-behind-it-why-do-we-cry-when-cutting-onions-1744734157-1",
+    "title": "Science Behind It: Why Do You Cry When Cutting Onions?",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Dolma",
+    "title": "Dolma",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.loc.gov/everyday-mysteries/food-and-nutrition/item/why-does-chopping-an-onion-make-you-cry/",
+    "title": "Why does chopping an onion make you cry? | Library of Congress",
+    "provider": "ddgs"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://consumer.everwell.com/video/why-do-onions-make-our-eyes-water/",
+   "site": "consumer.everwell.com",
+   "title": "Why Do Onions Make Our Eyes Water? – Everwell Health and...",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 2,
+   "url": "https://www.jagranjosh.com/general-knowledge/science-behind-it-why-do-we-cry-when-cutting-onions-1744734157-1",
+   "site": "jagranjosh.com",
+   "title": "Science Behind It: Why Do You Cry When Cutting Onions?",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 3,
+   "url": "https://www.huffingtonpost.co.uk/entry/why-some-onions-make-you-cry-more_uk_68592b12e4b0fc41bba28a87",
+   "site": "huffingtonpost.co.uk",
+   "title": "So THAT's Why Some Onions Make You Cry More than Others",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 4,
+   "url": "https://parents.azureedge.net/how-do-onions-make-your-eyes-water",
+   "site": "parents.azureedge.net",
+   "title": "Why Do Onions Make You Cry? | Highlights for Children",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 5,
+   "url": "https://www.loc.gov/everyday-mysteries/food-and-nutrition/item/why-does-chopping-an-onion-make-you-cry/",
+   "site": "loc.gov",
+   "title": "Why does chopping an onion make you cry? | Library of Congress",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 6,
+   "url": "https://en.wikipedia.org/wiki/Onion",
+   "site": "en.wikipedia.org",
+   "title": "Onion",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 49625
+  },
+  {
+   "rank": 7,
+   "url": "https://www.healthline.com/health/why-do-onions-make-you-cry",
+   "site": "healthline.com",
+   "title": "Why Do Onions Make You Cry? Enzymes, Treatments & More",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 8,
+   "url": "https://en.wikipedia.org/wiki/Dolma",
+   "site": "en.wikipedia.org",
+   "title": "Dolma",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 49626
+  },
+  {
+   "rank": 9,
+   "url": "https://en.wikipedia.org/wiki/Head_cheese",
+   "site": "en.wikipedia.org",
+   "title": "Head cheese",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 21946
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Onion",
+   "title": "Onion - Wikipedia",
+   "start": 13094,
+   "context": "",
+   "header": "",
+   "words": 167,
+   "text": "Freshly cut onions can produce a stinging sensation in the eyes of people nearby and often uncontrollable tears. This is caused by the release of a volatile liquid, syn-propanethial-S-oxide and its aerosol, which stimulates nerves in the eye. This gas is produced by a chain of reactions which serve as a defence mechanism: chopping an onion causes damage to cells which releases enzymes called alliinases. These break down amino acid sulfoxides and generate sulfenic acids. A specific sulfenic acid, 1-propenesulfenic acid, is rapidly acted on by a second enzyme, the lacrimatory factor synthase (LFS), producing the syn-propanethial-S-oxide.[4] This gas diffuses through the air and soon reaches the eyes, where it activates sensory neurons. Lacrimal glands produce tears to dilute and flush out the irritant. Eye irritation can be minimised by cutting onions under running water or submerged in a basin of water.[50] Leaving the root end intact also reduces irritation as the onion base has a higher concentration of sulphur compounds than the rest of the bulb.[51]"
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Onion",
+   "title": "Onion - Wikipedia",
+   "start": 40477,
+   "context": "References",
+   "header": "",
+   "words": 127,
+   "text": "- 1 2 Danovich, Tove (8 February 2018). \"Stop Crying! Tear-Free Onions Are Here\". NPR. Archived from the original on 17 April 2018. Retrieved 13 April 2018.\n- ↑ Van Hare, Holly (19 December 2017). \"Onions that don't make you cry are finally here\". Los Angeles Times. Archived from the original on 13 April 2018. Retrieved 15 April 2018.\n- ↑ Klein, Joanna (5 September 2017). \"Why Onions Make You Cry\". The New York Times. Archived from the original on 17 April 2018. Retrieved 16 April 2018.\n- ↑ Higashihara, Hisayo; Yokoi, Norihiko; Aoyagi, Morihiro; Tsuge, Nobuaki; Imai, Shinsuke; Kinoshita, Shigeru (2010). \"Using synthesized onion lachrymatory factor to measure age-related decreases in reflex-tear secretion and ocular-surface sensation\". Japanese Journal of Ophthalmology. 54 (3): 215–220. doi:10.1007/s10384-009-0786-0. PMID 20577855."
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Onion",
+   "title": "Onion - Wikipedia",
+   "start": 14163,
+   "context": "",
+   "header": "",
+   "words": 171,
+   "text": "-  Cut onions emit a chemical compound which cause the lacrimal glands in the eyes to become irritated, releasing tears.\n-  Model of syn-propanethial-S-oxide, the volatile molecule that causes eye irritation\nThe amount of sulfenic acids and lacrimal factor released and the irritation effect differs among Allium species. In 2008, the New Zealand Institute for Crop and Food Research created \"no tears\" onions by genetic modification to prevent the synthesis of lachrymatory factor synthase in onions.[52] One study suggests that consumers prefer the flavour of onions with lower LFS content.[53] Since the process impedes sulfur ingestion by the plant, some find LFS− onions inferior in flavour.[54]\nA method for efficiently differentiating LFS− and LFS+ onions has been developed based on mass spectrometry, with potential application in high-volume production;[55] gas chromatography is also used to measure lachrymatory factor in onions.[56][57] In early 2018, Bayer released the first crop yield of commercially available LFS-silenced onions under the name \"Sunions\".[58] They were the product of 30 years of cross-breeding; genetic modification was not employed.[58][59]"
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Dolma",
+   "title": "Dolma - Wikipedia",
+   "start": 14374,
+   "context": "",
+   "header": "",
+   "words": 122,
+   "text": "Religious practices also played a key role in shaping the popularity of dolma.[28] The empire was home to large populations of Christians, who fasted for nearly 180 days a year for Lent and followed dietary rules that prohibited the consumption of animal products.[28] During this period, stuffed leaves and vegetables became increasingly common as cooks found creative ways to make meals without meat, including meatless varieties of dolma.[28][52]\nOttoman sources record various stuffed dishes between the 15th and 19th century:[52]\n- 15th century: onions, apples, tripes, quinces, spleens.[51][54]\n- 16th century: gourds, vine leaves, cabbages, carrots, unripe zucchinis, plum leaves, eggplants, pumpkins, lamb.[52][51]\n- 17th century: fish (mackerels, northern red snappers, bonitos, goatfishes, pacific blue-eyes, common pandoras, cuttlefish), watermelons, luffas, borage leaves.[55]"
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Head_cheese",
+   "title": "Head cheese - Wikipedia",
+   "start": 3074,
+   "context": "Europe",
+   "header": "",
+   "words": 122,
+   "text": "- Cyprus: made with pork and known as zalatina, a word possibly derived from the English word gelatin. It is often seasoned with lemon juice.\n- Czechia: The huspenina or sulc (from German Sülze) is made from pig's heads or legs boiled together, chopped, mixed in their broth, poured into a pan, and left in the cold to solidify. Other ingredients may include onion, pepper, allspice, bayleaf, vinegar, salt, carrot, parsley, root celery, and sometimes eggs. A similar product, tlačenka, is basically huspenina with some more meat, chopped liver, and various offal, poured into a prepared pig stomach and left to solidify under the weight. Tlačenka is generally thicker than huspenina, and commonly is eaten with chopped onions and sprinkled with vinegar."
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Dolma",
+   "title": "Dolma - Wikipedia",
+   "start": 20001,
+   "context": "",
+   "header": "",
+   "words": 195,
+   "text": "Soğan dolması (soğan means \"onion\" in Turkish), dolmeyê pivazê in Kurdish), or stuffed onions, its’onats sokh (Armenian: լցոնած սոխ; meaning “stuffed onion”), or stuffed onions, are a traditional dish in Turkey, Armenia and Bosnia. The ingredients include onions, minced beef, rice, oil, tomato purée, paprika, vinegar or sour cream, strained yogurt, black pepper, salt and spices. After the onion's skin is removed, the larger, external, layers (leaves) of onion bulbs are used as containers, so-called \"shirts\" for the meat stuffing. The remaining part of the onion is also used, mixed with the meat and fried on oil for a couple of minutes, to obtain the base of the stuffing. To extract the separate \"shirts\", the entire bulbs are cut on the top and then boiled until soft enough to be pried off, layer by layer. In order to prevent a further softening and crumbling, the bulbs should be blanched. The \"shirts\" are removed from the bulbs by slow and gentle finger pressure. Filled \"shirts\" are boiled slowly at low heat in broth. The level of liquid should be sufficient to cover the dolmas entirely. Onion dolma are usually served with dense natural yogurt.[citation needed ]"
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Head_cheese",
+   "title": "Head cheese - Wikipedia",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 118,
+   "text": "Head cheese\n\nHead cheese (Dutch: hoofdkaas) or souse or brawn is a meat jelly or terrine made of meat.[1] Somewhat similar to a jellied meatloaf,[1] it is made with flesh from the head of a calf or pig (less commonly a sheep or cow), typically set in aspic. It is usually eaten cold, at room temperature, or in a sandwich. Despite its name, the dish is not a cheese and contains no dairy products. The parts of the head used vary, and may include the tongue but do not commonly include the brain, eyes or ears. Trimmings from more commonly eaten cuts of pork and veal are often used, while the feet and heart are used less often."
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Dolma",
+   "title": "Dolma - Wikipedia",
+   "start": 23472,
+   "context": "",
+   "header": "",
+   "words": 152,
+   "text": "A regional specialty from Mardin is a mixed dolma platter. The sumac and Urfa pepper seasoned rice filling is first wrapped with onion layers, vine leaves, and cabbage. The remainder of the rice is used to fill eggplant, zucchini, and stuffing peppers. The wrapped onion dolma are added on the bottom of a deep cooking pot and the stuffed vegetables, cabbage rolls, and stuffed vine leaves are layered on top of the onion dolmas. The entire pot of dolmas are cooked in sumac flavored water.[87]\nDifferent forms of stuffed carrots are popular in some cuisines in West Asia, such as Armenian and Palestinian cuisine, usually they stuffed with rice and ground meat, and are cooked in tamarind sauce.[88][89][90]\nSeafood\nThere are also seafood variants of dolma. Stuffed mussels (Armenian: Լցոնած միդիա, or Միդիա տոլմա; Turkish: Midye dolma) may be filled with rice, onion, black pepper, allspice, lemon juice, pine nuts and salt.[91]"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhy does chopping an onion make your eyes water?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Onion - Wikipedia)\nFreshly cut onions can produce a stinging sensation in the eyes of people nearby and often uncontrollable tears. This is caused by the release of a volatile liquid, syn-propanethial-S-oxide and its aerosol, which stimulates nerves in the eye. This gas is produced by a chain of reactions which serve as a defence mechanism: chopping an onion causes damage to cells which releases enzymes called alliinases. These break down amino acid sulfoxides and generate sulfenic acids. A specific sulfenic acid, 1-propenesulfenic acid, is rapidly acted on by a second enzyme, the lacrimatory factor synthase (LFS), producing the syn-propanethial-S-oxide.[4] This gas diffuses through the air and soon reaches the eyes, where it activates sensory neurons. Lacrimal glands produce tears to dilute and flush out the irritant. Eye irritation can be minimised by cutting onions under running water or submerged in a basin of water.[50] Leaving the root end intact also reduces irritation as the onion base has a higher concentration of sulphur compounds than the rest of the bulb.[51]\n\n[P2] (from Onion - Wikipedia; References)\n- 1 2 Danovich, Tove (8 February 2018). \"Stop Crying! Tear-Free Onions Are Here\". NPR. Archived from the original on 17 April 2018. Retrieved 13 April 2018.\n- ↑ Van Hare, Holly (19 December 2017). \"Onions that don't make you cry are finally here\". Los Angeles Times. Archived from the original on 13 April 2018. Retrieved 15 April 2018.\n- ↑ Klein, Joanna (5 September 2017). \"Why Onions Make You Cry\". The New York Times. Archived from the original on 17 April 2018. Retrieved 16 April 2018.\n- ↑ Higashihara, Hisayo; Yokoi, Norihiko; Aoyagi, Morihiro; Tsuge, Nobuaki; Imai, Shinsuke; Kinoshita, Shigeru (2010). \"Using synthesized onion lachrymatory factor to measure age-related decreases in reflex-tear secretion and ocular-surface sensation\". Japanese Journal of Ophthalmology. 54 (3): 215–220. doi:10.1007/s10384-009-0786-0. PMID 20577855.\n\n[P3] (from Onion - Wikipedia)\n-  Cut onions emit a chemical compound which cause the lacrimal glands in the eyes to become irritated, releasing tears.\n-  Model of syn-propanethial-S-oxide, the volatile molecule that causes eye irritation\nThe amount of sulfenic acids and lacrimal factor released and the irritation effect differs among Allium species. In 2008, the New Zealand Institute for Crop and Food Research created \"no tears\" onions by genetic modification to prevent the synthesis of lachrymatory factor synthase in onions.[52] One study suggests that consumers prefer the flavour of onions with lower LFS content.[53] Since the process impedes sulfur ingestion by the plant, some find LFS− onions inferior in flavour.[54]\nA method for efficiently differentiating LFS− and LFS+ onions has been developed based on mass spectrometry, with potential application in high-volume production;[55] gas chromatography is also used to measure lachrymatory factor in onions.[56][57] In early 2018, Bayer released the first crop yield of commercially available LFS-silenced onions under the name \"Sunions\".[58] They were the product of 30 years of cross-breeding; genetic modification was not employed.[58][59]\n\n[P4] (from Dolma - Wikipedia)\nReligious practices also played a key role in shaping the popularity of dolma.[28] The empire was home to large populations of Christians, who fasted for nearly 180 days a year for Lent and followed dietary rules that prohibited the consumption of animal products.[28] During this period, stuffed leaves and vegetables became increasingly common as cooks found creative ways to make meals without meat, including meatless varieties of dolma.[28][52]\nOttoman sources record various stuffed dishes between the 15th and 19th century:[52]\n- 15th century: onions, apples, tripes, quinces, spleens.[51][54]\n- 16th century: gourds, vine leaves, cabbages, carrots, unripe zucchinis, plum leaves, eggplants, pumpkins, lamb.[52][51]\n- 17th century: fish (mackerels, northern red snappers, bonitos, goatfishes, pacific blue-eyes, common pandoras, cuttlefish), watermelons, luffas, borage leaves.[55]\n\n[P5] (from Head cheese - Wikipedia; Europe)\n- Cyprus: made with pork and known as zalatina, a word possibly derived from the English word gelatin. It is often seasoned with lemon juice.\n- Czechia: The huspenina or sulc (from German Sülze) is made from pig's heads or legs boiled together, chopped, mixed in their broth, poured into a pan, and left in the cold to solidify. Other ingredients may include onion, pepper, allspice, bayleaf, vinegar, salt, carrot, parsley, root celery, and sometimes eggs. A similar product, tlačenka, is basically huspenina with some more meat, chopped liver, and various offal, poured into a prepared pig stomach and left to solidify under the weight. Tlačenka is generally thicker than huspenina, and commonly is eaten with chopped onions and sprinkled with vinegar.\n\n[P6] (from Dolma - Wikipedia)\nSoğan dolması (soğan means \"onion\" in Turkish), dolmeyê pivazê in Kurdish), or stuffed onions, its’onats sokh (Armenian: լցոնած սոխ; meaning “stuffed onion”), or stuffed onions, are a traditional dish in Turkey, Armenia and Bosnia. The ingredients include onions, minced beef, rice, oil, tomato purée, paprika, vinegar or sour cream, strained yogurt, black pepper, salt and spices. After the onion's skin is removed, the larger, external, layers (leaves) of onion bulbs are used as containers, so-called \"shirts\" for the meat stuffing. The remaining part of the onion is also used, mixed with the meat and fried on oil for a couple of minutes, to obtain the base of the stuffing. To extract the separate \"shirts\", the entire bulbs are cut on the top and then boiled until soft enough to be pried off, layer by layer. In order to prevent a further softening and crumbling, the bulbs should be blanched. The \"shirts\" are removed from the bulbs by slow and gentle finger pressure. Filled \"shirts\" are boiled slowly at low heat in broth. The level of liquid should be sufficient to cover the dolmas entirely. Onion dolma are usually served with dense natural yogurt.[citation needed ]\n\n[P7] (from Head cheese - Wikipedia)\nHead cheese\n\nHead cheese (Dutch: hoofdkaas) or souse or brawn is a meat jelly or terrine made of meat.[1] Somewhat similar to a jellied meatloaf,[1] it is made with flesh from the head of a calf or pig (less commonly a sheep or cow), typically set in aspic. It is usually eaten cold, at room temperature, or in a sandwich. Despite its name, the dish is not a cheese and contains no dairy products. The parts of the head used vary, and may include the tongue but do not commonly include the brain, eyes or ears. Trimmings from more commonly eaten cuts of pork and veal are often used, while the feet and heart are used less often.\n\n[P8] (from Dolma - Wikipedia)\nA regional specialty from Mardin is a mixed dolma platter. The sumac and Urfa pepper seasoned rice filling is first wrapped with onion layers, vine leaves, and cabbage. The remainder of the rice is used to fill eggplant, zucchini, and stuffing peppers. The wrapped onion dolma are added on the bottom of a deep cooking pot and the stuffed vegetables, cabbage rolls, and stuffed vine leaves are layered on top of the onion dolmas. The entire pot of dolmas are cooked in sumac flavored water.[87]\nDifferent forms of stuffed carrots are popular in some cuisines in West Asia, such as Armenian and Palestinian cuisine, usually they stuffed with rice and ground meat, and are cooked in tamarind sauce.[88][89][90]\nSeafood\nThere are also seafood variants of dolma. Stuffed mussels (Armenian: Լցոնած միդիա, or Միդիա տոլմա; Turkish: Midye dolma) may be filled with rice, onion, black pepper, allspice, lemon juice, pine nuts and salt.[91]\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2463,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1911,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 51.9
+}

@@ -1,0 +1,707 @@
+{
+ "id": "gen-069",
+ "question": "Who won the 1976 Formula One drivers' world championship?",
+ "category": "table",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Who won the 1976 Formula One drivers' world championship?",
+  "won 1976 Formula One drivers' world championship"
+ ],
+ "search_calls": [
+  {
+   "provider": "exa",
+   "query": "won 1976 Formula One drivers' world championship",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.969,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Who won the 1976 Formula One drivers' world championship?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.984,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Who won the 1976 Formula One drivers' world championship?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.187,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "won 1976 Formula One drivers' world championship",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.25,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "Who won the 1976 Formula One drivers' world championship?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.297,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "won 1976 Formula One drivers' world championship",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.406,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Who won the 1976 Formula One drivers' world championship?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.625,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "won 1976 Formula One drivers' world championship",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.687,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "exa": 2,
+  "wikipedia": 2,
+  "tavily": 2,
+  "jina": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "Who won the 1976 Formula One drivers' world championship?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/1976_Formula_One_season",
+    "title": "1976 Formula One season",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.formula1.com/en/results/1976/drivers",
+    "title": "1976 DRIVERS' STANDINGS",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.formulaonehistory.com/seasons/1976-f1-world-championship",
+    "title": "1976 F1 World Championship | Winner, Standings, Races | F1 History",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions",
+    "title": "List of Formula One World Drivers' Champions",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.formula1.com/en/information/drivers-hall-of-fame-james-hunt.4vRKjActuXEjrFBR9hzo2A",
+    "title": "James Hunt | Formula 1®",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://pitwall.app/seasons/1976-formula-1-world-championship",
+    "title": "1976 Formula 1 World Championship | Pitwall",
+    "provider": "tavily"
+   }
+  ],
+  "won 1976 Formula One drivers' world championship": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/1976_Formula_One_season",
+    "title": "1976 Formula One season",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.formula1.com/en/results/1976/drivers",
+    "title": "1976 DRIVERS' STANDINGS",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.formulaonehistory.com/seasons/1976-f1-world-championship",
+    "title": "1976 F1 World Championship | Winner, Standings, Races | F1 History",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions",
+    "title": "List of Formula One World Drivers' Champions",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.formula1.com/en/information/drivers-hall-of-fame-james-hunt.4vRKjActuXEjrFBR9hzo2A",
+    "title": "James Hunt | Formula 1®",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://pitwall.app/seasons/1976-formula-1-world-championship",
+    "title": "1976 Formula 1 World Championship | Pitwall",
+    "provider": "tavily"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.formulaonehistory.com/seasons/1976-f1-world-championship",
+   "site": "formulaonehistory.com",
+   "title": "1976 F1 World Championship | Winner, Standings, Races | F1 History",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 4970
+  },
+  {
+   "rank": 2,
+   "url": "https://en.wikipedia.org/wiki/1976_Formula_One_season",
+   "site": "en.wikipedia.org",
+   "title": "1976 Formula One season",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 37308
+  },
+  {
+   "rank": 3,
+   "url": "https://pitwall.app/seasons/1976-formula-1-world-championship",
+   "site": "pitwall.app",
+   "title": "1976 Formula 1 World Championship | Pitwall",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 4072
+  },
+  {
+   "rank": 4,
+   "url": "https://www.formula1.com/en/results/1976/drivers",
+   "site": "formula1.com",
+   "title": "1976 DRIVERS' STANDINGS",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1132
+  },
+  {
+   "rank": 5,
+   "url": "https://www.formula1.com/en/information/drivers-hall-of-fame-james-hunt.4vRKjActuXEjrFBR9hzo2A",
+   "site": "formula1.com",
+   "title": "James Hunt | Formula 1®",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 6500
+  },
+  {
+   "rank": 6,
+   "url": "https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions",
+   "site": "en.wikipedia.org",
+   "title": "List of Formula One World Drivers' Champions",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 20786
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/1976_Formula_One_season",
+   "title": "1976 Formula One season - Wikipedia",
+   "start": 0,
+   "context": "",
+   "words": 95,
+   "text": "1976 Formula One season\nThe 1976 Formula One season was the 30th season of FIA Formula One motor racing. It featured the 1976 World Championship of Drivers[1] and the 1976 International Cup for Formula 1 Manufacturers.[2] The two titles were contested over a 16-race series that began on 25 January and ended on 24 October.[3] Two non-championship races were also held during the season. In an extraordinarily political and dramatic season, the Drivers' Championship went to McLaren driver James Hunt by one point from Ferrari's defending champion Niki Lauda, although Ferrari took the Manufacturers' trophy."
+  },
+  {
+   "id": "P2",
+   "url": "https://www.formulaonehistory.com/seasons/1976-f1-world-championship",
+   "title": "1976 F1 World Championship",
+   "start": 0,
+   "context": "",
+   "words": 160,
+   "text": "The 1976 FIA Formula One World Championship began on 25 January and concluded on 24 October, over 16 race weekends. In addition to the championship rounds, two non-championship races were also held during the year.\nSeason\nThe World Drivers’ Championship was won by James Hunt, driving for McLaren, who secured the title by just one point ahead of Ferrari’s reigning champion Niki Lauda. Meanwhile, Ferrari claimed the Manufacturers’ Championship, highlighting the intense competition between the two teams during one of the most dramatic seasons in the sport’s history.\nThe championship battle between Hunt and Lauda was marked by a series of controversial and highly political incidents throughout the year. The first major dispute occurred at the Spanish Grand Prix, where Hunt initially crossed the line in first place but was later disqualified, handing victory to Lauda. Months afterwards, however, the decision was overturned on appeal, restoring Hunt’s win. Ferrari protested the ruling and, in response, boycotted the Austrian Grand Prix."
+  },
+  {
+   "id": "P3",
+   "url": "https://pitwall.app/seasons/1976-formula-1-world-championship",
+   "title": "1976 Formula 1 World Championship",
+   "start": 3637,
+   "context": "",
+   "words": 67,
+   "text": "The 1976 Formula 1 season included 16 Grands Prix, featuring teams and drivers competing across iconic circuits. From the opening race in Brazil to the finale in Japan, fans followed the action as drivers and teams competed for championship glory.\nJames Hunt won the Drivers' Championship, representing McLaren, with a total of 69 points. In the Constructors' Championship, Ferrari claimed victory, finishing the season with 83 points."
+  },
+  {
+   "id": "P4",
+   "url": "https://www.formulaonehistory.com/seasons/1976-f1-world-championship",
+   "title": "1976 F1 World Championship",
+   "start": 2826,
+   "context": "",
+   "words": 113,
+   "text": "The 1976 season also featured several other notable moments in Formula One history. The six-wheeled Tyrrell P34 made its appearance, becoming one of the most unusual and innovative car designs ever seen in the sport. The year also marked the final Formula One race for Chris Amon, widely regarded as one of the greatest drivers never to win a World Championship.\nAdditionally, the British Grand Prix that year became unique in Formula One history as the only championship race in which more than one female driver was entered, although neither driver succeeded in qualifying for the race.\n1976 Formula 1 Race Calendar\n1976 Formula 1 Race Results\nGrands Prix\n1976 Formula 1 Standings"
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/1976_Formula_One_season",
+   "title": "1976 Formula One season - Wikipedia",
+   "start": 2016,
+   "context": "",
+   "words": 144,
+   "text": "Teams and drivers\n[edit]\nThe following teams and drivers contested the 1976 World Championship of Drivers and the 1976 International Cup for Formula 1 Manufacturers.\nTeam and driver changes\n[edit]\n\n\n\n- Despite the success of Gordon Murray's Cosworth-powered cars, Bernie Ecclestone signed a deal with Italian motor manufacturer Alfa Romeo to use their large and powerful flat-12 engine. The engines were supplied for free, but they rendered the new BT45s, now in red Martini Racing livery, unreliable and overweight.[8]\n- 1974 champion Emerson Fittipaldi moved to his brother Wilson's team Fittipaldi Automotive, with Wilson taking on the role of manager instead of driver. Emerson's seat at McLaren was given to James Hunt.\n- The Shadow team which had entered into Formula One in the 1973 season under an American licence[9] received a British licence, thus becoming the first team to officially change its nationality.[10][11]"
+  },
+  {
+   "id": "P6",
+   "url": "https://www.formula1.com/en/information/drivers-hall-of-fame-james-hunt.4vRKjActuXEjrFBR9hzo2A",
+   "title": "James Hunt | Formula 1®",
+   "start": 3755,
+   "context": "",
+   "words": 105,
+   "text": "His closest friend among the drivers was Niki Lauda, with whom he became embroiled in a thrilling battle for the 1976 driving title. Lauda had been well in front until he was nearly killed in a fiery accident at the Nurburgring. James won that race and five others to force a championship showdown with the miraculously recovered Lauda in the last race of the season. It was so wet in Japan that Lauda decided it was too dangerous to race and parked his Ferrari after a couple of laps. Hunt stayed out in his McLaren and drove furiously to finish third and become World Champion."
+  },
+  {
+   "id": "P7",
+   "url": "https://www.formula1.com/en/information/drivers-hall-of-fame-james-hunt.4vRKjActuXEjrFBR9hzo2A",
+   "title": "James Hunt | Formula 1®",
+   "start": 2760,
+   "context": "",
+   "words": 172,
+   "text": "When Hesketh Racing arrived on the scene in 1974 the Formula 1 fraternity thought the team was a joke. The ridicule became grudging respect when James Hunt's Hesketh beat Niki Lauda's Ferrari to win the 1975 Dutch Grand Prix. At the end of that season, however, Lord Hesketh announced he could no longer afford trying to produce the next British World Champion and James was out of a job.\n\nFortunately, just prior to the start of the 1976 season he was the only experienced driver available to fill an unexpected vacancy when Emerson Fittipaldi left McLaren. James was immediately fast but only became a regular winner when he learned to control his explosive emotions, though he remained prone to temper tantrums. He attacked a driver and a marshal with his fists and on more than one occasion stood in the middle of the track screaming profane abuse at bemused opponents. James joked that his reputation for road rage made rivals move out of his way: \"because they thought I was barking mad!\""
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/1976_Formula_One_season",
+   "title": "1976 Formula One season - Wikipedia",
+   "start": 33747,
+   "context": "",
+   "words": 135,
+   "text": "See also\n[edit]\nNotes\n[edit]\n- ↑ Stommelen was originally entered in a RAM Racing Brabham BT44B but after the team's cars were impounded by the police, he was transferred into the spare factory Brabham BT45.\n- ↑ James Hunt originally finished first, but was disqualified for outside assistance, Niki Lauda, originally finished second, inherited the win.\nReferences\n[edit]\n- ↑ World Championship of Drivers, FIA Yearbook of Automobile Sport 1976, Orange section, pages 17 to 21\n- ↑ International Cup for Formula 1 Manufacturers, FIA Yearbook of Automobile Sport 1976, Orange section, page 21\n- ↑ \"1976 RACE RESULTS\". www.formula1.com. Archived from the original on 17 November 2020. Retrieved 29 November 2020.\n- ↑ Hope-Frost, Henry. \"Top 12: Ferrari‑free Grands Prix\". www.goodwood.com. Archived from the original on 7 February 2024. Retrieved 25 October 2023."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWho won the 1976 Formula One drivers' world championship?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from 1976 Formula One season - Wikipedia)\n1976 Formula One season\nThe 1976 Formula One season was the 30th season of FIA Formula One motor racing. It featured the 1976 World Championship of Drivers[1] and the 1976 International Cup for Formula 1 Manufacturers.[2] The two titles were contested over a 16-race series that began on 25 January and ended on 24 October.[3] Two non-championship races were also held during the season. In an extraordinarily political and dramatic season, the Drivers' Championship went to McLaren driver James Hunt by one point from Ferrari's defending champion Niki Lauda, although Ferrari took the Manufacturers' trophy.\n\n[P2] (from 1976 F1 World Championship)\nThe 1976 FIA Formula One World Championship began on 25 January and concluded on 24 October, over 16 race weekends. In addition to the championship rounds, two non-championship races were also held during the year.\nSeason\nThe World Drivers’ Championship was won by James Hunt, driving for McLaren, who secured the title by just one point ahead of Ferrari’s reigning champion Niki Lauda. Meanwhile, Ferrari claimed the Manufacturers’ Championship, highlighting the intense competition between the two teams during one of the most dramatic seasons in the sport’s history.\nThe championship battle between Hunt and Lauda was marked by a series of controversial and highly political incidents throughout the year. The first major dispute occurred at the Spanish Grand Prix, where Hunt initially crossed the line in first place but was later disqualified, handing victory to Lauda. Months afterwards, however, the decision was overturned on appeal, restoring Hunt’s win. Ferrari protested the ruling and, in response, boycotted the Austrian Grand Prix.\n\n[P3] (from 1976 Formula 1 World Championship)\nThe 1976 Formula 1 season included 16 Grands Prix, featuring teams and drivers competing across iconic circuits. From the opening race in Brazil to the finale in Japan, fans followed the action as drivers and teams competed for championship glory.\nJames Hunt won the Drivers' Championship, representing McLaren, with a total of 69 points. In the Constructors' Championship, Ferrari claimed victory, finishing the season with 83 points.\n\n[P4] (from 1976 F1 World Championship)\nThe 1976 season also featured several other notable moments in Formula One history. The six-wheeled Tyrrell P34 made its appearance, becoming one of the most unusual and innovative car designs ever seen in the sport. The year also marked the final Formula One race for Chris Amon, widely regarded as one of the greatest drivers never to win a World Championship.\nAdditionally, the British Grand Prix that year became unique in Formula One history as the only championship race in which more than one female driver was entered, although neither driver succeeded in qualifying for the race.\n1976 Formula 1 Race Calendar\n1976 Formula 1 Race Results\nGrands Prix\n1976 Formula 1 Standings\n\n[P5] (from 1976 Formula One season - Wikipedia)\nTeams and drivers\n[edit]\nThe following teams and drivers contested the 1976 World Championship of Drivers and the 1976 International Cup for Formula 1 Manufacturers.\nTeam and driver changes\n[edit]\n\n\n\n- Despite the success of Gordon Murray's Cosworth-powered cars, Bernie Ecclestone signed a deal with Italian motor manufacturer Alfa Romeo to use their large and powerful flat-12 engine. The engines were supplied for free, but they rendered the new BT45s, now in red Martini Racing livery, unreliable and overweight.[8]\n- 1974 champion Emerson Fittipaldi moved to his brother Wilson's team Fittipaldi Automotive, with Wilson taking on the role of manager instead of driver. Emerson's seat at McLaren was given to James Hunt.\n- The Shadow team which had entered into Formula One in the 1973 season under an American licence[9] received a British licence, thus becoming the first team to officially change its nationality.[10][11]\n\n[P6] (from James Hunt | Formula 1®)\nHis closest friend among the drivers was Niki Lauda, with whom he became embroiled in a thrilling battle for the 1976 driving title. Lauda had been well in front until he was nearly killed in a fiery accident at the Nurburgring. James won that race and five others to force a championship showdown with the miraculously recovered Lauda in the last race of the season. It was so wet in Japan that Lauda decided it was too dangerous to race and parked his Ferrari after a couple of laps. Hunt stayed out in his McLaren and drove furiously to finish third and become World Champion.\n\n[P7] (from James Hunt | Formula 1®)\nWhen Hesketh Racing arrived on the scene in 1974 the Formula 1 fraternity thought the team was a joke. The ridicule became grudging respect when James Hunt's Hesketh beat Niki Lauda's Ferrari to win the 1975 Dutch Grand Prix. At the end of that season, however, Lord Hesketh announced he could no longer afford trying to produce the next British World Champion and James was out of a job.\n\nFortunately, just prior to the start of the 1976 season he was the only experienced driver available to fill an unexpected vacancy when Emerson Fittipaldi left McLaren. James was immediately fast but only became a regular winner when he learned to control his explosive emotions, though he remained prone to temper tantrums. He attacked a driver and a marshal with his fists and on more than one occasion stood in the middle of the track screaming profane abuse at bemused opponents. James joked that his reputation for road rage made rivals move out of his way: \"because they thought I was barking mad!\"\n\n[P8] (from 1976 Formula One season - Wikipedia)\nSee also\n[edit]\nNotes\n[edit]\n- ↑ Stommelen was originally entered in a RAM Racing Brabham BT44B but after the team's cars were impounded by the police, he was transferred into the spare factory Brabham BT45.\n- ↑ James Hunt originally finished first, but was disqualified for outside assistance, Niki Lauda, originally finished second, inherited the win.\nReferences\n[edit]\n- ↑ World Championship of Drivers, FIA Yearbook of Automobile Sport 1976, Orange section, pages 17 to 21\n- ↑ International Cup for Formula 1 Manufacturers, FIA Yearbook of Automobile Sport 1976, Orange section, page 21\n- ↑ \"1976 RACE RESULTS\". www.formula1.com. Archived from the original on 17 November 2020. Retrieved 29 November 2020.\n- ↑ Hope-Frost, Henry. \"Top 12: Ferrari‑free Grands Prix\". www.goodwood.com. Archived from the original on 7 February 2024. Retrieved 25 October 2023.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2020,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1468,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 7.4
+}

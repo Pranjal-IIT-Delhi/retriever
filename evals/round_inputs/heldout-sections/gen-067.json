@@ -1,0 +1,745 @@
+{
+ "id": "gen-067",
+ "question": "On what date was Bhutan admitted to the United Nations?",
+ "category": "long_tail",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "On what date was Bhutan admitted to the United Nations?",
+  "Bhutan admitted United Nations"
+ ],
+ "search_calls": [
+  {
+   "provider": "exa",
+   "query": "Bhutan admitted United Nations",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.953,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "On what date was Bhutan admitted to the United Nations?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.25,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Bhutan admitted United Nations",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.359,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "On what date was Bhutan admitted to the United Nations?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.437,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "On what date was Bhutan admitted to the United Nations?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.734,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Bhutan admitted United Nations",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 4.0,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "On what date was Bhutan admitted to the United Nations?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 13.765,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Bhutan admitted United Nations",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 19.859,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 12.0,
+ "search_results": {
+  "On what date was Bhutan admitted to the United Nations?": [
+   {
+    "rank": 1,
+    "url": "https://www.mfa.gov.bt/pmbny/bhutan-and-the-un-2",
+    "title": "Bhutan and the UN – Permanent Mission of Bhutan to the United Nations",
+    "provider": "tavily"
+   },
+   {
+    "rank": 2,
+    "url": "https://bhutan.un.org/en/about/about-the-un",
+    "title": "About the UN in Bhutan | United Nations in Bhutan",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Member_states_of_the_United_Nations",
+    "title": "Member states of the United Nations",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.un.org/en/about-us/member-states",
+    "title": "Member States | United Nations",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.bhutanwiki.org/articles/bhutan-admission-to-the-united-nations",
+    "title": "Bhutan's Admission to the United Nations (1971) | BhutanWiki",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/Bhutan",
+    "title": "Bhutan",
+    "provider": "wikipedia"
+   }
+  ],
+  "Bhutan admitted United Nations": [
+   {
+    "rank": 1,
+    "url": "https://www.mfa.gov.bt/pmbny/bhutan-and-the-un-2",
+    "title": "Bhutan and the UN – Permanent Mission of Bhutan to the United Nations",
+    "provider": "tavily"
+   },
+   {
+    "rank": 2,
+    "url": "https://digitallibrary.un.org/record/655736",
+    "title": "Admission of Bhutan to membership in the United Nations : - United Nations Digital Library System",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://media.un.org/photo/en/asset/oun7/oun7674830",
+    "title": "Security Council Unanimously Agrees to Recommend ...",
+    "provider": "jina"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Member_states_of_the_United_Nations",
+    "title": "Member states of the United Nations",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.mfa.gov.bt/pmbny?p=575",
+    "title": "Bhutan and the UN – Permanent Mission of Bhutan to the United Nations",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/Bhutan",
+    "title": "Bhutan",
+    "provider": "wikipedia"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.bhutanwiki.org/articles/bhutan-admission-to-the-united-nations",
+   "site": "bhutanwiki.org",
+   "title": "Bhutan's Admission to the United Nations (1971) | BhutanWiki",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 4388
+  },
+  {
+   "rank": 2,
+   "url": "https://en.wikipedia.org/wiki/Bhutan",
+   "site": "en.wikipedia.org",
+   "title": "Bhutan",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 131356
+  },
+  {
+   "rank": 3,
+   "url": "https://www.mfa.gov.bt/pmbny/bhutan-and-the-un-2",
+   "site": "mfa.gov.bt",
+   "title": "Bhutan and the UN – Permanent Mission of Bhutan to the United Nations",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2298
+  },
+  {
+   "rank": 4,
+   "url": "https://www.mfa.gov.bt/pmbny?p=575",
+   "site": "mfa.gov.bt",
+   "title": "Bhutan and the UN – Permanent Mission of Bhutan to the United Nations",
+   "verdict": "duplicate",
+   "note": "same page as https://www.mfa.gov.bt/pmbny/bhutan-and-the-un-2",
+   "via": "",
+   "chars": 2298
+  },
+  {
+   "rank": 5,
+   "url": "https://digitallibrary.un.org/record/655736",
+   "site": "digitallibrary.un.org",
+   "title": "Admission of Bhutan to membership in the United Nations : - United Nations Digital Library System",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 552
+  },
+  {
+   "rank": 6,
+   "url": "https://bhutan.un.org/en/about/about-the-un",
+   "site": "bhutan.un.org",
+   "title": "About the UN in Bhutan | United Nations in Bhutan",
+   "verdict": "blocked",
+   "note": "HTTP 403",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://media.un.org/photo/en/asset/oun7/oun7674830",
+   "site": "media.un.org",
+   "title": "Security Council Unanimously Agrees to Recommend ...",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 8,
+   "url": "https://www.un.org/en/about-us/member-states",
+   "site": "un.org",
+   "title": "Member States | United Nations",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 6388
+  },
+  {
+   "rank": 9,
+   "url": "https://en.wikipedia.org/wiki/Member_states_of_the_United_Nations",
+   "site": "en.wikipedia.org",
+   "title": "Member states of the United Nations",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 76461
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://www.bhutanwiki.org/articles/bhutan-admission-to-the-united-nations",
+   "title": "Bhutan's Admission to the United Nations (1971) — BhutanWiki",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 123,
+   "text": "Bhutan's Admission to the United Nations (1971)\nFrom BhutanWiki, the people's encyclopedia of Bhutan · history · Verified\nThe Kingdom of Bhutan was admitted to the United Nations on 21 September 1971, becoming the organisation's 128th member state. The country had kept near-total diplomatic isolation for most of its history. India, which guided its foreign affairs under the Treaty of 1949, sponsored Bhutan's candidacy through the Security Council and General Assembly.[1]\nBhutan's entry into the UN followed a gradual opening that began under the Third Druk Gyalpo, Jigme Dorji Wangchuck, in the early 1960s. In 1962, Bhutan joined the Colombo Plan, its first multilateral organisation, to access technical and economic assistance for its development programmes. In 1966 it joined the Universal Postal Union.[2]"
+  },
+  {
+   "id": "P2",
+   "url": "https://www.mfa.gov.bt/pmbny/bhutan-and-the-un-2",
+   "title": "Bhutan and the UN",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 377,
+   "text": "The Kingdom of Bhutan was admitted as a member of the United Nations on 21st September 1971. This was following years of self-imposed isolation. Beginning in the early 1960s, Bhutan began a gradual process of opening itself to the outside world by joining the Universal Postal Union in 1961 and finally becoming a member of the UN in 1971.\nBhutan continues to attach great importance to the purposes and principles of the United Nations. The United Nations, with its universal scope and global membership and the spirit of multilateralism that the United Nations fosters, forms an integral part of Bhutan’s foreign policy.\nBhutan fully subscribes to the charter of the United Nations and accordingly has increased both the scope and content of relationship with the United Nations.\nFor Bhutan, the UN is extremely important both politically as well as economically. Politically, as an organization based on the principle of sovereign equality of its members, it provides a forum in which Bhutan can express its views and concerns on a wide range of issues on the international agenda. Economically, the UN and its specialized agencies are an important source of financial and technical assistance to the process of socio-economic development in Bhutan. Assistance from the UN and its specialized agencies has played a vital role in the process of modernization in Bhutan. The United Nations remains an important multilateral development partner.\nAs a member state of the UN, Bhutan continues to follow and participate in the work of the United Nations and its various processes.\nBhutan became a member of the Economic & Social Commission for Asia & Pacific (ESCAP) in 1972. In 1973, Bhutan joined the Non-Aligned Movement (NAM).\nOver the years, Bhutan has been involved in the numerous bodies of the UN. Bhutan has served on many important posts such as:\n- Vice President of the UN General Assembly.\n- President of the Trade and Development Board, UN Conference on Trade and Development (UNCTAD, Geneva).\n- Two terms as member of the UN Commission on Human Rights (Geneva).\n- Two terms as member of the Economic and Social Council (ECOSOC).\n- Chairman of the Third Committee during the 50th Anniversary Celebrations of the UN.\n- Member of the Bureau of the Group of Landlocked Developing Countries."
+  },
+  {
+   "id": "P3",
+   "url": "https://www.bhutanwiki.org/articles/bhutan-admission-to-the-united-nations",
+   "title": "Bhutan's Admission to the United Nations (1971) — BhutanWiki",
+   "start": 1823,
+   "context": "",
+   "header": "",
+   "words": 138,
+   "text": "India formally proposed Bhutan's admission, and the Security Council recommended the application to the General Assembly without opposition. The General Assembly voted to admit Bhutan on 21 September 1971.\nSignificance of Membership\nUN membership established Bhutan as a sovereign state in international eyes, formally recognising an independence that the 1949 treaty with India had left ambiguous. It also gave Bhutan access to UN development agencies and technical assistance programmes.\nIn 1971, the year Bhutan joined the UN, the Bangladesh Liberation War broke out. Bhutan recognised the newly independent Bangladesh in 1972 and signed a trade agreement with it that year.[5]\nJoining the Non-Aligned Movement (1973)\nBhutan joined the Non-Aligned Movement (NAM) at its Fourth Summit Conference in Algiers, Algeria, on 5 September 1973, seeking to avoid entanglement in Cold War power politics and to build relationships beyond India."
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Bhutan",
+   "title": "Bhutan - Wikipedia",
+   "start": 12573,
+   "context": "",
+   "header": "",
+   "words": 75,
+   "text": "In 1953, King Jigme Dorji Wangchuck established the country's legislature—a 130-member National Assembly—to promote a more democratic form of governance. In 1965, he set up a Royal Advisory Council, and in 1968 he formed a Cabinet. In 1971, Bhutan was admitted to the United Nations, having held observer status for three years. In July 1972, Jigme Singye Wangchuck ascended to the throne at the age of sixteen after the death of his father, Dorji Wangchuck."
+  },
+  {
+   "id": "P5",
+   "url": "https://digitallibrary.un.org/record/655736",
+   "title": "Admission of Bhutan to membership in the United Nations : - United Nations Digital Library System",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 83,
+   "text": "Admission of Bhutan to membership in the United Nations : - United Nations Digital Library System\n\n# Admission of Bhutan to membership in the United Nations : resolution / adopted by the General Assembly \n\n## Details \n\nTitle Admission of Bhutan to membership in the United Nations : resolution / adopted by the General Assembly\n\nAgenda A/8501 25 Admission of new Members to the United Nations.\n\nResolution A/RES/2751(XXVI)\n\nMeeting record A/PV.1934\n\nDraft resolution A/L.627 A/L.627/Add.1\n\nNote ADOPTED WITHOUT VOTE\n\nVote date 1971-09-21\n\n## Statistics"
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Bhutan",
+   "title": "Bhutan - Wikipedia",
+   "start": 10281,
+   "context": "",
+   "header": "",
+   "words": 139,
+   "text": "In the 18th century, the Bhutanese invaded and occupied the kingdom of Koch Bihar. In 1772, the Maharaja of Koch Bihar appealed to the British East India Company which assisted by ousting the Bhutanese and later attacking Bhutan itself in 1774. A peace treaty was signed in which Bhutan agreed to retreat to its pre-1730 borders. However, the peace was tenuous, and border skirmishes with the British were to continue for the next hundred years. The skirmishes eventually led to the Duar War (1864–65), a confrontation to control of the Bengal Duars. After Bhutan lost the war, the Treaty of Sinchula was signed between British India and Bhutan. As part of the war reparations, the Duars were ceded to the United Kingdom in exchange for a rent of ₹50,000. The treaty ended all hostilities between British India and Bhutan."
+  },
+  {
+   "id": "P7",
+   "url": "https://www.bhutanwiki.org/articles/bhutan-admission-to-the-united-nations",
+   "title": "Bhutan's Admission to the United Nations (1971) — BhutanWiki",
+   "start": 2761,
+   "context": "",
+   "header": "",
+   "words": 127,
+   "text": "Contacts at NAM summits led to diplomatic relations with Kuwait in 1983 and Nepal in 1984, at a time when Bhutan's bilateral relationships had been limited almost entirely to India.[2]\nExpansion of Diplomatic Relations\nAfter its UN admission, Bhutan joined specialised UN agencies and international organisations, including the World Health Organisation, UNESCO, and the International Monetary Fund. By the early 1980s, Bhutan had established embassies or permanent missions in New York, Geneva, New Delhi, Dhaka, and Kuwait City.\nIts foreign relations stayed selective. As of the early twenty-first century, Bhutan maintains formal diplomatic relations with a limited number of countries and has never established relations with any of the five permanent members of the UN Security Council: the United States, the United Kingdom, France, Russia and China.[6]"
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Bhutan",
+   "title": "Bhutan - Wikipedia",
+   "start": 3668,
+   "context": "",
+   "header": "",
+   "words": 64,
+   "text": "The arrangement continued under a new treaty with India in 1949, signed at Darjeeling, in which both countries recognised each other's sovereignty.[20]\nBhutan joined the United Nations in 1971 and currently has relations with 62 countries. While dependent on the Indian military, Bhutan maintains its own military units. The 2008 Constitution established a parliamentary government with an elected National Assembly and a National Council."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nOn what date was Bhutan admitted to the United Nations?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Bhutan's Admission to the United Nations (1971) — BhutanWiki)\nBhutan's Admission to the United Nations (1971)\nFrom BhutanWiki, the people's encyclopedia of Bhutan · history · Verified\nThe Kingdom of Bhutan was admitted to the United Nations on 21 September 1971, becoming the organisation's 128th member state. The country had kept near-total diplomatic isolation for most of its history. India, which guided its foreign affairs under the Treaty of 1949, sponsored Bhutan's candidacy through the Security Council and General Assembly.[1]\nBhutan's entry into the UN followed a gradual opening that began under the Third Druk Gyalpo, Jigme Dorji Wangchuck, in the early 1960s. In 1962, Bhutan joined the Colombo Plan, its first multilateral organisation, to access technical and economic assistance for its development programmes. In 1966 it joined the Universal Postal Union.[2]\n\n[P2] (from Bhutan and the UN)\nThe Kingdom of Bhutan was admitted as a member of the United Nations on 21st September 1971. This was following years of self-imposed isolation. Beginning in the early 1960s, Bhutan began a gradual process of opening itself to the outside world by joining the Universal Postal Union in 1961 and finally becoming a member of the UN in 1971.\nBhutan continues to attach great importance to the purposes and principles of the United Nations. The United Nations, with its universal scope and global membership and the spirit of multilateralism that the United Nations fosters, forms an integral part of Bhutan’s foreign policy.\nBhutan fully subscribes to the charter of the United Nations and accordingly has increased both the scope and content of relationship with the United Nations.\nFor Bhutan, the UN is extremely important both politically as well as economically. Politically, as an organization based on the principle of sovereign equality of its members, it provides a forum in which Bhutan can express its views and concerns on a wide range of issues on the international agenda. Economically, the UN and its specialized agencies are an important source of financial and technical assistance to the process of socio-economic development in Bhutan. Assistance from the UN and its specialized agencies has played a vital role in the process of modernization in Bhutan. The United Nations remains an important multilateral development partner.\nAs a member state of the UN, Bhutan continues to follow and participate in the work of the United Nations and its various processes.\nBhutan became a member of the Economic & Social Commission for Asia & Pacific (ESCAP) in 1972. In 1973, Bhutan joined the Non-Aligned Movement (NAM).\nOver the years, Bhutan has been involved in the numerous bodies of the UN. Bhutan has served on many important posts such as:\n- Vice President of the UN General Assembly.\n- President of the Trade and Development Board, UN Conference on Trade and Development (UNCTAD, Geneva).\n- Two terms as member of the UN Commission on Human Rights (Geneva).\n- Two terms as member of the Economic and Social Council (ECOSOC).\n- Chairman of the Third Committee during the 50th Anniversary Celebrations of the UN.\n- Member of the Bureau of the Group of Landlocked Developing Countries.\n\n[P3] (from Bhutan's Admission to the United Nations (1971) — BhutanWiki)\nIndia formally proposed Bhutan's admission, and the Security Council recommended the application to the General Assembly without opposition. The General Assembly voted to admit Bhutan on 21 September 1971.\nSignificance of Membership\nUN membership established Bhutan as a sovereign state in international eyes, formally recognising an independence that the 1949 treaty with India had left ambiguous. It also gave Bhutan access to UN development agencies and technical assistance programmes.\nIn 1971, the year Bhutan joined the UN, the Bangladesh Liberation War broke out. Bhutan recognised the newly independent Bangladesh in 1972 and signed a trade agreement with it that year.[5]\nJoining the Non-Aligned Movement (1973)\nBhutan joined the Non-Aligned Movement (NAM) at its Fourth Summit Conference in Algiers, Algeria, on 5 September 1973, seeking to avoid entanglement in Cold War power politics and to build relationships beyond India.\n\n[P4] (from Bhutan - Wikipedia)\nIn 1953, King Jigme Dorji Wangchuck established the country's legislature—a 130-member National Assembly—to promote a more democratic form of governance. In 1965, he set up a Royal Advisory Council, and in 1968 he formed a Cabinet. In 1971, Bhutan was admitted to the United Nations, having held observer status for three years. In July 1972, Jigme Singye Wangchuck ascended to the throne at the age of sixteen after the death of his father, Dorji Wangchuck.\n\n[P5] (from Admission of Bhutan to membership in the United Nations : - United Nations Digital Library System)\nAdmission of Bhutan to membership in the United Nations : - United Nations Digital Library System\n\n# Admission of Bhutan to membership in the United Nations : resolution / adopted by the General Assembly \n\n## Details \n\nTitle Admission of Bhutan to membership in the United Nations : resolution / adopted by the General Assembly\n\nAgenda A/8501 25 Admission of new Members to the United Nations.\n\nResolution A/RES/2751(XXVI)\n\nMeeting record A/PV.1934\n\nDraft resolution A/L.627 A/L.627/Add.1\n\nNote ADOPTED WITHOUT VOTE\n\nVote date 1971-09-21\n\n## Statistics\n\n[P6] (from Bhutan - Wikipedia)\nIn the 18th century, the Bhutanese invaded and occupied the kingdom of Koch Bihar. In 1772, the Maharaja of Koch Bihar appealed to the British East India Company which assisted by ousting the Bhutanese and later attacking Bhutan itself in 1774. A peace treaty was signed in which Bhutan agreed to retreat to its pre-1730 borders. However, the peace was tenuous, and border skirmishes with the British were to continue for the next hundred years. The skirmishes eventually led to the Duar War (1864–65), a confrontation to control of the Bengal Duars. After Bhutan lost the war, the Treaty of Sinchula was signed between British India and Bhutan. As part of the war reparations, the Duars were ceded to the United Kingdom in exchange for a rent of ₹50,000. The treaty ended all hostilities between British India and Bhutan.\n\n[P7] (from Bhutan's Admission to the United Nations (1971) — BhutanWiki)\nContacts at NAM summits led to diplomatic relations with Kuwait in 1983 and Nepal in 1984, at a time when Bhutan's bilateral relationships had been limited almost entirely to India.[2]\nExpansion of Diplomatic Relations\nAfter its UN admission, Bhutan joined specialised UN agencies and international organisations, including the World Health Organisation, UNESCO, and the International Monetary Fund. By the early 1980s, Bhutan had established embassies or permanent missions in New York, Geneva, New Delhi, Dhaka, and Kuwait City.\nIts foreign relations stayed selective. As of the early twenty-first century, Bhutan maintains formal diplomatic relations with a limited number of countries and has never established relations with any of the five permanent members of the UN Security Council: the United States, the United Kingdom, France, Russia and China.[6]\n\n[P8] (from Bhutan - Wikipedia)\nThe arrangement continued under a new treaty with India in 1949, signed at Darjeeling, in which both countries recognised each other's sovereignty.[20]\nBhutan joined the United Nations in 1971 and currently has relations with 62 countries. While dependent on the Indian military, Bhutan maintains its own military units. The 2008 Constitution established a parliamentary government with an elected National Assembly and a National Council.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2199,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1647,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 34.5
+}

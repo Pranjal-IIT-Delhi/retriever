@@ -1,0 +1,737 @@
+{
+ "id": "gen-150",
+ "question": "Why is the summit of Mount Everest the point on Earth's surface farthest from the planet's centre?",
+ "category": "false_premise",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Why is the summit of Mount Everest the point on Earth's surface farthest from the planet's centre?",
+  "summit Mount Everest point Earth's surface farthest planet's centre"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "summit Mount Everest point Earth's surface farthest planet's centre",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.906,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "summit Mount Everest point Earth's surface farthest planet's centre",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.187,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "summit Mount Everest point Earth's surface farthest planet's centre",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.203,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "Why is the summit of Mount Everest the point on Earth's surface farthest from the planet's centre?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.562,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Why is the summit of Mount Everest the point on Earth's surface farthest from the planet's centre?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.562,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Why is the summit of Mount Everest the point on Earth's surface farthest from the planet's centre?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.953,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "summit Mount Everest point Earth's surface farthest planet's centre",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.859,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Why is the summit of Mount Everest the point on Earth's surface farthest from the planet's centre?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 3.421,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "tavily": 2,
+  "exa": 2,
+  "jina": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "summit Mount Everest point Earth's surface farthest planet's centre": [
+   {
+    "rank": 1,
+    "url": "https://oceanservice.noaa.gov/facts/highestpoint.html",
+    "title": "What is the highest point on Earth as measured from Earth's center?",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/Summits_farthest_from_the_Earth's_center",
+    "title": "Summits farthest from the Earth's center",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://spacedaily.com/d-we-tend-to-think-everest-is-the-tallest-mountain-on-earth-but-if-you-measure-from-the-centre-of-the-planet-rather-than-from-sea-level-a-volcano-in-ecuador-called-chimborazo-wins-by-more-than-two-kil",
+    "title": "We tend to think Everest is the tallest mountain on Earth, but if you measure from the centre of the planet rather than from sea level, a volcano in Ecuador called Chimborazo wins by more than two kilometres",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Extremes_on_Earth",
+    "title": "Extremes on Earth",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://blogs.loc.gov/maps/2020/11/extremities-of-the-earth-farthest-point-from-the-center-of-the-earth/",
+    "title": "Extremities of the Earth: Farthest Point from the Center of the Earth | Worlds Revealed",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/List_of_highest_mountains_on_Earth",
+    "title": "List of highest mountains on Earth",
+    "provider": "wikipedia"
+   }
+  ],
+  "Why is the summit of Mount Everest the point on Earth's surface farthest from the planet's centre?": [
+   {
+    "rank": 1,
+    "url": "https://oceanservice.noaa.gov/facts/highestpoint.html",
+    "title": "What is the highest point on Earth as measured from Earth's center?",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/Chimborazo",
+    "title": "Chimborazo",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 3,
+    "url": "https://spacedaily.com/t-mount-everest-is-the-highest-point-above-sea-level-but-because-the-earth-bulges-at-the-equator-the-summit-of-a-volcano-in-ecuador-sits-farther-from-the-centre-of-the-planet-making-it-the-closest-pi",
+    "title": "The highest mountain on Earth is not the closest mountain to outer space — because the planet bulges outward at the equator, the summit of a volcano in Ecuador called Chimborazo sits farther from the center of the Earth than Mount Everest does, even though Everest is much taller",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Extremes_on_Earth",
+    "title": "Extremes on Earth",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://blogs.loc.gov/maps/2020/11/extremities-of-the-earth-farthest-point-from-the-center-of-the-earth/",
+    "title": "Extremities of the Earth: Farthest Point from the Center of the Earth | Worlds Revealed",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://scienceblog.com/mount-everest-is-the-highest-point-above-sea-level-but-because-the-earth-bulges-at-the-equator-the-summit-of-a-volcano-in-ecuador-sits-farther-from-the-centre-of-the-planet-making-it-the-closest-pi",
+    "title": "Mount Everest is the highest point above sea level, but because the Earth bulges at the equator, the summit of a volcano in Ecuador sits farther from the centre of the planet, making it the closest piece of land on Earth to outer space - ScienceBlog.com",
+    "provider": "tavily"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://en.wikipedia.org/wiki/Summits_farthest_from_the_Earth's_center",
+   "site": "en.wikipedia.org",
+   "title": "Summits farthest from the Earth's center",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 6867
+  },
+  {
+   "rank": 2,
+   "url": "https://en.wikipedia.org/wiki/Chimborazo",
+   "site": "en.wikipedia.org",
+   "title": "Chimborazo",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 21392
+  },
+  {
+   "rank": 3,
+   "url": "https://blogs.loc.gov/maps/2020/11/extremities-of-the-earth-farthest-point-from-the-center-of-the-earth/",
+   "site": "blogs.loc.gov",
+   "title": "Extremities of the Earth: Farthest Point from the Center of the Earth | Worlds Revealed",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 4185
+  },
+  {
+   "rank": 4,
+   "url": "https://spacedaily.com/d-we-tend-to-think-everest-is-the-tallest-mountain-on-earth-but-if-you-measure-from-the-centre-of-the-planet-rather-than-from-sea-level-a-volcano-in-ecuador-called-chimborazo-wins-by-more-than-two-kil",
+   "site": "spacedaily.com",
+   "title": "We tend to think Everest is the tallest mountain on Earth, but if you measure from the centre of the planet rather than from sea level, a volcano in Ecuador called Chimborazo wins by more than two kilometres",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 9855
+  },
+  {
+   "rank": 5,
+   "url": "https://spacedaily.com/t-mount-everest-is-the-highest-point-above-sea-level-but-because-the-earth-bulges-at-the-equator-the-summit-of-a-volcano-in-ecuador-sits-farther-from-the-centre-of-the-planet-making-it-the-closest-pi",
+   "site": "spacedaily.com",
+   "title": "The highest mountain on Earth is not the closest mountain to outer space — because the planet bulges outward at the equator, the summit of a volcano in Ecuador called Chimborazo sits farther from the center of the Earth than Mount Everest does, even though Everest is much taller",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 10118
+  },
+  {
+   "rank": 6,
+   "url": "https://scienceblog.com/mount-everest-is-the-highest-point-above-sea-level-but-because-the-earth-bulges-at-the-equator-the-summit-of-a-volcano-in-ecuador-sits-farther-from-the-centre-of-the-planet-making-it-the-closest-pi",
+   "site": "scienceblog.com",
+   "title": "Mount Everest is the highest point above sea level, but because the Earth bulges at the equator, the summit of a volcano in Ecuador sits farther from the centre of the planet, making it the closest piece of land on Earth to outer space - ScienceBlog.com",
+   "verdict": "failed",
+   "note": "HTTP 404",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/List_of_highest_mountains_on_Earth",
+   "site": "en.wikipedia.org",
+   "title": "List of highest mountains on Earth",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 8,
+   "url": "https://en.wikipedia.org/wiki/Extremes_on_Earth",
+   "site": "en.wikipedia.org",
+   "title": "Extremes on Earth",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 9,
+   "url": "https://oceanservice.noaa.gov/facts/highestpoint.html",
+   "site": "oceanservice.noaa.gov",
+   "title": "What is the highest point on Earth as measured from Earth's center?",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1812
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Summits_farthest_from_the_Earth's_center",
+   "title": "Summits farthest from the Earth's center - Wikipedia",
+   "start": 0,
+   "context": "",
+   "words": 95,
+   "text": "Summits farthest from the Earth's center\nAlthough Mount Everest is the point with the highest elevation above sea level on the Earth, it is not the summit that is farthest from the Earth's center.[1][2] Because of the equatorial bulge, the summit of Mount Chimborazo in the Andes is the point on the Earth that is farthest from the center, and is 2,168 m (7,113 ft) farther from the Earth's center than the summit of Everest.[1][2][3] The second-farthest summit, Huascarán, also in the Andes, is only about 10 metres closer to the Earth's center.\nBackground\n[edit]"
+  },
+  {
+   "id": "P2",
+   "url": "https://spacedaily.com/t-mount-everest-is-the-highest-point-above-sea-level-but-because-the-earth-bulges-at-the-equator-the-summit-of-a-volcano-in-ecuador-sits-farther-from-the-centre-of-the-planet-making-it-the-closest-pi",
+   "title": "The highest mountain on Earth is not the closest mountain to outer space — because the planet bulges outward at the equator, the summit of a volcano in Ecuador called Chimborazo sits farther from the center of the Earth than Mount Everest does, even though Everest is much taller",
+   "start": 3325,
+   "context": "",
+   "words": 145,
+   "text": "As detailed in [the United States National Oceanic and Atmospheric Administration’s National Ocean Service explanation of the specific reason Chimborazo (rather than Everest) is the point on Earth’s surface farthest from Earth’s centre](https://oceanservice.noaa.gov/facts/highestpoint.html), the specific magnitude of the equatorial bulge is approximately 21.3 kilometres — meaning that mean sea level at the equator is approximately 21.3 kilometres farther from the geometric centre of the planet than mean sea level is at the poles. A mountain located near the equator therefore starts, in essence, on a substantially higher “launchpad” than a mountain located at higher latitudes — and if the mountain is high enough (Chimborazo is 6,263 metres above local sea level) and the latitude is low enough (Chimborazo is 1 degree south of the equator), the specific summit elevation from the planet’s centre can exceed even Mount Everest’s substantially higher elevation above local sea level."
+  },
+  {
+   "id": "P3",
+   "url": "https://blogs.loc.gov/maps/2020/11/extremities-of-the-earth-farthest-point-from-the-center-of-the-earth/",
+   "title": "Extremities of the Earth: Farthest Point from the Center of the Earth | Worlds Revealed",
+   "start": 0,
+   "context": "",
+   "words": 164,
+   "text": "If you were asked the location of the furthest point from the center of the Earth, you would likely be inclined to state the summit of Mount Everest as an obvious choice. Looking at the 1862 pictorial map below would seem to confirm that it would be in the Himalayan Mountains of Asia. Fascinatingly, due to the shape of the Earth, this is not the case, but instead it is the summit of Mount Chimborazo in Ecuador, only the 39th tallest mountain in the the Andes!\n\nChimborazo wins this prize due to the shape of the planet. The Earth is not a perfect sphere but rather an oblate spheroid. Due to the pull of gravity on the planet, the earth bulges in the center around the equator. Mount Chimborazo, while not even close to the tallest mountain from sea level, sits squarely on this bulging equator and so is 7,096 ft (2,163 m) farther from the Earth’s center than the summit of Mount Everest!"
+  },
+  {
+   "id": "P4",
+   "url": "https://spacedaily.com/d-we-tend-to-think-everest-is-the-tallest-mountain-on-earth-but-if-you-measure-from-the-centre-of-the-planet-rather-than-from-sea-level-a-volcano-in-ecuador-called-chimborazo-wins-by-more-than-two-kil",
+   "title": "We tend to think Everest is the tallest mountain on Earth, but if you measure from the centre of the planet rather than from sea level, a volcano in Ecuador called Chimborazo wins by more than two kilometres",
+   "start": 1982,
+   "context": "",
+   "words": 126,
+   "text": "Any peak near the equator therefore begins its climb from ground that already stands about 21 kilometres farther from the centre of the Earth than equivalent ground near the poles.\n\nThe United States National Oceanic and Atmospheric Administration’s [National Ocean Service identifies Chimborazo, rather than Everest, as the point on Earth’s surface farthest from the centre of the planet](https://oceanservice.noaa.gov/facts/highestpoint.html). The geometry is why. Chimborazo sits about one and a half degrees south of the equator, almost exactly where the bulge is fattest. Everest sits near 28 degrees north, well up the curve where the planet has already begun to narrow.\n\nMeasure both from the core, and the lower mountain on the wider part of the Earth comes out ahead.\n\n## The bulge was mapped from nearby"
+  },
+  {
+   "id": "P5",
+   "url": "https://oceanservice.noaa.gov/facts/highestpoint.html",
+   "title": "The highest point above Earth’s center is the peak of Ecuador’s Mount Chimborazo, located just one degree south of the Equator where Earth’s bulge is greatest.",
+   "start": 0,
+   "context": "",
+   "words": 292,
+   "text": "The highest point above Earth’s center is the peak of Ecuador’s Mount Chimborazo, located just one degree south of the Equator where Earth’s bulge is greatest. | Infographic Text\nThe National Geodetic Survey (part of the National Ocean Service) measures and monitors our ever-changing planet by mapping its gravity field and determining the precise location of points on Earth’s surface. Measurements of the Earth contribute to a wide range of important activities, including mapping and charting, navigation, flood risk determination, transportation, land use, and ecosystem management.\nMount  Everest, located in Nepal and Tibet, is usually said to be the highest mountain  on Earth. Reaching 8,848  meters\n\tat its summit, Everest is indeed the highest point above global mean  sea level—the average level for the ocean surface from which elevations are  measured. But the summit of Mt. Everest is not the  farthest point from Earth’s center.\nEarth  is not a perfect sphere,  but is a bit thicker at the Equator due to the centrifugal force created by the  planet’s constant rotation. Because of this, the highest point above Earth’s  center is the peak of Ecuador’s Mount Chimborazo, located just one degree south  of the Equator where Earth’s bulge is greatest. The summit of Chimborazo is  6,268 meters \t\n\tabove sea  level. However, due to the Earth’s bulge, the summit of Chimborazo is over 2,072 meters \n \n\t\t\t\tfarther from the  center of the Earth than Everest’s peak. That makes Chimborazo the closest  point on Earth to the stars.  \nYou  may be surprised to learn that Everest is not the tallest mountain on Earth,  either. That honor belongs to Mauna Kea, a volcano on the Big Island of Hawaii.  Mauna Kea originates deep beneath the Pacific Ocean, and rises more than 10,210 meters  from base to peak."
+  },
+  {
+   "id": "P6",
+   "url": "https://spacedaily.com/d-we-tend-to-think-everest-is-the-tallest-mountain-on-earth-but-if-you-measure-from-the-centre-of-the-planet-rather-than-from-sea-level-a-volcano-in-ecuador-called-chimborazo-wins-by-more-than-two-kil",
+   "title": "We tend to think Everest is the tallest mountain on Earth, but if you measure from the centre of the planet rather than from sea level, a volcano in Ecuador called Chimborazo wins by more than two kilometres",
+   "start": 6356,
+   "context": "",
+   "words": 120,
+   "text": "Below them sits a queue of equatorial and near-equatorial peaks that also [beat Everest on this metric](https://en.wikipedia.org/wiki/Summits_farthest_from_the_Earth's_center). Yerupajá and Huandoy in Peru, Cotopaxi in Ecuador, and Kilimanjaro in Tanzania all clear it. By one count, at least 26 summits are farther from the centre of the Earth than Everest is, purely as a consequence of latitude. Everest is the highest point above the sea. On distance from the core, it does not make the top two dozen.\n\n## Which ruler you pick\n\nThe Chimborazo fact reads as trivia, and it circulates as trivia. What sits underneath it is a plainer point about measurement. Highest, tallest and farthest from the centre are three different questions, and they produce three different winners."
+  },
+  {
+   "id": "P7",
+   "url": "https://blogs.loc.gov/maps/2020/11/extremities-of-the-earth-farthest-point-from-the-center-of-the-earth/",
+   "title": "Extremities of the Earth: Farthest Point from the Center of the Earth | Worlds Revealed",
+   "start": 2881,
+   "context": "",
+   "words": 173,
+   "text": "78 years later in 1880, Edward Whymper, famous for being the first to summit the Matterhorn in the Alps, reached the top of Mount Chimborazo with Italian guides Louis Carrel and Jean-Antoine Carrel, becoming the first to record this achievement. His route became known as the Whymper route, and the tallest peak is named after him. Because critics doubted his accomplishment, he ascended to the summit a second time later the same year. In 1892, he published his observations of his journey around South America, titled Travels amongst the great Andes of the equator, which is available digitally on HathiTrust. Included are several maps of his route, including the one below that also features sketches of Chimborazo.\n\nMount Chimborazo continues to be a popular climb for adventurers from around the world as it looms dramatically over the surrounding landscape. For those willing to brave the ascent, they will be rewarded by standing on the farthest point of land from the center of the earth, not able to get any closer to the stars!"
+  },
+  {
+   "id": "P8",
+   "url": "https://spacedaily.com/d-we-tend-to-think-everest-is-the-tallest-mountain-on-earth-but-if-you-measure-from-the-centre-of-the-planet-rather-than-from-sea-level-a-volcano-in-ecuador-called-chimborazo-wins-by-more-than-two-kil",
+   "title": "We tend to think Everest is the tallest mountain on Earth, but if you measure from the centre of the planet rather than from sea level, a volcano in Ecuador called Chimborazo wins by more than two kilometres",
+   "start": 7136,
+   "context": "",
+   "words": 130,
+   "text": "Everest is the highest above sea level. Chimborazo is the farthest from the centre of the Earth. The tallest by base-to-summit rise is neither: that is Mauna Kea in Hawaii, which climbs more than 10,000 metres from the Pacific seafloor to its peak, most of it underwater.\n\nThe mountains stay where they are. What shifts is the reference point you measure from. Everest takes the title when the reference is the ocean surface, and Chimborazo takes it when the reference is the geometric centre of a spinning, bulging planet. Neither ranking is wrong, and neither is the whole story.\n\nFor a fact that mostly turns up on globes and in pub arguments, that is the part worth keeping: the winner depends entirely on where you decide to put the zero."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhy is the summit of Mount Everest the point on Earth's surface farthest from the planet's centre?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Summits farthest from the Earth's center - Wikipedia)\nSummits farthest from the Earth's center\nAlthough Mount Everest is the point with the highest elevation above sea level on the Earth, it is not the summit that is farthest from the Earth's center.[1][2] Because of the equatorial bulge, the summit of Mount Chimborazo in the Andes is the point on the Earth that is farthest from the center, and is 2,168 m (7,113 ft) farther from the Earth's center than the summit of Everest.[1][2][3] The second-farthest summit, Huascarán, also in the Andes, is only about 10 metres closer to the Earth's center.\nBackground\n[edit]\n\n[P2] (from The highest mountain on Earth is not the closest mountain to outer space — because the planet bulges outward at the equator, the summit of a volcano in Ecuador called Chimborazo sits farther from the center of the Earth than Mount Everest does, even though Everest is much taller)\nAs detailed in [the United States National Oceanic and Atmospheric Administration’s National Ocean Service explanation of the specific reason Chimborazo (rather than Everest) is the point on Earth’s surface farthest from Earth’s centre](https://oceanservice.noaa.gov/facts/highestpoint.html), the specific magnitude of the equatorial bulge is approximately 21.3 kilometres — meaning that mean sea level at the equator is approximately 21.3 kilometres farther from the geometric centre of the planet than mean sea level is at the poles. A mountain located near the equator therefore starts, in essence, on a substantially higher “launchpad” than a mountain located at higher latitudes — and if the mountain is high enough (Chimborazo is 6,263 metres above local sea level) and the latitude is low enough (Chimborazo is 1 degree south of the equator), the specific summit elevation from the planet’s centre can exceed even Mount Everest’s substantially higher elevation above local sea level.\n\n[P3] (from Extremities of the Earth: Farthest Point from the Center of the Earth | Worlds Revealed)\nIf you were asked the location of the furthest point from the center of the Earth, you would likely be inclined to state the summit of Mount Everest as an obvious choice. Looking at the 1862 pictorial map below would seem to confirm that it would be in the Himalayan Mountains of Asia. Fascinatingly, due to the shape of the Earth, this is not the case, but instead it is the summit of Mount Chimborazo in Ecuador, only the 39th tallest mountain in the the Andes!\n\nChimborazo wins this prize due to the shape of the planet. The Earth is not a perfect sphere but rather an oblate spheroid. Due to the pull of gravity on the planet, the earth bulges in the center around the equator. Mount Chimborazo, while not even close to the tallest mountain from sea level, sits squarely on this bulging equator and so is 7,096 ft (2,163 m) farther from the Earth’s center than the summit of Mount Everest!\n\n[P4] (from We tend to think Everest is the tallest mountain on Earth, but if you measure from the centre of the planet rather than from sea level, a volcano in Ecuador called Chimborazo wins by more than two kilometres)\nAny peak near the equator therefore begins its climb from ground that already stands about 21 kilometres farther from the centre of the Earth than equivalent ground near the poles.\n\nThe United States National Oceanic and Atmospheric Administration’s [National Ocean Service identifies Chimborazo, rather than Everest, as the point on Earth’s surface farthest from the centre of the planet](https://oceanservice.noaa.gov/facts/highestpoint.html). The geometry is why. Chimborazo sits about one and a half degrees south of the equator, almost exactly where the bulge is fattest. Everest sits near 28 degrees north, well up the curve where the planet has already begun to narrow.\n\nMeasure both from the core, and the lower mountain on the wider part of the Earth comes out ahead.\n\n## The bulge was mapped from nearby\n\n[P5] (from The highest point above Earth’s center is the peak of Ecuador’s Mount Chimborazo, located just one degree south of the Equator where Earth’s bulge is greatest.)\nThe highest point above Earth’s center is the peak of Ecuador’s Mount Chimborazo, located just one degree south of the Equator where Earth’s bulge is greatest. | Infographic Text\nThe National Geodetic Survey (part of the National Ocean Service) measures and monitors our ever-changing planet by mapping its gravity field and determining the precise location of points on Earth’s surface. Measurements of the Earth contribute to a wide range of important activities, including mapping and charting, navigation, flood risk determination, transportation, land use, and ecosystem management.\nMount  Everest, located in Nepal and Tibet, is usually said to be the highest mountain  on Earth. Reaching 8,848  meters\n\tat its summit, Everest is indeed the highest point above global mean  sea level—the average level for the ocean surface from which elevations are  measured. But the summit of Mt. Everest is not the  farthest point from Earth’s center.\nEarth  is not a perfect sphere,  but is a bit thicker at the Equator due to the centrifugal force created by the  planet’s constant rotation. Because of this, the highest point above Earth’s  center is the peak of Ecuador’s Mount Chimborazo, located just one degree south  of the Equator where Earth’s bulge is greatest. The summit of Chimborazo is  6,268 meters \t\n\tabove sea  level. However, due to the Earth’s bulge, the summit of Chimborazo is over 2,072 meters \n \n\t\t\t\tfarther from the  center of the Earth than Everest’s peak. That makes Chimborazo the closest  point on Earth to the stars.  \nYou  may be surprised to learn that Everest is not the tallest mountain on Earth,  either. That honor belongs to Mauna Kea, a volcano on the Big Island of Hawaii.  Mauna Kea originates deep beneath the Pacific Ocean, and rises more than 10,210 meters  from base to peak.\n\n[P6] (from We tend to think Everest is the tallest mountain on Earth, but if you measure from the centre of the planet rather than from sea level, a volcano in Ecuador called Chimborazo wins by more than two kilometres)\nBelow them sits a queue of equatorial and near-equatorial peaks that also [beat Everest on this metric](https://en.wikipedia.org/wiki/Summits_farthest_from_the_Earth's_center). Yerupajá and Huandoy in Peru, Cotopaxi in Ecuador, and Kilimanjaro in Tanzania all clear it. By one count, at least 26 summits are farther from the centre of the Earth than Everest is, purely as a consequence of latitude. Everest is the highest point above the sea. On distance from the core, it does not make the top two dozen.\n\n## Which ruler you pick\n\nThe Chimborazo fact reads as trivia, and it circulates as trivia. What sits underneath it is a plainer point about measurement. Highest, tallest and farthest from the centre are three different questions, and they produce three different winners.\n\n[P7] (from Extremities of the Earth: Farthest Point from the Center of the Earth | Worlds Revealed)\n78 years later in 1880, Edward Whymper, famous for being the first to summit the Matterhorn in the Alps, reached the top of Mount Chimborazo with Italian guides Louis Carrel and Jean-Antoine Carrel, becoming the first to record this achievement. His route became known as the Whymper route, and the tallest peak is named after him. Because critics doubted his accomplishment, he ascended to the summit a second time later the same year. In 1892, he published his observations of his journey around South America, titled Travels amongst the great Andes of the equator, which is available digitally on HathiTrust. Included are several maps of his route, including the one below that also features sketches of Chimborazo.\n\nMount Chimborazo continues to be a popular climb for adventurers from around the world as it looms dramatically over the surrounding landscape. For those willing to brave the ascent, they will be rewarded by standing on the farthest point of land from the center of the earth, not able to get any closer to the stars!\n\n[P8] (from We tend to think Everest is the tallest mountain on Earth, but if you measure from the centre of the planet rather than from sea level, a volcano in Ecuador called Chimborazo wins by more than two kilometres)\nEverest is the highest above sea level. Chimborazo is the farthest from the centre of the Earth. The tallest by base-to-summit rise is neither: that is Mauna Kea in Hawaii, which climbs more than 10,000 metres from the Pacific seafloor to its peak, most of it underwater.\n\nThe mountains stay where they are. What shifts is the reference point you measure from. Everest takes the title when the reference is the ocean surface, and Chimborazo takes it when the reference is the geometric centre of a spinning, bulging planet. Neither ranking is wrong, and neither is the whole story.\n\nFor a fact that mostly turns up on globes and in pub arguments, that is the part worth keeping: the winner depends entirely on where you decide to put the zero.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2601,
+ "input_tokens_system": 552,
+ "input_tokens_user": 2049,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 8.3
+}

@@ -1,0 +1,691 @@
+{
+ "id": "gen-051",
+ "question": "What is the Unicode code point of the euro currency symbol?",
+ "category": "table",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "What is the Unicode code point of the euro currency symbol?",
+  "Unicode code point euro currency symbol"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "What is the Unicode code point of the euro currency symbol?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.318,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "What is the Unicode code point of the euro currency symbol?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.148,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "Unicode code point euro currency symbol",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.451,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Unicode code point euro currency symbol",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 43.838,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "ddgs": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 1,
+ "wikimedia_wait_seconds": 43.0,
+ "search_results": {
+  "What is the Unicode code point of the euro currency symbol?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Currency_symbol",
+    "title": "Currency symbol",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://graphemica.com/€",
+    "title": "€ • euro sign (U+20AC) @ Graphemica",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Euro_sign",
+    "title": "Euro sign",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.i2symbol.com/symbols/currency",
+    "title": "Currency Symbols (Copy and Paste) € £ $ ¥ – Unicode Money Signs...",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Currency_Symbols_%28Unicode_block%29",
+    "title": "Currency Symbols (Unicode block)",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://invisisymboldash.vercel.app/symbols/currency/euro/",
+    "title": "Euro - Copy and Paste | Invisible Symbol",
+    "provider": "ddgs"
+   }
+  ],
+  "Unicode code point euro currency symbol": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Currency_symbol",
+    "title": "Currency symbol",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://graphemica.com/€",
+    "title": "€ • euro sign (U+20AC) @ Graphemica",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Euro_sign",
+    "title": "Euro sign",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.i2symbol.com/symbols/currency",
+    "title": "Currency Symbols (Copy and Paste) € £ $ ¥ – Unicode Money Signs...",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Currency_Symbols_%28Unicode_block%29",
+    "title": "Currency Symbols (Unicode block)",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://wumbo.net/symbols/euro-sign/",
+    "title": "Euro Sign Symbol (€)",
+    "provider": "ddgs"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://graphemica.com/€",
+   "site": "graphemica.com",
+   "title": "€ • euro sign (U+20AC) @ Graphemica",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 2,
+   "url": "https://en.wikipedia.org/wiki/Currency_symbol",
+   "site": "en.wikipedia.org",
+   "title": "Currency symbol",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 19868
+  },
+  {
+   "rank": 3,
+   "url": "https://en.wikipedia.org/wiki/Currency_Symbols_%28Unicode_block%29",
+   "site": "en.wikipedia.org",
+   "title": "Currency Symbols (Unicode block)",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 18540
+  },
+  {
+   "rank": 4,
+   "url": "https://invisisymboldash.vercel.app/symbols/currency/euro/",
+   "site": "invisisymboldash.vercel.app",
+   "title": "Euro - Copy and Paste | Invisible Symbol",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 5,
+   "url": "https://www.i2symbol.com/symbols/currency",
+   "site": "i2symbol.com",
+   "title": "Currency Symbols (Copy and Paste) € £ $ ¥ – Unicode Money Signs...",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 6,
+   "url": "https://wumbo.net/symbols/euro-sign/",
+   "site": "wumbo.net",
+   "title": "Euro Sign Symbol (€)",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/Euro_sign",
+   "site": "en.wikipedia.org",
+   "title": "Euro sign",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 10127
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Euro_sign",
+   "title": "Euro sign - Wikipedia",
+   "start": 5236,
+   "context": "",
+   "header": "",
+   "words": 120,
+   "text": "In 1998, the Unicode Consortium allocated a unique codepoint (U+20AC € EURO SIGN) to this currency sign, with the release of Unicode 2.1,[17] but it was still some time before many vendors integrated Unicode into their operating systems and applications.\nEntry methods\n[edit]\nDepending on keyboard layout and the operating system, there is a variety of ways to enter the symbol. The symbol is engraved on most keyboards used in Europe.\nSee also\n[edit]\n- Currency symbol § List of currency symbols currently in use\n- U+20A0 ₠ EURO-CURRENCY SIGN (for the European Currency Unit, the unit of account of the European Community) and conceptual ancestor ot the euro.\n- Representative glyph – Non-specific archetype to represent a grapheme\nNotes"
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Currency_Symbols_%28Unicode_block%29",
+   "title": "Currency Symbols (Unicode block) - Wikipedia",
+   "start": 766,
+   "context": "",
+   "header": "",
+   "words": 122,
+   "text": "Currency Symbols is a Unicode block containing characters for representing unique monetary signs. Many currency signs can be found in other Unicode blocks, especially when the currency symbol is unique to a country that uses a script not generally used outside that country.\nThe display of Unicode currency symbols among various typefaces is inconsistent, more so than other characters in the repertoire. The French franc sign (U+20A3) is typically displayed as a struck-through F (\n ), but alternate versions of the sign include an Fr ligature (\n , as originally transcribed in the Unicode standard through version 2.0) and a double-struck through gamma (\n ). The peseta sign (U+20A7), inherited from code page 437, is usually displayed as a Pts ligature ("
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Currency_Symbols_%28Unicode_block%29",
+   "title": "Currency Symbols (Unicode block) - Wikipedia",
+   "start": 113,
+   "context": "Currency Symbols (Unicode block)",
+   "header": "| Currency Symbols |  | \n|---|---|\n| Range | U+20A0..U+20CF (48 code points) |",
+   "words": 161,
+   "text": "| Plane | BMP | \n| Scripts | Common | \n| Symbol sets | Currency signs | \n| Assigned | 37 code points | \n| Unused | 11 reserved code points | \n| Unicode Version History |  | \n| 1.0.0 (1991) | 11 (+11) | \n| 2.0 (1996) | 12 (+1) | \n| 2.1 (1998) | 13 (+1) | \n| 3.0 (1999) | 16 (+3) | \n| 3.2 (2002) | 18 (+2) | \n| 4.1 (2005) | 22 (+4) | \n| 5.2 (2009) | 25 (+3) | \n| 6.0 (2010) | 26 (+1) | \n| 6.2 (2012) | 27 (+1) | \n| 7.0 (2014) | 30 (+3) | \n| 8.0 (2015) | 31 (+1) | \n| 10.0 (2017) | 32 (+1) | \n| 14.0 (2021) | 33 (+1) | \n| 17.0 (2025) | 34 (+1) | \n| 18.0 (2026) | 37 (+3) | \n| Unicode documentation |  | \n| Code chart ∣ Web page |  | \n| Note: [1][2] |  |"
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Currency_Symbols_%28Unicode_block%29",
+   "title": "Currency Symbols (Unicode block) - Wikipedia",
+   "start": 3353,
+   "context": "History",
+   "header": "| Version | Final code points[a] | Count | UTC ID | L2 ID | WG2 ID | Document | \n|---|---|---|---|---|---|---|",
+   "words": 174,
+   "text": "|  |  |  |  |  | N1539 | Table of Replies and Feedback on Amendment 7 – Hebrew etc., 1997-01-29 | \n|  |  |  |  | L2/97-127 | N1563 | Paterson, Bruce (1997-05-27), Draft Report on JTC1 letter ballot on DAM No. 7 to ISO/IEC 10646-1 (33 additional characters) | \n|  |  |  |  |  | N1572 | Paterson, Bruce (1997-06-23), Almost Final Text – DAM 7 – 33 additional characters | \n|  |  |  |  | L2/97-288 | N1603 | Umamaheswaran, V. S. (1997-10-24), \"5.3.3\", Unconfirmed Meeting Minutes, WG 2 Meeting # 33, Heraklion, Crete, Greece, 20 June – 4 July 1997 | \n| 2.1 | U+20AC | 1 |  |  | N1567 | Ross, Hugh McGregor (1997-06-06), The Euro Currency Symbol | \n|  |  |  |  | L2/97-081 | N1566 | Umamaheswaran, V. S. (1997-06-23), EURO in ISO 10646 | \n|  |  |  |  | L2/97-288 | N1603 | Umamaheswaran, V. S. (1997-10-24), \"8.24.3\", Unconfirmed Meeting Minutes, WG 2 Meeting # 33, Heraklion, Crete, Greece, 20 June – 4 July 1997 |"
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Euro_sign",
+   "title": "Euro sign - Wikipedia",
+   "start": 3381,
+   "context": "",
+   "header": "",
+   "words": 143,
+   "text": "Prices of items costing less than one euro are often written using a local abbreviation like ct. (particularly in Spain and Lithuania); c. (Ireland); Λ (Greece (lambda)); snt. or written -, without any symbol (Finland). For example, 10 cents may be written as 10 ct., 10c., 10Λ, 10 snt. or -,10, depending on location. The US style ¢ is rarely seen in formal contexts. In all cases, prices may be written as decimals, e.g. €0.07 or 0,07 €, according to national conventions.\nUse on computers and mobile phones\n[edit]\nThe euro is encoded in Unicode as U+20AC € EURO SIGN. In modern computer systems and mobile phones, this is the only codepoint used. When first introduced, however, work to retrofit the symbol into crowded pre-existing character set standards and vendor-specific schemas presented challenges that were not fully resolved until widespread adoption of Unicode."
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Currency_symbol",
+   "title": "Currency symbol - Wikipedia",
+   "start": 8109,
+   "context": "List of currency symbols currently in use",
+   "header": "",
+   "words": 250,
+   "text": "| — SSP | pound | South Sudanese pound | Also represented by £[17] |  | \n| — P | pula | Botswana pula |  |  | \n| — Q | quetzal | Guatemalan quetzal |  |  | \n| — q | qintar | Albanian qintar | Fraction A centesimal subdivision of the lek |  | \n| — R | rand | South African rand |  |  | \n| ﷼ | rial | Iranian rial | Rl is singular and Rls is plural | U+FDFC ﷼ RIAL SIGN | \n| — | rial | Yemeni rial | Rl is singular and Rls is plural |  | \n|  | riyal | Saudi riyal | This code point for this symbol was added to Unicode in September 2025 and will take time to be implemented in computer fonts. In the meantime, it may be rendered as a question mark, box, or other symbol instead of the intended character. | U+20C1  SAUDI RIYAL SIGN | \n|   | rial | Omani rial |  | U+20C4  OMANI RIAL SIGN | \n| — | rial | Qatari riyal |  |  | \n| ៛ CR | riel | Cambodian riel |  | U+17DB ៛ KHMER CURRENCY SYMBOL RIEL | \n| — RM | ringgit | Malaysian ringgit |  |  | \n|  руб | rubel | Belarusian rubel |  |  | \n| ₽ руб | ruble | Russian ruble |  | U+20BD ₽ RUBLE SIGN | \n|   | rufiyaa | Maldivian rufiyaa |  | U+20C2  RUFIYAA SIGN |"
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Currency_symbol",
+   "title": "Currency symbol - Wikipedia",
+   "start": 3662,
+   "context": "List of currency symbols currently in use",
+   "header": "",
+   "words": 270,
+   "text": "| — | dinar | Jordanian dinar |  |  | \n| — | dinar | Kuwaiti dinar |  |  | \n| — | dinar | Libyan dinar |  |  | \n| — | dinar | Tunisian dinar |  |  | \n| — | dirham | Moroccan dirham | Dh is the singular and Dhs is the plural |  | \n|   | dirham | Emirati dirham |  | U+20C3  UAE DIRHAM SIGN | \n| — Db | dobra | São Tomé and Príncipe dobra |  |  | \n| $ | dollar |  | May appear with two bars (  ) rather than one ;  considered in Unicode as a style variant (allograph) with the same codepoint. | U+0024 $ DOLLAR SIGN | \n|  | peso [11] |  | The Philippine peso has its own symbol, see below |  | \n|  | other |  |  |  | \n| ₫ | dong | Vietnamese đồng |  | U+20AB ₫ DONG SIGN | \n| ֏ | dram | Armenian dram |  | U+058F ֏ ARMENIAN DRAM SIGN | \n| € | euro | Euro | This euro sign is used in all scripts used in the Eurozone countries (Latin, Cyrillic, Greek) The pre-euro U+20A0 ₠ EURO-CURRENCY SIGN is obsolete. | U+20AC € EURO SIGN | \n| فلس فلوس | fils | fils | Fraction 1⁄1000 or 1⁄100 of various Arabic country currencies; see also falus. فلس is singular while فلوس is plural |  | \n| ƒ fl | florin | Aruban florin | or an italic f with descender (f). See also florin sign. | U+0192 ƒ LATIN SMALL LETTER F WITH HOOK |"
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Currency_symbol",
+   "title": "Currency symbol - Wikipedia",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 172,
+   "text": "Currency symbol\n\nA currency symbol or currency sign is a graphic symbol used to denote a currency unit.[1] Usually it is defined by a monetary authority, such as the national central bank for the currency concerned.\nA symbol may be positioned in various ways, according to national convention: before, after or between the numeric amounts: $2.50, 2,50€ and 2\n 50.\nSymbols are neither defined nor listed by international standard ISO 4217, which only assigns three-letter codes.\nThe generic currency sign (¤) is used as a placeholder.\nUsage\n[edit]\nWhen writing currency amounts, the location of the symbol varies by language. For currencies in English-speaking countries and in most of Latin America,[a] the symbol is placed before the amount, as in $20.50. In most other countries, including many in Europe and Francophone Canada, the symbol is placed after the amount, as in 20,50 €. Exceptionally, the symbol for the Cape Verdean escudo (like the now-lapsed Portuguese escudo, to which it was formerly pegged) is placed in the decimal separator position, as in 2"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhat is the Unicode code point of the euro currency symbol?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Euro sign - Wikipedia)\nIn 1998, the Unicode Consortium allocated a unique codepoint (U+20AC € EURO SIGN) to this currency sign, with the release of Unicode 2.1,[17] but it was still some time before many vendors integrated Unicode into their operating systems and applications.\nEntry methods\n[edit]\nDepending on keyboard layout and the operating system, there is a variety of ways to enter the symbol. The symbol is engraved on most keyboards used in Europe.\nSee also\n[edit]\n- Currency symbol § List of currency symbols currently in use\n- U+20A0 ₠ EURO-CURRENCY SIGN (for the European Currency Unit, the unit of account of the European Community) and conceptual ancestor ot the euro.\n- Representative glyph – Non-specific archetype to represent a grapheme\nNotes\n\n[P2] (from Currency Symbols (Unicode block) - Wikipedia)\nCurrency Symbols is a Unicode block containing characters for representing unique monetary signs. Many currency signs can be found in other Unicode blocks, especially when the currency symbol is unique to a country that uses a script not generally used outside that country.\nThe display of Unicode currency symbols among various typefaces is inconsistent, more so than other characters in the repertoire. The French franc sign (U+20A3) is typically displayed as a struck-through F (\n ), but alternate versions of the sign include an Fr ligature (\n , as originally transcribed in the Unicode standard through version 2.0) and a double-struck through gamma (\n ). The peseta sign (U+20A7), inherited from code page 437, is usually displayed as a Pts ligature (\n\n[P3] (from Currency Symbols (Unicode block) - Wikipedia; Currency Symbols (Unicode block))\n| Currency Symbols |  | \n|---|---|\n| Range | U+20A0..U+20CF (48 code points) |\n| Plane | BMP | \n| Scripts | Common | \n| Symbol sets | Currency signs | \n| Assigned | 37 code points | \n| Unused | 11 reserved code points | \n| Unicode Version History |  | \n| 1.0.0 (1991) | 11 (+11) | \n| 2.0 (1996) | 12 (+1) | \n| 2.1 (1998) | 13 (+1) | \n| 3.0 (1999) | 16 (+3) | \n| 3.2 (2002) | 18 (+2) | \n| 4.1 (2005) | 22 (+4) | \n| 5.2 (2009) | 25 (+3) | \n| 6.0 (2010) | 26 (+1) | \n| 6.2 (2012) | 27 (+1) | \n| 7.0 (2014) | 30 (+3) | \n| 8.0 (2015) | 31 (+1) | \n| 10.0 (2017) | 32 (+1) | \n| 14.0 (2021) | 33 (+1) | \n| 17.0 (2025) | 34 (+1) | \n| 18.0 (2026) | 37 (+3) | \n| Unicode documentation |  | \n| Code chart ∣ Web page |  | \n| Note: [1][2] |  |\n\n[P4] (from Currency Symbols (Unicode block) - Wikipedia; History)\n| Version | Final code points[a] | Count | UTC ID | L2 ID | WG2 ID | Document | \n|---|---|---|---|---|---|---|\n|  |  |  |  |  | N1539 | Table of Replies and Feedback on Amendment 7 – Hebrew etc., 1997-01-29 | \n|  |  |  |  | L2/97-127 | N1563 | Paterson, Bruce (1997-05-27), Draft Report on JTC1 letter ballot on DAM No. 7 to ISO/IEC 10646-1 (33 additional characters) | \n|  |  |  |  |  | N1572 | Paterson, Bruce (1997-06-23), Almost Final Text – DAM 7 – 33 additional characters | \n|  |  |  |  | L2/97-288 | N1603 | Umamaheswaran, V. S. (1997-10-24), \"5.3.3\", Unconfirmed Meeting Minutes, WG 2 Meeting # 33, Heraklion, Crete, Greece, 20 June – 4 July 1997 | \n| 2.1 | U+20AC | 1 |  |  | N1567 | Ross, Hugh McGregor (1997-06-06), The Euro Currency Symbol | \n|  |  |  |  | L2/97-081 | N1566 | Umamaheswaran, V. S. (1997-06-23), EURO in ISO 10646 | \n|  |  |  |  | L2/97-288 | N1603 | Umamaheswaran, V. S. (1997-10-24), \"8.24.3\", Unconfirmed Meeting Minutes, WG 2 Meeting # 33, Heraklion, Crete, Greece, 20 June – 4 July 1997 |\n\n[P5] (from Euro sign - Wikipedia)\nPrices of items costing less than one euro are often written using a local abbreviation like ct. (particularly in Spain and Lithuania); c. (Ireland); Λ (Greece (lambda)); snt. or written -, without any symbol (Finland). For example, 10 cents may be written as 10 ct., 10c., 10Λ, 10 snt. or -,10, depending on location. The US style ¢ is rarely seen in formal contexts. In all cases, prices may be written as decimals, e.g. €0.07 or 0,07 €, according to national conventions.\nUse on computers and mobile phones\n[edit]\nThe euro is encoded in Unicode as U+20AC € EURO SIGN. In modern computer systems and mobile phones, this is the only codepoint used. When first introduced, however, work to retrofit the symbol into crowded pre-existing character set standards and vendor-specific schemas presented challenges that were not fully resolved until widespread adoption of Unicode.\n\n[P6] (from Currency symbol - Wikipedia; List of currency symbols currently in use)\n| — SSP | pound | South Sudanese pound | Also represented by £[17] |  | \n| — P | pula | Botswana pula |  |  | \n| — Q | quetzal | Guatemalan quetzal |  |  | \n| — q | qintar | Albanian qintar | Fraction A centesimal subdivision of the lek |  | \n| — R | rand | South African rand |  |  | \n| ﷼ | rial | Iranian rial | Rl is singular and Rls is plural | U+FDFC ﷼ RIAL SIGN | \n| — | rial | Yemeni rial | Rl is singular and Rls is plural |  | \n|  | riyal | Saudi riyal | This code point for this symbol was added to Unicode in September 2025 and will take time to be implemented in computer fonts. In the meantime, it may be rendered as a question mark, box, or other symbol instead of the intended character. | U+20C1  SAUDI RIYAL SIGN | \n|   | rial | Omani rial |  | U+20C4  OMANI RIAL SIGN | \n| — | rial | Qatari riyal |  |  | \n| ៛ CR | riel | Cambodian riel |  | U+17DB ៛ KHMER CURRENCY SYMBOL RIEL | \n| — RM | ringgit | Malaysian ringgit |  |  | \n|  руб | rubel | Belarusian rubel |  |  | \n| ₽ руб | ruble | Russian ruble |  | U+20BD ₽ RUBLE SIGN | \n|   | rufiyaa | Maldivian rufiyaa |  | U+20C2  RUFIYAA SIGN |\n\n[P7] (from Currency symbol - Wikipedia; List of currency symbols currently in use)\n| — | dinar | Jordanian dinar |  |  | \n| — | dinar | Kuwaiti dinar |  |  | \n| — | dinar | Libyan dinar |  |  | \n| — | dinar | Tunisian dinar |  |  | \n| — | dirham | Moroccan dirham | Dh is the singular and Dhs is the plural |  | \n|   | dirham | Emirati dirham |  | U+20C3  UAE DIRHAM SIGN | \n| — Db | dobra | São Tomé and Príncipe dobra |  |  | \n| $ | dollar |  | May appear with two bars (  ) rather than one ;  considered in Unicode as a style variant (allograph) with the same codepoint. | U+0024 $ DOLLAR SIGN | \n|  | peso [11] |  | The Philippine peso has its own symbol, see below |  | \n|  | other |  |  |  | \n| ₫ | dong | Vietnamese đồng |  | U+20AB ₫ DONG SIGN | \n| ֏ | dram | Armenian dram |  | U+058F ֏ ARMENIAN DRAM SIGN | \n| € | euro | Euro | This euro sign is used in all scripts used in the Eurozone countries (Latin, Cyrillic, Greek) The pre-euro U+20A0 ₠ EURO-CURRENCY SIGN is obsolete. | U+20AC € EURO SIGN | \n| فلس فلوس | fils | fils | Fraction 1⁄1000 or 1⁄100 of various Arabic country currencies; see also falus. فلس is singular while فلوس is plural |  | \n| ƒ fl | florin | Aruban florin | or an italic f with descender (f). See also florin sign. | U+0192 ƒ LATIN SMALL LETTER F WITH HOOK |\n\n[P8] (from Currency symbol - Wikipedia)\nCurrency symbol\n\nA currency symbol or currency sign is a graphic symbol used to denote a currency unit.[1] Usually it is defined by a monetary authority, such as the national central bank for the currency concerned.\nA symbol may be positioned in various ways, according to national convention: before, after or between the numeric amounts: $2.50, 2,50€ and 2\n 50.\nSymbols are neither defined nor listed by international standard ISO 4217, which only assigns three-letter codes.\nThe generic currency sign (¤) is used as a placeholder.\nUsage\n[edit]\nWhen writing currency amounts, the location of the symbol varies by language. For currencies in English-speaking countries and in most of Latin America,[a] the symbol is placed before the amount, as in $20.50. In most other countries, including many in Europe and Francophone Canada, the symbol is placed after the amount, as in 20,50 €. Exceptionally, the symbol for the Cape Verdean escudo (like the now-lapsed Portuguese escudo, to which it was formerly pegged) is placed in the decimal separator position, as in 2\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 3047,
+ "input_tokens_system": 552,
+ "input_tokens_user": 2495,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 46.3
+}

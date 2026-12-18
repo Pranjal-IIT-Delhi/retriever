@@ -1,0 +1,757 @@
+{
+ "id": "gen-143",
+ "question": "In which city was the physicist after whom the SI unit of electrical resistance is named born?",
+ "category": "multi_hop",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "In which city was the physicist after whom the SI unit of electrical resistance is named born?",
+  "city physicist after SI unit electrical resistance born"
+ ],
+ "search_calls": [
+  {
+   "provider": "exa",
+   "query": "In which city was the physicist after whom the SI unit of electrical resistance is named born?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.922,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "city physicist after SI unit electrical resistance born",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.063,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "In which city was the physicist after whom the SI unit of electrical resistance is named born?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.063,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "In which city was the physicist after whom the SI unit of electrical resistance is named born?",
+   "outcome": "HTTPStatusError",
+   "results": null,
+   "seconds": 1.5,
+   "error": "Client error '402 Payment Required' for url 'https://s.jina.ai/?q=In+which+city+was+the+physicist+after+whom+the+SI+unit+of+electrical+resistance+is+named+born%3F'\nFor more information check: https://"
+  },
+  {
+   "provider": "tavily",
+   "query": "city physicist after SI unit electrical resistance born",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.625,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "city physicist after SI unit electrical resistance born",
+   "outcome": "HTTPStatusError",
+   "results": null,
+   "seconds": 2.344,
+   "error": "Client error '402 Payment Required' for url 'https://s.jina.ai/?q=city+physicist+after+SI+unit+electrical+resistance+born'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP"
+  },
+  {
+   "provider": "wikipedia",
+   "query": "In which city was the physicist after whom the SI unit of electrical resistance is named born?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 12.719,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "city physicist after SI unit electrical resistance born",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 16.813,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 12.0,
+ "search_results": {
+  "In which city was the physicist after whom the SI unit of electrical resistance is named born?": [
+   {
+    "rank": 1,
+    "url": "https://web.archive.org/web/20250813233905/https:/www.britannica.com/biography/Georg-Ohm",
+    "title": "Georg Ohm | Biography & Facts | Britannica",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.kocos.com/fileadmin/download/PROMET/Brochure/ENG/AR_PROMET_201709_ENG_Glossary.pdf",
+    "title": "https://www.kocos.com/fileadmin/download/PROMET/Brochure/ENG/AR_PROMET_201709_ENG_Glossary.pdf",
+    "provider": "tavily"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Heinrich_Hertz",
+    "title": "Heinrich Hertz",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://nationalmaglab.org/magnet-academy/history-of-electricity-magnetism/pioneers/georg-ohm/",
+    "title": "Georg Ohm - Magnet Academy",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.bartech-electronics.com/glossary/ohm",
+    "title": "Understanding Ohm: The Contributions of Georg Simon Ohm in Electrical Science",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/Nikola_Tesla",
+    "title": "Nikola Tesla",
+    "provider": "wikipedia"
+   }
+  ],
+  "city physicist after SI unit electrical resistance born": [
+   {
+    "rank": 1,
+    "url": "https://kids.britannica.com/students/article/Georg-Simon-Ohm/331874",
+    "title": "Georg Simon Ohm\n                    \n                \n                - Students | Britannica Kids | Homework Help",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/Heinrich_Hertz",
+    "title": "Heinrich Hertz",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.bbaw.de/die-akademie/akademie-historische-aspekte/mitglieder-historisch/historisches-mitglied-georg-simon-ohm-2013",
+    "title": "Historisches Mitglied – Berlin-Brandenburgische Akademie der Wissenschaften",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://eduqoacademy.com/question/8df49ea7-310f-4601-b878-03263cd7c7f8",
+    "title": "What is the SI unit of electrical resistance, named after the… | Eduqo",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Nikola_Tesla",
+    "title": "Nikola Tesla",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://nationalmaglab.org/magnet-academy/history-of-electricity-magnetism/pioneers/georg-ohm",
+    "title": "Georg Ohm - Magnet Academy",
+    "provider": "exa"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://eduqoacademy.com/question/8df49ea7-310f-4601-b878-03263cd7c7f8",
+   "site": "eduqoacademy.com",
+   "title": "What is the SI unit of electrical resistance, named after the… | Eduqo",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 2,
+   "url": "https://www.bartech-electronics.com/glossary/ohm",
+   "site": "bartech-electronics.com",
+   "title": "Understanding Ohm: The Contributions of Georg Simon Ohm in Electrical Science",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 6121
+  },
+  {
+   "rank": 3,
+   "url": "https://www.kocos.com/fileadmin/download/PROMET/Brochure/ENG/AR_PROMET_201709_ENG_Glossary.pdf",
+   "site": "kocos.com",
+   "title": "https://www.kocos.com/fileadmin/download/PROMET/Brochure/ENG/AR_PROMET_201709_ENG_Glossary.pdf",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 6921
+  },
+  {
+   "rank": 4,
+   "url": "https://kids.britannica.com/students/article/Georg-Simon-Ohm/331874",
+   "site": "kids.britannica.com",
+   "title": "Georg Simon Ohm\n                    \n                \n                - Students | Britannica Kids | Homework Help",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 1000
+  },
+  {
+   "rank": 5,
+   "url": "https://en.wikipedia.org/wiki/Nikola_Tesla",
+   "site": "en.wikipedia.org",
+   "title": "Nikola Tesla",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 86139
+  },
+  {
+   "rank": 6,
+   "url": "https://nationalmaglab.org/magnet-academy/history-of-electricity-magnetism/pioneers/georg-ohm/",
+   "site": "nationalmaglab.org",
+   "title": "Georg Ohm - Magnet Academy",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 3922
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/Heinrich_Hertz",
+   "site": "en.wikipedia.org",
+   "title": "Heinrich Hertz",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 27328
+  },
+  {
+   "rank": 8,
+   "url": "https://web.archive.org/web/20250813233905/https:/www.britannica.com/biography/Georg-Ohm",
+   "site": "web.archive.org",
+   "title": "Georg Ohm | Biography & Facts | Britannica",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1199
+  },
+  {
+   "rank": 9,
+   "url": "https://www.bbaw.de/die-akademie/akademie-historische-aspekte/mitglieder-historisch/historisches-mitglied-georg-simon-ohm-2013",
+   "site": "bbaw.de",
+   "title": "Historisches Mitglied – Berlin-Brandenburgische Akademie der Wissenschaften",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 979
+  }
+ ],
+ "not_picked": [
+  {
+   "rank": 6,
+   "url": "https://nationalmaglab.org/magnet-academy/history-of-electricity-magnetism/pioneers/georg-ohm",
+   "title": "Georg Ohm - Magnet Academy",
+   "provider": "exa",
+   "query": "city physicist after SI unit electrical resistance born",
+   "verdict": "not picked"
+  }
+ ],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://www.bartech-electronics.com/glossary/ohm",
+   "title": "Ohm and Introduction of Georg Simon Ohm | MADPCB",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 136,
+   "text": "What is Ohm?\nThe ohm (symbol: Ω) is the SI derived unit of electrical resistance, named after German physicist Georg Ohm (1789-1854). Various empirically derived standard units for electrical resistance were developed in connection with early telegraphy practice, and the British Association for the Advancement of Science proposed a unit derived from existing units of mass, length and time, and of a convenient scale for practical work as early as 1861. As of 2020, the definition of the ohm is expressed in terms of the quantum Hall effect.\n\nGeorg Simon Ohm\nThe ohm is defined as an electrical resistance between two points of a conductor when a constant potential difference of one volt, applied to these points, produces in the conductor a current of one ampere, the conductor not being the seat of any electromotive force."
+  },
+  {
+   "id": "P2",
+   "url": "https://www.kocos.com/fileadmin/download/PROMET/Brochure/ENG/AR_PROMET_201709_ENG_Glossary.pdf",
+   "title": "https://www.kocos.com/fileadmin/download/PROMET/Brochure/ENG/AR_PROMET_201709_ENG_Glossary.pdf",
+   "start": 3210,
+   "context": "",
+   "header": "",
+   "words": 128,
+   "text": "resistance values, where the influence of the supply \ncable resistances and the contact transitions is \nsuppressed. The voltage drop at RX is compared \nwith the reference resistance RN. The measuring \nrange goes down to 10-6 Ω.\nFig. 2: Thompson bridge\nMicro-ohm meter / Milli-ohm meter \nOhm meters for the determination of low electrical \nresistances from the micro-ohm to milli-ohm range. \nHigh-precision ohm meter PROMET SMO \nOhm, Georg Simon \nGeorg Simon Ohm, born on 16 March 1789 in \nErlangen, died on 6 July 1854 in Munich, was a \nGerman physicist. \nOhm \nUnit symbol Ω. SI unit of electrical resistance \nnamed after the German physicist G. S. Ohm. 1 Ω \nis the resistance between two points on a metallic \nconductor through which a current of 1 A flows at a"
+  },
+  {
+   "id": "P3",
+   "url": "https://www.bartech-electronics.com/glossary/ohm",
+   "title": "Ohm and Introduction of Georg Simon Ohm | MADPCB",
+   "start": 5986,
+   "context": "",
+   "header": "",
+   "words": 26,
+   "text": "Ohm died on July 6, 1854. He was 65 years old. The physical unit of electrical resistance, the Ohm (symbol: Ω), was named in his honor."
+  },
+  {
+   "id": "P4",
+   "url": "https://www.bartech-electronics.com/glossary/ohm",
+   "title": "Ohm and Introduction of Georg Simon Ohm | MADPCB",
+   "start": 1638,
+   "context": "",
+   "header": "",
+   "words": 180,
+   "text": "In alternating current circuits, electrical impedance is also measured in ohms.\nIntroduction of Georg Ohm\nGeorg Simon Ohm was a German physicist, best known for his “Ohm’s Law”, which states that the current flow through a conductor is directly proportional to the potential difference (voltage) and inversely proportional to the resistance. The physical unit of electrical resistance, the Ohm (symbol: Ω), was named after him.\nEarly Life and Education\nBorn on March 16 in 1789 in the university town of Erlangen, Bavaria, his younger brother Martin Ohm also became a famous mathematician. His father, Johann Wolfgang Ohm, was a locksmith and his mother Maria Elizabeth Beck, who died when Georg was ten years old, was the daughter of a tailor. Johann Ohm taught his children science and mathematics at home and Georg also attended Erlangen Gymnasium for four years. In 1805, at the age of fifteen Georg Ohm began studying at Erlangen University but he left after three semesters having spent much of his time enjoying himself dancing, ice skating and playing billiards and too little time on his studies."
+  },
+  {
+   "id": "P5",
+   "url": "https://web.archive.org/web/20250813233905/https:/www.britannica.com/biography/Georg-Ohm",
+   "title": "Georg Ohm | Biography & Facts | Britannica",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 197,
+   "text": "Georg Ohm\n- In full:\n- Georg Simon Ohm\n- Died:\n- July 6, 1854, Munich (aged 65)\n- Awards And Honors:\n- Copley Medal (1841)\n- Subjects Of Study:\n- Ohm’s law\n- electricity\nGeorg Ohm (born March 16, 1789, Erlangen, Bavaria [Germany]—died July 6, 1854, Munich) was a German physicist who discovered the law, named after him, which states that the current flow through a conductor is directly proportional to the potential difference (voltage) and inversely proportional to the resistance.\nOhm became professor of mathematics at the Jesuits’ College at Cologne in 1817. The most important aspect of Ohm’s law is summarized in his pamphlet Die galvanische Kette, mathematisch bearbeitet (1827; The Galvanic Circuit Investigated Mathematically). While his work greatly influenced the theory and applications of current electricity, it was so coldly received that Ohm resigned his post at Cologne. He accepted a position at the Polytechnic School of Nürnberg in 1833. Finally his work began to be recognized; in 1841 he was awarded the Copley Medal of the Royal Society of London and was made a foreign member a year later. The ohm, the physical unit measuring electrical resistance, also was named for him."
+  },
+  {
+   "id": "P6",
+   "url": "https://nationalmaglab.org/magnet-academy/history-of-electricity-magnetism/pioneers/georg-ohm/",
+   "title": "Georg Ohm - Magnet Academy",
+   "start": 3610,
+   "context": "",
+   "header": "",
+   "words": 54,
+   "text": "In modern times, Ohm’s name is so familiar it is hard to believe the difficulties he faced during his lifetime. In addition to Ohm’s law, his name is associated with the international unit of electrical resistance. One ohm of resistance is present in a circuit when a single volt generates one ampere of current."
+  },
+  {
+   "id": "P7",
+   "url": "https://www.kocos.com/fileadmin/download/PROMET/Brochure/ENG/AR_PROMET_201709_ENG_Glossary.pdf",
+   "title": "https://www.kocos.com/fileadmin/download/PROMET/Brochure/ENG/AR_PROMET_201709_ENG_Glossary.pdf",
+   "start": 6342,
+   "context": "",
+   "header": "",
+   "words": 85,
+   "text": "1824 in Belfast, Northern Ireland, died on 17 \nDecember 1907 in Netherhall near Largs, Scotland, \nwas a British physicist. \nTwo-wire measurement method \nThe two-wire measuring method is used for high \nresistances. However, with this measurement \nmethod, the resistance of the measuring leads \ninfluences the resistance result and this can lead to \na large measuring error when measuring low \nresistances. \nTwo-wire measurement method \nWheatstone, Charles \nSir Charles Wheatstone, born on 6 February 1802 in \nGloucester, died on 19 October 1875 in Paris, was a \nBritish physicist."
+  },
+  {
+   "id": "P8",
+   "url": "https://kids.britannica.com/students/article/Georg-Simon-Ohm/331874",
+   "title": "Georg Simon Ohm\n                    \n                \n                - Students | Britannica Kids | Homework Help",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 154,
+   "text": "Georg Simon Ohm - Students | Britannica Kids | Homework Help \n\n# Georg Simon Ohm\n\nHistoria-Photo\n\n(1789–1854). German physicist Georg Simon Ohm discovered the law, named after him, which states that the current flow through a conductor is directly proportional to the potential difference (voltage) and inversely proportional to the resistance.\n\nOhm was born on March 16, 1789, in Erlangen, Bavaria (Germany). He became professor of mathematics at the Jesuits’ College at Cologne in 1817. The most important aspect of Ohm’s law is summarized in his pamphlet Die galvanische Kette, mathematisch bearbeitet (1827; The Galvanic Circuit Investigated Mathematically). While his work greatly influenced the theory and applications of current electricity, it was so coldly received that Ohm resigned his post at Cologne, Germany. He accepted a position at the Polytechnic School of Nürnberg (Nuremberg), Germany, in 1833. Finally his work began to be recognized; in 1841 he was awarded the Copley Medal of t"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nIn which city was the physicist after whom the SI unit of electrical resistance is named born?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Ohm and Introduction of Georg Simon Ohm | MADPCB)\nWhat is Ohm?\nThe ohm (symbol: Ω) is the SI derived unit of electrical resistance, named after German physicist Georg Ohm (1789-1854). Various empirically derived standard units for electrical resistance were developed in connection with early telegraphy practice, and the British Association for the Advancement of Science proposed a unit derived from existing units of mass, length and time, and of a convenient scale for practical work as early as 1861. As of 2020, the definition of the ohm is expressed in terms of the quantum Hall effect.\n\nGeorg Simon Ohm\nThe ohm is defined as an electrical resistance between two points of a conductor when a constant potential difference of one volt, applied to these points, produces in the conductor a current of one ampere, the conductor not being the seat of any electromotive force.\n\n[P2] (from https://www.kocos.com/fileadmin/download/PROMET/Brochure/ENG/AR_PROMET_201709_ENG_Glossary.pdf)\nresistance values, where the influence of the supply \ncable resistances and the contact transitions is \nsuppressed. The voltage drop at RX is compared \nwith the reference resistance RN. The measuring \nrange goes down to 10-6 Ω.\nFig. 2: Thompson bridge\nMicro-ohm meter / Milli-ohm meter \nOhm meters for the determination of low electrical \nresistances from the micro-ohm to milli-ohm range. \nHigh-precision ohm meter PROMET SMO \nOhm, Georg Simon \nGeorg Simon Ohm, born on 16 March 1789 in \nErlangen, died on 6 July 1854 in Munich, was a \nGerman physicist. \nOhm \nUnit symbol Ω. SI unit of electrical resistance \nnamed after the German physicist G. S. Ohm. 1 Ω \nis the resistance between two points on a metallic \nconductor through which a current of 1 A flows at a\n\n[P3] (from Ohm and Introduction of Georg Simon Ohm | MADPCB)\nOhm died on July 6, 1854. He was 65 years old. The physical unit of electrical resistance, the Ohm (symbol: Ω), was named in his honor.\n\n[P4] (from Ohm and Introduction of Georg Simon Ohm | MADPCB)\nIn alternating current circuits, electrical impedance is also measured in ohms.\nIntroduction of Georg Ohm\nGeorg Simon Ohm was a German physicist, best known for his “Ohm’s Law”, which states that the current flow through a conductor is directly proportional to the potential difference (voltage) and inversely proportional to the resistance. The physical unit of electrical resistance, the Ohm (symbol: Ω), was named after him.\nEarly Life and Education\nBorn on March 16 in 1789 in the university town of Erlangen, Bavaria, his younger brother Martin Ohm also became a famous mathematician. His father, Johann Wolfgang Ohm, was a locksmith and his mother Maria Elizabeth Beck, who died when Georg was ten years old, was the daughter of a tailor. Johann Ohm taught his children science and mathematics at home and Georg also attended Erlangen Gymnasium for four years. In 1805, at the age of fifteen Georg Ohm began studying at Erlangen University but he left after three semesters having spent much of his time enjoying himself dancing, ice skating and playing billiards and too little time on his studies.\n\n[P5] (from Georg Ohm | Biography & Facts | Britannica)\nGeorg Ohm\n- In full:\n- Georg Simon Ohm\n- Died:\n- July 6, 1854, Munich (aged 65)\n- Awards And Honors:\n- Copley Medal (1841)\n- Subjects Of Study:\n- Ohm’s law\n- electricity\nGeorg Ohm (born March 16, 1789, Erlangen, Bavaria [Germany]—died July 6, 1854, Munich) was a German physicist who discovered the law, named after him, which states that the current flow through a conductor is directly proportional to the potential difference (voltage) and inversely proportional to the resistance.\nOhm became professor of mathematics at the Jesuits’ College at Cologne in 1817. The most important aspect of Ohm’s law is summarized in his pamphlet Die galvanische Kette, mathematisch bearbeitet (1827; The Galvanic Circuit Investigated Mathematically). While his work greatly influenced the theory and applications of current electricity, it was so coldly received that Ohm resigned his post at Cologne. He accepted a position at the Polytechnic School of Nürnberg in 1833. Finally his work began to be recognized; in 1841 he was awarded the Copley Medal of the Royal Society of London and was made a foreign member a year later. The ohm, the physical unit measuring electrical resistance, also was named for him.\n\n[P6] (from Georg Ohm - Magnet Academy)\nIn modern times, Ohm’s name is so familiar it is hard to believe the difficulties he faced during his lifetime. In addition to Ohm’s law, his name is associated with the international unit of electrical resistance. One ohm of resistance is present in a circuit when a single volt generates one ampere of current.\n\n[P7] (from https://www.kocos.com/fileadmin/download/PROMET/Brochure/ENG/AR_PROMET_201709_ENG_Glossary.pdf)\n1824 in Belfast, Northern Ireland, died on 17 \nDecember 1907 in Netherhall near Largs, Scotland, \nwas a British physicist. \nTwo-wire measurement method \nThe two-wire measuring method is used for high \nresistances. However, with this measurement \nmethod, the resistance of the measuring leads \ninfluences the resistance result and this can lead to \na large measuring error when measuring low \nresistances. \nTwo-wire measurement method \nWheatstone, Charles \nSir Charles Wheatstone, born on 6 February 1802 in \nGloucester, died on 19 October 1875 in Paris, was a \nBritish physicist.\n\n[P8] (from Georg Simon Ohm\n                    \n                \n                - Students | Britannica Kids | Homework Help)\nGeorg Simon Ohm - Students | Britannica Kids | Homework Help \n\n# Georg Simon Ohm\n\nHistoria-Photo\n\n(1789–1854). German physicist Georg Simon Ohm discovered the law, named after him, which states that the current flow through a conductor is directly proportional to the potential difference (voltage) and inversely proportional to the resistance.\n\nOhm was born on March 16, 1789, in Erlangen, Bavaria (Germany). He became professor of mathematics at the Jesuits’ College at Cologne in 1817. The most important aspect of Ohm’s law is summarized in his pamphlet Die galvanische Kette, mathematisch bearbeitet (1827; The Galvanic Circuit Investigated Mathematically). While his work greatly influenced the theory and applications of current electricity, it was so coldly received that Ohm resigned his post at Cologne, Germany. He accepted a position at the Polytechnic School of Nürnberg (Nuremberg), Germany, in 1833. Finally his work began to be recognized; in 1841 he was awarded the Copley Medal of t\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2149,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1597,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [
+  "search jina (In which city was the physicist after whom the SI unit of el): HTTPStatusError Client error '402 Payment Required' for url 'https://s.jina.ai/?q=In+which+city+was+the+physicist+after+whom+the+SI+unit+of+electrical+resistance+is+named+born%3F'\nFor more information check: https://",
+  "search jina (city physicist after SI unit electrical resistance born): HTTPStatusError Client error '402 Payment Required' for url 'https://s.jina.ai/?q=city+physicist+after+SI+unit+electrical+resistance+born'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP"
+ ],
+ "seconds": 33.5
+}

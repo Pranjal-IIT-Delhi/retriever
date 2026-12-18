@@ -217,7 +217,7 @@ async def test_a_question_with_no_true_answer_is_correct_only_when_nothing_is_ma
     draft = AnswerDraft.model_validate({"title": "Mars", "tldr": {"text": tldr, "claims": []}}) if tldr else None
 
     class FakePipeline:
-        def __init__(self, settings):
+        def __init__(self, settings, on_event=None):
             pass
 
         async def run(self, question):
@@ -343,7 +343,7 @@ async def test_the_eval_output_shows_each_statements_mark(settings, monkeypatch)
     settings.answer_check, settings.hhem_model = "hhem", "fake"
     monkeypatch.setattr("retriever.hhem.load_hhem", lambda *args: FixedHHEM(0.2))
     monkeypatch.setattr(run_evals, "ResearchPipeline",
-                        lambda s: ResearchPipeline(s, llm=FakeLLM(handlers()), tools=FakeTools(RESULTS, PAGES)))
+                        lambda s, on_event=None: ResearchPipeline(s, llm=FakeLLM(handlers()), tools=FakeTools(RESULTS, PAGES)))
     row = await run_evals.evaluate({"id": "q", "kind": "web", "question": "Which came first, Alpha or Beta?"}, settings)
     assert row["statements_agent_claim"] == 4 and row["statements_removed"] == 0
     marks = row["statement_support"]
@@ -371,7 +371,7 @@ async def test_a_rounds_mode_row_records_the_mode_calls_by_stage_tokens_and_seco
         return reply(facts=[("F1", pid(user, "March 2019"), "first released in March 2019 by the Northwind group")],
                      tldr="The Alpha Engine was released in March 2019.", tldr_claims=["F1"])
 
-    monkeypatch.setattr(run_evals, "ResearchPipeline", lambda s: ResearchPipeline(
+    monkeypatch.setattr(run_evals, "ResearchPipeline", lambda s, on_event=None: ResearchPipeline(
         s, llm=FakeLLM({"RoundReply": handler}), tools=FakeTools({question: hits("https://a.org/alpha")}, PAGES)))
     row = await run_evals.evaluate({"id": "q", "kind": "simpleqa", "question": question}, settings)
     assert row["mode"] == "rounds"
@@ -393,7 +393,7 @@ async def test_a_row_leaves_the_fixed_prompt_and_schema_out_of_its_tokens_and_re
                                                   completion_tokens=700, cached_tokens=2800)})
 
     class Pipeline:
-        def __init__(self, s):
+        def __init__(self, s, on_event=None):
             pass
 
         async def run(self, question):
@@ -522,3 +522,88 @@ def test_a_frames_question_rounds_loses_and_plan_answers_needs_a_written_cause()
                                  _mode_rows("rounds", (True, True), 3000, 1, frames_correct=False))
     assert rule["passes"] and rule["needs_cause"] == ["f1"]  # the checks hold, but no decision yet
     assert "needs a written cause before any decision" in cr.rule_text(rule)
+
+
+@pytest.mark.asyncio
+async def test_the_held_out_set_runs_its_kind_read_from_category_and_its_answer_kept_ungraded(
+        settings, monkeypatch, tmp_path):
+    """The held-out set (evals/heldout_questions.jsonl, on the heldout-round-inputs branch) says
+    `category` and has no expected value: its run stopped at the first question with KeyError: 'kind'
+    (2026-12-17)."""
+    from retriever.pipeline import ResearchPipeline
+    from tests.conftest import FakeLLM, FakeTools
+    from tests.unit.test_rounds import PAGES, hits, pid, reply
+
+    run_evals = load_run_evals()
+    held_out = tmp_path / "heldout_questions.jsonl"
+    held_out.write_text('{"id": "gen-027", "question": "In which town was the first winner of the Nobel Prize in '
+                        'Physics born?", "category": "multi_hop", "as_of": null}\n\n'
+                        '{"id": "fact-x", "question": "Q?", "kind": "fact", "expected_any": ["1"]}\n', encoding="utf-8")
+    items = run_evals.load_items(held_out)
+    assert [i["kind"] for i in items] == ["multi_hop", "fact"]  # a set that says `kind` is read as before
+    settings.mode = "rounds"
+    question = "When was the Alpha Engine released?"
+
+    def handler(user):
+        return reply(facts=[("F1", pid(user, "March 2019"), "first released in March 2019 by the Northwind group")],
+                     tldr="The Alpha Engine was released in March 2019.", tldr_claims=["F1"])
+
+    monkeypatch.setattr(run_evals, "ResearchPipeline", lambda s, on_event=None: ResearchPipeline(
+        s, llm=FakeLLM({"RoundReply": handler}), tools=FakeTools({question: hits("https://a.org/alpha")}, PAGES)))
+    item = {"id": "gen-x", "question": question, "category": "long_tail", "as_of": None, "kind": "long_tail"}
+    row = await run_evals.evaluate(item, settings)
+    assert row["kind"] == "long_tail" and row["expected"] == [] and "correct" not in row
+    assert row["short_answer"].endswith("The Alpha Engine was released in March 2019.")
+    assert run_evals.summarize([row], settings)["correct"] == "-"  # nothing graded
+
+
+async def test_the_runner_hands_the_pipeline_its_board_and_sums_a_question_up_in_one_line(settings, monkeypatch):
+    run_evals = load_run_evals()
+    seen = {}
+
+    class Pipeline:
+        def __init__(self, settings, on_event=None):
+            seen["on_event"] = on_event
+
+        async def run(self, question):
+            raise RuntimeError("no model")
+
+    monkeypatch.setattr(run_evals, "ResearchPipeline", Pipeline)
+    handler = object()
+    row = await run_evals.evaluate({"id": "q1", "kind": "fact", "question": "Who?"}, settings, handler)
+    assert seen["on_event"] is handler
+    assert run_evals.result_line(row) == "failed: RuntimeError: no model"
+    line = run_evals.result_line({"correct": True, "answered": True, "short_answer": "Ada " * 50, "tokens": 3200,
+                                  "llm_calls": 2, "seconds": 41.0})
+    assert line.startswith("correct, answered: Ada Ada") and "..." in line
+    assert line.endswith("(3,200 tokens, 2 model calls, 41.0 s)")
+    assert run_evals.result_line({"answered": False, "short_answer": ""}).startswith("ungraded, no answer: -")
+
+
+async def test_a_search_only_run_is_graded_on_its_passages_with_no_model_call(settings, monkeypatch):
+    """mock_llm: no model is called, and a question counts as found when a passage states its value."""
+    from retriever.pipeline import ResearchPipeline
+    from tests.conftest import FakeTools
+    from tests.unit.test_rounds import PAGES, hits
+    from tests.unit.test_search_only import NoModel
+
+    run_evals = load_run_evals()
+    settings.mock_llm = True
+    tools = FakeTools({}, PAGES, default=hits("https://a.org/alpha", "https://n.org/northwind"))
+    monkeypatch.setattr(run_evals, "ResearchPipeline",
+                        lambda s, on_event=None: ResearchPipeline(s, llm=NoModel(), tools=tools))
+    item = {"id": "alpha", "kind": "fact", "question": "When was the Alpha Engine released?",
+            "expected_any": ["March 2019"]}
+    row = await run_evals.evaluate(item, settings)
+    assert row["search_only"] and row["found"] is True and row["found_in"] and row["llm_calls"] == 0
+    assert run_evals.result_line(row).startswith("found (passage ")
+    # the passages the console's result box shows: the ranker's first ones, with their sources
+    top = row["top_passages"]
+    assert top[0]["n"] == 1 and top[0]["url"].startswith("https://") and top[0]["text"]
+    assert any(p["n"] == row["found_in"] and "March 2019" in p["text"] for p in top)
+    missed = await run_evals.evaluate({**item, "id": "x", "expected_any": ["1850"]}, settings)
+    assert missed["found"] is False
+    ungraded = await run_evals.evaluate({"id": "h", "kind": "long_tail", "question": item["question"]}, settings)
+    assert ungraded["found"] is None
+    summary = run_evals.summarize([row, missed, ungraded], settings)
+    assert summary["outcomes"] == {"found": 1, "not found": 1, "no passages": 0, "not graded": 1, "failed": 0}

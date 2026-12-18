@@ -14,8 +14,13 @@ from .context import RunContext, wikimedia_user_agent
 from .endpoint import NoModelServer, resolve_endpoint
 from .fetch import browser_available, fetch_document
 from .llm import OpenAICompatibleLLM
-from .search import PROVIDERS, enabled_providers
+from .search import PROVIDERS, enabled_providers, scraping_note
 
+SCRAPING_MODES = {
+    "auto": "auto: free search (scraping) runs while fewer than 2 search API keys work",
+    "on": "on: free search and SearXNG first, search APIs with a key as the fallback",
+    "off": "off: search APIs with a key and Wikipedia only, no scraping",
+}
 TEST_QUERY = "photosynthesis"
 TEST_PAGE = "https://en.wikipedia.org/wiki/Photosynthesis"
 
@@ -86,6 +91,16 @@ async def run_checks(settings: Settings) -> list[Check]:
             except Exception as exc:
                 fix = "Free search may be rate-limited; wait a few minutes, or add a Brave Search key via `retriever setup`." if name == "ddgs" else "Check the key / URL in `retriever setup`."
                 checks.append(Check(f"Search: {name}", "fail", f"{type(exc).__name__}: {str(exc)[:160]}", fix))
+
+        # 3b. Whether search may scrape result pages (web_scraping)
+        note = scraping_note(settings)
+        checks.append(Check("Web scraping", "warn" if note else "info", SCRAPING_MODES[settings.web_scraping],
+                            note or "Change it with `retriever config set web_scraping on|off|auto`, or type "
+                            "`scraping off` in the console"))
+        checks.append(Check("Paid search", "info", "on: search APIs with a key are used" if settings.paid_search
+                            else "off: no search API with a paid key is asked (brave, exa, tavily, jina)",
+                            "Change it with `retriever config set paid_search true|false`, or type `paid off` in "
+                            "the console"))
 
         # 4. Who Wikimedia is told is asking (its User-Agent policy and rate-limit tiers)
         if settings.wikimedia_contact.strip():

@@ -1,0 +1,734 @@
+{
+ "id": "gen-002",
+ "question": "How high above sea level do the pylons of the cable-stayed bridge on the Copenhagen to Malmö fixed link rise?",
+ "category": "long_tail",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "How high above sea level do the pylons of the cable-stayed bridge on the Copenhagen to Malmö fixed link rise?",
+  "high above sea level pylons cable-stayed bridge Copenhagen Malmö fixed link rise"
+ ],
+ "search_calls": [
+  {
+   "provider": "tavily",
+   "query": "How high above sea level do the pylons of the cable-stayed bridge on the Copenhagen to Malmö fixed link rise?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.703,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "high above sea level pylons cable-stayed bridge Copenhagen Malmö fixed link rise",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.735,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "high above sea level pylons cable-stayed bridge Copenhagen Malmö fixed link rise",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.985,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "How high above sea level do the pylons of the cable-stayed bridge on the Copenhagen to Malmö fixed link rise?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.203,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "How high above sea level do the pylons of the cable-stayed bridge on the Copenhagen to Malmö fixed link rise?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.938,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "high above sea level pylons cable-stayed bridge Copenhagen Malmö fixed link rise",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.922,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "How high above sea level do the pylons of the cable-stayed bridge on the Copenhagen to Malmö fixed link rise?",
+   "outcome": "results",
+   "results": 1,
+   "seconds": 13.469,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "high above sea level pylons cable-stayed bridge Copenhagen Malmö fixed link rise",
+   "outcome": "results",
+   "results": 1,
+   "seconds": 18.594,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "tavily": 2,
+  "exa": 2,
+  "jina": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 12.0,
+ "search_results": {
+  "How high above sea level do the pylons of the cable-stayed bridge on the Copenhagen to Malmö fixed link rise?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/%C3%98resund_Bridge",
+    "title": "Øresund Bridge",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.oresundsbron.com/en/about-oresundsbron/about-us/facts-about-oresundsbron/bridge-pylons-and-cable-stays",
+    "title": "Bridge, pylons, and cable stays - Øresundsbron",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.copenhagen-trip.com/guides/oresund-bridge-guide",
+    "title": "Øresund Bridge Guide 2026: Train, Car, Toll Prices & Best Views",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.ingenia.org.uk/articles/the-oeresund-bridge-linking-scandinavia-to-the-continent/",
+    "title": "The Øresund Bridge – linking Scandinavia to the continent - Ingenia",
+    "provider": "jina"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.ice.org.uk/what-is-civil-engineering/infrastructure-projects/oresund-bridge",
+    "title": "Oresund Bridge: Connecting Sweden and Denmark | Institution of Civil Engineers (ICE)",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.linkedin.com/posts/ramesh-babu-siddavatam_the-%C3%B8resund-bridge-where-a-bridge-disappears-activity-7466827704756264960-ttGn",
+    "title": "Øresund Bridge: Unique Bridge and Underwater Tunnel Linking Copenhagen and Malmö | RAMESH BABU SIDDAVATAM posted on the topic | LinkedIn",
+    "provider": "tavily"
+   }
+  ],
+  "high above sea level pylons cable-stayed bridge Copenhagen Malmö fixed link rise": [
+   {
+    "rank": 1,
+    "url": "https://ingenia.org.uk/articles/the-oeresund-bridge-linking-scandinavia-to-the-continent/",
+    "title": "The Øresund Bridge – linking Scandinavia to the continent | Ingenia",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.e-periodica.ch/cntmng?pid=bse-re-003%3A1999%3A82%3A%3A18",
+    "title": "",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.oresundsbron.com/en/about-oresundsbron/about-us/facts-about-oresundsbron/bridge-pylons-and-cable-stays",
+    "title": "Bridge, pylons, and cable stays - Øresundsbron",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.copenhagen-trip.com/guides/oresund-bridge-guide",
+    "title": "Øresund Bridge Guide 2026: Train, Car, Toll Prices & Best Views",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/%C3%98resund_Bridge",
+    "title": "Øresund Bridge",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.ice.org.uk/what-is-civil-engineering/infrastructure-projects/oresund-bridge",
+    "title": "Oresund Bridge: Connecting Sweden and Denmark | Institution of Civil Engineers (ICE)",
+    "provider": "exa"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.oresundsbron.com/en/about-oresundsbron/about-us/facts-about-oresundsbron/bridge-pylons-and-cable-stays",
+   "site": "oresundsbron.com",
+   "title": "Bridge, pylons, and cable stays - Øresundsbron",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1252
+  },
+  {
+   "rank": 2,
+   "url": "https://www.copenhagen-trip.com/guides/oresund-bridge-guide",
+   "site": "copenhagen-trip.com",
+   "title": "Øresund Bridge Guide 2026: Train, Car, Toll Prices & Best Views",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 15602
+  },
+  {
+   "rank": 3,
+   "url": "https://www.linkedin.com/posts/ramesh-babu-siddavatam_the-%C3%B8resund-bridge-where-a-bridge-disappears-activity-7466827704756264960-ttGn",
+   "site": "linkedin.com",
+   "title": "Øresund Bridge: Unique Bridge and Underwater Tunnel Linking Copenhagen and Malmö | RAMESH BABU SIDDAVATAM posted on the topic | LinkedIn",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 21403
+  },
+  {
+   "rank": 4,
+   "url": "https://ingenia.org.uk/articles/the-oeresund-bridge-linking-scandinavia-to-the-continent/",
+   "site": "ingenia.org.uk",
+   "title": "The Øresund Bridge – linking Scandinavia to the continent | Ingenia",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 14522
+  },
+  {
+   "rank": 5,
+   "url": "https://en.wikipedia.org/wiki/%C3%98resund_Bridge",
+   "site": "en.wikipedia.org",
+   "title": "Øresund Bridge",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 53772
+  },
+  {
+   "rank": 6,
+   "url": "https://www.e-periodica.ch/cntmng?pid=bse-re-003%3A1999%3A82%3A%3A18",
+   "site": "e-periodica.ch",
+   "title": "",
+   "verdict": "short",
+   "note": "too short (24 characters)",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://www.ice.org.uk/what-is-civil-engineering/infrastructure-projects/oresund-bridge",
+   "site": "ice.org.uk",
+   "title": "Oresund Bridge: Connecting Sweden and Denmark | Institution of Civil Engineers (ICE)",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 4700
+  }
+ ],
+ "not_picked": [
+  {
+   "rank": 4,
+   "url": "https://www.ingenia.org.uk/articles/the-oeresund-bridge-linking-scandinavia-to-the-continent/",
+   "title": "The Øresund Bridge – linking Scandinavia to the continent - Ingenia",
+   "provider": "jina",
+   "query": "How high above sea level do the pylons of the cable-stayed bridge on the Copenhagen to Malmö fixed link rise?",
+   "verdict": "not picked"
+  }
+ ],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://www.copenhagen-trip.com/guides/oresund-bridge-guide",
+   "title": "Øresund Bridge Guide 2027: Train, Car",
+   "start": 2502,
+   "context": "",
+   "header": "",
+   "words": 121,
+   "text": "3. The Øresund Bridge (cable-stayed span): 7.8 km of bridge from Peberholm to the Swedish coast at Lernacken, near Malmö. The bridge carries two road lanes in each direction on the upper level and two railway tracks on the lower level (rail and road share the same structure on different decks). The central section is a cable-stayed span with a single pylon at 204 meters height and a clearance of 57 meters above sea level at the highest navigable point.\nThe bridge is not elevated along its entire length — the western sections taper down toward Peberholm and the eastern sections toward the Swedish coast. The cable-stayed center section is the iconic element visible in photographs and in the TV show."
+  },
+  {
+   "id": "P2",
+   "url": "https://ingenia.org.uk/articles/the-oeresund-bridge-linking-scandinavia-to-the-continent/",
+   "title": "The Øresund Bridge – linking Scandinavia to the continent | Ingenia",
+   "start": 11298,
+   "context": "",
+   "header": "",
+   "words": 165,
+   "text": "With a height of 204 metres above sea level the pylons of the Øresund Bridge are the tallest concrete structures in Sweden. The construction of the pylons began with the placing of the pylon caissons which had been cast in a dry dock in Malmö Harbour and towed to the bridge line. On top of the caissons the casting of the pylons was carried out by means of selfclimbing formwork. The entire casting process took seven to ten days for each 4 metre lift.\nAbout 4,335 m3 of concrete went into each pylon leg – 220 m3 per lift in the first stage and about 34 m3 per lift near the top. The concrete was provided from a batching plant on a barge moored next to the pylon cofferdam. Each pylon leg required 800 tonnes of reinforcement which was prepared in prefabricated cages, and then lifted into position. The pentagon shaped pylon legs are solid for the first 17 metres and hollow above that level."
+  },
+  {
+   "id": "P3",
+   "url": "https://ingenia.org.uk/articles/the-oeresund-bridge-linking-scandinavia-to-the-continent/",
+   "title": "The Øresund Bridge – linking Scandinavia to the continent | Ingenia",
+   "start": 10631,
+   "context": "",
+   "header": "",
+   "words": 113,
+   "text": "The cables of the high bridge are arranged in a classic harp pattern and anchored to the superstructure truss at 20 metre intervals. Supported primarily on two pairs of pillar shafts the bridge is symmetrical from the centre of the navigation span. It has intermediate side span piers to limit the deflections of the 490 metre main span. Each pylon consists of twin, cast-in-situ concrete towers extending to a height of 204 metres above sea level. Cables are anchored in the pylons at 12 metre intervals. The foundations for both the pylons and the side span piers are prefabricated concrete caissons, located in the hard limestone, 14 to 17 metres below sea level."
+  },
+  {
+   "id": "P4",
+   "url": "https://ingenia.org.uk/articles/the-oeresund-bridge-linking-scandinavia-to-the-continent/",
+   "title": "The Øresund Bridge – linking Scandinavia to the continent | Ingenia",
+   "start": 9102,
+   "context": "",
+   "header": "",
+   "words": 94,
+   "text": "For the bridge section, which connects the artificial island with the Swedish coast at Lernacken, a cable-stay design was chosen for the high bridge due to the weight of the combined railway and motorway link. The entire bridge is 7.8 km long of which the high bridge accounts for 1,092 metres. The 490 metre long main span of the high bridge crosses the Flinte navigational channel, which is used by approximately 10 per cent of the vessels passing through Øresund. The majority of shipping passes through the Drogden navigational channel along the Danish coast."
+  },
+  {
+   "id": "P5",
+   "url": "https://www.linkedin.com/posts/ramesh-babu-siddavatam_the-%C3%B8resund-bridge-where-a-bridge-disappears-activity-7466827704756264960-ttGn",
+   "title": "The Øresund Bridge: Where a Bridge Disappears Into the Sea! | RAMESH BABU SIDDAVATAM",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 125,
+   "text": "The Øresund Bridge: Where a Bridge Disappears Into the Sea!\nThe Bridge That Turns Into an Underwater Tunnel: The Engineering Genius of the Øresund Link\nOne of the world's most fascinating infrastructure projects, the Øresund Link connects Copenhagen, Denmark 🇩🇰 and Malmö, Sweden 🇸🇪 through a unique combination of a bridge, an artificial island, and an underwater tunnel.\nOpened in 2000, it remains a benchmark for transportation engineering and international collaboration. (sundogbaelt.dk)\n✦ Key Engineering Facts\n✓ Total Link Length: 15.9 km\n✓ Cable-Stayed Bridge: 7.8 km\n✓ Peberholm Artificial Island: 4 km long\n✓ Drogden Underwater Tunnel: 4.05 km\n✓ Carries: 4-lane motorway + double-track railway\n✓ Main Span: 490 m\n✓ Pylon Height: 204 m\n✓ Navigation Clearance: 57 m above sea level"
+  },
+  {
+   "id": "P6",
+   "url": "https://www.oresundsbron.com/en/about-oresundsbron/about-us/facts-about-oresundsbron/bridge-pylons-and-cable-stays",
+   "title": "Bridge, pylons, and cable stays",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 193,
+   "text": "Press Contact\nFind contact information for Øresundsbron’s press contacts in the press room. \nFour pylons and 80 pairs of stay cables create the iconic silhouette of Øresundsbron over the Øresund.\nThe bridge is a 7,845-meter combined railway and motorway bridge with a double-track railway on the lower deck and a four-lane motorway with shoulders on the upper deck.\nIt is divided into three sections: two approach bridges supported by piers and a high bridge suspended by pylons with stay cables over the Flintrännan navigation channel.\nThe high bridge features a 490-meter free span, making it one of the world's longest cable-stayed bridges for both motorway and railway.\nThe west approach bridge (3,014 meters) stretches from the artificial island of Peberholm to the 1,092-meter high bridge. On the eastern side, the 3,739-meter east approach bridge connects to Lernacken on the Swedish side.\nThe stay cables are arranged in an even-angled pattern for stability and are located outside the roadway for protection against collisions. To prevent oscillations in certain wind conditions, vibration dampers are installed.\nThe pylons, 203.5 meters tall, taper upwards, giving an appearance of strength and balance.\nFacts: Bridge and Pylons\nFacts: Cables"
+  },
+  {
+   "id": "P7",
+   "url": "https://www.copenhagen-trip.com/guides/oresund-bridge-guide",
+   "title": "Øresund Bridge Guide 2027: Train, Car",
+   "start": 3209,
+   "context": "",
+   "header": "",
+   "words": 124,
+   "text": "Crossing by train\nThe Øresundståg (Øresund Train) crosses the bridge on the lower deck of the cable-stayed section, and through the Drogden Tunnel on the Danish approach. The journey experience from Copenhagen Central Station:\nDeparting Central Station: The train moves east through the city, stopping at the airport (where you emerge above ground). After the airport, the train enters the Drogden Tunnel — the lights dim, pressure changes slightly, you are briefly underwater for about 7–8 minutes.\nPeberholm and the bridge: The train emerges from the tunnel onto Peberholm (you see flat land briefly, the island is narrow). Then the bridge begins — you rise, open water appears on both sides, the pylon is visible ahead. The full above-water crossing takes approximately 8 minutes."
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/%C3%98resund_Bridge",
+   "title": "Øresund Bridge - Wikipedia",
+   "start": 18053,
+   "context": "",
+   "header": "",
+   "words": 113,
+   "text": "Main span\n[edit]\n\nThe main span over the Flintrännan fairway is the world's longest cable-stayed bridge for both road and rail traffic. The choice to build a cable-stayed bridge instead of a suspension bridge was based, among other things, on the fact that a suspension bridge could have become unstable if a high-speed train or a heavy freight train were to brake sharply on such a bridge.[22] The bridge is suspended by steel cables attached to 203.5 m (668 ft) tall pylons. The distance between the pylons is 490 m (1,610 ft) and the total length of the main span is 1,092 m (3,583 ft). The vertical clearance is 57 m (187 ft)."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nHow high above sea level do the pylons of the cable-stayed bridge on the Copenhagen to Malmö fixed link rise?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Øresund Bridge Guide 2027: Train, Car)\n3. The Øresund Bridge (cable-stayed span): 7.8 km of bridge from Peberholm to the Swedish coast at Lernacken, near Malmö. The bridge carries two road lanes in each direction on the upper level and two railway tracks on the lower level (rail and road share the same structure on different decks). The central section is a cable-stayed span with a single pylon at 204 meters height and a clearance of 57 meters above sea level at the highest navigable point.\nThe bridge is not elevated along its entire length — the western sections taper down toward Peberholm and the eastern sections toward the Swedish coast. The cable-stayed center section is the iconic element visible in photographs and in the TV show.\n\n[P2] (from The Øresund Bridge – linking Scandinavia to the continent | Ingenia)\nWith a height of 204 metres above sea level the pylons of the Øresund Bridge are the tallest concrete structures in Sweden. The construction of the pylons began with the placing of the pylon caissons which had been cast in a dry dock in Malmö Harbour and towed to the bridge line. On top of the caissons the casting of the pylons was carried out by means of selfclimbing formwork. The entire casting process took seven to ten days for each 4 metre lift.\nAbout 4,335 m3 of concrete went into each pylon leg – 220 m3 per lift in the first stage and about 34 m3 per lift near the top. The concrete was provided from a batching plant on a barge moored next to the pylon cofferdam. Each pylon leg required 800 tonnes of reinforcement which was prepared in prefabricated cages, and then lifted into position. The pentagon shaped pylon legs are solid for the first 17 metres and hollow above that level.\n\n[P3] (from The Øresund Bridge – linking Scandinavia to the continent | Ingenia)\nThe cables of the high bridge are arranged in a classic harp pattern and anchored to the superstructure truss at 20 metre intervals. Supported primarily on two pairs of pillar shafts the bridge is symmetrical from the centre of the navigation span. It has intermediate side span piers to limit the deflections of the 490 metre main span. Each pylon consists of twin, cast-in-situ concrete towers extending to a height of 204 metres above sea level. Cables are anchored in the pylons at 12 metre intervals. The foundations for both the pylons and the side span piers are prefabricated concrete caissons, located in the hard limestone, 14 to 17 metres below sea level.\n\n[P4] (from The Øresund Bridge – linking Scandinavia to the continent | Ingenia)\nFor the bridge section, which connects the artificial island with the Swedish coast at Lernacken, a cable-stay design was chosen for the high bridge due to the weight of the combined railway and motorway link. The entire bridge is 7.8 km long of which the high bridge accounts for 1,092 metres. The 490 metre long main span of the high bridge crosses the Flinte navigational channel, which is used by approximately 10 per cent of the vessels passing through Øresund. The majority of shipping passes through the Drogden navigational channel along the Danish coast.\n\n[P5] (from The Øresund Bridge: Where a Bridge Disappears Into the Sea! | RAMESH BABU SIDDAVATAM)\nThe Øresund Bridge: Where a Bridge Disappears Into the Sea!\nThe Bridge That Turns Into an Underwater Tunnel: The Engineering Genius of the Øresund Link\nOne of the world's most fascinating infrastructure projects, the Øresund Link connects Copenhagen, Denmark 🇩🇰 and Malmö, Sweden 🇸🇪 through a unique combination of a bridge, an artificial island, and an underwater tunnel.\nOpened in 2000, it remains a benchmark for transportation engineering and international collaboration. (sundogbaelt.dk)\n✦ Key Engineering Facts\n✓ Total Link Length: 15.9 km\n✓ Cable-Stayed Bridge: 7.8 km\n✓ Peberholm Artificial Island: 4 km long\n✓ Drogden Underwater Tunnel: 4.05 km\n✓ Carries: 4-lane motorway + double-track railway\n✓ Main Span: 490 m\n✓ Pylon Height: 204 m\n✓ Navigation Clearance: 57 m above sea level\n\n[P6] (from Bridge, pylons, and cable stays)\nPress Contact\nFind contact information for Øresundsbron’s press contacts in the press room. \nFour pylons and 80 pairs of stay cables create the iconic silhouette of Øresundsbron over the Øresund.\nThe bridge is a 7,845-meter combined railway and motorway bridge with a double-track railway on the lower deck and a four-lane motorway with shoulders on the upper deck.\nIt is divided into three sections: two approach bridges supported by piers and a high bridge suspended by pylons with stay cables over the Flintrännan navigation channel.\nThe high bridge features a 490-meter free span, making it one of the world's longest cable-stayed bridges for both motorway and railway.\nThe west approach bridge (3,014 meters) stretches from the artificial island of Peberholm to the 1,092-meter high bridge. On the eastern side, the 3,739-meter east approach bridge connects to Lernacken on the Swedish side.\nThe stay cables are arranged in an even-angled pattern for stability and are located outside the roadway for protection against collisions. To prevent oscillations in certain wind conditions, vibration dampers are installed.\nThe pylons, 203.5 meters tall, taper upwards, giving an appearance of strength and balance.\nFacts: Bridge and Pylons\nFacts: Cables\n\n[P7] (from Øresund Bridge Guide 2027: Train, Car)\nCrossing by train\nThe Øresundståg (Øresund Train) crosses the bridge on the lower deck of the cable-stayed section, and through the Drogden Tunnel on the Danish approach. The journey experience from Copenhagen Central Station:\nDeparting Central Station: The train moves east through the city, stopping at the airport (where you emerge above ground). After the airport, the train enters the Drogden Tunnel — the lights dim, pressure changes slightly, you are briefly underwater for about 7–8 minutes.\nPeberholm and the bridge: The train emerges from the tunnel onto Peberholm (you see flat land briefly, the island is narrow). Then the bridge begins — you rise, open water appears on both sides, the pylon is visible ahead. The full above-water crossing takes approximately 8 minutes.\n\n[P8] (from Øresund Bridge - Wikipedia)\nMain span\n[edit]\n\nThe main span over the Flintrännan fairway is the world's longest cable-stayed bridge for both road and rail traffic. The choice to build a cable-stayed bridge instead of a suspension bridge was based, among other things, on the fact that a suspension bridge could have become unstable if a high-speed train or a heavy freight train were to brake sharply on such a bridge.[22] The bridge is suspended by steel cables attached to 203.5 m (668 ft) tall pylons. The distance between the pylons is 490 m (1,610 ft) and the total length of the main span is 1,092 m (3,583 ft). The vertical clearance is 57 m (187 ft).\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2174,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1622,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 26.2
+}

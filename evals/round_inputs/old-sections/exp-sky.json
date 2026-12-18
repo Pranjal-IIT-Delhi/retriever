@@ -1,0 +1,758 @@
+{
+ "id": "exp-sky",
+ "question": "Why is the sky blue?",
+ "category": "explain",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Why is the sky blue?",
+  "sky blue"
+ ],
+ "search_calls": [
+  {
+   "provider": "tavily",
+   "query": "Why is the sky blue?",
+   "outcome": "HTTPStatusError",
+   "results": null,
+   "seconds": 0.484,
+   "error": "Client error '432 ' for url 'https://api.tavily.com/search'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/432"
+  },
+  {
+   "provider": "tavily",
+   "query": "sky blue",
+   "outcome": "HTTPStatusError",
+   "results": null,
+   "seconds": 0.515,
+   "error": "Client error '432 ' for url 'https://api.tavily.com/search'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/432"
+  },
+  {
+   "provider": "exa",
+   "query": "Why is the sky blue?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.968,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "sky blue",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.078,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "sky blue",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.312,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Why is the sky blue?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 3.203,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Why is the sky blue?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 4.312,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "sky blue",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 10.406,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "tavily": 2,
+  "exa": 2,
+  "jina": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 9.4,
+ "search_results": {
+  "Why is the sky blue?": [
+   {
+    "rank": 1,
+    "url": "https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/why-the-sky-blue",
+    "title": "Why Is the Sky Blue? - NESDIS - NOAA",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://spaceplace.nasa.gov/blue-sky/en/",
+    "title": "Why Is the Sky Blue? | NASA Space Place – NASA Science for Kids",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://spaceplace.nasa.gov/blue-sky/",
+    "title": "Why Is the Sky Blue?",
+    "provider": "jina"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Sky_blue",
+    "title": "Sky blue",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.rmg.co.uk/stories/space-astronomy/why-sky-blue",
+    "title": "Why is the sky blue? | Royal Observatory",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/Sky_Blue_Sky",
+    "title": "Sky Blue Sky",
+    "provider": "wikipedia"
+   }
+  ],
+  "sky blue": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Sky_blue",
+    "title": "Sky blue",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://color.adobe.com/meanings/sky-blue",
+    "title": "Sky Blue Color Meaning | Adobe Express",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.stellarhistory.com/why-is-the-sky-blue",
+    "title": "Why is the Sky Blue? Simple Explanation & Science Behind It",
+    "provider": "jina"
+   },
+   {
+    "rank": 4,
+    "url": "https://dictionary.cambridge.org/us/dictionary/english/sky-blue",
+    "title": "SKY BLUE | definition in the Cambridge English Dictionary",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://dazepuzzle.com/sky-blue-nyt-crossword-clue/",
+    "title": "Sky-blue NYT Crossword Clue - November 2 2025",
+    "provider": "jina"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/Sky_Blue_Sky",
+    "title": "Sky Blue Sky",
+    "provider": "wikipedia"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.rmg.co.uk/stories/space-astronomy/why-sky-blue",
+   "site": "rmg.co.uk",
+   "title": "Why is the sky blue? | Royal Observatory",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 5932
+  },
+  {
+   "rank": 2,
+   "url": "https://spaceplace.nasa.gov/blue-sky/en/",
+   "site": "spaceplace.nasa.gov",
+   "title": "Why Is the Sky Blue? | NASA Space Place – NASA Science for Kids",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 3261
+  },
+  {
+   "rank": 3,
+   "url": "https://www.stellarhistory.com/why-is-the-sky-blue",
+   "site": "stellarhistory.com",
+   "title": "Why is the Sky Blue? Simple Explanation & Science Behind It",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 5153
+  },
+  {
+   "rank": 4,
+   "url": "https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/why-the-sky-blue",
+   "site": "nesdis.noaa.gov",
+   "title": "Why Is the Sky Blue? - NESDIS - NOAA",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 5303
+  },
+  {
+   "rank": 5,
+   "url": "https://spaceplace.nasa.gov/blue-sky/",
+   "site": "spaceplace.nasa.gov",
+   "title": "Why Is the Sky Blue?",
+   "verdict": "duplicate",
+   "note": "same page as https://spaceplace.nasa.gov/blue-sky/en/",
+   "via": "",
+   "chars": 3261
+  },
+  {
+   "rank": 6,
+   "url": "https://dazepuzzle.com/sky-blue-nyt-crossword-clue/",
+   "site": "dazepuzzle.com",
+   "title": "Sky-blue NYT Crossword Clue - November 2 2025",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1876
+  },
+  {
+   "rank": 7,
+   "url": "https://color.adobe.com/meanings/sky-blue",
+   "site": "color.adobe.com",
+   "title": "Sky Blue Color Meaning | Adobe Express",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1438
+  },
+  {
+   "rank": 8,
+   "url": "https://en.wikipedia.org/wiki/Sky_blue",
+   "site": "en.wikipedia.org",
+   "title": "Sky blue",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 19655
+  },
+  {
+   "rank": 9,
+   "url": "https://dictionary.cambridge.org/us/dictionary/english/sky-blue",
+   "site": "dictionary.cambridge.org",
+   "title": "SKY BLUE | definition in the Cambridge English Dictionary",
+   "verdict": "blocked",
+   "note": "HTTP 403",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 10,
+   "url": "https://en.wikipedia.org/wiki/Sky_Blue_Sky",
+   "site": "en.wikipedia.org",
+   "title": "Sky Blue Sky",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 28033
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://www.stellarhistory.com/why-is-the-sky-blue",
+   "title": "Why is the Sky Blue? Simple Explanation & Science Behind It",
+   "start": 4723,
+   "context": "",
+   "header": "",
+   "words": 73,
+   "text": "The color of the sky is a beautiful result of how sunlight interacts with the atmosphere. Here on Earth, Rayleigh scattering causes the sky to appear blue during the day, and as the sun sets, we get stunning reds, oranges, and yellows. On other planets, different atmospheric compositions give us a variety of sky colors. It’s a reminder of the fascinating science behind the everyday wonders of our world and the universe beyond."
+  },
+  {
+   "id": "P2",
+   "url": "https://www.stellarhistory.com/why-is-the-sky-blue",
+   "title": "Why is the Sky Blue? Simple Explanation & Science Behind It",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 168,
+   "text": "Why is the sky blue? The short answer\nThe quick answer: Sunlight scatters as it passes through Earth's atmosphere, and blue light, which has a shorter wavelength, scatters more than other colors. This scattering of light is called Rayleigh scattering, and it's why we see the sky as blue.\nWhy is the sky blue? The long answer\nThe sun emits white light, which is actually a mix of all the colors of the rainbow. When this light reaches Earth, it encounters the atmosphere, filled with tiny gas molecules and particles. As light hits these particles, it scatters in different directions, a process known as Rayleigh scattering.\nWhy blue? The reason we see blue has to do with the wavelength of light. Blue light has a shorter wavelength than colors like red or yellow. Because of this, it gets scattered in all directions much more easily. Meanwhile, colors with longer wavelengths, like red and orange, pass through the atmosphere with less scattering. This makes blue light dominate the sky."
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Sky_blue",
+   "title": "Sky blue - Wikipedia",
+   "start": 8453,
+   "context": "",
+   "header": "",
+   "words": 18,
+   "text": "Displayed at right is the web colour light sky blue. It is close in shade to baby blue."
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Sky_blue",
+   "title": "Sky blue - Wikipedia",
+   "start": 9486,
+   "context": "",
+   "header": "",
+   "words": 9,
+   "text": "Displayed at right is the colour vivid sky blue."
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Sky_blue",
+   "title": "Sky blue - Wikipedia",
+   "start": 2820,
+   "context": "",
+   "header": "",
+   "words": 154,
+   "text": "[18] It is the colour of the sky with optimal visibility, when it is clear, perfectly or near-perfectly cloudless and sunny with an optimal quantity of humidity, absence or optimal quantity of atmospheric dust, aerosol/particulates with a good or at least moderate AIQ (Air Quality Index),[19][20] absence of mist, haze, resulting in a good diffusion of light blue without saturation, which causes the prevalence of the white or of the warm colours of sunrise and sunset; in these excellent conditions, it is possible to see Celeste and its variations[21][22][23][24] perpendicularly to the Sun, toward the horizon, where the sunlight is maximum as the sky is directly illuminated, and these shades merge with the golden light of solar rays and the white of the horizon, both in the morning and afternoon, or even across the entire region between the star and the horizon, when the star is high, relatively next to solar or true noon."
+  },
+  {
+   "id": "P6",
+   "url": "https://www.rmg.co.uk/stories/space-astronomy/why-sky-blue",
+   "title": "Why is the sky blue?",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 120,
+   "text": "It’s a common misconception that the sky is blue because it reflects the blue of the seas and oceans.\nIn fact, it’s the Earth's atmosphere, and a process known as 'scattering', that causes our skies to be blue.\nLearn more with astronomers at the Royal Observatory Greenwich.\nWhy is the sky blue?\nHere's the short answer...\nAs white light passes through our atmosphere, tiny air molecules cause it to ‘scatter’.\nThe scattering caused by these tiny air molecules (known as Rayleigh scattering) increases as the wavelength of light decreases.\nViolet and blue light have the shortest wavelengths and red light has the longest.\nTherefore, blue light is scattered more than red light and the sky appears blue during the day."
+  },
+  {
+   "id": "P7",
+   "url": "https://spaceplace.nasa.gov/blue-sky/en/",
+   "title": "Why Is the Sky Blue?",
+   "start": 3057,
+   "context": "",
+   "header": "",
+   "words": 32,
+   "text": "The top image shows the orange-colored Martian sky during the daytime and the bottom image shows the blue-tinted sky at sunset. Both images were captured by NASA’s Mars Pathfinder Lander. Credit: NASA/JPL"
+  },
+  {
+   "id": "P8",
+   "url": "https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/why-the-sky-blue",
+   "title": "Why Is the Sky Blue?",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 142,
+   "text": "The Short Answer\nGases and particles in Earth's atmosphere scatter sunlight in all directions. Blue light is scattered more than other colors because it travels as shorter, smaller waves. This is why we see a blue sky most of the time.\nLike most curious people, you have probably asked at some time, “Why is the sky blue?” Or if you saw a beautiful sunset or sunrise, you might have asked, “Why is the sky red?”\nIt’s so obvious that the sky is blue, you might think the reasons would be just as obvious. They aren’t! Of all the colors of the rainbow, why blue?\n \nCredit: NOAA/JPL-Caltech\nCouldn’t the sky just as easily be green? Or yellow? When we see a rainbow, we do see green and yellow in the sky, as well as blue, violet, orange, yellow, red, and everything in between."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhy is the sky blue?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Why is the Sky Blue? Simple Explanation & Science Behind It)\nThe color of the sky is a beautiful result of how sunlight interacts with the atmosphere. Here on Earth, Rayleigh scattering causes the sky to appear blue during the day, and as the sun sets, we get stunning reds, oranges, and yellows. On other planets, different atmospheric compositions give us a variety of sky colors. It’s a reminder of the fascinating science behind the everyday wonders of our world and the universe beyond.\n\n[P2] (from Why is the Sky Blue? Simple Explanation & Science Behind It)\nWhy is the sky blue? The short answer\nThe quick answer: Sunlight scatters as it passes through Earth's atmosphere, and blue light, which has a shorter wavelength, scatters more than other colors. This scattering of light is called Rayleigh scattering, and it's why we see the sky as blue.\nWhy is the sky blue? The long answer\nThe sun emits white light, which is actually a mix of all the colors of the rainbow. When this light reaches Earth, it encounters the atmosphere, filled with tiny gas molecules and particles. As light hits these particles, it scatters in different directions, a process known as Rayleigh scattering.\nWhy blue? The reason we see blue has to do with the wavelength of light. Blue light has a shorter wavelength than colors like red or yellow. Because of this, it gets scattered in all directions much more easily. Meanwhile, colors with longer wavelengths, like red and orange, pass through the atmosphere with less scattering. This makes blue light dominate the sky.\n\n[P3] (from Sky blue - Wikipedia)\nDisplayed at right is the web colour light sky blue. It is close in shade to baby blue.\n\n[P4] (from Sky blue - Wikipedia)\nDisplayed at right is the colour vivid sky blue.\n\n[P5] (from Sky blue - Wikipedia)\n[18] It is the colour of the sky with optimal visibility, when it is clear, perfectly or near-perfectly cloudless and sunny with an optimal quantity of humidity, absence or optimal quantity of atmospheric dust, aerosol/particulates with a good or at least moderate AIQ (Air Quality Index),[19][20] absence of mist, haze, resulting in a good diffusion of light blue without saturation, which causes the prevalence of the white or of the warm colours of sunrise and sunset; in these excellent conditions, it is possible to see Celeste and its variations[21][22][23][24] perpendicularly to the Sun, toward the horizon, where the sunlight is maximum as the sky is directly illuminated, and these shades merge with the golden light of solar rays and the white of the horizon, both in the morning and afternoon, or even across the entire region between the star and the horizon, when the star is high, relatively next to solar or true noon.\n\n[P6] (from Why is the sky blue?)\nIt’s a common misconception that the sky is blue because it reflects the blue of the seas and oceans.\nIn fact, it’s the Earth's atmosphere, and a process known as 'scattering', that causes our skies to be blue.\nLearn more with astronomers at the Royal Observatory Greenwich.\nWhy is the sky blue?\nHere's the short answer...\nAs white light passes through our atmosphere, tiny air molecules cause it to ‘scatter’.\nThe scattering caused by these tiny air molecules (known as Rayleigh scattering) increases as the wavelength of light decreases.\nViolet and blue light have the shortest wavelengths and red light has the longest.\nTherefore, blue light is scattered more than red light and the sky appears blue during the day.\n\n[P7] (from Why Is the Sky Blue?)\nThe top image shows the orange-colored Martian sky during the daytime and the bottom image shows the blue-tinted sky at sunset. Both images were captured by NASA’s Mars Pathfinder Lander. Credit: NASA/JPL\n\n[P8] (from Why Is the Sky Blue?)\nThe Short Answer\nGases and particles in Earth's atmosphere scatter sunlight in all directions. Blue light is scattered more than other colors because it travels as shorter, smaller waves. This is why we see a blue sky most of the time.\nLike most curious people, you have probably asked at some time, “Why is the sky blue?” Or if you saw a beautiful sunset or sunrise, you might have asked, “Why is the sky red?”\nIt’s so obvious that the sky is blue, you might think the reasons would be just as obvious. They aren’t! Of all the colors of the rainbow, why blue?\n \nCredit: NOAA/JPL-Caltech\nCouldn’t the sky just as easily be green? Or yellow? When we see a rainbow, we do see green and yellow in the sky, as well as blue, violet, orange, yellow, red, and everything in between.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 1569,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1017,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [
+  "search tavily (Why is the sky blue?): HTTPStatusError Client error '432 ' for url 'https://api.tavily.com/search'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/432",
+  "search tavily (sky blue): HTTPStatusError Client error '432 ' for url 'https://api.tavily.com/search'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/432"
+ ],
+ "seconds": 16.0
+}

@@ -46,8 +46,9 @@ asked, it says clearly what it answered instead, and why.
 ## Design (since 2026-12-15)
 
 Discovery is all code; the main model is called once a round. Built behind
-`RETRIEVER_MODE=rounds` (Phase 7). Plan mode (planner, extraction calls, review call) stays the
-default until rounds mode is validated with the main model (Phase 8).
+`RETRIEVER_MODE=rounds` (Phase 7). Rounds mode is the default since 2026-12-18, by the owner's
+choice, ahead of Phase 8's validation; plan mode (planner, extraction calls, review call) stays
+available as `RETRIEVER_MODE=plan`, and Phase 8 still compares the two.
 
 1. **Discovery (code).** Round 1 searches the question as written and a keyword query code makes
    from it, picks and reads pages, and selects passages (BM25, meaning, and the jina-turbo
@@ -206,6 +207,129 @@ Built, each with tests:
   at 1,104 words instead of 803. Fixtures (Jina's results kept): SimpleQA 20 of 20 both ways,
   1,143 to 1,158 words a question (+1.3%); web30 28 of 28, 1,116 to 1,110. Lesson: a page a
   container is refused can read differently where it is not; fixtures from the cloud cannot show it.
+- **Every candidate heard, and a score that depends only on its passage (2026-12-16).** The
+  captions fix cost cmp-lfp-nmc its numbers on the PC run. Search no longer returned bslbatt.com,
+  which held them, but two pages read had them too: battery.mba (both chemistries' cycle counts
+  and Wh/kg) and anernstore (a comparison table with both). Replayed on the three of the PC's six
+  pages this container can read, two causes, both ours:
+  - **The cut of 20.** The fused order puts every passage both rankers list first, so the
+    cross-encoder heard only what BM25 and meaning agreed on (the discovery-gaps note, Q1.1).
+    battery.mba's cycle counts were 24th of 35; its Wh/kg passage, in BM25's list only, went from
+    19th to 27th when the captions added 4 passages to another page. Now the cross-encoder scores
+    every candidate (`rerank_candidates` 0, up to 60), and each page read also sends its best
+    passage by each ranker (`rerank_every_page`).
+  - **Scores that depended on the batch.** The int8 cross-encoder quantizes its activations
+    dynamically, per input tensor, so a pair's score moved with the other pairs in its batch and
+    their padding: up to 0.18 against batches of 16 on the fixtures, and the top 8 changed on 6 of
+    8 questions. Any change to one page re-formed the batches and moved the scores of passages
+    that did not change. Now pairs are scored one at a time. The unquantized export batches
+    without the effect but is slower: 1.65 s a choice in batches of 4, against 1.26 s for int8
+    one at a time (2 cores, 12 fixture questions).
+  - Result on the replay: the prompt holds both chemistries' cycle life and Wh/kg (anernstore's
+    table, P4; battery.mba's cycle counts, P5). Before: cycle counts for neither, and Wh/kg only
+    for lithium-ion as a whole (90–260) and lead-acid. On the PC's own pages this is not yet measured.
+  - Fixtures (question and keyword query): SimpleQA 20 of 20 and web30 28 of 28 before and after;
+    words a question 1,154.7 to 1,166.8 (+1.0%) and 1,116.0 to 1,103.2 (-1.1%). Passage choice
+    on 4 cores: 0.63 to 0.80 s and 0.45 to 0.68 s. On 2 cores, the cross-encoder alone (20 fixture
+    questions): 0.53 s a choice (best 20, batches of 16) to 1.08 s (all, one at a time). The page reranker is faster one at a time:
+    0.42 to 0.29 s a search.
+  - Not built: a seat kept for a table or caption. On the replay the table won a seat on its own
+    score once it was heard; caption units were never chosen on the fixtures.
+- **Round 2 reads what round 1 missed (2026-12-17).** The held-out review counts 138 of 141 round-1
+  prompts with the answer (the multi-hop ones judged on the first hop), 135 of 141 when a multi-hop
+  question needs its last hop too. Replaying the six misses on their pages: search found a page
+  with the fact every time, and extraction kept it every time.
+  - **Five were lost choosing passages** (gen-027, 107, 126: the second hop's birthplace;
+    gen-088: the comparison's other side, 1 of 10 pages; gen-134: one row of a pictogram table).
+    Ranked against the first question they came 13th to 43rd by the cross-encoder; against the
+    follow-up the model would ask ("Where was César Pelli born?") 1st to 3rd. But a follow-up chose
+    only from the pages its own search returned. Now it also chooses from the pages earlier rounds
+    read (`rerank_earlier_pages`), passages already shown left out; parallel follow-ups see the same
+    earlier pages, not each other's.
+  - **One was lost reading a page** (gen-066). The page with Japan's Annex B target ranked 6th, below
+    the 5 allowed the fallbacks, and unfccc.int's Imperva bot wall served 212 bytes, no text. Only
+    the Jina Reader gets through. Now a page that failed in an earlier round is read once more, every
+    route allowed, when a later round's search returns it (`retry_failed_pages`, fetch.forget_failures).
+  - **Round 1 is unchanged by construction**, so the round-1 inputs (138 and 135 of 141, 48 of 48)
+    cannot move. Fixtures (question and keyword query): SimpleQA 20 of 20, web30 28 of 28, as before.
+  - Replay of round 1 then round 2 through `rounds.discover`, production settings, no model, the
+    follow-up search returning nothing new (gen-066: only the targets page): the fact reaches round 2
+    in 6 of 6, against 1 of 6 with `rerank_earlier_pages` off. Live, the retried targets page read
+    through the Jina Reader 3 times in 3 (0.6 to 0.8 s); one earlier attempt that day read empty.
+  - Not yet measured: whether the model asks these follow-ups. Only a rounds run with a model shows it.
+- **Table sections sized in the cross-encoder's tokens (2026-12-17).** gen-066 was lost choosing
+  passages, not reading: Japan's Annex B value was on 4 pages read (5 passages). Tables were whole up
+  to 400 words, and 400 words of table run to 800 tokens or more; the cross-encoder reads 512, and
+  Japan's row lay past them in 3 of the 5 (at tokens 503, 788 and 866 of the pair).
+  - Now every table, small or large, goes the same way (`table_sections`, replacing
+    `table_passage_words`): its header (header row, `|---|` line, any title row) and the heading line
+    above it are taken off, and its other rows go in sections of whole rows, one row shared, sized in
+    the cross-encoder's own tokens to 512 less 128 for the query less the header. Each section shows
+    the header above its rows, to the cross-encoder and to the model; the header is not quotable. A
+    header over half the room is cut to that half; a row longer than the room is a section alone. A
+    page holding a table is no longer kept whole by `whole_page_words`.
+  - gen-066, rebuilt from the pages readable here (the walled 2012 report, non-paper and targets page
+    missing): the Wikisource section with Japan's row is chosen in round 1 (score 2.47, 3rd; the real
+    run's 8th passage scored 1.80) and in round 2 (1.32, 5th; real 8th 1.12). Before: 0.96 (26th) and
+    -0.73. The flattened Doha PDF table (0.16) and Wikipedia's 40-country list (-0.84) are unchanged.
+  - Fixtures, before and after: SimpleQA 20 of 20 and web30 28 of 28 for every query set, unchanged.
+    Words sent per question (question and keyword query): SimpleQA 1,149 to 1,080, web30 1,103 to
+    1,103. Passages over 512 tokens with the question: 130 to 47 and 186 to 33. Questions with an answer
+    sentence past the cut on some page: 4 to 0 and 11 to 5; the 5 left are all prose pages kept whole
+    (Chinese text, markdown links), not tables. Splitting: 4.1 ms a page, was 3.9.
+  - Round-1 inputs dumped again on the PC (2026-12-17), read by hand as before: held-out 139 of 141 to
+    140 of 141 (gen-066 now reaches the model, Japan's row under its header; gen-012 holds as
+    "Overall Country Ranking: 19"; gen-134 still missing; gen-088 as before, Tokyo in round 1). Old
+    set 48 of 48 to **47 of 48: simpleqa-4223 lost** (next bullet). Jina answered 402 Payment Required
+    in 33 held-out questions and Tavily 432 (plan limit) in 22 old ones: those searched with three
+    providers, not four.
+- **The page title in front of a table section, for the cross-encoder (2026-12-17).** simpleqa-4223
+  ("Who received the SIGMOD Edgar F. Codd Innovations Award in 1995?") was lost by table sections:
+  the short Wikipedia page had been kept whole (intro and table, 3.71, 1st); as sections, the one
+  holding "1995 | David DeWitt" read "Recipients", "| Year | Name |" and rows of years and names, with
+  nothing naming the award, and scored -1.67 (14th to 17th of 19; the 8th chosen, 0.53).
+  - Now the cross-encoder reads a table section with its page's title in front (`table_section_titles`;
+    `scored_text`), and sections are sized with the title counted. BM25, the meaning ranker and the
+    model are unchanged (the model sees the page under the source label). Unlike the page title in
+    ranking removed earlier (below), this is for table sections only, whose rows rarely name their subject.
+  - simpleqa-4223, rebuilt from the same pages: the three sections with DeWitt's row score 2.50, 2.55
+    and 2.49 (7th, 6th, 9th); the Wikipedia one is chosen (the 8th chosen, 1.68).
+  - gen-066, rebuilt as above: Japan's row still chosen in both rounds, round 1 2.26 (5th; and a
+    second page's row, 2.10, 9th, chosen too), round 2 1.16 (6th; was 1.32, 5th; the 8th chosen 1.07,
+    so the margin is thinner).
+  - Fixtures, titles off and on: SimpleQA 20 of 20 and web30 28 of 28 for every query set, unchanged;
+    passages over 512 tokens with the question 47 and 33, unchanged; words sent (question and keyword
+    query) SimpleQA 1,080 to 1,094, web30 1,103 to 1,098.
+- **Free search: ddgs engines, measured in the container (2026-12-17).** Exa, Tavily and Jina ran
+  out of credits (402/432), so the free default was measured with no paid keys. ddgs 9.16.1 has all
+  8 engines asked for (bing, google and yandex are marked disabled in ddgs but still load). Before,
+  ddgs ran in `auto` mode (wikipedia and grokipedia first, the rest shuffled, one provider per answer).
+  Now `ddgs_backends` names the engines; each runs on its own, an engine is left out after 2 failures
+  in a row, one failing engine doesn't stop the others, and keyed providers without a key are skipped
+  quietly. Default `["yandex"]`, the only engine that worked from here.
+  - Probe, 10 SimpleQA questions, each engine alone (searches with results / answer in results):
+    yandex 10/6 (1.2 s); bing 6/0 (off-topic); brave 1/1, 9 blocked (429); duckduckgo 0, 10 blocked
+    (202); google 0, 10 blocked (403, maybe cloud IPs only); mojeek 0, 10 blocked (403); yahoo 1/0,
+    7 blocked (500); startpage 0 (host refused by this network); ddgs wikipedia 0, 6 blocked (429);
+    grokipedia 0 (and in skip_domains). The Wikipedia API provider stays on beside yandex.
+  - The network here is limited to an allowed-domains list, so "pages read" below undercounts: of
+    pages tried, 227 of 389 (SimpleQA), 144 of 233 (web30) and 691 of 1,172 (held-out) were refused by
+    the network, not by the site. Wikimedia limits this IP: 766 answers of 429 were waited out in the
+    held-out dump (`--wikimedia-tries 8`), and 2 questions still lost their Wikipedia search.
+  - Fixtures (new, simpleqa-free and web30-free; paid were 20/20 and 28/28 in passages): SimpleQA
+    answer in search results 11, in pages read 16, in passages 14 of 20 (13 by hand: simpleqa-3793's
+    "27" is a chance match); web30 27, 23, 22 of 28. Pages read per question, median 3 (paid 7).
+  - Held-out, `heldout-free` against `heldout-sections` (140/141 by hand): **90 of 141 by hand, 50
+    lost, none gained** (gen-134 is lost in both). By cause: 17 pages refused by the network (the page
+    holding the answer was found but not fetched), 15 search (Yandex returned unrelated pages, or the
+    second hop of a two-hop question was never searched), 18 passage choice (the answer is on a
+    Wikipedia page read but not in the passages picked; 8 of these 18 pages fetched again and checked, all hold the answer, the other 10 hit Wikimedia's limit). Pages read median 3 (paid 7),
+    476 in all (paid 989). gen-002: 1 page read, 6 refused (paid 6 here). Seconds per question median
+    55 (paid 24.2), most of it Wikimedia waits; without them 5.2 (paid 12.8), because refused fetches
+    fail at once. Prompt tokens median 1,721 (paid 1,791).
+  - What gets worse with free only: about a third of held-out answers (50 of 141), 7 of 20 SimpleQA and 6 of 28 web30 answers in
+    this container. The passage-choice losses would show on any network; the refused pages and the
+    Wikipedia rate limit are this container's.
 - **Removed after measuring:**
   - caption units (no N recovered an answer);
   - the page title in ranking;
@@ -239,6 +363,75 @@ Done when: every lost answer in the baseline has a named cause, and each cause h
 on the fixtures or a written reason why it stays. The causes are named. The discovery losses
 reach the extractor on the fixtures. The writer's loss (411) can only be judged with the model
 (Phase 8).
+
+**Held-out review of round 1 inputs (2026-12-16).** Does discovery (search, pages, passages)
+hand the model what it needs? `evals/dump_round_inputs.py` runs round 1 of rounds mode (standard
+budget) up to the model call, with no model call, on 141 new questions
+(`evals/heldout_questions.jsonl`; their answers and sources stay out of the repo until the
+review) and on the old 48 (20 SimpleQA, 28 web30), live on the same day. Dumps go to
+`evals/round_inputs/{old,heldout}/`. The rubric, written before any output was read:
+
+Per question:
+- A = is the answer in the prompt, clear enough to answer from it alone (yes/partly/no);
+- B = if not, where it was lost (search / page not read: blocked or not picked / cleaning /
+  passage selection);
+- C = anything misleading next to it (the same kind of value for another subject, a table row
+  without its header);
+- D = how much of the prompt is irrelevant (none/some/most);
+- E = input tokens.
+
+Category rules:
+- multi_hop: judge the first hop only;
+- comparison: both values are needed for "yes";
+- false_premise: "yes" means the prompt holds the evidence that the premise is wrong;
+- unanswerable: "yes" means the prompt does NOT wrongly seem to answer;
+- explain: enough material to explain;
+- non_english_source: an answer in any language counts;
+- recent: judge against as_of.
+
+**Result (2026-12-16, PC runs at 03756f1, 5384420 and 598de9b; review in
+`evals/round_input_review.jsonl`).** No model was called. The new set does slightly worse
+than the old one: 2 of 141 answers did not reach the prompt, against 0 of 48.
+
+| Set | A yes | A partly | A no | Question tokens min / median / max | In 1,500-2,000 | Over 2,000 |
+|---|---|---|---|---|---|---|
+| Old 48 | 48 | 0 | 0 | 1,374 / 1,719 / 3,020 | 30 | 13 |
+| New 141 | 139 | 0 | 2 | 1,201 / 1,794 / 3,467 | 90 | 36 |
+
+E counts the question part only; the system prompt (552) and schema (1,782) are fixed and
+cached. By category, every new category is all yes except document (14 of 15) and table
+(18 of 19); every old category is all yes. By where the answer sits (the set's first source;
+for the old set, the first passage that holds it): new prose 89/89, table 24/25, pdf 15/16,
+list 9/9, infobox 2/2; old prose 41/41, infobox 3/3, list 3/3, pdf 1/1.
+
+Losses:
+- gen-066 (document, pdf): Japan's 94 in the Kyoto Protocol's Annex B. The treaty text with
+  the table was not among the pages read; the Doha amendment PDF that was read gave no Japan
+  row. Cause: page not picked, or passage selection on that PDF.
+- gen-134 (table): GHS07 is the exclamation mark. PubChem's GHS page (a source) and
+  Wikipedia were read, but no passage names GHS07. Cause: passage selection or cleaning.
+
+Automatic column against the hand judgement: they disagree on 6 new questions, all
+automatic misses that are yes by hand (gen-027 and gen-107 name the first hop only, as the
+multi_hop rule allows; gen-029, gen-046 and gen-117 hold the evidence against the premise in
+other words; gen-129 explains in other words). gen-012 matched "19" inside "covid-19", but
+"Ranked 19th" is there. Unanswerable questions have no strings to match; all 9 are yes by
+hand. Discovery read one of the set's source pages for 59 of 141 questions.
+
+Largest prompts and why:
+- new: gen-032 3,467 (chemical formulas, a 448-word hobby page and a 332-word site menu),
+  gen-004 2,794 (Britannica's table of every Booker winner), gen-077 2,731 (an infobox and a
+  page of picture captions), gen-018 2,727 (the list of longest rail tunnels, 525 words),
+  gen-020 2,455 (two 400-word passages, a LinkedIn post and an obituary);
+- old: simpleqa-2904 3,020 (the deputy speakers list twice), simpleqa-4223 2,811 (the
+  award's table of winners), simpleqa-4300 2,798 (a Romanian copy of the page and a Turkish
+  page), simpleqa-3793 2,587 (an infobox and long news passages), simpleqa-72 2,566 (a
+  SimpleQA dataset dump that holds the question and its answer).
+
+Hand reading: 33 new rows and 7 old rows were read in full (every automatic miss, every
+loss, every unanswerable question, short-string matches and the 7 reruns); the rest are yes
+on the automatic match. gen-034's set answer looks wrong: two passages say the Lotus Temple
+was dedicated in December 1986 and opened to the public on 1 January 1987.
 
 ### 7. The round loop and statement checking (built; validated in Phase 8)
 
@@ -435,7 +628,7 @@ link to their source sentence.
    first part of Phase 8.
 2. **Phase 6's open items**, measured offline on the fixtures.
 3. **Phase 7's still-to-do items**: remarks, the matcher, near misses.
-4. **Phase 8's full run**, both modes. Rounds mode becomes the default if it holds.
+4. **Phase 8's full run**, both modes. Rounds mode is already the default (2026-12-18); if it does not hold, plan mode goes back to being the default.
 5. **Phases 9 to 14**, in order.
 
 ## Status

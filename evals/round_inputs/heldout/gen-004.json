@@ -1,0 +1,727 @@
+{
+ "id": "gen-004",
+ "question": "Which novel won the Booker Prize in 1991, and who wrote it?",
+ "category": "near_miss",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Which novel won the Booker Prize in 1991, and who wrote it?",
+  "novel won Booker Prize 1991 wrote"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "novel won Booker Prize 1991 wrote",
+   "outcome": "empty",
+   "results": 0,
+   "seconds": 0.734,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "Which novel won the Booker Prize in 1991, and who wrote it?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.937,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "novel won Booker Prize 1991 wrote",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.094,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Which novel won the Booker Prize in 1991, and who wrote it?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.234,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Which novel won the Booker Prize in 1991, and who wrote it?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.25,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Which novel won the Booker Prize in 1991, and who wrote it?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.0,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "novel won Booker Prize 1991 wrote",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.062,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "novel won Booker Prize 1991 wrote",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.656,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "Which novel won the Booker Prize in 1991, and who wrote it?": [
+   {
+    "rank": 1,
+    "url": "https://thebookerprizes.com/the-booker-library/prize-years/1991",
+    "title": "The Booker Prize 1991 | The Booker Prizes",
+    "provider": "tavily"
+   },
+   {
+    "rank": 2,
+    "url": "https://thebookerprizes.com/the-booker-library/books/the-famished-road",
+    "title": "The Famished Road | The Booker Prizes",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Booker_Prize",
+    "title": "Booker Prize",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://thebookerprizes.com/the-booker-library/features/full-list-of-booker-prize-winners-shortlisted-and-longlisted-authors",
+    "title": "Full list of Booker Prize winners, shortlisted and longlisted authors ...",
+    "provider": "jina"
+   },
+   {
+    "rank": 5,
+    "url": "https://thebookerprizes.com/the-booker-library/authors/ben-okri",
+    "title": "Ben Okri | The Booker Prizes",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/Pulitzer_Prize_for_Fiction",
+    "title": "Pulitzer Prize for Fiction",
+    "provider": "wikipedia"
+   }
+  ],
+  "novel won Booker Prize 1991 wrote": [
+   {
+    "rank": 1,
+    "url": "https://thebookerprizes.com/the-booker-library/books/the-famished-road",
+    "title": "The Famished Road | The Booker Prizes",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://thebookerprizes.com/the-booker-library/features/ben-okri-how-i-wrote-the-famished-road",
+    "title": "Ben Okri: How I wrote The Famished Road | The Booker Prizes",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://thebookerprizes.com/the-booker-library/features/full-list-of-booker-prize-winners-shortlisted-and-longlisted-authors",
+    "title": "Full list of Booker Prize winners, shortlisted and longlisted authors and their books | The Booker Prizes",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://thebookerprizes.com/the-booker-library/prize-years/1991",
+    "title": "The Booker Prize 1991",
+    "provider": "jina"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.britannica.com/art/Booker-Prize",
+    "title": "Booker Prize | International Booker Prize 2026, Taiwan Travelogue, Yáng Shuāng-zǐ, Lin King, Winners, List, History, & Fiction | Britannica",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://thebookerprizes.com/the-booker-library/authors/ben-okri",
+    "title": "Ben Okri | The Booker Prizes",
+    "provider": "exa"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://thebookerprizes.com/the-booker-library/prize-years/1991",
+   "site": "thebookerprizes.com",
+   "title": "The Booker Prize 1991 | The Booker Prizes",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1925
+  },
+  {
+   "rank": 2,
+   "url": "https://thebookerprizes.com/the-booker-library/authors/ben-okri",
+   "site": "thebookerprizes.com",
+   "title": "Ben Okri | The Booker Prizes",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 3652
+  },
+  {
+   "rank": 3,
+   "url": "https://thebookerprizes.com/the-booker-library/books/the-famished-road",
+   "site": "thebookerprizes.com",
+   "title": "The Famished Road | The Booker Prizes",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 5074
+  },
+  {
+   "rank": 4,
+   "url": "https://thebookerprizes.com/the-booker-library/features/ben-okri-how-i-wrote-the-famished-road",
+   "site": "thebookerprizes.com",
+   "title": "Ben Okri: How I wrote The Famished Road | The Booker Prizes",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 12032
+  },
+  {
+   "rank": 5,
+   "url": "https://www.britannica.com/art/Booker-Prize",
+   "site": "britannica.com",
+   "title": "Booker Prize | International Booker Prize 2026, Taiwan Travelogue, Yáng Shuāng-zǐ, Lin King, Winners, List, History, & Fiction | Britannica",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 9100
+  },
+  {
+   "rank": 6,
+   "url": "https://thebookerprizes.com/the-booker-library/features/full-list-of-booker-prize-winners-shortlisted-and-longlisted-authors",
+   "site": "thebookerprizes.com",
+   "title": "Full list of Booker Prize winners, shortlisted and longlisted authors and their books | The Booker Prizes",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/Booker_Prize",
+   "site": "en.wikipedia.org",
+   "title": "Booker Prize",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 39665
+  },
+  {
+   "rank": 8,
+   "url": "https://en.wikipedia.org/wiki/Pulitzer_Prize_for_Fiction",
+   "site": "en.wikipedia.org",
+   "title": "Pulitzer Prize for Fiction",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 40818
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://thebookerprizes.com/the-booker-library/prize-years/1991",
+   "title": "The Booker Prize 1991 | The Booker Prizes",
+   "start": 0,
+   "context": "",
+   "words": 326,
+   "text": "By Martin Amis\nThe Booker Prize 1991\n\nThe Booker Prize 1991\nThe then youngest winner in Ben Okri for The Famished Road and another episode of judging pique when Nicholas Mosley walked out in protest at the non-shortlisting of a favoured book.\nMosley, who had been on the first ever Booker Prize shortlist, was adamant that Allan Massie’s The Sins of the Fathers deserved a tilt at the prize. When his fellow judges refused to budge he promptly resigned, ‘partly in a huff,’ he said, ‘but also… to strike a blow for ideas’.\nThe stripling Okri, then 32, went on to triumph with a lush tale full of mysticism and spirits set in post-colonial Nigeria. Okri later said gnomically that: ‘The novel was written to give myself reasons to live.’\nWatch the 1991 ceremony\nThe Famished Road\nWinner of The Booker Prize 1991\n- By\n- Ben Okri\n- Published by\n- Jonathan Cape\n Ben Okri’s unique Booker Prize-winning epic, narrated by ‘an unwilling adventurer into chaos and sunlight, into the dreams of the living and the dead’\nThe shortlist\n Martin Amis’ inventive investigation of a war criminal, which reverses time as one man’s life races backward towards an appalling past\n The hilarious third novel of Roddy Doyle’s Barrytown Trilogy focuses on the senior Jimmy Rabbitte and his hugely unsuccessful business venture\nBy Roddy Doyle\n Rohinton Mistry’s first novel is set in Bombay against the backdrop of war in the Indian subcontinent and the birth of Bangladesh\n Adolph Ng, an effete, Canadian-educated hotel owner of Chinese origin, leads a placid existence on Danu, the eastern half of an island to the north of Australia\nBy Timothy Mo\n Ben Okri’s unique Booker Prize-winning epic, narrated by ‘an unwilling adventurer into chaos and sunlight, into the dreams of the living and the dead’\nBy Ben Okri\n An Irish country girl marries in haste, but finds an escape from her loveless marriage in William Trevor’s haunting and evocative tale"
+  },
+  {
+   "id": "P2",
+   "url": "https://thebookerprizes.com/the-booker-library/books/the-famished-road",
+   "title": "The Famished Road | The Booker Prizes",
+   "start": 4980,
+   "context": "",
+   "words": 14,
+   "text": "Ben Okri wins the 1991 Booker Prize.\n© Monitor Photography/Courtesy of Oxford Brookes Archives"
+  },
+  {
+   "id": "P3",
+   "url": "https://www.britannica.com/art/Booker-Prize",
+   "title": "Booker Prize | International Booker Prize 2026, Taiwan Travelogue, Yáng Shuāng-zǐ, Lin King, Winners, List, History, & Fiction | Britannica",
+   "start": 4243,
+   "context": "",
+   "words": 617,
+   "text": "Winners of the Booker Prize\nWinners of the Booker Prize are provided in the table.\n| Booker Prize winners |  |  | \n|---|---|---|\n| year* | novel | author | \n|---|---|---|\n| *In 1969 and 1970 the prize was awarded to a novel published in the year previous to that in which the prize was given. In 1971 the prize was awarded to a novel published that same year, between January and November. Because the rule change precluded eligibility for novels published in 1970, the one-off Lost Man Booker Prize was devised in 2010 to honor such a novel. The winner, decided by public vote, was Troubles by J.G. Farrell. |  |  | \n| 1969 | Something to Answer For | P.H. Newby | \n| 1970 | The Elected Member | Bernice Rubens | \n| 1971 | In a Free State | V.S. Naipaul | \n| 1972 | G. | John Berger | \n| 1973 | The Siege of Krishnapur | J.G. Farrell | \n| 1974 | Holiday | Stanley Middleton | \n|  | The Conservationist | Nadine Gordimer | \n| 1975 | Heat and Dust | Ruth Prawer Jhabvala | \n| 1976 | Saville | David Storey | \n| 1977 | Staying On | Paul Scott | \n| 1978 | The Sea, the Sea | Iris Murdoch | \n| 1979 | Offshore | Penelope Fitzgerald | \n| 1980 | Rites of Passage | William Golding | \n| 1981 | Midnight's Children | Salman Rushdie | \n| 1982 | Schindler's Ark | Thomas Keneally | \n| 1983 | Life & Times of Michael K | J.M. Coetzee | \n| 1984 | Hotel du Lac | Anita Brookner | \n| 1985 | The Bone People | Keri Hulme | \n| 1986 | The Old Devils | Kingsley Amis | \n| 1987 | Moon Tiger | Penelope Lively | \n| 1988 | Oscar and Lucinda | Peter Carey | \n| 1989 | The Remains of the Day | Kazuo Ishiguro | \n| 1990 | Possession | A.S. Byatt | \n| 1991 | The Famished Road | Ben Okri | \n| 1992 | Sacred Hunger | Barry Unsworth | \n|  | The English Patient | Michael Ondaatje | \n| 1993 | Paddy Clarke Ha Ha Ha | Roddy Doyle | \n| 1994 | How Late It Was, How Late | James Kelman | \n| 1995 | The Ghost Road | Pat Barker | \n| 1996 | Last Orders | Graham Swift | \n| 1997 | The God of Small Things | Arundhati Roy | \n| 1998 | Amsterdam | Ian McEwan | \n| 1999 | Disgrace | J.M. Coetzee | \n| 2000 | The Blind Assassin | Margaret Atwood | \n| 2001 | True History of the Kelly Gang | Peter Carey | \n| 2002 | Life of Pi | Yann Martel | \n| 2003 | Vernon God Little | D.B.C. Pierre | \n| 2004 | The Line of Beauty | Alan Hollinghurst | \n| 2005 | The Sea | John Banville | \n| 2006 | The Inheritance of Loss | Kiran Desai | \n| 2007 | The Gathering | Anne Enright | \n| 2008 | The White Tiger | Aravind Adiga | \n| 2009 | Wolf Hall | Hilary Mantel | \n| 2010 | The Finkler Question | Howard Jacobson | \n| 2011 | The Sense of an Ending | Julian Barnes | \n| 2012 | Bring Up the Bodies | Hilary Mantel | \n| 2013 | The Luminaries | Eleanor Catton | \n| 2014 | The Narrow Road to the Deep North | Richard Flanagan | \n| 2015 | A Brief History of Seven Killings | Marlon James | \n| 2016 | The Sellout | Paul Beatty |"
+  },
+  {
+   "id": "P4",
+   "url": "https://thebookerprizes.com/the-booker-library/features/ben-okri-how-i-wrote-the-famished-road",
+   "title": "Ben Okri: How I wrote The Famished Road | The Booker Prizes",
+   "start": 0,
+   "context": "",
+   "words": 148,
+   "text": "- Book recommendations\nBen Okri: How I wrote The Famished Road\n\nBen Okri: How I wrote The Famished Road\n- Written by\n- Ben Okri\n- Published\nIn 1991 Ben Okri became the first Black writer to win the Booker Prize and its youngest winner. Here he explains how his novel, The Famished Road, was written on a magic tide of freedom\nBuy the book\nWhile living through my own childhood – listening to stories the elders told, having herbalists treat my glaucoma – I was aware that it would make a magnificent book. I began reading early and always had a sense of life as something that would be read. This does not mean that The Famished Road, my third novel, which won the Booker Prize in 1991, was autobiographical, only that the strange realities of life seemed already to belong to the magical world of reading."
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Booker_Prize",
+   "title": "Booker Prize - Wikipedia",
+   "start": 18863,
+   "context": "",
+   "words": 173,
+   "text": "In 1993, a special Booker of Bookers prize was awarded to mark the prize's 25th anniversary. Three previous judges of the award, Malcolm Bradbury, David Holloway and W. L. Webb, met and chose Salman Rushdie's Midnight's Children, the 1981 winner, as \"the best novel out of all the winners\".[119]\nIn 2006, the Man Booker Prize set up a \"Best of Beryl\" prize, for the author Beryl Bainbridge, who had been nominated five times and yet failed to win once. The prize is said to count as a Booker Prize. The nominees were An Awfully Big Adventure, Every Man for Himself, The Bottle Factory Outing, The Dressmaker and Master Georgie, which won.\nSimilarly, The Best of the Booker was awarded in 2008 to celebrate the prize's 40th anniversary. A shortlist of six winners was chosen — Rushdie's Midnight's Children, Coetzee's Disgrace, Carey's Oscar and Lucinda, Gordimer's The Conservationist, Farrell's The Siege of Krishnapur, and Barker's The Ghost Road — and the decision was left to a public vote; the winner was again Midnight's Children.[120][121]"
+  },
+  {
+   "id": "P6",
+   "url": "https://thebookerprizes.com/the-booker-library/books/the-famished-road",
+   "title": "The Famished Road | The Booker Prizes",
+   "start": 0,
+   "context": "",
+   "words": 137,
+   "text": "- Book recommendations\n\nThe Famished Road\nWritten by Ben Okri\n- Winner\n- The Booker Prize 1991\n- Published by Jonathan Cape\nBuy the book\nBen Okri’s unique Booker Prize-winning epic, narrated by ‘an unwilling adventurer into chaos and sunlight, into the dreams of the living and the dead’\nThe narrator, Azaro, is an abiku, a spirit child, who in the Yoruba tradition of Nigeria exists between life and death. The life he foresees for himself and the tale he tells are full of sadness and tragedy, but inexplicably he is born with a smile on his face. Nearly called back to the realm of the dead, he is resurrected to confront the tension between the land of the living, often joyful despite violence and political struggles, and the temptations of the carefree kingdom of the spirits."
+  },
+  {
+   "id": "P7",
+   "url": "https://www.britannica.com/art/Booker-Prize",
+   "title": "Booker Prize | International Booker Prize 2026, Taiwan Travelogue, Yáng Shuāng-zǐ, Lin King, Winners, List, History, & Fiction | Britannica",
+   "start": 1147,
+   "context": "",
+   "words": 146,
+   "text": "The Booker Prize was the subject of controversy on several occasions, and in 1984 Salman Rushdie, the winner of the award in 1981 for his novel Midnight’s Children, described the judging committee as “Killjoyces” and “Anti-Prousts” after the committee chair stated that he had not read the fiction of James Joyce and Marcel Proust and did not want to award the prize to writers like them. (Rushdie won the Booker of Bookers [1993] and the Best of the Booker [2008] prizes when they were given in celebration of the prize’s 25th and 40th anniversaries, respectively.) The Booker Prize was administered by the Book Trust until 2002, when oversight passed to the Man Group PLC, an investment management firm. At this time the award was renamed the Man Booker Prize. In 2019 the prize reverted to its original name after the charitable foundation Crankstart became the sponsor."
+  },
+  {
+   "id": "P8",
+   "url": "https://thebookerprizes.com/the-booker-library/books/the-famished-road",
+   "title": "The Famished Road | The Booker Prizes",
+   "start": 3778,
+   "context": "",
+   "words": 127,
+   "text": "Accepting his award, Okri referred to the cheque he’d received and said: ‘When my first novel was published I went home and my father rather cunningly got together all the elders of our town and they contributed a certain amount of money impromptu to buy me a pen to carry on writing. I suppose this will buy me quite a lot of pens.’\nOkri also read a poem he’d written, saying he did ‘not have any talent for speeches’.\nEnding his remarks, he said: ‘I dedicate this prize to all those who struggle and who suffer in silence and in public and who never stop fighting and always keep on dreaming.’\n![Ben Okri wins the 1991 Booker Prize](<https://thebookerprizes.com/sites/default/files/styles/16_9_media_tiny/public/2021-09/OB_1991-3_0.jpg?h=7431cd31&itok=WynmnKVb 400w, /sites/default/files/styles/16_9_media_small/public/2021-09/OB_1991-3_0.jpg?h=7431cd31&itok=LyAMFkYQ 750w, /sites/default/files/styles/16_9_media_medium/public/2021-09/OB_1991-3_0.jpg?h=7431cd31&itok=raqmrhcK 1000w, /sites/default/files/styles/16_9_media_large/public/2021-09/OB_1991-3_0.jpg?h=7431cd31&itok=yHmEWlAp 1300w, /sites/default/files/styles/16_9_media_huge/public/2021-09/OB_1991-3_0.jpg?h=7431cd31&itok=D8GaPpdV 1600w>)"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhich novel won the Booker Prize in 1991, and who wrote it?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from The Booker Prize 1991 | The Booker Prizes)\nBy Martin Amis\nThe Booker Prize 1991\n\nThe Booker Prize 1991\nThe then youngest winner in Ben Okri for The Famished Road and another episode of judging pique when Nicholas Mosley walked out in protest at the non-shortlisting of a favoured book.\nMosley, who had been on the first ever Booker Prize shortlist, was adamant that Allan Massie’s The Sins of the Fathers deserved a tilt at the prize. When his fellow judges refused to budge he promptly resigned, ‘partly in a huff,’ he said, ‘but also… to strike a blow for ideas’.\nThe stripling Okri, then 32, went on to triumph with a lush tale full of mysticism and spirits set in post-colonial Nigeria. Okri later said gnomically that: ‘The novel was written to give myself reasons to live.’\nWatch the 1991 ceremony\nThe Famished Road\nWinner of The Booker Prize 1991\n- By\n- Ben Okri\n- Published by\n- Jonathan Cape\n Ben Okri’s unique Booker Prize-winning epic, narrated by ‘an unwilling adventurer into chaos and sunlight, into the dreams of the living and the dead’\nThe shortlist\n Martin Amis’ inventive investigation of a war criminal, which reverses time as one man’s life races backward towards an appalling past\n The hilarious third novel of Roddy Doyle’s Barrytown Trilogy focuses on the senior Jimmy Rabbitte and his hugely unsuccessful business venture\nBy Roddy Doyle\n Rohinton Mistry’s first novel is set in Bombay against the backdrop of war in the Indian subcontinent and the birth of Bangladesh\n Adolph Ng, an effete, Canadian-educated hotel owner of Chinese origin, leads a placid existence on Danu, the eastern half of an island to the north of Australia\nBy Timothy Mo\n Ben Okri’s unique Booker Prize-winning epic, narrated by ‘an unwilling adventurer into chaos and sunlight, into the dreams of the living and the dead’\nBy Ben Okri\n An Irish country girl marries in haste, but finds an escape from her loveless marriage in William Trevor’s haunting and evocative tale\n\n[P2] (from The Famished Road | The Booker Prizes)\nBen Okri wins the 1991 Booker Prize.\n© Monitor Photography/Courtesy of Oxford Brookes Archives\n\n[P3] (from Booker Prize | International Booker Prize 2026, Taiwan Travelogue, Yáng Shuāng-zǐ, Lin King, Winners, List, History, & Fiction | Britannica)\nWinners of the Booker Prize\nWinners of the Booker Prize are provided in the table.\n| Booker Prize winners |  |  | \n|---|---|---|\n| year* | novel | author | \n|---|---|---|\n| *In 1969 and 1970 the prize was awarded to a novel published in the year previous to that in which the prize was given. In 1971 the prize was awarded to a novel published that same year, between January and November. Because the rule change precluded eligibility for novels published in 1970, the one-off Lost Man Booker Prize was devised in 2010 to honor such a novel. The winner, decided by public vote, was Troubles by J.G. Farrell. |  |  | \n| 1969 | Something to Answer For | P.H. Newby | \n| 1970 | The Elected Member | Bernice Rubens | \n| 1971 | In a Free State | V.S. Naipaul | \n| 1972 | G. | John Berger | \n| 1973 | The Siege of Krishnapur | J.G. Farrell | \n| 1974 | Holiday | Stanley Middleton | \n|  | The Conservationist | Nadine Gordimer | \n| 1975 | Heat and Dust | Ruth Prawer Jhabvala | \n| 1976 | Saville | David Storey | \n| 1977 | Staying On | Paul Scott | \n| 1978 | The Sea, the Sea | Iris Murdoch | \n| 1979 | Offshore | Penelope Fitzgerald | \n| 1980 | Rites of Passage | William Golding | \n| 1981 | Midnight's Children | Salman Rushdie | \n| 1982 | Schindler's Ark | Thomas Keneally | \n| 1983 | Life & Times of Michael K | J.M. Coetzee | \n| 1984 | Hotel du Lac | Anita Brookner | \n| 1985 | The Bone People | Keri Hulme | \n| 1986 | The Old Devils | Kingsley Amis | \n| 1987 | Moon Tiger | Penelope Lively | \n| 1988 | Oscar and Lucinda | Peter Carey | \n| 1989 | The Remains of the Day | Kazuo Ishiguro | \n| 1990 | Possession | A.S. Byatt | \n| 1991 | The Famished Road | Ben Okri | \n| 1992 | Sacred Hunger | Barry Unsworth | \n|  | The English Patient | Michael Ondaatje | \n| 1993 | Paddy Clarke Ha Ha Ha | Roddy Doyle | \n| 1994 | How Late It Was, How Late | James Kelman | \n| 1995 | The Ghost Road | Pat Barker | \n| 1996 | Last Orders | Graham Swift | \n| 1997 | The God of Small Things | Arundhati Roy | \n| 1998 | Amsterdam | Ian McEwan | \n| 1999 | Disgrace | J.M. Coetzee | \n| 2000 | The Blind Assassin | Margaret Atwood | \n| 2001 | True History of the Kelly Gang | Peter Carey | \n| 2002 | Life of Pi | Yann Martel | \n| 2003 | Vernon God Little | D.B.C. Pierre | \n| 2004 | The Line of Beauty | Alan Hollinghurst | \n| 2005 | The Sea | John Banville | \n| 2006 | The Inheritance of Loss | Kiran Desai | \n| 2007 | The Gathering | Anne Enright | \n| 2008 | The White Tiger | Aravind Adiga | \n| 2009 | Wolf Hall | Hilary Mantel | \n| 2010 | The Finkler Question | Howard Jacobson | \n| 2011 | The Sense of an Ending | Julian Barnes | \n| 2012 | Bring Up the Bodies | Hilary Mantel | \n| 2013 | The Luminaries | Eleanor Catton | \n| 2014 | The Narrow Road to the Deep North | Richard Flanagan | \n| 2015 | A Brief History of Seven Killings | Marlon James | \n| 2016 | The Sellout | Paul Beatty |\n\n[P4] (from Ben Okri: How I wrote The Famished Road | The Booker Prizes)\n- Book recommendations\nBen Okri: How I wrote The Famished Road\n\nBen Okri: How I wrote The Famished Road\n- Written by\n- Ben Okri\n- Published\nIn 1991 Ben Okri became the first Black writer to win the Booker Prize and its youngest winner. Here he explains how his novel, The Famished Road, was written on a magic tide of freedom\nBuy the book\nWhile living through my own childhood – listening to stories the elders told, having herbalists treat my glaucoma – I was aware that it would make a magnificent book. I began reading early and always had a sense of life as something that would be read. This does not mean that The Famished Road, my third novel, which won the Booker Prize in 1991, was autobiographical, only that the strange realities of life seemed already to belong to the magical world of reading.\n\n[P5] (from Booker Prize - Wikipedia)\nIn 1993, a special Booker of Bookers prize was awarded to mark the prize's 25th anniversary. Three previous judges of the award, Malcolm Bradbury, David Holloway and W. L. Webb, met and chose Salman Rushdie's Midnight's Children, the 1981 winner, as \"the best novel out of all the winners\".[119]\nIn 2006, the Man Booker Prize set up a \"Best of Beryl\" prize, for the author Beryl Bainbridge, who had been nominated five times and yet failed to win once. The prize is said to count as a Booker Prize. The nominees were An Awfully Big Adventure, Every Man for Himself, The Bottle Factory Outing, The Dressmaker and Master Georgie, which won.\nSimilarly, The Best of the Booker was awarded in 2008 to celebrate the prize's 40th anniversary. A shortlist of six winners was chosen — Rushdie's Midnight's Children, Coetzee's Disgrace, Carey's Oscar and Lucinda, Gordimer's The Conservationist, Farrell's The Siege of Krishnapur, and Barker's The Ghost Road — and the decision was left to a public vote; the winner was again Midnight's Children.[120][121]\n\n[P6] (from The Famished Road | The Booker Prizes)\n- Book recommendations\n\nThe Famished Road\nWritten by Ben Okri\n- Winner\n- The Booker Prize 1991\n- Published by Jonathan Cape\nBuy the book\nBen Okri’s unique Booker Prize-winning epic, narrated by ‘an unwilling adventurer into chaos and sunlight, into the dreams of the living and the dead’\nThe narrator, Azaro, is an abiku, a spirit child, who in the Yoruba tradition of Nigeria exists between life and death. The life he foresees for himself and the tale he tells are full of sadness and tragedy, but inexplicably he is born with a smile on his face. Nearly called back to the realm of the dead, he is resurrected to confront the tension between the land of the living, often joyful despite violence and political struggles, and the temptations of the carefree kingdom of the spirits.\n\n[P7] (from Booker Prize | International Booker Prize 2026, Taiwan Travelogue, Yáng Shuāng-zǐ, Lin King, Winners, List, History, & Fiction | Britannica)\nThe Booker Prize was the subject of controversy on several occasions, and in 1984 Salman Rushdie, the winner of the award in 1981 for his novel Midnight’s Children, described the judging committee as “Killjoyces” and “Anti-Prousts” after the committee chair stated that he had not read the fiction of James Joyce and Marcel Proust and did not want to award the prize to writers like them. (Rushdie won the Booker of Bookers [1993] and the Best of the Booker [2008] prizes when they were given in celebration of the prize’s 25th and 40th anniversaries, respectively.) The Booker Prize was administered by the Book Trust until 2002, when oversight passed to the Man Group PLC, an investment management firm. At this time the award was renamed the Man Booker Prize. In 2019 the prize reverted to its original name after the charitable foundation Crankstart became the sponsor.\n\n[P8] (from The Famished Road | The Booker Prizes)\nAccepting his award, Okri referred to the cheque he’d received and said: ‘When my first novel was published I went home and my father rather cunningly got together all the elders of our town and they contributed a certain amount of money impromptu to buy me a pen to carry on writing. I suppose this will buy me quite a lot of pens.’\nOkri also read a poem he’d written, saying he did ‘not have any talent for speeches’.\nEnding his remarks, he said: ‘I dedicate this prize to all those who struggle and who suffer in silence and in public and who never stop fighting and always keep on dreaming.’\n![Ben Okri wins the 1991 Booker Prize](<https://thebookerprizes.com/sites/default/files/styles/16_9_media_tiny/public/2021-09/OB_1991-3_0.jpg?h=7431cd31&itok=WynmnKVb 400w, /sites/default/files/styles/16_9_media_small/public/2021-09/OB_1991-3_0.jpg?h=7431cd31&itok=LyAMFkYQ 750w, /sites/default/files/styles/16_9_media_medium/public/2021-09/OB_1991-3_0.jpg?h=7431cd31&itok=raqmrhcK 1000w, /sites/default/files/styles/16_9_media_large/public/2021-09/OB_1991-3_0.jpg?h=7431cd31&itok=yHmEWlAp 1300w, /sites/default/files/styles/16_9_media_huge/public/2021-09/OB_1991-3_0.jpg?h=7431cd31&itok=D8GaPpdV 1600w>)\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 3346,
+ "input_tokens_system": 552,
+ "input_tokens_user": 2794,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 12.0
+}

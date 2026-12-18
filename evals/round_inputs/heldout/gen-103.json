@@ -1,0 +1,747 @@
+{
+ "id": "gen-103",
+ "question": "In what year was Nairobi National Park gazetted as Kenya's first national park?",
+ "category": "long_tail",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "In what year was Nairobi National Park gazetted as Kenya's first national park?",
+  "Nairobi National Park gazetted Kenya's first national park"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "Nairobi National Park gazetted Kenya's first national park",
+   "outcome": "empty",
+   "results": 0,
+   "seconds": 0.859,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "In what year was Nairobi National Park gazetted as Kenya's first national park?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.062,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "Nairobi National Park gazetted Kenya's first national park",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.344,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "In what year was Nairobi National Park gazetted as Kenya's first national park?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.39,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "In what year was Nairobi National Park gazetted as Kenya's first national park?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.484,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Nairobi National Park gazetted Kenya's first national park",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.969,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Nairobi National Park gazetted Kenya's first national park",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.156,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "In what year was Nairobi National Park gazetted as Kenya's first national park?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.39,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "Nairobi National Park gazetted Kenya's first national park": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Nairobi_National_Park",
+    "title": "Nairobi National Park",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://nairobipark.org",
+    "title": "Nairobi National Park Guide: Fees, Wildlife & Tours",
+    "provider": "tavily"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.kws.go.ke/article/nairobi-national-park-set-celebrate-its-75th-anniversary",
+    "title": "Nairobi National Park Set to Celebrate its 75th Anniversary | Kenya Wildlife Service (KWS)",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://nairobipark.org/nairobi-national-park-facts",
+    "title": "Nairobi National Park Facts: 33 Key Facts That Define The Park",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.the-star.co.ke/news/2026-12-16-nairobi-national-park-marks-80-years-of-wildlife-conservation",
+    "title": "Nairobi National Park marks 80 years of wildlife conservation",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.kws.go.ke/nairobi-national-park",
+    "title": "Nairobi National Park – Kenya Wildlife Service",
+    "provider": "tavily"
+   }
+  ],
+  "In what year was Nairobi National Park gazetted as Kenya's first national park?": [
+   {
+    "rank": 1,
+    "url": "https://www.kws.go.ke/article/nairobi-national-park-set-celebrate-its-75th-anniversary",
+    "title": "Nairobi National Park Set to Celebrate its 75th Anniversary | Kenya Wildlife Service (KWS)",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://nairobinationalparktours.co.ke/park-guide",
+    "title": "Nairobi National Park Guide | History, Gates and Facts",
+    "provider": "tavily"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Amboseli_National_Park",
+    "title": "Amboseli National Park",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.the-star.co.ke/news/2026-12-16-nairobi-national-park-marks-80-years-of-wildlife-conservation",
+    "title": "Nairobi National Park marks 80 years of wildlife conservation",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://nairobinationalpark.co.ke/nairobi-national-park-history",
+    "title": "Nairobi National Park History – From Colonial Commonage to Africa's Urban Ark (2026)",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://storymaps.arcgis.com/stories/992482315f0640cc8a1d96d34eabaa1c",
+    "title": "Nairobi National Park",
+    "provider": "jina"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.kws.go.ke/nairobi-national-park",
+   "site": "kws.go.ke",
+   "title": "Nairobi National Park – Kenya Wildlife Service",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 5628
+  },
+  {
+   "rank": 2,
+   "url": "https://en.wikipedia.org/wiki/Nairobi_National_Park",
+   "site": "en.wikipedia.org",
+   "title": "Nairobi National Park",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 13568
+  },
+  {
+   "rank": 3,
+   "url": "https://nairobinationalparktours.co.ke/park-guide",
+   "site": "nairobinationalparktours.co.ke",
+   "title": "Nairobi National Park Guide | History, Gates and Facts",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 10238
+  },
+  {
+   "rank": 4,
+   "url": "https://nairobinationalpark.co.ke/nairobi-national-park-history",
+   "site": "nairobinationalpark.co.ke",
+   "title": "Nairobi National Park History – From Colonial Commonage to Africa's Urban Ark (2026)",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 12427
+  },
+  {
+   "rank": 5,
+   "url": "https://nairobipark.org/nairobi-national-park-facts",
+   "site": "nairobipark.org",
+   "title": "Nairobi National Park Facts: 33 Key Facts That Define The Park",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 19949
+  },
+  {
+   "rank": 6,
+   "url": "https://storymaps.arcgis.com/stories/992482315f0640cc8a1d96d34eabaa1c",
+   "site": "storymaps.arcgis.com",
+   "title": "Nairobi National Park",
+   "verdict": "short",
+   "note": "too short (0 characters)",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://nairobipark.org",
+   "site": "nairobipark.org",
+   "title": "Nairobi National Park Guide: Fees, Wildlife & Tours",
+   "verdict": "blocked",
+   "note": "HTTP 403",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 8,
+   "url": "https://www.the-star.co.ke/news/2026-12-16-nairobi-national-park-marks-80-years-of-wildlife-conservation",
+   "site": "the-star.co.ke",
+   "title": "Nairobi National Park marks 80 years of wildlife conservation",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2117
+  },
+  {
+   "rank": 9,
+   "url": "https://en.wikipedia.org/wiki/Amboseli_National_Park",
+   "site": "en.wikipedia.org",
+   "title": "Amboseli National Park",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 3445
+  },
+  {
+   "rank": 10,
+   "url": "https://www.kws.go.ke/article/nairobi-national-park-set-celebrate-its-75th-anniversary",
+   "site": "kws.go.ke",
+   "title": "Nairobi National Park Set to Celebrate its 75th Anniversary | Kenya Wildlife Service (KWS)",
+   "verdict": "failed",
+   "note": "ConnectError",
+   "via": "",
+   "chars": 0
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://www.kws.go.ke/nairobi-national-park",
+   "title": "Nairobi National Park – Kenya Wildlife Service",
+   "start": 1929,
+   "context": "",
+   "words": 136,
+   "text": "Nairobi National Park was gazetted as Kenya’s first national park in 1946, making it the oldest in the country and East Africa.\n\nAt its inception, wildlife roamed freely close to what is now Nairobi’s city center, with lions once heard near railway stations.\n\nThe Park measures 117 square kilometers and is home to over 100 animal species with the four of the big five apart from the elephants and more than 400 birds. It has served as a sanctuary for endangered species, particularly the black rhinos which faced severe poaching threats in 20th century, and has been central to Kenya’s conservation efforts for decades. There are three lion’s pride in the park namely: Kingfisher, Athi and Mokoyet.\n\nThe Park played a pivotal role in Kenya’s broader conservation movement, influencing the establishment of other parks and reserves."
+  },
+  {
+   "id": "P2",
+   "url": "https://nairobinationalpark.co.ke/nairobi-national-park-history",
+   "title": "Nairobi National Park History – From Colonial Commonage to Africa's Urban Ark (2026)",
+   "start": 0,
+   "context": "",
+   "words": 146,
+   "text": "Nairobi National Park History – How Kenya's First National Park Was Built, Lost, and Saved\nNairobi National Park was gazetted on December 16, 1946, making it Kenya’s first and oldest national park. It was championed by Mervyn Cowie, a Nairobi-born conservationist who fought colonial bureaucracy for over a decade. The park covers 117 km², sits 7 km from the city centre, and protects over 100 mammal species including 50+ black rhinos. It survived two world wars, RAF bombing, Maasai displacement, the 1970s poaching crisis, and now faces its newest threat: urban sprawl and the SGR railway. Entry: KES 1,000 EA citizen / $80 non-resident via kwspay.ecitizen.go.ke.\nBefore the Park: The Southern Game Reserve\nIn the 19th century, the Athi Plains south of what’s now Nairobi teemed with wildlife. Herds moved from Kilimanjaro to Mount Kenya in a migration that rivalled what happens in the Serengeti today."
+  },
+  {
+   "id": "P3",
+   "url": "https://nairobinationalparktours.co.ke/park-guide",
+   "title": "Nairobi National Park Guide | History, Gates and Facts",
+   "start": 4461,
+   "context": "",
+   "words": 56,
+   "text": "## Nairobi National Park at 80: 16 December 2026\n\nNairobi National Park turns 80 on Wednesday 16 December 2026. The colonial government gazetted it by Proclamation No. 48 on 16 December 1946, making it the first national park in Kenya and East Africa. Since 2005, KWS has marked 16 December each year as Conservation Heroes' Day."
+  },
+  {
+   "id": "P4",
+   "url": "https://nairobipark.org/nairobi-national-park-facts",
+   "title": "Nairobi National Park Facts: 33 Key Facts That Define The Park",
+   "start": 4480,
+   "context": "",
+   "words": 145,
+   "text": "## Historical facts about Nairobi National Park\n\n### Fact #4: Nairobi National Park was gazetted on **16 December 1946**\n\nNairobi National Park was gazetted on **16 December 1946**. That made it **Kenya’s first national park** and also the **first national park in East Africa**.\n\nThis fact matters because the park is historically foundational. It is not merely convenient because it is near Nairobi. It is one of the landscapes through which the national-park idea was first institutionalized in Kenya. That gives the park significance beyond scenery and wildlife viewing.\n\n### Fact #5: The park’s founding was broader than a one-founder story\n\nMervyn Cowie is the best-known founder figure, but the founding story of Nairobi National Park was broader than a one-person summary. Other early conservation actors also mattered, and the idea of a national park in the area was discussed before the final 1946 gazettement."
+  },
+  {
+   "id": "P5",
+   "url": "https://nairobinationalparktours.co.ke/park-guide",
+   "title": "Nairobi National Park Guide | History, Gates and Facts",
+   "start": 0,
+   "context": "",
+   "words": 150,
+   "text": "# Nairobi National Park guide: history, gates and facts\n\nKenya's first national park, a wild savannah on the edge of a capital city.\n\n**Short answer (updated October 2026):** Nairobi National Park, gazetted in 1946, was Kenya's first national park. It covers about 117 km² on the southern edge of the capital, with Main Gate about 8 km from the CBD. It protects black and white rhinos, lions, buffalo, giraffes and over 400 bird species, open daily from 06:00 to 18:00.\n\n![Buffalo on the plains of Nairobi National Park with the city skyline behind](https://nairobinationalparktours.co.ke/images/v12-g-hero-800.webp)\n\n## Nairobi National Park quick facts\n\nNairobi National Park is a 117 square kilometre wildlife park on the southern edge of Kenya's capital. Founded in 1946, it was the first national park in Kenya. Lions, black rhinos, giraffes, buffalo and zebra roam open plains with city towers on the horizon, about 7 km from the city centre."
+  },
+  {
+   "id": "P6",
+   "url": "https://www.the-star.co.ke/news/2026-12-16-nairobi-national-park-marks-80-years-of-wildlife-conservation",
+   "title": "Nairobi National Park marks 80 years of wildlife conservation",
+   "start": 0,
+   "context": "",
+   "words": 320,
+   "text": "Nairobi National Park is marking 80 years since its establishment as Kenya’s first national park, celebrating its role as a wildlife sanctuary alongside one of Africa’s fastest-growing cities.\nThe Kenya Wildlife Service (KWS) commemorated the milestone, recalling the historic declaration that set aside part of the Athi Plains for wildlife conservation in 1946.\n\"The park was officially established on December 16, 1946, through Proclamation No. 48,\" KWS said.\nThe declaration protected 117 square kilometres of savanna, approximately seven kilometres from the then-growing town of Nairobi.\nThe move made Nairobi National Park the first national park in Kenya and East Africa.\n“80 years ago today, on December 16, 1946, a single signature changed the future of the Athi Plains,” KWS said.\nEight decades later, the park remains a distinctive feature of Nairobi's landscape, with wildlife living close to the capital's expanding urban environment.\n\"While Nairobi has grown into a bustling city and its skyline has changed over the years, the park has continued to protect wildlife and open spaces next to the city,\" KWS said.\nThe service described the park as “a rare part of Nairobi's identity” and a reminder of the importance of protecting natural spaces as urban areas expand.\nNairobi National Park is renowned for its setting, where wildlife can be spotted against the backdrop of the city's skyline.\nIt is home to several wildlife species, including lions, giraffes, zebras, buffaloes, rhinos and various antelope species.\nIts location also makes it a destination for residents and international visitors seeking a wildlife experience within the capital.\nThe park's continued existence highlights the relationship between urban development and wildlife conservation, particularly the need to protect natural habitats as Nairobi expands.\nKWS celebrated the milestone by describing Nairobi National Park as the world's only wildlife capital.\nThe anniversary marks eight decades of conservation history and recognises the significance of the 1946 decision to preserve part of the Athi Plains for future generations."
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Nairobi_National_Park",
+   "title": "Nairobi National Park - Wikipedia",
+   "start": 2595,
+   "context": "",
+   "words": 168,
+   "text": "Officially opened in 1946,[5] Nairobi National Park was the first national park established in Kenya.[7] Maasai pastoralists were removed from their lands when the park was created.[8] Cowie was named as director of Nairobi National Park and held this position until 1966.[5] In 1989, Kenyan President Daniel arap Moi burned twelve tons of ivory on a site within the park. This event improved Kenya's conservation and wildlife protection image.[9]\nOn 5 March 2024, a Cessna 172 belonging to a flying school crashed into the park after figuring in a mid-air collision with a Dash 8 passenger aircraft operated by Safarilink Aviation, killing all two people aboard the Cessna.[10]\nGeography\n[edit]\nNairobi National Park covers an area of 117.21 km2 (45.26 sq mi).[7] Its elevation ranges between 1,533 and 1,760 m (5,030 and 5,774 ft).[1] It has a dry climate.[11] The park is the only protected part of the Athi-Kapiti ecosystem, making up less than 10% of this ecosystem.[12] The park has a diverse range of habitats and species.[7]"
+  },
+  {
+   "id": "P8",
+   "url": "https://nairobinationalparktours.co.ke/park-guide",
+   "title": "Nairobi National Park Guide | History, Gates and Facts",
+   "start": 4792,
+   "context": "",
+   "words": 64,
+   "text": "| Nairobi National Park anniversaries. |  |  |\n|---|---|---|\n| Anniversary | Date | Note |\n| Gazetted | 16 December 1946 | Proclamation No. 48, Kenya's first national park |\n| 75 years | 16 December 2021 | KWS gave free entry to the first 75 visitors |\n| 80 years | 16 December 2026, a Wednesday | Also Conservation Heroes' Day |"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nIn what year was Nairobi National Park gazetted as Kenya's first national park?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Nairobi National Park – Kenya Wildlife Service)\nNairobi National Park was gazetted as Kenya’s first national park in 1946, making it the oldest in the country and East Africa.\n\nAt its inception, wildlife roamed freely close to what is now Nairobi’s city center, with lions once heard near railway stations.\n\nThe Park measures 117 square kilometers and is home to over 100 animal species with the four of the big five apart from the elephants and more than 400 birds. It has served as a sanctuary for endangered species, particularly the black rhinos which faced severe poaching threats in 20th century, and has been central to Kenya’s conservation efforts for decades. There are three lion’s pride in the park namely: Kingfisher, Athi and Mokoyet.\n\nThe Park played a pivotal role in Kenya’s broader conservation movement, influencing the establishment of other parks and reserves.\n\n[P2] (from Nairobi National Park History – From Colonial Commonage to Africa's Urban Ark (2026))\nNairobi National Park History – How Kenya's First National Park Was Built, Lost, and Saved\nNairobi National Park was gazetted on December 16, 1946, making it Kenya’s first and oldest national park. It was championed by Mervyn Cowie, a Nairobi-born conservationist who fought colonial bureaucracy for over a decade. The park covers 117 km², sits 7 km from the city centre, and protects over 100 mammal species including 50+ black rhinos. It survived two world wars, RAF bombing, Maasai displacement, the 1970s poaching crisis, and now faces its newest threat: urban sprawl and the SGR railway. Entry: KES 1,000 EA citizen / $80 non-resident via kwspay.ecitizen.go.ke.\nBefore the Park: The Southern Game Reserve\nIn the 19th century, the Athi Plains south of what’s now Nairobi teemed with wildlife. Herds moved from Kilimanjaro to Mount Kenya in a migration that rivalled what happens in the Serengeti today.\n\n[P3] (from Nairobi National Park Guide | History, Gates and Facts)\n## Nairobi National Park at 80: 16 December 2026\n\nNairobi National Park turns 80 on Wednesday 16 December 2026. The colonial government gazetted it by Proclamation No. 48 on 16 December 1946, making it the first national park in Kenya and East Africa. Since 2005, KWS has marked 16 December each year as Conservation Heroes' Day.\n\n[P4] (from Nairobi National Park Facts: 33 Key Facts That Define The Park)\n## Historical facts about Nairobi National Park\n\n### Fact #4: Nairobi National Park was gazetted on **16 December 1946**\n\nNairobi National Park was gazetted on **16 December 1946**. That made it **Kenya’s first national park** and also the **first national park in East Africa**.\n\nThis fact matters because the park is historically foundational. It is not merely convenient because it is near Nairobi. It is one of the landscapes through which the national-park idea was first institutionalized in Kenya. That gives the park significance beyond scenery and wildlife viewing.\n\n### Fact #5: The park’s founding was broader than a one-founder story\n\nMervyn Cowie is the best-known founder figure, but the founding story of Nairobi National Park was broader than a one-person summary. Other early conservation actors also mattered, and the idea of a national park in the area was discussed before the final 1946 gazettement.\n\n[P5] (from Nairobi National Park Guide | History, Gates and Facts)\n# Nairobi National Park guide: history, gates and facts\n\nKenya's first national park, a wild savannah on the edge of a capital city.\n\n**Short answer (updated October 2026):** Nairobi National Park, gazetted in 1946, was Kenya's first national park. It covers about 117 km² on the southern edge of the capital, with Main Gate about 8 km from the CBD. It protects black and white rhinos, lions, buffalo, giraffes and over 400 bird species, open daily from 06:00 to 18:00.\n\n![Buffalo on the plains of Nairobi National Park with the city skyline behind](https://nairobinationalparktours.co.ke/images/v12-g-hero-800.webp)\n\n## Nairobi National Park quick facts\n\nNairobi National Park is a 117 square kilometre wildlife park on the southern edge of Kenya's capital. Founded in 1946, it was the first national park in Kenya. Lions, black rhinos, giraffes, buffalo and zebra roam open plains with city towers on the horizon, about 7 km from the city centre.\n\n[P6] (from Nairobi National Park marks 80 years of wildlife conservation)\nNairobi National Park is marking 80 years since its establishment as Kenya’s first national park, celebrating its role as a wildlife sanctuary alongside one of Africa’s fastest-growing cities.\nThe Kenya Wildlife Service (KWS) commemorated the milestone, recalling the historic declaration that set aside part of the Athi Plains for wildlife conservation in 1946.\n\"The park was officially established on December 16, 1946, through Proclamation No. 48,\" KWS said.\nThe declaration protected 117 square kilometres of savanna, approximately seven kilometres from the then-growing town of Nairobi.\nThe move made Nairobi National Park the first national park in Kenya and East Africa.\n“80 years ago today, on December 16, 1946, a single signature changed the future of the Athi Plains,” KWS said.\nEight decades later, the park remains a distinctive feature of Nairobi's landscape, with wildlife living close to the capital's expanding urban environment.\n\"While Nairobi has grown into a bustling city and its skyline has changed over the years, the park has continued to protect wildlife and open spaces next to the city,\" KWS said.\nThe service described the park as “a rare part of Nairobi's identity” and a reminder of the importance of protecting natural spaces as urban areas expand.\nNairobi National Park is renowned for its setting, where wildlife can be spotted against the backdrop of the city's skyline.\nIt is home to several wildlife species, including lions, giraffes, zebras, buffaloes, rhinos and various antelope species.\nIts location also makes it a destination for residents and international visitors seeking a wildlife experience within the capital.\nThe park's continued existence highlights the relationship between urban development and wildlife conservation, particularly the need to protect natural habitats as Nairobi expands.\nKWS celebrated the milestone by describing Nairobi National Park as the world's only wildlife capital.\nThe anniversary marks eight decades of conservation history and recognises the significance of the 1946 decision to preserve part of the Athi Plains for future generations.\n\n[P7] (from Nairobi National Park - Wikipedia)\nOfficially opened in 1946,[5] Nairobi National Park was the first national park established in Kenya.[7] Maasai pastoralists were removed from their lands when the park was created.[8] Cowie was named as director of Nairobi National Park and held this position until 1966.[5] In 1989, Kenyan President Daniel arap Moi burned twelve tons of ivory on a site within the park. This event improved Kenya's conservation and wildlife protection image.[9]\nOn 5 March 2024, a Cessna 172 belonging to a flying school crashed into the park after figuring in a mid-air collision with a Dash 8 passenger aircraft operated by Safarilink Aviation, killing all two people aboard the Cessna.[10]\nGeography\n[edit]\nNairobi National Park covers an area of 117.21 km2 (45.26 sq mi).[7] Its elevation ranges between 1,533 and 1,760 m (5,030 and 5,774 ft).[1] It has a dry climate.[11] The park is the only protected part of the Athi-Kapiti ecosystem, making up less than 10% of this ecosystem.[12] The park has a diverse range of habitats and species.[7]\n\n[P8] (from Nairobi National Park Guide | History, Gates and Facts)\n| Nairobi National Park anniversaries. |  |  |\n|---|---|---|\n| Anniversary | Date | Note |\n| Gazetted | 16 December 1946 | Proclamation No. 48, Kenya's first national park |\n| 75 years | 16 December 2021 | KWS gave free entry to the first 75 visitors |\n| 80 years | 16 December 2026, a Wednesday | Also Conservation Heroes' Day |\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2385,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1833,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 11.3
+}

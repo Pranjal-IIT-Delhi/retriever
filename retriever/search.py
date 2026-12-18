@@ -4,10 +4,17 @@ All configured providers run concurrently. Their result lists are merged by taki
 first result of each provider, then the second of each, and so on, so no single engine
 dominates. Duplicate URLs are dropped.
 
-With no configuration, search uses `ddgs`, a free metasearch library that queries several
-engines (Wikipedia, Brave, Yahoo, Mojeek, ...). It scrapes public result pages, so it can be
-rate-limited; retriever backs off and retries, and caps how many free searches run at once.
+With no configuration, search uses Wikipedia's own search and `ddgs`, a free metasearch library
+whose engines (Yandex by default; `ddgs_backends`) are each asked on their own. It scrapes public
+result pages, so an engine can be rate-limited or blocked; the others go on, and an engine that
+failed twice in a row is left out for the rest of the run.
 For heavier use, add a Brave Search API key or point to a SearXNG instance.
+
+`web_scraping` decides whether scraping providers (ddgs, SearXNG) take part: off leaves only the
+search APIs with a key and Wikipedia's API; on asks the free ones first and keeps the search APIs
+with a key as the fallback; auto (the default) is the rule in `primary_providers`.
+`paid_search` false leaves out the search APIs that take a paid key (brave, exa, tavily, jina)
+everywhere, the fallback included.
 """
 
 from __future__ import annotations
@@ -245,8 +252,92 @@ def _ddgs_gate(size: int) -> threading.BoundedSemaphore:
     return _ddgs_slots
 
 
+# The text engines of ddgs (9.16.1) that `ddgs_backends` may name. bing, google and yandex are
+# switched off inside ddgs (`disabled = True`, so its "auto" never asks them); naming them here
+# calls their engine class directly. Startpage's results come from Google, DuckDuckGo's and
+# Yahoo's from Bing.
+DDGS_ENGINES = ("brave", "duckduckgo", "bing", "google", "mojeek", "yahoo", "yandex", "startpage",
+                "wikipedia", "grokipedia")
+# Words of a robot check served with HTTP 200 (Google "unusual traffic", Yandex SmartCaptcha, Bing
+# and DuckDuckGo's challenge pages). Looked for only when a page gave no results.
+_ROBOT_CHECK = ("captcha", "unusual traffic", "are you a robot", "not a robot", "anomaly-modal",
+                "automated queries", "challenge-form")
+
+
+class EngineBlocked(Exception):
+    """A free search engine refused the search: an HTTP status other than 200, or a robot check."""
+
+    def __init__(self, engine: str, reason: str, status: int = 0) -> None:
+        super().__init__(f"{engine}: {reason}")
+        self.engine, self.reason, self.status = engine, reason, status
+
+
+def ddgs_engine_class(name: str):
+    """ddgs's engine class for a text engine, switched off in ddgs or not."""
+    import importlib
+
+    from ddgs.base import BaseSearchEngine
+
+    module = importlib.import_module(f"ddgs.engines.{name}")
+    for value in vars(module).values():
+        if (isinstance(value, type) and issubclass(value, BaseSearchEngine) and value is not BaseSearchEngine
+                and getattr(value, "name", None) == name and getattr(value, "category", None) == "text"):
+            return value
+    raise ValueError(f"ddgs has no text engine named {name!r}")
+
+
+def ddgs_engine_search(name: str, query: str, timeout: float) -> list[dict]:
+    """One search on one ddgs engine, as its own `search` does, but keeping the HTTP status: ddgs
+    turns any status other than 200 into "no results", so a block would look like an empty search.
+    Raises EngineBlocked for a refused search (HTTP 429 as a rate limit, other statuses, a robot
+    check); returns [] when the engine found nothing."""
+    engine = ddgs_engine_class(name)(timeout=int(timeout))
+    payload = engine.build_payload(query=query, region="us-en", safesearch="moderate", timelimit=None, page=1)
+    field = "params" if engine.search_method == "GET" else "data"
+    resp = engine.http_client.request(engine.search_method, engine.search_url, **{field: payload})
+    if resp.status_code != 200:
+        raise EngineBlocked(name, f"HTTP {resp.status_code}", resp.status_code)
+    results = engine.post_extract_results(engine.extract_results(resp.text)) if resp.text else []
+    if not results and any(mark in resp.text.lower() for mark in _ROBOT_CHECK):
+        raise EngineBlocked(name, "robot check (HTTP 200)", 200)
+    return [{"title": r.title, "href": r.href, "body": r.body} for r in results if r.href]
+
+
+_engine_slots: dict[str, tuple[int, threading.BoundedSemaphore]] = {}
+_engine_slots_lock = threading.Lock()
+
+
+def _engine_gate(name: str, size: int) -> threading.BoundedSemaphore:
+    """Process-wide cap on searches in flight on one engine (each engine limits its own rate)."""
+    with _engine_slots_lock:
+        held = _engine_slots.get(name)
+        if held is None or held[0] != size:
+            held = _engine_slots[name] = (size, threading.BoundedSemaphore(size))
+        return held[1]
+
+
+def ddgs_engines(s: Settings) -> list[str]:
+    """The engines `ddgs_backends` names, known ones only, in order; ["auto"] for ddgs's own choice."""
+    names = [n.strip().lower() for n in s.ddgs_backends if n.strip()]
+    if not names or "auto" in names:
+        return ["auto"]
+    return [n for n in dict.fromkeys(names) if n in DDGS_ENGINES]
+
+
+def _hits(raw: list[dict]) -> list[SearchHit]:
+    return [SearchHit(title=r.get("title") or "", url=r.get("href") or r.get("url") or "",
+                      snippet=r.get("body") or "", provider="ddgs") for r in raw]
+
+
 async def _ddgs(ctx: RunContext, query: str, limit: int) -> list[SearchHit]:
-    """Free metasearch (Wikipedia, Brave, Yahoo, Mojeek, ... picked by ddgs), with backoff on rate limits."""
+    """Free search through ddgs. With `ddgs_backends` a list of engines, each engine is asked on its
+    own, all at once, and their results fused as providers' are (an engine that fails or blocks does
+    not stop the others; one that failed DOWN_AFTER_FAILURES times in a row is left out for the rest
+    of the run). With "auto", ddgs picks (Wikipedia, Grokipedia, then others), with backoff on rate
+    limits."""
+    engines = ddgs_engines(ctx.settings)
+    if engines != ["auto"]:
+        return await _ddgs_engines(ctx, query, limit, engines)
     from ddgs import DDGS
     from ddgs.exceptions import DDGSException, RatelimitException, TimeoutException
 
@@ -275,10 +366,39 @@ async def _ddgs(ctx: RunContext, query: str, limit: int) -> list[SearchHit]:
             if "no results" in str(exc).lower():
                 return []
             raise
-    return [
-        SearchHit(title=r.get("title") or "", url=r.get("href") or r.get("url") or "", snippet=r.get("body") or "", provider="ddgs")
-        for r in raw
-    ]
+    return _hits(raw)
+
+
+async def _ddgs_engines(ctx: RunContext, query: str, limit: int, engines: list[str]) -> list[SearchHit]:
+    s = ctx.settings
+    asked = [e for e in engines if ctx.provider_failures.get(f"ddgs/{e}", 0) < DOWN_AFTER_FAILURES]
+    if not asked:
+        raise EngineBlocked("ddgs", f"every engine failed {DOWN_AFTER_FAILURES} times in a row: {', '.join(engines)}")
+
+    async def one(name: str) -> list[SearchHit] | Exception:
+        key = f"ddgs/{name}"
+
+        def run() -> list[dict]:
+            with _engine_gate(name, s.ddgs_concurrency):
+                return ddgs_engine_search(name, query, s.search_timeout)
+
+        with ctx.timed("search_engine", provider="ddgs", engine=name, query=query) as t:
+            try:
+                found = _hits(await asyncio.to_thread(run))
+            except Exception as exc:  # one engine that fails or blocks must not sink the others
+                logger.info("free search engine %s failed for %r: %s", name, query, exc)
+                t["outcome"], t["error"] = type(exc).__name__, str(exc)[:200]
+                ctx.provider_failures[key] = ctx.provider_failures.get(key, 0) + 1
+                return exc
+            ctx.provider_failures[key] = 0
+            t["outcome"], t["results"] = ("results" if found else "empty"), len(found)
+            return found
+
+    outcomes = await asyncio.gather(*(one(e) for e in asked))
+    lists = [o for o in outcomes if not isinstance(o, Exception)]
+    if not lists:  # every engine failed: the provider failed (counted by web_search)
+        raise outcomes[0]
+    return merge_results(lists, s, limit)
 
 
 _TAG = re.compile(r"<[^>]+>")
@@ -339,6 +459,7 @@ async def _wikipedia(ctx: RunContext, query: str, limit: int) -> list[SearchHit]
         f"https://{lang}.wikipedia.org/w/api.php",
         {"action": "query", "list": "search", "srsearch": keyword_query(query), "srlimit": limit, "format": "json",
          "utf8": 1},
+        max_wait=s.wikipedia_search_wait,  # by default the other providers' results go on without waiting
     )
     items = (data.get("query") or {}).get("search") or []
     return [
@@ -357,7 +478,16 @@ PROVIDERS = {"brave": _brave, "searxng": _searxng, "exa": _exa, "tavily": _tavil
              "wikipedia": _wikipedia, "ddgs": _ddgs}
 
 
+# Providers that scrape search engines' public result pages: free search (ddgs) does, and a SearXNG
+# server is a metasearch engine that does the same from where it runs. `web_scraping` off leaves them out.
+SCRAPING_PROVIDERS = ("searxng", "ddgs")
+# Search APIs with a key: paid or metered. `web_scraping` on asks them only as the fallback.
+API_PROVIDERS = ("brave", "exa", "tavily", "jina")
+
+
 def enabled_providers(s: Settings) -> list[str]:
+    """The providers in `search_providers` that can run: those with their key or server set, with
+    `web_scraping` off none that scrapes, and with `paid_search` off none that takes a paid key."""
     available = {
         "brave": bool(s.brave_api_key),
         "searxng": bool(s.searxng_url),
@@ -367,7 +497,9 @@ def enabled_providers(s: Settings) -> list[str]:
         "wikipedia": True,
         "ddgs": True,
     }
-    return [p for p in s.search_providers if available.get(p)]
+    return [p for p in s.search_providers if available.get(p)
+            and not (s.web_scraping == "off" and p in SCRAPING_PROVIDERS)
+            and not (not s.paid_search and p in API_PROVIDERS)]
 
 
 # Providers that search the whole web with a key or a server of the user's own. Wikipedia only
@@ -389,9 +521,14 @@ def working_web_providers(ctx: RunContext) -> list[str]:
 
 
 def primary_providers(ctx: RunContext) -> list[str]:
-    """The providers asked first. Free search is slow and often rate-limited, so with enough working
-    web providers it is left to the fallback (unless ddgs_primary is "always")."""
+    """The providers asked first. With `web_scraping` on, the free ones (scraping and Wikipedia), the
+    search APIs with a key waiting for the fallback; when no scraping provider can run, every one. With
+    it auto, free search is slow and often rate-limited, so with enough working web providers it is left
+    to the fallback (unless ddgs_primary is "always"). With it off, no scraping provider is enabled."""
     names = enabled_providers(ctx.settings)
+    if ctx.settings.web_scraping == "on":
+        free = [n for n in names if n not in API_PROVIDERS]
+        return free if any(n in SCRAPING_PROVIDERS for n in free) else names
     if ("ddgs" in names and ctx.settings.ddgs_primary == "auto"
             and len(working_web_providers(ctx)) >= WEB_PROVIDERS_TO_SKIP_DDGS):
         names = [n for n in names if n != "ddgs"]
@@ -399,9 +536,34 @@ def primary_providers(ctx: RunContext) -> list[str]:
 
 
 def fallback_providers(s: Settings, asked: list[str] | None = None) -> list[str]:
-    """Free providers to ask when the first ones found nothing, minus those already asked."""
-    used = set(enabled_providers(s) if asked is None else asked)
-    return [p for p in dict.fromkeys(s.search_fallback) if p in ("wikipedia", "ddgs") and p not in used]
+    """Providers to ask when the first ones found nothing, minus those already asked (all enabled ones
+    when `asked` is not given): the free ones in `search_fallback` (never ddgs with `web_scraping` off),
+    and, with `web_scraping` on, first the search APIs with a key, the paid fallback."""
+    enabled = enabled_providers(s)
+    used = set(enabled if asked is None else asked)
+    free = [p for p in s.search_fallback if p in ("wikipedia", "ddgs")
+            and not (s.web_scraping == "off" and p in SCRAPING_PROVIDERS)]
+    paid = [p for p in enabled if p in API_PROVIDERS] if s.web_scraping == "on" else []
+    return [p for p in dict.fromkeys(paid + free) if p not in used]
+
+
+def scraping_note(s: Settings) -> str:
+    """A warning when `web_scraping` off leaves no web search at all: no search API key is set, or
+    `paid_search` is off."""
+    if s.web_scraping == "off" and not s.paid_search:
+        if "wikipedia" in enabled_providers(s):
+            return ("Web scraping and paid search are both off, so only Wikipedia is searched. Turn one of them "
+                    "on (RETRIEVER_WEB_SCRAPING=on or RETRIEVER_PAID_SEARCH=true).")
+        return ("Web scraping and paid search are both off, so the web is not searched. Turn one of them on "
+                "(RETRIEVER_WEB_SCRAPING=on or RETRIEVER_PAID_SEARCH=true).")
+    if s.web_scraping == "off" and "wikipedia" in s.search_providers and not any(
+            p in API_PROVIDERS for p in enabled_providers(s)):
+        return ("Web scraping is off and no search API key is set (brave, exa, tavily, jina), so only Wikipedia "
+                "is searched. Add a key, or turn web scraping on (RETRIEVER_WEB_SCRAPING=on).")
+    if s.web_scraping == "off" and not enabled_providers(s):
+        return ("Web scraping is off and no search API key is set, so the web is not searched. Add a key, or "
+                "turn web scraping on (RETRIEVER_WEB_SCRAPING=on).")
+    return ""
 
 
 def needs_fallback(names: list[str], result_lists: list[list[SearchHit]]) -> bool:
@@ -443,6 +605,9 @@ async def web_search(ctx: RunContext, query: str, limit: int | None = None) -> l
     s = ctx.settings
     limit = limit or s.search_results_per_query
     names = primary_providers(ctx)
+    if (note := scraping_note(s)) and not ctx.extras.get("scraping_note_said"):
+        ctx.extras["scraping_note_said"] = True
+        ctx.emit("warning", note)
 
     async def one(name: str) -> list[SearchHit]:
         with ctx.timed("search", provider=name, query=query) as t:

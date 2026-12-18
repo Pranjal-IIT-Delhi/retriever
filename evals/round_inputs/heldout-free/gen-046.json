@@ -1,0 +1,711 @@
+{
+ "id": "gen-046",
+ "question": "Why was Napoleon Bonaparte so much shorter than the average Frenchman of his time?",
+ "category": "false_premise",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Why was Napoleon Bonaparte so much shorter than the average Frenchman of his time?",
+  "Napoleon Bonaparte so much shorter average Frenchman time"
+ ],
+ "search_calls": [
+  {
+   "provider": "ddgs",
+   "query": "Napoleon Bonaparte so much shorter average Frenchman time",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.119,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "Why was Napoleon Bonaparte so much shorter than the average Frenchman of his time?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.335,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Why was Napoleon Bonaparte so much shorter than the average Frenchman of his time?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 48.725,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Napoleon Bonaparte so much shorter average Frenchman time",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 54.788,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "ddgs": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 8,
+ "wikimedia_wait_seconds": 54.0,
+ "search_results": {
+  "Why was Napoleon Bonaparte so much shorter than the average Frenchman of his time?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Napol%C3%A9on_%281927_film%29",
+    "title": "Napoléon (1927 film)",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.urdupoint.com/did-you-know/en/napoleon-was-not-short-myth.html",
+    "title": "Did You Know Napoleon Was Taller than the Average Frenchman of...",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Adolphe_Thiers",
+    "title": "Adolphe Thiers",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://allthatsinteresting.com/how-tall-was-napoleon",
+    "title": "How Tall Was Napoleon? The Truth About His Height",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Peninsular_War",
+    "title": "Peninsular War",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.factinate.com/people/everyone-seems-think-napoleon-was-short-yet-he-was-actually-taller-average-frenchman-his-time",
+    "title": "Everyone Seems To Think Napoleon Was Short, Yet He Was Actually...",
+    "provider": "ddgs"
+   }
+  ],
+  "Napoleon Bonaparte so much shorter average Frenchman time": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Napol%C3%A9on_%281927_film%29",
+    "title": "Napoléon (1927 film)",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.scienceabc.com/eyeopeners/was-napoleon-really-short",
+    "title": "How Tall Was Napoleon? Was Napoleon Really Short?",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Peninsular_War",
+    "title": "Peninsular War",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://allthatsinteresting.com/napoleon-penis",
+    "title": "How Napoleon's Penis Became A Collector's Item After His Death",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Adolphe_Thiers",
+    "title": "Adolphe Thiers",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.battlefields.org/learn/biographies/napoleon-bonaparte",
+    "title": "Napoleon Bonaparte | American Battlefield Trust",
+    "provider": "ddgs"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.urdupoint.com/did-you-know/en/napoleon-was-not-short-myth.html",
+   "site": "urdupoint.com",
+   "title": "Did You Know Napoleon Was Taller than the Average Frenchman of...",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 2,
+   "url": "https://www.factinate.com/people/everyone-seems-think-napoleon-was-short-yet-he-was-actually-taller-average-frenchman-his-time",
+   "site": "factinate.com",
+   "title": "Everyone Seems To Think Napoleon Was Short, Yet He Was Actually...",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 3,
+   "url": "https://www.scienceabc.com/eyeopeners/was-napoleon-really-short",
+   "site": "scienceabc.com",
+   "title": "How Tall Was Napoleon? Was Napoleon Really Short?",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 4,
+   "url": "https://allthatsinteresting.com/how-tall-was-napoleon",
+   "site": "allthatsinteresting.com",
+   "title": "How Tall Was Napoleon? The Truth About His Height",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 5,
+   "url": "https://allthatsinteresting.com/napoleon-penis",
+   "site": "allthatsinteresting.com",
+   "title": "How Napoleon's Penis Became A Collector's Item After His Death",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 6,
+   "url": "https://www.battlefields.org/learn/biographies/napoleon-bonaparte",
+   "site": "battlefields.org",
+   "title": "Napoleon Bonaparte | American Battlefield Trust",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/Peninsular_War",
+   "site": "en.wikipedia.org",
+   "title": "Peninsular War",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 93868
+  },
+  {
+   "rank": 8,
+   "url": "https://en.wikipedia.org/wiki/Adolphe_Thiers",
+   "site": "en.wikipedia.org",
+   "title": "Adolphe Thiers",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 110885
+  },
+  {
+   "rank": 9,
+   "url": "https://en.wikipedia.org/wiki/Napol%C3%A9on_%281927_film%29",
+   "site": "en.wikipedia.org",
+   "title": "Napoléon (1927 film)",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 46617
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Napol%C3%A9on_%281927_film%29",
+   "title": "Napoléon (1927 film) - Wikipedia",
+   "start": 20282,
+   "context": "",
+   "header": "",
+   "words": 34,
+   "text": "Only 48 hours after his wedding, Napoleon leaves Paris in a coach for Nice. He writes dispatches, and letters to Joséphine. Back in Paris, Joséphine and Violine pray at the little shrine to Napoleon."
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Adolphe_Thiers",
+   "title": "Adolphe Thiers - Wikipedia",
+   "start": 29034,
+   "context": "",
+   "header": "",
+   "words": 89,
+   "text": "More unexpected news arrived on 5 August, while the remains of Napoleon were still en route from St. Helena to Paris. Louis-Napoleon, the nephew of the Emperor, had landed at Boulogne with a small force of soldiers, and had tried to spark an uprising by the army to overthrow Louis-Philippe. The soldiers in Boulogne refused to change sides; Louis-Napoleon was captured, taken to the Conciergerie in Paris, and put on trial. He was sentenced to life in prison, and sent to serve his sentence to the fortress of Ham."
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Napol%C3%A9on_%281927_film%29",
+   "title": "Napoléon (1927 film) - Wikipedia",
+   "start": 8972,
+   "context": "",
+   "header": "",
+   "words": 78,
+   "text": "Napoleon, on leave from the French Army, travels to Corsica with his sister, Élisa (Yvette Dieudonné). They are greeted by his mother, Letizia Buonaparte (Eugénie Buffet) and the rest of his family at their summer home in Les Milelli. The shepherd Santo-Ricci (Henri Baudin) interrupts the happy welcome to tell Napoleon the bad news that Corsica's president, Pasquale Paoli (Maurice Schutz), is planning to give the island to the British. Napoleon declares his intention to prevent this fate."
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Napol%C3%A9on_%281927_film%29",
+   "title": "Napoléon (1927 film) - Wikipedia",
+   "start": 4200,
+   "context": "",
+   "header": "",
+   "words": 204,
+   "text": "In the winter of 1783, young Napoleon Buonaparte (Vladimir Roudenko) is enrolled at Brienne College, a military school for sons of nobility, run by the religious Minim Fathers in Brienne-le-Château, France. The boys at the school are holding a snowball fight organised as a battlefield. Two bullies—Phélippeaux (Petit Vidal) and Peccaduc (Roblin)—schoolyard antagonists of Napoleon, are leading the larger side, outnumbering the side that Napoleon fights for. These two sneak up on Napoleon with snowballs enclosing stones. A hardened snowball draws blood on Napoleon's face. Napoleon is warned of another rock-snowball by a shout from Tristan Fleuri (Nicolas Koline), the fictional school scullion representing the French everyman and a friend to Napoleon. Napoleon recovers himself and dashes alone to the enemy snowbank to engage the two bullies in close combat. The Minim Fathers, watching the snowball fight from windows and doorways, applaud the action.[5] Napoleon returns to his troops and encourages them to attack ferociously. He watches keenly and calmly as this attack progresses, assessing the balance of the struggle and giving appropriate orders. He smiles as his troops turn the tide of battle. Carrying his side's flag, he leads his forces in a final charge and raises the flag at the enemy stronghold."
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Adolphe_Thiers",
+   "title": "Adolphe Thiers - Wikipedia",
+   "start": 1418,
+   "context": "",
+   "header": "",
+   "words": 177,
+   "text": "Marie Joseph Louis Adolphe Thiers (/tiˈɛər/ tee-AIR; French: [maʁi ʒozɛf lwi adɔlf tjɛʁ]; 15 April 1797 – 3 September 1877) was a French statesman and historian who served as President of France from 1871 to 1873. He was the second elected president and the first of the Third French Republic.\nThiers was a key figure in the July Revolution of 1830, which overthrew King Charles X in favor of the more liberal King Louis Philippe, and the Revolution of 1848, which overthrew the July Monarchy and established the Second French Republic. He served as a prime minister in 1836 and 1840, dedicated the Arc de Triomphe, and arranged the return to France of the remains of Napoleon from Saint-Helena. He was first a supporter, then a vocal opponent of Louis-Napoléon Bonaparte (who served from 1848 to 1852 as President of the Second Republic and then reigned as Emperor Napoleon III from 1852 to 1871). When Napoleon III seized power, Thiers was arrested and briefly expelled from France. He then returned and became an opponent of the government."
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Adolphe_Thiers",
+   "title": "Adolphe Thiers - Wikipedia",
+   "start": 41515,
+   "context": "",
+   "header": "",
+   "words": 160,
+   "text": "At the same time, a familiar name reappeared in French politics; Louis-Napoleon Bonaparte, the nephew of Napoleon Bonaparte, resident in London, was elected to a seat in Paris by 80,000 votes, and also to seats in three other departments. The more radical republican deputies contested his election; Louis-Napoleon promptly withdrew his candidacy and remained in London, waiting for a more opportune moment. Thiers had been considered a leftist republican in the government of Louis-Philippe, but after the political earthquake of the 1848 revolution and the influx of new deputies, he appeared relatively conservative. While he was out of the Assembly, he published an essay in defense of capitalism and private property which won him the support of the French business community and middle class. Thiers took his seat as the head of the Finance Committee, and leader of the conservative republicans. In the tense and sometimes violent political climate, he took up the habit of always carrying a loaded pistol.[33]"
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Peninsular_War",
+   "title": "Peninsular War - Wikipedia",
+   "start": 16111,
+   "context": "",
+   "header": "",
+   "words": 105,
+   "text": "The catastrophe was total. With the loss of 24,000 troops, Napoleon's military machine in Spain collapsed. Stunned by the defeat, on 1 August Joseph evacuated the capital for Old Castile, while ordering Verdier to abandon the siege of Zaragoza and Bessières to retire from Leon; the entire French army sheltered behind the Ebro.[50] By this time, Girona had resisted a Second Siege. Europe welcomed this first check to the hitherto unbeatable Imperial armies—a Bonaparte had been chased from his throne; tales of Spanish heroism inspired Austria and showed the force of national resistance. Bailén set in motion the rise of the Fifth Coalition.[51]\nBritish intervention"
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Peninsular_War",
+   "title": "Peninsular War - Wikipedia",
+   "start": 505,
+   "context": "",
+   "header": "",
+   "words": 118,
+   "text": "The war can be said to have started when the French and Spanish armies invaded and occupied Portugal in 1807 by transiting through Spain, but it escalated in 1808 after Napoleonic France occupied Spain, which had been its ally. Napoleon Bonaparte forced the abdications of Ferdinand VII and his father Charles IV and then installed his brother Joseph Bonaparte on the Spanish throne and promulgated the Bayonne Constitution. Most Spaniards rejected French rule and fought a bloody war to oust them. The war on the peninsula lasted until the Sixth Coalition defeated Napoleon in 1814, and is regarded as one of the first wars of national liberation. It is also significant for the emergence of large-scale guerrilla warfare."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhy was Napoleon Bonaparte so much shorter than the average Frenchman of his time?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Napoléon (1927 film) - Wikipedia)\nOnly 48 hours after his wedding, Napoleon leaves Paris in a coach for Nice. He writes dispatches, and letters to Joséphine. Back in Paris, Joséphine and Violine pray at the little shrine to Napoleon.\n\n[P2] (from Adolphe Thiers - Wikipedia)\nMore unexpected news arrived on 5 August, while the remains of Napoleon were still en route from St. Helena to Paris. Louis-Napoleon, the nephew of the Emperor, had landed at Boulogne with a small force of soldiers, and had tried to spark an uprising by the army to overthrow Louis-Philippe. The soldiers in Boulogne refused to change sides; Louis-Napoleon was captured, taken to the Conciergerie in Paris, and put on trial. He was sentenced to life in prison, and sent to serve his sentence to the fortress of Ham.\n\n[P3] (from Napoléon (1927 film) - Wikipedia)\nNapoleon, on leave from the French Army, travels to Corsica with his sister, Élisa (Yvette Dieudonné). They are greeted by his mother, Letizia Buonaparte (Eugénie Buffet) and the rest of his family at their summer home in Les Milelli. The shepherd Santo-Ricci (Henri Baudin) interrupts the happy welcome to tell Napoleon the bad news that Corsica's president, Pasquale Paoli (Maurice Schutz), is planning to give the island to the British. Napoleon declares his intention to prevent this fate.\n\n[P4] (from Napoléon (1927 film) - Wikipedia)\nIn the winter of 1783, young Napoleon Buonaparte (Vladimir Roudenko) is enrolled at Brienne College, a military school for sons of nobility, run by the religious Minim Fathers in Brienne-le-Château, France. The boys at the school are holding a snowball fight organised as a battlefield. Two bullies—Phélippeaux (Petit Vidal) and Peccaduc (Roblin)—schoolyard antagonists of Napoleon, are leading the larger side, outnumbering the side that Napoleon fights for. These two sneak up on Napoleon with snowballs enclosing stones. A hardened snowball draws blood on Napoleon's face. Napoleon is warned of another rock-snowball by a shout from Tristan Fleuri (Nicolas Koline), the fictional school scullion representing the French everyman and a friend to Napoleon. Napoleon recovers himself and dashes alone to the enemy snowbank to engage the two bullies in close combat. The Minim Fathers, watching the snowball fight from windows and doorways, applaud the action.[5] Napoleon returns to his troops and encourages them to attack ferociously. He watches keenly and calmly as this attack progresses, assessing the balance of the struggle and giving appropriate orders. He smiles as his troops turn the tide of battle. Carrying his side's flag, he leads his forces in a final charge and raises the flag at the enemy stronghold.\n\n[P5] (from Adolphe Thiers - Wikipedia)\nMarie Joseph Louis Adolphe Thiers (/tiˈɛər/ tee-AIR; French: [maʁi ʒozɛf lwi adɔlf tjɛʁ]; 15 April 1797 – 3 September 1877) was a French statesman and historian who served as President of France from 1871 to 1873. He was the second elected president and the first of the Third French Republic.\nThiers was a key figure in the July Revolution of 1830, which overthrew King Charles X in favor of the more liberal King Louis Philippe, and the Revolution of 1848, which overthrew the July Monarchy and established the Second French Republic. He served as a prime minister in 1836 and 1840, dedicated the Arc de Triomphe, and arranged the return to France of the remains of Napoleon from Saint-Helena. He was first a supporter, then a vocal opponent of Louis-Napoléon Bonaparte (who served from 1848 to 1852 as President of the Second Republic and then reigned as Emperor Napoleon III from 1852 to 1871). When Napoleon III seized power, Thiers was arrested and briefly expelled from France. He then returned and became an opponent of the government.\n\n[P6] (from Adolphe Thiers - Wikipedia)\nAt the same time, a familiar name reappeared in French politics; Louis-Napoleon Bonaparte, the nephew of Napoleon Bonaparte, resident in London, was elected to a seat in Paris by 80,000 votes, and also to seats in three other departments. The more radical republican deputies contested his election; Louis-Napoleon promptly withdrew his candidacy and remained in London, waiting for a more opportune moment. Thiers had been considered a leftist republican in the government of Louis-Philippe, but after the political earthquake of the 1848 revolution and the influx of new deputies, he appeared relatively conservative. While he was out of the Assembly, he published an essay in defense of capitalism and private property which won him the support of the French business community and middle class. Thiers took his seat as the head of the Finance Committee, and leader of the conservative republicans. In the tense and sometimes violent political climate, he took up the habit of always carrying a loaded pistol.[33]\n\n[P7] (from Peninsular War - Wikipedia)\nThe catastrophe was total. With the loss of 24,000 troops, Napoleon's military machine in Spain collapsed. Stunned by the defeat, on 1 August Joseph evacuated the capital for Old Castile, while ordering Verdier to abandon the siege of Zaragoza and Bessières to retire from Leon; the entire French army sheltered behind the Ebro.[50] By this time, Girona had resisted a Second Siege. Europe welcomed this first check to the hitherto unbeatable Imperial armies—a Bonaparte had been chased from his throne; tales of Spanish heroism inspired Austria and showed the force of national resistance. Bailén set in motion the rise of the Fifth Coalition.[51]\nBritish intervention\n\n[P8] (from Peninsular War - Wikipedia)\nThe war can be said to have started when the French and Spanish armies invaded and occupied Portugal in 1807 by transiting through Spain, but it escalated in 1808 after Napoleonic France occupied Spain, which had been its ally. Napoleon Bonaparte forced the abdications of Ferdinand VII and his father Charles IV and then installed his brother Joseph Bonaparte on the Spanish throne and promulgated the Bayonne Constitution. Most Spaniards rejected French rule and fought a bloody war to oust them. The war on the peninsula lasted until the Sixth Coalition defeated Napoleon in 1814, and is regarded as one of the first wars of national liberation. It is also significant for the emergence of large-scale guerrilla warfare.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2042,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1490,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 59.2
+}

@@ -1,0 +1,717 @@
+{
+ "id": "simpleqa-2324",
+ "question": "What day, month, and year did Disney Entertainment Projects open DisneyFest in Singapore?",
+ "category": "simpleqa",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "What day, month, and year did Disney Entertainment Projects open DisneyFest in Singapore?",
+  "Disney Entertainment Projects open DisneyFest Singapore"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "What day, month, and year did Disney Entertainment Projects open DisneyFest in Singapore?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.094,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Disney Entertainment Projects open DisneyFest Singapore",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.375,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "What day, month, and year did Disney Entertainment Projects open DisneyFest in Singapore?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.594,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "What day, month, and year did Disney Entertainment Projects open DisneyFest in Singapore?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.875,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "Disney Entertainment Projects open DisneyFest Singapore",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.641,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Disney Entertainment Projects open DisneyFest Singapore",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.672,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "What day, month, and year did Disney Entertainment Projects open DisneyFest in Singapore?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.937,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Disney Entertainment Projects open DisneyFest Singapore",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 3.406,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "tavily": 2,
+  "exa": 2,
+  "jina": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "What day, month, and year did Disney Entertainment Projects open DisneyFest in Singapore?": [
+   {
+    "rank": 1,
+    "url": "https://disneydetail.me/2017/10/30/october-30-6",
+    "title": "October 30 – disneydetail",
+    "provider": "tavily"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.latimes.com/archives/la-xpm-1997-aug-28-fi-26586-story.html",
+    "title": "It Didn't Play in Puyallup, so Disney Tries Singapore - Los Angeles Times",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Disney_Experiences",
+    "title": "Disney Experiences",
+    "provider": "jina"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Disney_Theatrical_Group",
+    "title": "Disney Theatrical Group",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Walt_Disney_Imagineering",
+    "title": "Walt Disney Imagineering",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://d23.com/a-to-z/disney-fair/",
+    "title": "Disney Fair - D23",
+    "provider": "exa"
+   }
+  ],
+  "Disney Entertainment Projects open DisneyFest Singapore": [
+   {
+    "rank": 1,
+    "url": "https://disneydetail.me/2017/10/30/october-30-6",
+    "title": "October 30 – disneydetail",
+    "provider": "tavily"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.latimes.com/archives/la-xpm-1997-aug-28-fi-26586-story.html",
+    "title": "It Didn't Play in Puyallup, so Disney Tries Singapore - Los Angeles Times",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Walt_Disney_Imagineering",
+    "title": "Walt Disney Imagineering",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.scmp.com/article/209192/apl-brings-disney-tour-asia",
+    "title": "APL brings Disney tour to Asia | South China Morning Post",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Disney_Theatrical_Group",
+    "title": "Disney Theatrical Group",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://d23.com/a-to-z/disney-fair/",
+    "title": "Disney Fair - D23",
+    "provider": "exa"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://en.wikipedia.org/wiki/Disney_Experiences",
+   "site": "en.wikipedia.org",
+   "title": "Disney Experiences",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 104545
+  },
+  {
+   "rank": 2,
+   "url": "https://disneydetail.me/2017/10/30/october-30-6",
+   "site": "disneydetail.me",
+   "title": "October 30 – disneydetail",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 713
+  },
+  {
+   "rank": 3,
+   "url": "https://d23.com/a-to-z/disney-fair/",
+   "site": "d23.com",
+   "title": "Disney Fair - D23",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 386
+  },
+  {
+   "rank": 4,
+   "url": "https://www.latimes.com/archives/la-xpm-1997-aug-28-fi-26586-story.html",
+   "site": "latimes.com",
+   "title": "It Didn't Play in Puyallup, so Disney Tries Singapore - Los Angeles Times",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2531
+  },
+  {
+   "rank": 5,
+   "url": "https://www.scmp.com/article/209192/apl-brings-disney-tour-asia",
+   "site": "scmp.com",
+   "title": "APL brings Disney tour to Asia | South China Morning Post",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 437
+  },
+  {
+   "rank": 6,
+   "url": "https://en.wikipedia.org/wiki/Walt_Disney_Imagineering",
+   "site": "en.wikipedia.org",
+   "title": "Walt Disney Imagineering",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 28540
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/Disney_Theatrical_Group",
+   "site": "en.wikipedia.org",
+   "title": "Disney Theatrical Group",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://disneydetail.me/2017/10/30/october-30-6",
+   "title": "October 30",
+   "start": 0,
+   "context": "",
+   "words": 112,
+   "text": "October 30, 1997 – DisneyFest Kicks Off in Singapore\n\n“DisneyFest is the first venture of Singapore-based Disney Entertainment Projects.”\nOn October 30, 1997, an event called DisneyFest kicked off its run in Singapore. Originally beginning as a traveling fair called The Disney Fair, its goal was to bring Disney to other states within the United States. Opening in Puyallup, Washington, the fair only succeeded in traveling a few stops before disbanding. However, it was believed that the fair setup would be successful in Asia, and would be a testing ground for other Asian Disney projects, including potential theme parks. The fair featured a live stage show, exhibits, games, shopping, and inflatable Mickeys."
+  },
+  {
+   "id": "P2",
+   "url": "https://www.latimes.com/archives/la-xpm-1997-aug-28-fi-26586-story.html",
+   "title": "It Didn't Play in Puyallup, so Disney Tries Singapore",
+   "start": 1629,
+   "context": "",
+   "words": 140,
+   "text": "The Puyallup stint was also dogged by protests by the local stagehands (IATSE) union, which charged Disney with using low-wage, nonunion labor.\nBut the newly formed Disney Entertainment Projects (Asia Pacific) Inc. thinks DisneyFest will be a hit in Singapore. The company is predicting a turnout of 500,000 during the three-month stint, with ticket prices ranging from $13 to $36 in U.S. dollars. The festival will kick off the year-end holiday season in Singapore.\nDisneyFest is the first venture of Singapore-based Disney Entertainment Projects. A spokeswoman said the company will focus on location-based entertainment projects in Asia. She said the lineup of other Asian cities to be visited by DisneyFest is still being finalized.\nDisney has reportedly been exploring the idea of opening another Asian theme park. The company currently operates Tokyo Disneyland, which it plans to expand by 2001."
+  },
+  {
+   "id": "P3",
+   "url": "https://d23.com/a-to-z/disney-fair/",
+   "title": "Disney Fair - D23",
+   "start": 0,
+   "context": "",
+   "words": 63,
+   "text": "Disney Fair Live stage show, exhibits, games, and shops under a tent created to appear at state fairs nationwide, first appearing at the Washington State Fair in Puyallup, September 6-22, 1996, then later in Arizona. Instead of continuing with state fairs, the show was reworked as DisneyFest with plans for overseas productions. It began its first run in Singapore on October 30, 1997."
+  },
+  {
+   "id": "P4",
+   "url": "https://www.latimes.com/archives/la-xpm-1997-aug-28-fi-26586-story.html",
+   "title": "It Didn't Play in Puyallup, so Disney Tries Singapore",
+   "start": 856,
+   "context": "",
+   "words": 129,
+   "text": "The five-acre attraction is set to open near the capital city of Singapore on Oct. 30; it’s expected to travel to several other Asian cities next year.\nThe former Disney Fair started its life as a $30-million U.S. attraction from Disney Imagineering (the unit that creates attractions for Walt Disney’s theme parks) in September. Its stated purpose was to bring “the magic of Disney” and “a fanciful shopping experience” to the hinterland, at about an $11 premium to the cost of a county fair ticket.\nAfter opening in Puyallup, Wash., the collection of stage shows, games, food and Disney merchandise--enclosed in massive circus tents--was scheduled to travel to 15 other cities in 15 months. But attendance was poor, and the fair petered out after only a couple of stops."
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Disney_Experiences",
+   "title": "Disney Experiences - Wikipedia",
+   "start": 11006,
+   "context": "",
+   "words": 125,
+   "text": "Plans for a Hollywood-style theme park were announced in April 1985 for the Walt Disney World resort at a project cost of US$300 million.[CDW1 4] In April 1985, Disney signed a licensing agreement with Metro-Goldwyn-Mayer (MGM), giving Disney the right to use the MGM name, logo and movie library for this third park.[29] Construction of the Disney-MGM Studios theme park began in 1986.[CDW1 5] Disney-MGM Studios opened on May 1, 1989,[CDW1 6] along with a Pleasure Island entertainment area;[CDW1 7] its second water park, Disney's Typhoon Lagoon, opened on June 1.[CDW1 8] In 1983, Walt Disney World Village's name was changed to the Disney Village Marketplace.[CDW1 9] A new themed area, Mickey's Birthdayland, opened in the Magic Kingdom near Fantasyland on June 18, 1988.[CDW1 10]"
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Disney_Experiences",
+   "title": "Disney Experiences - Wikipedia",
+   "start": 2848,
+   "context": "",
+   "words": 137,
+   "text": "Because Disney lacked the financing to construct a hotel near the park, Walt Disney approached developer Jack Wrather, who agreed to build the Disneyland Hotel.[12]\nThe project, by then renamed Disneyland, was announced by Walt Disney in April 1954 and scheduled to open in July 1955.[CDL 3][CDL 4] Disneyland opened on July 17, 1955, with five themed \"lands\" and eighteen attractions. Attendance on opening day was approximately twice the number expected.[CDL 5] The Santa Fe & Disneyland Railroad, owned by WED Enterprises, also began operations with the park.[13]\nOn June 29, 1957, Walt Disney Productions exercised its options to acquire all outstanding common stock in Disneyland, Inc. except the shares held by AB-PT. The transaction allowed Walt Disney Productions to consolidate Disneyland, Inc. into its 1957 financial statements, adding four months of net income totaling approximately $511,000.[14]"
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Disney_Experiences",
+   "title": "Disney Experiences - Wikipedia",
+   "start": 13655,
+   "context": "",
+   "words": 180,
+   "text": "In 1990, the possibility of a West Coast version of Epcot Center was placed in development.[CDC 4] This was announced as WestCOT in 1991, to be placed at the Disneyland Resort.[18] On July 31, 1990, a new 350-acre (140 ha) ocean-themed park and resort, Port Disney, was announced for Long Beach. Port was to have a cruise-ship terminal, five hotels, restaurants, and shopping areas, costing $2 billion to build.[CDC 5] On December 12, 1991, Disney selected only one California project to go forward with, Disneyland Resort, which was to include the WestCOT Center, hotels, a shopping mall, and a lake.[CDL5 1] Port Disney was abandoned in March 1992, and Disney canceled its leases on the Queen Mary and Spruce Goose attractions picked up from the Wrather Corporation.[CDC 6] Mickey's Toontown, a new themed land at Disneyland, opened on January 24, 1993.[CDL5 2] Disney canceled its plans for WestCOT in mid-1995 due to financial issues at Disneyland Paris and the park's projected high cost. That park was then replaced by plans for the California Adventure park, hotels, and a retail district.[38]"
+  },
+  {
+   "id": "P8",
+   "url": "https://www.scmp.com/article/209192/apl-brings-disney-tour-asia",
+   "title": "APL brings Disney tour to Asia",
+   "start": 0,
+   "context": "",
+   "words": 70,
+   "text": "Advertisement\nAPL brings Disney tour to Asia\n1-MIN READ1-MIN\nAPL is providing support for DisneyFest, the largest touring entertainment event to hit Asia.\nThe company is transporting about 1,000 tonnes of equipment from Disney's staging area in Burbank, near Los Angeles, to Singapore in time for set-up and rehearsals before the October 30 grand opening.\nThe tour also will include Hong Kong, although the itinerary has yet to be fixed."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhat day, month, and year did Disney Entertainment Projects open DisneyFest in Singapore?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from October 30)\nOctober 30, 1997 – DisneyFest Kicks Off in Singapore\n\n“DisneyFest is the first venture of Singapore-based Disney Entertainment Projects.”\nOn October 30, 1997, an event called DisneyFest kicked off its run in Singapore. Originally beginning as a traveling fair called The Disney Fair, its goal was to bring Disney to other states within the United States. Opening in Puyallup, Washington, the fair only succeeded in traveling a few stops before disbanding. However, it was believed that the fair setup would be successful in Asia, and would be a testing ground for other Asian Disney projects, including potential theme parks. The fair featured a live stage show, exhibits, games, shopping, and inflatable Mickeys.\n\n[P2] (from It Didn't Play in Puyallup, so Disney Tries Singapore)\nThe Puyallup stint was also dogged by protests by the local stagehands (IATSE) union, which charged Disney with using low-wage, nonunion labor.\nBut the newly formed Disney Entertainment Projects (Asia Pacific) Inc. thinks DisneyFest will be a hit in Singapore. The company is predicting a turnout of 500,000 during the three-month stint, with ticket prices ranging from $13 to $36 in U.S. dollars. The festival will kick off the year-end holiday season in Singapore.\nDisneyFest is the first venture of Singapore-based Disney Entertainment Projects. A spokeswoman said the company will focus on location-based entertainment projects in Asia. She said the lineup of other Asian cities to be visited by DisneyFest is still being finalized.\nDisney has reportedly been exploring the idea of opening another Asian theme park. The company currently operates Tokyo Disneyland, which it plans to expand by 2001.\n\n[P3] (from Disney Fair - D23)\nDisney Fair Live stage show, exhibits, games, and shops under a tent created to appear at state fairs nationwide, first appearing at the Washington State Fair in Puyallup, September 6-22, 1996, then later in Arizona. Instead of continuing with state fairs, the show was reworked as DisneyFest with plans for overseas productions. It began its first run in Singapore on October 30, 1997.\n\n[P4] (from It Didn't Play in Puyallup, so Disney Tries Singapore)\nThe five-acre attraction is set to open near the capital city of Singapore on Oct. 30; it’s expected to travel to several other Asian cities next year.\nThe former Disney Fair started its life as a $30-million U.S. attraction from Disney Imagineering (the unit that creates attractions for Walt Disney’s theme parks) in September. Its stated purpose was to bring “the magic of Disney” and “a fanciful shopping experience” to the hinterland, at about an $11 premium to the cost of a county fair ticket.\nAfter opening in Puyallup, Wash., the collection of stage shows, games, food and Disney merchandise--enclosed in massive circus tents--was scheduled to travel to 15 other cities in 15 months. But attendance was poor, and the fair petered out after only a couple of stops.\n\n[P5] (from Disney Experiences - Wikipedia)\nPlans for a Hollywood-style theme park were announced in April 1985 for the Walt Disney World resort at a project cost of US$300 million.[CDW1 4] In April 1985, Disney signed a licensing agreement with Metro-Goldwyn-Mayer (MGM), giving Disney the right to use the MGM name, logo and movie library for this third park.[29] Construction of the Disney-MGM Studios theme park began in 1986.[CDW1 5] Disney-MGM Studios opened on May 1, 1989,[CDW1 6] along with a Pleasure Island entertainment area;[CDW1 7] its second water park, Disney's Typhoon Lagoon, opened on June 1.[CDW1 8] In 1983, Walt Disney World Village's name was changed to the Disney Village Marketplace.[CDW1 9] A new themed area, Mickey's Birthdayland, opened in the Magic Kingdom near Fantasyland on June 18, 1988.[CDW1 10]\n\n[P6] (from Disney Experiences - Wikipedia)\nBecause Disney lacked the financing to construct a hotel near the park, Walt Disney approached developer Jack Wrather, who agreed to build the Disneyland Hotel.[12]\nThe project, by then renamed Disneyland, was announced by Walt Disney in April 1954 and scheduled to open in July 1955.[CDL 3][CDL 4] Disneyland opened on July 17, 1955, with five themed \"lands\" and eighteen attractions. Attendance on opening day was approximately twice the number expected.[CDL 5] The Santa Fe & Disneyland Railroad, owned by WED Enterprises, also began operations with the park.[13]\nOn June 29, 1957, Walt Disney Productions exercised its options to acquire all outstanding common stock in Disneyland, Inc. except the shares held by AB-PT. The transaction allowed Walt Disney Productions to consolidate Disneyland, Inc. into its 1957 financial statements, adding four months of net income totaling approximately $511,000.[14]\n\n[P7] (from Disney Experiences - Wikipedia)\nIn 1990, the possibility of a West Coast version of Epcot Center was placed in development.[CDC 4] This was announced as WestCOT in 1991, to be placed at the Disneyland Resort.[18] On July 31, 1990, a new 350-acre (140 ha) ocean-themed park and resort, Port Disney, was announced for Long Beach. Port was to have a cruise-ship terminal, five hotels, restaurants, and shopping areas, costing $2 billion to build.[CDC 5] On December 12, 1991, Disney selected only one California project to go forward with, Disneyland Resort, which was to include the WestCOT Center, hotels, a shopping mall, and a lake.[CDL5 1] Port Disney was abandoned in March 1992, and Disney canceled its leases on the Queen Mary and Spruce Goose attractions picked up from the Wrather Corporation.[CDC 6] Mickey's Toontown, a new themed land at Disneyland, opened on January 24, 1993.[CDL5 2] Disney canceled its plans for WestCOT in mid-1995 due to financial issues at Disneyland Paris and the park's projected high cost. That park was then replaced by plans for the California Adventure park, hotels, and a retail district.[38]\n\n[P8] (from APL brings Disney tour to Asia)\nAdvertisement\nAPL brings Disney tour to Asia\n1-MIN READ1-MIN\nAPL is providing support for DisneyFest, the largest touring entertainment event to hit Asia.\nThe company is transporting about 1,000 tonnes of equipment from Disney's staging area in Burbank, near Los Angeles, to Singapore in time for set-up and rehearsals before the October 30 grand opening.\nThe tour also will include Hong Kong, although the itinerary has yet to be fixed.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2072,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1520,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 17.5
+}

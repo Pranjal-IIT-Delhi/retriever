@@ -1,0 +1,701 @@
+{
+ "id": "gen-129",
+ "question": "Why do health authorities recommend getting a flu vaccine every year rather than just once?",
+ "category": "explain",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Why do health authorities recommend getting a flu vaccine every year rather than just once?",
+  "health authorities recommend getting flu vaccine every rather just once"
+ ],
+ "search_calls": [
+  {
+   "provider": "ddgs",
+   "query": "health authorities recommend getting flu vaccine every rather just once",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.101,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "Why do health authorities recommend getting a flu vaccine every year rather than just once?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.197,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Why do health authorities recommend getting a flu vaccine every year rather than just once?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 24.688,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "health authorities recommend getting flu vaccine every rather just once",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 48.098,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "ddgs": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 5,
+ "wikimedia_wait_seconds": 47.0,
+ "search_results": {
+  "Why do health authorities recommend getting a flu vaccine every year rather than just once?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Hong_Kong_flu",
+    "title": "Hong Kong flu",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://brainly.com/question/40628551",
+    "title": "[FREE] Why do doctors recommend people get the flu vaccine every...",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Spanish_flu",
+    "title": "Spanish flu",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.scientificamerican.com/article/when-and-why-you-should-get-a-flu-shot1/",
+    "title": "When and Why You Should Get a Flu Shot | Scientific American",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Vaccine_hesitancy",
+    "title": "Vaccine hesitancy",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.mayoclinic.org/diseases-conditions/flu/in-depth/flu-shots/art-20048000",
+    "title": "Flu shot: Your best bet for avoiding influenza - Mayo Clinic",
+    "provider": "ddgs"
+   }
+  ],
+  "health authorities recommend getting flu vaccine every rather just once": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Hong_Kong_flu",
+    "title": "Hong Kong flu",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.nbcnews.com/health/health-news/here-s-another-reason-get-flu-shots-every-year-n835901",
+    "title": "Here's another reason to get flu shots every year",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Spanish_flu",
+    "title": "Spanish flu",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.mayoclinic.org/diseases-conditions/flu/in-depth/flu-shots/art-20048000",
+    "title": "Flu shot: Your best bet for avoiding influenza - Mayo Clinic",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Vaccine_hesitancy",
+    "title": "Vaccine hesitancy",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.cdc.gov/flu/vaccines/vaccinations.html",
+    "title": "Who Needs a Flu Vaccine | Influenza (Flu) | CDC",
+    "provider": "ddgs"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://brainly.com/question/40628551",
+   "site": "brainly.com",
+   "title": "[FREE] Why do doctors recommend people get the flu vaccine every...",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 2,
+   "url": "https://www.nbcnews.com/health/health-news/here-s-another-reason-get-flu-shots-every-year-n835901",
+   "site": "nbcnews.com",
+   "title": "Here's another reason to get flu shots every year",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 3,
+   "url": "https://www.scientificamerican.com/article/when-and-why-you-should-get-a-flu-shot1/",
+   "site": "scientificamerican.com",
+   "title": "When and Why You Should Get a Flu Shot | Scientific American",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 4,
+   "url": "https://en.wikipedia.org/wiki/Hong_Kong_flu",
+   "site": "en.wikipedia.org",
+   "title": "Hong Kong flu",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 105316
+  },
+  {
+   "rank": 5,
+   "url": "https://en.wikipedia.org/wiki/Vaccine_hesitancy",
+   "site": "en.wikipedia.org",
+   "title": "Vaccine hesitancy",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 151810
+  },
+  {
+   "rank": 6,
+   "url": "https://www.cdc.gov/flu/vaccines/vaccinations.html",
+   "site": "cdc.gov",
+   "title": "Who Needs a Flu Vaccine | Influenza (Flu) | CDC",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://www.mayoclinic.org/diseases-conditions/flu/in-depth/flu-shots/art-20048000",
+   "site": "mayoclinic.org",
+   "title": "Flu shot: Your best bet for avoiding influenza - Mayo Clinic",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 8,
+   "url": "https://en.wikipedia.org/wiki/Spanish_flu",
+   "site": "en.wikipedia.org",
+   "title": "Spanish flu",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 162327
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Spanish_flu",
+   "title": "Spanish flu - Wikipedia",
+   "start": 2328,
+   "context": "",
+   "header": "",
+   "words": 158,
+   "text": "This pandemic was known by many different names depending on place, time, and context. The etymology of alternative names historicises the scourge and its effects on people who would only learn years later that viruses caused influenza.[16] The lack of scientific answers led the Sierra Leone Weekly News (Freetown) to suggest a biblical framing in July 1918, using an interrogative from Exodus 16 in ancient Hebrew:[b] \"One thing is for certain—the doctors are at present flabbergasted; and we suggest that rather than calling the disease influenza they should for the present until they have it in hand, say Man hu—'What is it?'\"[18][19][20]\nDescriptive names\nOutbreaks of influenza-like illness were documented in 1916–17 at British military hospitals in Étaples, France,[21] and just across the English Channel at Aldershot, England. Clinical indications in common with the 1918 pandemic included rapid symptom progression to a \"dusky\" heliotrope face. This characteristic blue-violet cyanosis in expiring patients led to the name 'purple death'.[22][23][24]"
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Vaccine_hesitancy",
+   "title": "Vaccine hesitancy - Wikipedia",
+   "start": 50578,
+   "context": "",
+   "header": "",
+   "words": 135,
+   "text": "[29] Storytelling and anecdote (e.g., about the decision to vaccinate one's own children) can be powerful communication tools for conversations about the value of vaccination.[29] A New Zealand-based General Practitioner has used a comic, Jenny & the Eddies, both to educate children about vaccines and address his patients' concerns through open, trusting, and non-threatening conversations, concluding [that] \"I always listen to what people have to say on any matter. That includes vaccine hesitancy. That's a very important opening stage to improving the therapeutic relationship. If I'm going to change anyone's attitude, first I need to listen to them and be open-minded.\"[196] The perceived strength of the recommendation, when provided by a healthcare provider, also seems to influence uptake, with recommendations that are perceived to be stronger resulting in higher vaccination rates than perceived weaker recommendations."
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Hong_Kong_flu",
+   "title": "Hong Kong flu - Wikipedia",
+   "start": 54861,
+   "context": "",
+   "header": "",
+   "words": 156,
+   "text": "Lots of vaccine continued to be released throughout January 1969, with nearly 21 million doses available by the end of the month. By this point, however, influenza activity and subsequent mortality had already peaked. Demand for the vaccine diminished and a considerable surplus remained. Given the time it took to build up antibodies, it is unlikely a significant number of people were effectively immunized to alter the course of the epidemic.[32] Hilleman himself would later acknowledge that the vaccine was \"too little and too late\" for most of the country.[150] However, it was estimated that a \"considerably higher\" proportion of the recommended priority group of older and chronically ill persons received the pandemic vaccine than in 1957.[32] Nevertheless, even after the foul-up associated with the vaccination effort in 1957, US health officials by 1968 still had \"no meaningful information regarding [influenza vaccine's] actual distribution\", such as \"to what extent it actually reaches persons at highest risk.\"[151]"
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Hong_Kong_flu",
+   "title": "Hong Kong flu - Wikipedia",
+   "start": 55893,
+   "context": "",
+   "header": "",
+   "words": 153,
+   "text": "Following the epidemic in the US, leftover vaccine was made available for the southern hemisphere and parts of Europe where the main outbreak had not yet happened.[150] The Japanese strain of the new variant was incorporated into the bivalent vaccines recommended for the 1969–1970 flu season in the US.[139]\nOutside the US, vaccination efforts were undertaken in many countries in anticipation of an epidemic. In contrast to US policy, Japan had, since 1963, carried out mass vaccination campaigns against influenza every year regardless of whether an epidemic was expected. This began with the immunization of all children in kindergartens and primary and secondary schools followed by the vaccination of those working in crowded conditions. Enough vaccine was produced each year to vaccinate about 24 million people (nearly a quarter of Japan's population at this time), and this became the goal in 1968, targeting the same priority groups as in a typical flu season.[152]"
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Vaccine_hesitancy",
+   "title": "Vaccine hesitancy - Wikipedia",
+   "start": 13014,
+   "context": "",
+   "header": "",
+   "words": 163,
+   "text": "Prenatal infection\nBased on studies in animal models, theoretical concerns have been raised about a possible link between schizophrenia and maternal immune response activated by virus antigens. A 2009 review concluded that there was insufficient evidence to recommend routine use of trivalent influenza vaccine during the first trimester of pregnancy, but that the vaccine was still recommended outside the first trimester and in special circumstances such as pandemics or in women with certain other conditions.[76] The CDC's Advisory Committee on Immunization Practices, the American College of Obstetricians and Gynecologists, and the American Academy of Family Physicians all recommend routine flu shots for pregnant women based on the risk for serious influenza-related complications, greater rates for flu-related hospitalizations compared to non-pregnant women, the possible transfer of maternal anti-influenza antibodies, and several studies failing to find harm to pregnant women or their children from the vaccinations.[77] Despite this recommendation, only 16% of healthy pregnant US women surveyed in 2005 had been vaccinated against the flu.[77]"
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Vaccine_hesitancy",
+   "title": "Vaccine hesitancy - Wikipedia",
+   "start": 49506,
+   "context": "",
+   "header": "",
+   "words": 147,
+   "text": "Communication strategies\nSeveral communication strategies are recommended for use when interacting with vaccine-hesitant parents. These include establishing honest and respectful dialogue; acknowledging the risks of a vaccine but balancing them against the risk of disease; referring parents to reputable sources of vaccine information; and maintaining ongoing conversations with vaccine-hesitant families.[2] The American Academy of Pediatrics recommends healthcare providers directly address parental concerns about vaccines when questioned about their efficacy and safety.[99] Additional recommendations include asking permission to share information; maintaining a conversational tone (as opposed to lecturing); not spending excessive amounts of time debunking specific myths (this may have the opposite effect of strengthening the myth in the person's mind); focusing on the facts and simply identifying the myth as false; and keeping information as simple as possible (if the myth seems simpler than the truth, it may be easier for people to accept the simple myth)."
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Spanish_flu",
+   "title": "Spanish flu - Wikipedia",
+   "start": 23796,
+   "context": "",
+   "header": "",
+   "words": 168,
+   "text": "The third wave particularly affected Spain, Serbia, Mexico and Great Britain, resulting in hundreds of thousands of deaths.[153]\nFourth wave of 1920\n\nIn the Northern Hemisphere, fears of a \"recurrence\" of the flu grew as fall approached. Experts cited past flu epidemics, such as that of 1889–1890, to predict that such a recurrence a year later was not unlikely,[154][155] though not all agreed.[156] In September 1919, U.S. Surgeon General Rupert Blue said a return of the flu later in the year would \"probably, but by no means certainly,\" occur.[157] France had readied a public information campaign before the end of the summer,[158] and Britain began preparations in the autumn with the manufacture of vaccine.[159]\nIn Japan, the flu broke out again in December and spread rapidly throughout the country, a fact attributed at the time to cold weather.[160][161] Pandemic-related measures were renewed to check the outbreak, and health authorities recommended the use of masks.[161] The epidemic intensified in the latter part of December before swiftly peaking in January.[162]"
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Hong_Kong_flu",
+   "title": "Hong Kong flu - Wikipedia",
+   "start": 27516,
+   "context": "",
+   "header": "",
+   "words": 223,
+   "text": "On 13 November, Lokoloko addressed the House of Assembly regarding the influenza epidemic. He described the outbreak in the Southern Highlands as \"a major disaster\" and explained the necessity of the assistance from the armed forces. He further recounted how the Health Department had prepared for the epidemic and why vaccination had been advised against at first but then later recommended. He explained health officers' view on why the Southern Highlands had suffered so severely in comparison with other areas. In short, this was due to the low temperatures of the Highland plateaus, malnutrition, the people not seeking medical attention when it could have been provided, and widespread sickness that incapacitated whole families at the same time. He reported that about 2,000 had died in September and October out of the one million people living in the Highlands, though it was not possible to know for sure how many had died from the epidemic. He described the experience of one area where the number of deaths reported was twice the number that had actually occurred in September and October, and some deaths were in fact from up to two years before. Nonetheless, he asserted that despite these issues in reporting, the number of deaths due to pneumonia and influenza was undoubtedly at least twice the number to occur normally over the same period.[56]"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhy do health authorities recommend getting a flu vaccine every year rather than just once?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Spanish flu - Wikipedia)\nThis pandemic was known by many different names depending on place, time, and context. The etymology of alternative names historicises the scourge and its effects on people who would only learn years later that viruses caused influenza.[16] The lack of scientific answers led the Sierra Leone Weekly News (Freetown) to suggest a biblical framing in July 1918, using an interrogative from Exodus 16 in ancient Hebrew:[b] \"One thing is for certain—the doctors are at present flabbergasted; and we suggest that rather than calling the disease influenza they should for the present until they have it in hand, say Man hu—'What is it?'\"[18][19][20]\nDescriptive names\nOutbreaks of influenza-like illness were documented in 1916–17 at British military hospitals in Étaples, France,[21] and just across the English Channel at Aldershot, England. Clinical indications in common with the 1918 pandemic included rapid symptom progression to a \"dusky\" heliotrope face. This characteristic blue-violet cyanosis in expiring patients led to the name 'purple death'.[22][23][24]\n\n[P2] (from Vaccine hesitancy - Wikipedia)\n[29] Storytelling and anecdote (e.g., about the decision to vaccinate one's own children) can be powerful communication tools for conversations about the value of vaccination.[29] A New Zealand-based General Practitioner has used a comic, Jenny & the Eddies, both to educate children about vaccines and address his patients' concerns through open, trusting, and non-threatening conversations, concluding [that] \"I always listen to what people have to say on any matter. That includes vaccine hesitancy. That's a very important opening stage to improving the therapeutic relationship. If I'm going to change anyone's attitude, first I need to listen to them and be open-minded.\"[196] The perceived strength of the recommendation, when provided by a healthcare provider, also seems to influence uptake, with recommendations that are perceived to be stronger resulting in higher vaccination rates than perceived weaker recommendations.\n\n[P3] (from Hong Kong flu - Wikipedia)\nLots of vaccine continued to be released throughout January 1969, with nearly 21 million doses available by the end of the month. By this point, however, influenza activity and subsequent mortality had already peaked. Demand for the vaccine diminished and a considerable surplus remained. Given the time it took to build up antibodies, it is unlikely a significant number of people were effectively immunized to alter the course of the epidemic.[32] Hilleman himself would later acknowledge that the vaccine was \"too little and too late\" for most of the country.[150] However, it was estimated that a \"considerably higher\" proportion of the recommended priority group of older and chronically ill persons received the pandemic vaccine than in 1957.[32] Nevertheless, even after the foul-up associated with the vaccination effort in 1957, US health officials by 1968 still had \"no meaningful information regarding [influenza vaccine's] actual distribution\", such as \"to what extent it actually reaches persons at highest risk.\"[151]\n\n[P4] (from Hong Kong flu - Wikipedia)\nFollowing the epidemic in the US, leftover vaccine was made available for the southern hemisphere and parts of Europe where the main outbreak had not yet happened.[150] The Japanese strain of the new variant was incorporated into the bivalent vaccines recommended for the 1969–1970 flu season in the US.[139]\nOutside the US, vaccination efforts were undertaken in many countries in anticipation of an epidemic. In contrast to US policy, Japan had, since 1963, carried out mass vaccination campaigns against influenza every year regardless of whether an epidemic was expected. This began with the immunization of all children in kindergartens and primary and secondary schools followed by the vaccination of those working in crowded conditions. Enough vaccine was produced each year to vaccinate about 24 million people (nearly a quarter of Japan's population at this time), and this became the goal in 1968, targeting the same priority groups as in a typical flu season.[152]\n\n[P5] (from Vaccine hesitancy - Wikipedia)\nPrenatal infection\nBased on studies in animal models, theoretical concerns have been raised about a possible link between schizophrenia and maternal immune response activated by virus antigens. A 2009 review concluded that there was insufficient evidence to recommend routine use of trivalent influenza vaccine during the first trimester of pregnancy, but that the vaccine was still recommended outside the first trimester and in special circumstances such as pandemics or in women with certain other conditions.[76] The CDC's Advisory Committee on Immunization Practices, the American College of Obstetricians and Gynecologists, and the American Academy of Family Physicians all recommend routine flu shots for pregnant women based on the risk for serious influenza-related complications, greater rates for flu-related hospitalizations compared to non-pregnant women, the possible transfer of maternal anti-influenza antibodies, and several studies failing to find harm to pregnant women or their children from the vaccinations.[77] Despite this recommendation, only 16% of healthy pregnant US women surveyed in 2005 had been vaccinated against the flu.[77]\n\n[P6] (from Vaccine hesitancy - Wikipedia)\nCommunication strategies\nSeveral communication strategies are recommended for use when interacting with vaccine-hesitant parents. These include establishing honest and respectful dialogue; acknowledging the risks of a vaccine but balancing them against the risk of disease; referring parents to reputable sources of vaccine information; and maintaining ongoing conversations with vaccine-hesitant families.[2] The American Academy of Pediatrics recommends healthcare providers directly address parental concerns about vaccines when questioned about their efficacy and safety.[99] Additional recommendations include asking permission to share information; maintaining a conversational tone (as opposed to lecturing); not spending excessive amounts of time debunking specific myths (this may have the opposite effect of strengthening the myth in the person's mind); focusing on the facts and simply identifying the myth as false; and keeping information as simple as possible (if the myth seems simpler than the truth, it may be easier for people to accept the simple myth).\n\n[P7] (from Spanish flu - Wikipedia)\nThe third wave particularly affected Spain, Serbia, Mexico and Great Britain, resulting in hundreds of thousands of deaths.[153]\nFourth wave of 1920\n\nIn the Northern Hemisphere, fears of a \"recurrence\" of the flu grew as fall approached. Experts cited past flu epidemics, such as that of 1889–1890, to predict that such a recurrence a year later was not unlikely,[154][155] though not all agreed.[156] In September 1919, U.S. Surgeon General Rupert Blue said a return of the flu later in the year would \"probably, but by no means certainly,\" occur.[157] France had readied a public information campaign before the end of the summer,[158] and Britain began preparations in the autumn with the manufacture of vaccine.[159]\nIn Japan, the flu broke out again in December and spread rapidly throughout the country, a fact attributed at the time to cold weather.[160][161] Pandemic-related measures were renewed to check the outbreak, and health authorities recommended the use of masks.[161] The epidemic intensified in the latter part of December before swiftly peaking in January.[162]\n\n[P8] (from Hong Kong flu - Wikipedia)\nOn 13 November, Lokoloko addressed the House of Assembly regarding the influenza epidemic. He described the outbreak in the Southern Highlands as \"a major disaster\" and explained the necessity of the assistance from the armed forces. He further recounted how the Health Department had prepared for the epidemic and why vaccination had been advised against at first but then later recommended. He explained health officers' view on why the Southern Highlands had suffered so severely in comparison with other areas. In short, this was due to the low temperatures of the Highland plateaus, malnutrition, the people not seeking medical attention when it could have been provided, and widespread sickness that incapacitated whole families at the same time. He reported that about 2,000 had died in September and October out of the one million people living in the Highlands, though it was not possible to know for sure how many had died from the epidemic. He described the experience of one area where the number of deaths reported was twice the number that had actually occurred in September and October, and some deaths were in fact from up to two years before. Nonetheless, he asserted that despite these issues in reporting, the number of deaths due to pneumonia and influenza was undoubtedly at least twice the number to occur normally over the same period.[56]\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2359,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1807,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 53.9
+}

@@ -1,0 +1,735 @@
+{
+ "id": "gen-039",
+ "question": "Which carmaker was established first, Toyota Motor Co. or Honda Motor Co., and in what year was each founded?",
+ "category": "comparison",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Which carmaker was established first, Toyota Motor Co. or Honda Motor Co., and in what year was each founded?",
+  "carmaker established first Toyota Motor Co Honda Motor Co each founded"
+ ],
+ "search_calls": [
+  {
+   "provider": "exa",
+   "query": "carmaker established first Toyota Motor Co Honda Motor Co each founded",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.859,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "carmaker established first Toyota Motor Co Honda Motor Co each founded",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.156,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "Which carmaker was established first, Toyota Motor Co. or Honda Motor Co., and in what year was each founded?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.312,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Which carmaker was established first, Toyota Motor Co. or Honda Motor Co., and in what year was each founded?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.421,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Which carmaker was established first, Toyota Motor Co. or Honda Motor Co., and in what year was each founded?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.734,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "carmaker established first Toyota Motor Co Honda Motor Co each founded",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.203,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Which carmaker was established first, Toyota Motor Co. or Honda Motor Co., and in what year was each founded?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 7.421,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "carmaker established first Toyota Motor Co Honda Motor Co each founded",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 13.5,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 12.0,
+ "search_results": {
+  "Which carmaker was established first, Toyota Motor Co. or Honda Motor Co., and in what year was each founded?": [
+   {
+    "rank": 1,
+    "url": "https://www.toyota-global.com/company/history_of_toyota/75years/text/taking_on_the_automotive_business/chapter2/section4/item3.html",
+    "title": "TOYOTA MOTOR CORPORATION GLOBAL WEBSITE | 75 Years of TOYOTA | Part1 Chapter2 Section4 | Item 3. Establishment of Toyota Motor Co., Ltd. and Construction of the Koromo Plant",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/Toyota",
+    "title": "Toyota",
+    "provider": "jina"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Honda",
+    "title": "Honda",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://whomakethis.com/who-makes-honda",
+    "title": "Who Makes Honda in 2026: The Manufacturer Revealed",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Dongfeng_Motor_Corporation",
+    "title": "Dongfeng Motor Corporation",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://global.honda/en/about/history-digest/75years-history/chapter1/section1/",
+    "title": "Chapter I: Company Management Section 1: The Era of Founding and Pioneering｜75 Years of Honda History｜Honda's History｜Honda Global Corporate Website",
+    "provider": "exa"
+   }
+  ],
+  "carmaker established first Toyota Motor Co Honda Motor Co each founded": [
+   {
+    "rank": 1,
+    "url": "https://www.toyota-global.com/company/history_of_toyota/75years/text/taking_on_the_automotive_business/chapter2/section4/item3.html",
+    "title": "TOYOTA MOTOR CORPORATION GLOBAL WEBSITE | 75 Years of TOYOTA | Part1 Chapter2 Section4 | Item 3. Establishment of Toyota Motor Co., Ltd. and Construction of the Koromo Plant",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://gearshifters.org/toyota/which-year-first-toyota-sold-in-usa",
+    "title": "Which Year First Toyota Sold In Usa? - GearShifters",
+    "provider": "tavily"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Toyota",
+    "title": "Toyota",
+    "provider": "jina"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Dongfeng_Motor_Corporation",
+    "title": "Dongfeng Motor Corporation",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://global.honda/en/about/history-digest/75years-history/chapter1/section1/",
+    "title": "Chapter I: Company Management Section 1: The Era of Founding and Pioneering｜75 Years of Honda History｜Honda's History｜Honda Global Corporate Website",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.gumtree.com/question-answers/which-country-do-toyota-and-honda-belong-to-5831",
+    "title": "Which country do Toyota and Honda belong to | Gumtree",
+    "provider": "tavily"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.gumtree.com/question-answers/which-country-do-toyota-and-honda-belong-to-5831",
+   "site": "gumtree.com",
+   "title": "Which country do Toyota and Honda belong to | Gumtree",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 4074
+  },
+  {
+   "rank": 2,
+   "url": "https://gearshifters.org/toyota/which-year-first-toyota-sold-in-usa",
+   "site": "gearshifters.org",
+   "title": "Which Year First Toyota Sold In Usa? - GearShifters",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 7868
+  },
+  {
+   "rank": 3,
+   "url": "https://en.wikipedia.org/wiki/Honda",
+   "site": "en.wikipedia.org",
+   "title": "Honda",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 91648
+  },
+  {
+   "rank": 4,
+   "url": "https://en.wikipedia.org/wiki/Toyota",
+   "site": "en.wikipedia.org",
+   "title": "Toyota",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 134391
+  },
+  {
+   "rank": 5,
+   "url": "https://www.toyota-global.com/company/history_of_toyota/75years/text/taking_on_the_automotive_business/chapter2/section4/item3.html",
+   "site": "toyota-global.com",
+   "title": "TOYOTA MOTOR CORPORATION GLOBAL WEBSITE | 75 Years of TOYOTA | Part1 Chapter2 Section4 | Item 3. Establishment of Toyota Motor Co., Ltd. and Construction of the Koromo Plant",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 3884
+  },
+  {
+   "rank": 6,
+   "url": "https://whomakethis.com/who-makes-honda",
+   "site": "whomakethis.com",
+   "title": "Who Makes Honda in 2026: The Manufacturer Revealed",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 9005
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/Dongfeng_Motor_Corporation",
+   "site": "en.wikipedia.org",
+   "title": "Dongfeng Motor Corporation",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 8,
+   "url": "https://global.honda/en/about/history-digest/75years-history/chapter1/section1/",
+   "site": "global.honda",
+   "title": "Chapter I: Company Management Section 1: The Era of Founding and Pioneering｜75 Years of Honda History｜Honda's History｜Honda Global Corporate Website",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 19737
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://www.gumtree.com/question-answers/which-country-do-toyota-and-honda-belong-to-5831",
+   "title": "Which country do Toyota and Honda belong to | Gumtree",
+   "start": 1390,
+   "context": "",
+   "header": "",
+   "words": 139,
+   "text": "![Not liked](/assets/frontend/whiteheart.ad862b4f7259358f2b6a1f1e19ae4188.png)\n\nToyota and Honda are cars from Japan.\n\nToyota Motor Corporation (abbreviated as Toyota) is an automobile manufacturing company founded by Kiichiro Toyoda in September 1933 and officially established on August 28, 1937. Toyota is the first car manufacturer to achieve an annual production volume of over 10 million units and is also the parent company of the Lexus and Subaru brands, as well as the largest shareholder of Fuji Heavy Industries.\n\nHonda (Honda Motor Co., Ltd.) is a Japanese multinational company specializing in transportation equipment and machinery manufacturing. The company was founded by Soichiro Honda in September 1948 in Hamamatsu, Shizuoka Prefecture, Japan, with its headquarters in Tokyo. It is the world's largest motorcycle manufacturer and the largest manufacturer of internal combustion engines. Its main businesses include the production of automobiles, motorcycles, engines, aircraft, and power equipment."
+  },
+  {
+   "id": "P2",
+   "url": "https://global.honda/en/about/history-digest/75years-history/chapter1/section1/",
+   "title": "Chapter I: Company Management Section 1: The Era of Founding and Pioneering｜75 Years of Honda History｜Honda's History｜Honda Global Corporate Website",
+   "start": 11764,
+   "context": "",
+   "header": "",
+   "words": 106,
+   "text": "Founding of Honda Motor Co. Ltd.: \nA Full-Fledged Start as a Motorcycle Manufacturer\n Honda Motor Co., Ltd. established in 1948 (photo shows Yamashita Plant in 1952)\n                                        Here is a summary of the earliest days of Honda: After coming out of an extended work hiatus, Mr. Honda established the Honda Technical Research Institute in 1946, at about the same time as when he first came upon the batch of small generator engines for wireless radios. \nThe following description of the early days of Honda was included in the first pages of the company history published on the seventh anniversary of the founding of Honda Motor Co., Ltd.:"
+  },
+  {
+   "id": "P3",
+   "url": "https://www.toyota-global.com/company/history_of_toyota/75years/text/taking_on_the_automotive_business/chapter2/section4/item3.html",
+   "title": "TOYOTA MOTOR CORPORATION GLOBAL WEBSITE | 75 Years of TOYOTA | Part1 Chapter2 Section4",
+   "start": 1062,
+   "context": "",
+   "header": "",
+   "words": 57,
+   "text": "In accordance with this plan, Toyoda Automatic Loom Works' Automotive Department was spun off and Toyota Motor Co., Ltd. was established as a new company. The new company's inaugural general meeting was held on August 27, 1937, and registration was completed the following day. The company's basic information at the time of the establishment was as follows."
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Toyota",
+   "title": "Toyota - Wikipedia",
+   "start": 956,
+   "context": "",
+   "header": "",
+   "words": 120,
+   "text": "Toyota Motor Corporation (Japanese: トヨタ自動車株式会社, Hepburn: Toyota Jidōsha kabushiki gaisha; IPA: [toꜜjota], English: /tɔɪˈoʊtə/), commonly known as simply Toyota, is a Japanese multinational automotive manufacturer headquartered in Toyota City, Aichi, Japan. Founded in 1937 by Kiichiro Toyoda, Toyota is the largest automobile manufacturer in the world, producing about 10 million vehicles per year.[5]\nThe company was founded as a spinoff of Toyota Industries, a machine maker started by Kiichiro's father, Sakichi Toyoda, in 1926. Both companies are now part of the Toyota Group, one of the largest conglomerates in the world. While still a department of Toyota Industries, the company developed its first product, the Type A engine, in 1934, and its first passenger car, the Toyota AA, in 1936."
+  },
+  {
+   "id": "P5",
+   "url": "https://whomakethis.com/who-makes-honda",
+   "title": "Who Makes Honda in 2026: The Manufacturer Revealed",
+   "start": 1528,
+   "context": "",
+   "header": "",
+   "words": 125,
+   "text": "When Was Honda Founded and Who Started It?\n\nHonda began in October 1946 as the Honda Technical Research Institute, a small workshop founded by Soichiro Honda to build motorized bicycles.\nThe company incorporated formally as Honda Motor Co in September 1948, and quickly grew into one of the largest motorcycle manufacturers in the world.\nHonda entered the automobile business later, launching its first mass production car, the T360 mini truck, in 1963.\nHonda Corporate Milestones\nSoichiro Honda formally incorporates the company after early success with motorized bicycles.\nThe T360 mini truck marks Honda entry into automobile manufacturing.\nHonda opens its Marysville, Ohio plant, the first Japanese owned auto factory in the United States.\nHonda introduces Acura, the first Japanese luxury brand sold in North America."
+  },
+  {
+   "id": "P6",
+   "url": "https://global.honda/en/about/history-digest/75years-history/chapter1/section1/",
+   "title": "Chapter I: Company Management Section 1: The Era of Founding and Pioneering｜75 Years of Honda History｜Honda's History｜Honda Global Corporate Website",
+   "start": 13377,
+   "context": "",
+   "header": "",
+   "words": 150,
+   "text": "Buoyed by the success of the A-Type engine, Mr. Honda founded Honda Motor Co., Ltd. (Honda) in the town of Itaya-machi in Hamamatsu City, on September 24, 1948, with a starting capital of 1 million yen. \nNearly a year later, in August 1949, Honda introduced its first full-fledged motorcycle, the Dream D-Type, developed entirely by Honda, including the motorcycle body frames. Honda rose out of a crowd of small manufacturers of auxiliary bicycle engines and began motorcycle production. \nPainted in a then unusual, yet beautiful maroon color, the Dream D-Type caught the eye of every person on the street. \nNearly all of the engine’s major component parts were produced with die-casting, and the channel-type frame was mostly made of stamped steel plate. Honda even developed its own power system to run the assembly line, with the goal of achieving both the high efficiency of mass production and consistently high quality."
+  },
+  {
+   "id": "P7",
+   "url": "https://whomakethis.com/who-makes-honda",
+   "title": "Who Makes Honda in 2026: The Manufacturer Revealed",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 126,
+   "text": "Honda cars are made by Honda Motor Co, Ltd, a publicly traded Japanese company headquartered in Tokyo, with no single controlling shareholder.\nHonda is the parent company of Acura, its North American luxury division, and also builds motorcycles, power equipment, and the HondaJet through separate divisions.\nUnlike some Japanese rivals, Honda has never entered a cross shareholding alliance with another automaker, choosing to remain fully independent throughout its history.\nThis guide covers who owns Honda, its founding history, where Honda vehicles are built, its current lineup, and the collapsed merger talks with Nissan.\nTable of Contents\nWho Owns Honda?\n\nHonda Motor Co is a publicly traded company listed on the Tokyo Stock Exchange and the New York Stock Exchange. No single entity holds a majority stake."
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Honda",
+   "title": "Honda - Wikipedia",
+   "start": 906,
+   "context": "",
+   "header": "",
+   "words": 132,
+   "text": "Honda Motor Co., Ltd.,[a] commonly known as Honda, is a Japanese multinational conglomerate automotive manufacturer headquartered at the Toranomon Alcea Tower in Toranomon, Minato, Tokyo, Japan.\nFounded in October 1946 by Soichiro Honda, Honda has been the world's largest motorcycle manufacturer since 1959,[4][5] reaching a production of 500 million as of May 2025[update].[6] It is the world's largest manufacturer of internal combustion engines measured by number of units, producing more than 14 million internal combustion engines each year.[7] Honda became the second-largest Japanese automobile manufacturer in 2001.[8] As of 2026[update], Honda is one of the world's major manufacturers, with an estimated market capitalization of around US$32,000,000,000.[9] Honda was the eighth largest automobile manufacturer in the world.[10] Honda has built and sold the most produced motor vehicle in history, the Honda Super Cub.[11]"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhich carmaker was established first, Toyota Motor Co. or Honda Motor Co., and in what year was each founded?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Which country do Toyota and Honda belong to | Gumtree)\n![Not liked](/assets/frontend/whiteheart.ad862b4f7259358f2b6a1f1e19ae4188.png)\n\nToyota and Honda are cars from Japan.\n\nToyota Motor Corporation (abbreviated as Toyota) is an automobile manufacturing company founded by Kiichiro Toyoda in September 1933 and officially established on August 28, 1937. Toyota is the first car manufacturer to achieve an annual production volume of over 10 million units and is also the parent company of the Lexus and Subaru brands, as well as the largest shareholder of Fuji Heavy Industries.\n\nHonda (Honda Motor Co., Ltd.) is a Japanese multinational company specializing in transportation equipment and machinery manufacturing. The company was founded by Soichiro Honda in September 1948 in Hamamatsu, Shizuoka Prefecture, Japan, with its headquarters in Tokyo. It is the world's largest motorcycle manufacturer and the largest manufacturer of internal combustion engines. Its main businesses include the production of automobiles, motorcycles, engines, aircraft, and power equipment.\n\n[P2] (from Chapter I: Company Management Section 1: The Era of Founding and Pioneering｜75 Years of Honda History｜Honda's History｜Honda Global Corporate Website)\nFounding of Honda Motor Co. Ltd.: \nA Full-Fledged Start as a Motorcycle Manufacturer\n Honda Motor Co., Ltd. established in 1948 (photo shows Yamashita Plant in 1952)\n                                        Here is a summary of the earliest days of Honda: After coming out of an extended work hiatus, Mr. Honda established the Honda Technical Research Institute in 1946, at about the same time as when he first came upon the batch of small generator engines for wireless radios. \nThe following description of the early days of Honda was included in the first pages of the company history published on the seventh anniversary of the founding of Honda Motor Co., Ltd.:\n\n[P3] (from TOYOTA MOTOR CORPORATION GLOBAL WEBSITE | 75 Years of TOYOTA | Part1 Chapter2 Section4)\nIn accordance with this plan, Toyoda Automatic Loom Works' Automotive Department was spun off and Toyota Motor Co., Ltd. was established as a new company. The new company's inaugural general meeting was held on August 27, 1937, and registration was completed the following day. The company's basic information at the time of the establishment was as follows.\n\n[P4] (from Toyota - Wikipedia)\nToyota Motor Corporation (Japanese: トヨタ自動車株式会社, Hepburn: Toyota Jidōsha kabushiki gaisha; IPA: [toꜜjota], English: /tɔɪˈoʊtə/), commonly known as simply Toyota, is a Japanese multinational automotive manufacturer headquartered in Toyota City, Aichi, Japan. Founded in 1937 by Kiichiro Toyoda, Toyota is the largest automobile manufacturer in the world, producing about 10 million vehicles per year.[5]\nThe company was founded as a spinoff of Toyota Industries, a machine maker started by Kiichiro's father, Sakichi Toyoda, in 1926. Both companies are now part of the Toyota Group, one of the largest conglomerates in the world. While still a department of Toyota Industries, the company developed its first product, the Type A engine, in 1934, and its first passenger car, the Toyota AA, in 1936.\n\n[P5] (from Who Makes Honda in 2026: The Manufacturer Revealed)\nWhen Was Honda Founded and Who Started It?\n\nHonda began in October 1946 as the Honda Technical Research Institute, a small workshop founded by Soichiro Honda to build motorized bicycles.\nThe company incorporated formally as Honda Motor Co in September 1948, and quickly grew into one of the largest motorcycle manufacturers in the world.\nHonda entered the automobile business later, launching its first mass production car, the T360 mini truck, in 1963.\nHonda Corporate Milestones\nSoichiro Honda formally incorporates the company after early success with motorized bicycles.\nThe T360 mini truck marks Honda entry into automobile manufacturing.\nHonda opens its Marysville, Ohio plant, the first Japanese owned auto factory in the United States.\nHonda introduces Acura, the first Japanese luxury brand sold in North America.\n\n[P6] (from Chapter I: Company Management Section 1: The Era of Founding and Pioneering｜75 Years of Honda History｜Honda's History｜Honda Global Corporate Website)\nBuoyed by the success of the A-Type engine, Mr. Honda founded Honda Motor Co., Ltd. (Honda) in the town of Itaya-machi in Hamamatsu City, on September 24, 1948, with a starting capital of 1 million yen. \nNearly a year later, in August 1949, Honda introduced its first full-fledged motorcycle, the Dream D-Type, developed entirely by Honda, including the motorcycle body frames. Honda rose out of a crowd of small manufacturers of auxiliary bicycle engines and began motorcycle production. \nPainted in a then unusual, yet beautiful maroon color, the Dream D-Type caught the eye of every person on the street. \nNearly all of the engine’s major component parts were produced with die-casting, and the channel-type frame was mostly made of stamped steel plate. Honda even developed its own power system to run the assembly line, with the goal of achieving both the high efficiency of mass production and consistently high quality.\n\n[P7] (from Who Makes Honda in 2026: The Manufacturer Revealed)\nHonda cars are made by Honda Motor Co, Ltd, a publicly traded Japanese company headquartered in Tokyo, with no single controlling shareholder.\nHonda is the parent company of Acura, its North American luxury division, and also builds motorcycles, power equipment, and the HondaJet through separate divisions.\nUnlike some Japanese rivals, Honda has never entered a cross shareholding alliance with another automaker, choosing to remain fully independent throughout its history.\nThis guide covers who owns Honda, its founding history, where Honda vehicles are built, its current lineup, and the collapsed merger talks with Nissan.\nTable of Contents\nWho Owns Honda?\n\nHonda Motor Co is a publicly traded company listed on the Tokyo Stock Exchange and the New York Stock Exchange. No single entity holds a majority stake.\n\n[P8] (from Honda - Wikipedia)\nHonda Motor Co., Ltd.,[a] commonly known as Honda, is a Japanese multinational conglomerate automotive manufacturer headquartered at the Toranomon Alcea Tower in Toranomon, Minato, Tokyo, Japan.\nFounded in October 1946 by Soichiro Honda, Honda has been the world's largest motorcycle manufacturer since 1959,[4][5] reaching a production of 500 million as of May 2025[update].[6] It is the world's largest manufacturer of internal combustion engines measured by number of units, producing more than 14 million internal combustion engines each year.[7] Honda became the second-largest Japanese automobile manufacturer in 2001.[8] As of 2026[update], Honda is one of the world's major manufacturers, with an estimated market capitalization of around US$32,000,000,000.[9] Honda was the eighth largest automobile manufacturer in the world.[10] Honda has built and sold the most produced motor vehicle in history, the Honda Super Cub.[11]\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2107,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1555,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 21.9
+}

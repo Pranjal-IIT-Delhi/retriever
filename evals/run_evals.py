@@ -22,6 +22,17 @@ model-call logs:
     uv run python evals/run_evals.py --questions evals/mode_comparison.jsonl --mode rounds --out evals/results/mode-rounds.json --llm-log evals/results/mode-rounds.calls.jsonl
     uv run python evals/compare_runs.py evals/results/mode-plan.json evals/results/mode-rounds.json --questions evals/mode_comparison.jsonl
 
+Search only (mock_llm): search and read pages for every question and never call the model; a
+question counts as found when one of its passages states the expected value:
+    uv run python evals/run_evals.py --questions evals/heldout_questions.jsonl --search-only
+
+The console runs the same sets with the same report: type `test` in `retriever`.
+
+Every run ends in one report, the same for every set (retriever/suites.py): each question gets one
+outcome (correct, incorrect, needs review, no answer, not graded, failed; for a search-only run
+found, not found, no passages, not graded, failed), then the averages per question. Every measure
+below is in the results file.
+
 Metrics per question:
 * verified_ratio : verified claims (merged repeats included) / claims the model extracted
 * grade          : for `expected_any` questions, "correct", "incorrect" or "not_attempted" (no
@@ -80,18 +91,20 @@ from pathlib import Path
 
 from pydantic import BaseModel
 from rich.console import Console
-from rich.table import Table
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from answer_match import short_answer, states
+from timing_report import stages
 
 from retriever import ResearchPipeline, load_settings
+from retriever.cli import Board
 from retriever.context import RunContext
 from retriever.endpoint import resolve_endpoint
 from retriever.grounding import support_marks
 from retriever.llm import OpenAICompatibleLLM
+from retriever.suites import outcome, outcome_counts, report_view, run_title, set_name
 from retriever.writer import NO_DIRECT_ANSWER
 
 HERE = Path(__file__).parent
@@ -201,14 +214,68 @@ def settings_for(item: dict, settings):
                                        "index_file": str(HERE / "results" / f"{folder.name}-index.sqlite3")})
 
 
-async def evaluate(item: dict, settings) -> dict:
+def search_row(item: dict, report, seconds: float) -> dict:
+    """A search-only run (mock_llm): what was found, and whether a passage states the expected value
+    (`found`, None for a question with nothing to look for), with the first passage that does."""
+    expected = item.get("expected_any") or []
+    expected_all = item.get("expected_all") or []
+    found_in = None
+    if expected or expected_all:
+        for n, p in enumerate(report.passages, 1):
+            if (states(p.text, expected, item.get("aliases")) if expected
+                    else all(contains_any(p.text, [e]) for e in expected_all)):
+                found_in = n
+                break
+    finding = report.findings[0] if report.findings else None
+    row = {
+        "id": item["id"], "kind": item["kind"], "question": item["question"],
+        "expected": expected or expected_all, "search_only": True, "mode": "search only",
+        "passages": len(report.passages), "pages_read": len(finding.pages_read) if finding else 0,
+        "searches": report.stats.searches, "llm_calls": 0, "tokens": 0,
+        "found": (found_in is not None) if (expected or expected_all) else None, "found_in": found_in,
+        "seconds": round(seconds, 1), "timings": report.stats.timings, "markdown": report.markdown,
+        "top_passages": shown_passages(report.passages, found_in),
+    }
+    if item.get("aliases"):
+        row["aliases"] = item["aliases"]
+    if finding is not None and finding.status == "error":
+        row["error"] = f"R1: {finding.note}"
+    return row
+
+
+SHOWN_CHARS = 1500  # of each passage kept in the row, for the console's result box
+
+
+def shown_passages(passages, found_in: int | None, top: int = 3) -> list[dict]:
+    """The first `top` passages (the ranker's order) and the one that states the expected value, for
+    the console's result box: number, site address, title and text."""
+    keep = list(range(1, min(top, len(passages)) + 1))
+    if found_in and found_in not in keep:
+        keep.append(found_in)
+    return [{"n": n, "url": passages[n - 1].url, "title": passages[n - 1].title,
+             "text": passages[n - 1].text[:SHOWN_CHARS]} for n in keep]
+
+
+def answer_quotes(report) -> list[dict]:
+    """The quotes the direct answer cites, with their pages: what the console's box shows under it."""
+    if report.draft is None:
+        return []
+    claims = {c.id: c for c in report.claims}
+    return [{"quote": claims[i].quote[:SHOWN_CHARS], "url": claims[i].url, "title": claims[i].title}
+            for i in report.draft.tldr.claims if i in claims]
+
+
+async def evaluate(item: dict, settings, on_event=None) -> dict:
+    """Run one question and measure it. `on_event` gets the pipeline's events (the live board)."""
     started = time.monotonic()
     settings = settings_for(item, settings)
-    pipeline = ResearchPipeline(settings)
+    pipeline = ResearchPipeline(settings, on_event=on_event)
     try:
         report = await pipeline.run(item["question"])
     except Exception as exc:  # record the failure and keep going
         return {"id": item["id"], "kind": item["kind"], "error": f"{type(exc).__name__}: {exc}"}
+    if settings.mock_llm:
+        return search_row(item, report, time.monotonic() - started)
     visible = visible_text(report.markdown)
     s = report.stats
     row = {
@@ -288,6 +355,8 @@ async def evaluate(item: dict, settings) -> dict:
         row["short_answer"] = direct
         row["grade"], row["needs_review"] = grade(item, direct, load_reviews())
         row["correct"] = row["grade"] == "correct"
+    else:  # nothing to grade against (the held-out set): kept for a person to read
+        row["short_answer"] = report.draft.tldr.text if report.draft else ""
     if expected:
         try:
             reader, row["reader_tokens"] = await reader_check(settings, item["question"], visible)
@@ -297,6 +366,9 @@ async def evaluate(item: dict, settings) -> dict:
             row["understood"] = None
             row["reader_error"] = str(exc)
     row["markdown"] = report.markdown
+    row["answer_quotes"] = answer_quotes(report)
+    if item.get("aliases"):
+        row["aliases"] = item["aliases"]
     # retriever degrades gracefully when the model or the web fails (it says "no verified answer"),
     # but for an evaluation that is a failed run, not a result: mark it so --resume runs it again.
     failed = [f"{f.subquestion_id}: {f.note}" for f in report.findings if f.status == "error"]
@@ -309,6 +381,33 @@ def disclosed(notices: list[str]) -> bool:
     """A notice that tells the reader the answer is not about what was asked, or not answered: a
     subject not found, an assumption not confirmed. "Could not be checked" warns, it discloses nothing."""
     return any(not n.endswith("could not be checked.") for n in notices)
+
+
+def load_items(path: Path) -> list[dict]:
+    """Questions from a JSONL file. A set that names its kind `category` (evals/heldout_questions.jsonl)
+    is read as well as one that says `kind`; a question with no expected value is run, not graded
+    (`correct` stays empty: its `short_answer` is read by a person)."""
+    items = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    for item in items:
+        item.setdefault("kind", item.get("category") or "unknown")
+    return items
+
+
+def result_line(row: dict) -> str:
+    """One line for a finished question; the whole row is in the results file."""
+    if "error" in row:
+        return f"failed: {row['error']}"
+    if row.get("search_only"):
+        verdict = outcome(row)
+        where = f" (passage {row['found_in']})" if row.get("found_in") else ""
+        split = ", ".join(f"{k} {v} s" for k, v in stages(row.get("timings") or []).items())
+        return (f"{verdict}{where}: {row.get('passages', 0)} passages from {row.get('pages_read', 0)} pages "
+                f"({row.get('searches', 0)} searches, {row.get('seconds', 0)} s" + (f": {split}" if split else "") + ")")
+    verdict = {True: "correct", False: "incorrect"}.get(row.get("correct"), "ungraded")
+    answer = (row.get("short_answer") or "").replace("\n", " ")
+    answer = answer if len(answer) <= 120 else answer[:117] + "..."
+    return (f"{verdict}, {'answered' if row.get('answered') else 'no answer'}: {answer or '-'} "
+            f"({row.get('tokens', 0):,} tokens, {row.get('llm_calls', 0)} model calls, {row.get('seconds', 0)} s)")
 
 
 def sources_ok(expected: str, used_local: bool, used_web: bool) -> bool:
@@ -342,12 +441,19 @@ TOKENS_ASSUME = ("The system assumes you cache the prompt and schema where you h
 
 
 def summarize(rows: list[dict], settings) -> dict:
+    if settings.mock_llm:
+        return {"mode": "search only (mock_llm)", "questions": len(rows),
+                "outcomes": outcome_counts(rows), "errors": sum(1 for r in rows if "error" in r),
+                "avg_passages": mean([r.get("passages") for r in rows]),
+                "avg_pages_read": mean([r.get("pages_read") for r in rows]),
+                "avg_seconds": mean([r.get("seconds") for r in rows])}
     return {
         "tokens_assume": TOKENS_ASSUME,
         "model": settings.llm_model,
         "mode": settings.mode,
         "budget": settings.budget,
         "questions": len(rows),
+        "outcomes": outcome_counts(rows),
         "errors": sum(1 for r in rows if "error" in r),
         "verified_ratio": mean([r.get("verified_ratio") for r in rows]),
         "answer_check": settings.answer_check,
@@ -409,12 +515,17 @@ async def main() -> None:
     parser.add_argument("--resume", help="Continue an earlier results file")
     parser.add_argument("--folder", help="Search this folder before the web (for evals/folder_questions.jsonl)")
     parser.add_argument("--mode", choices=["plan", "rounds", "framework"],
-                        help="plan (default), rounds (being validated) or framework (experimental)")
+                        help="rounds (default), plan or framework (experimental)")
     parser.add_argument("--out", help="Results file (default: evals/results/<timestamp>.json)")
     parser.add_argument("--llm-log", help="Write every model call to this JSONL file (RETRIEVER_LLM_LOG_FILE)")
+    parser.add_argument("--search-only", action="store_true",
+                        help="mock_llm: search and read pages, never call the model; graded on whether a passage "
+                        "states the expected value")
+    parser.add_argument("--no-grid", action="store_true",
+                        help="do not draw the live steps and page grids; print one line as each question starts and ends")
     args = parser.parse_args()
 
-    items = [json.loads(line) for line in Path(args.questions).read_text(encoding="utf-8").splitlines() if line.strip()]
+    items = load_items(Path(args.questions))
     if args.only:
         items = [i for i in items if i["id"] in set(args.only)]
     if args.limit:
@@ -425,14 +536,20 @@ async def main() -> None:
         settings.mode = args.mode
     if args.llm_log:
         settings.llm_log_file = args.llm_log
+    if args.search_only:
+        settings.mock_llm = True
     if args.folder:
         # A separate index, so the evals never touch the user's own.
         (HERE / "results").mkdir(exist_ok=True)
         settings.folders = [str(Path(args.folder).resolve())]
         settings.index_file = str(HERE / "results" / "folder-index.sqlite3")
     # Pin the model once so every question (and the reader check) uses the same one.
-    endpoint = await resolve_endpoint(settings)
-    settings.llm_base_url, settings.llm_model, settings.llm_api_key = endpoint.base_url, endpoint.model, endpoint.api_key
+    if settings.mock_llm:
+        model_line = "no model (search only)"
+    else:
+        endpoint = await resolve_endpoint(settings)
+        settings.llm_base_url, settings.llm_model, settings.llm_api_key = endpoint.base_url, endpoint.model, endpoint.api_key
+        model_line = f"{endpoint.model} ({endpoint.source})"
 
     rows: list[dict] = []
     if args.resume:
@@ -450,26 +567,25 @@ async def main() -> None:
     done = {r["id"] for r in rows}
     todo = [i for i in items if i["id"] not in done]
     console.print(
-        f"Model: {endpoint.model} ({endpoint.source}), mode: {settings.mode}, budget: {settings.budget}, "
+        f"Model: {model_line}, mode: {settings.mode}, budget: {settings.budget}, "
         f"{len(todo)} to run, {len(done)} already done. Saving to {out_file}"
     )
-    console.print(TOKENS_ASSUME + ".")
+    if not settings.mock_llm:
+        console.print(TOKENS_ASSUME + ".")
 
-    for item in todo:
-        console.print(f"[cyan]{item['id']}[/cyan] {item['question']}")
-        row = await evaluate(item, settings)
-        rows.append(row)
-        save(out_file, rows, settings)
-        console.print(f"  -> {({k: v for k, v in row.items() if k != 'markdown'})}", highlight=False)
+    board = Board(console, len(todo), grids=not args.no_grid)
+    try:
+        for item in todo:
+            row = await evaluate(item, settings, board.start(item["id"], item["question"]))
+            rows.append(row)
+            save(out_file, rows, settings)
+            board.finish(item["id"], result_line(row), ok="error" not in row, row=row)
+    finally:
+        board.close()
 
-    summary = save(out_file, rows, settings)
-    table = Table(title=f"retriever evals ({settings.llm_model})")
-    table.add_column("measure")
-    table.add_column("value")
-    for key, value in summary.items():
-        table.add_row(key, str(value))
-    console.print(table)
-    console.print(f"Saved {out_file}")
+    save(out_file, rows, settings)
+    # the same report as every run (retriever/suites.py); every measure is in the results file
+    console.print(report_view(rows, title=run_title(set_name(Path(args.questions)), settings), saved=out_file))
 
 
 if __name__ == "__main__":

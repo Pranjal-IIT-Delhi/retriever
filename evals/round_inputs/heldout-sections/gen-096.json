@@ -1,0 +1,745 @@
+{
+ "id": "gen-096",
+ "question": "What was the real name of the 1971 airliner hijacker known as D. B. Cooper?",
+ "category": "unanswerable",
+ "as_of": "2026-12-15",
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "What was the real name of the 1971 airliner hijacker known as D. B. Cooper?",
+  "real 1971 airliner hijacker known D B Cooper"
+ ],
+ "search_calls": [
+  {
+   "provider": "exa",
+   "query": "What was the real name of the 1971 airliner hijacker known as D. B. Cooper?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.141,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "real 1971 airliner hijacker known D B Cooper",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.547,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "real 1971 airliner hijacker known D B Cooper",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.672,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "What was the real name of the 1971 airliner hijacker known as D. B. Cooper?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.812,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "real 1971 airliner hijacker known D B Cooper",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 3.5,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "What was the real name of the 1971 airliner hijacker known as D. B. Cooper?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 3.859,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "What was the real name of the 1971 airliner hijacker known as D. B. Cooper?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 5.437,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "real 1971 airliner hijacker known D B Cooper",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 11.016,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 10.4,
+ "search_results": {
+  "What was the real name of the 1971 airliner hijacker known as D. B. Cooper?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/D._B._Cooper",
+    "title": "D. B. Cooper",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.fbi.gov/history/cases-and-criminals/db-cooper-hijacking",
+    "title": "D.B. Cooper Hijacking — FBI",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.britannica.com/biography/D-B-Cooper",
+    "title": "D.B. Cooper | Hijacking, Investigation, Parachute, Money Serial Numbers, Suspects, & Facts | Britannica",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://a.osmarks.net/content/wikipedia_en_all_maxi_2020-08/A/D._B._Cooper",
+    "title": "D. B. Cooper",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "http://taggedwiki.zubiaga.org/new_content/228a6051f22a845d8b2858f9e26e0c58",
+    "title": "D. B. Cooper - Wikipedia, the free encyclopedia",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/Aircraft_hijacking",
+    "title": "Aircraft hijacking",
+    "provider": "wikipedia"
+   }
+  ],
+  "real 1971 airliner hijacker known D B Cooper": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/D._B._Cooper",
+    "title": "D. B. Cooper",
+    "provider": "tavily"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.fbi.gov/history/cases-and-criminals/db-cooper-hijacking",
+    "title": "D.B. Cooper Hijacking — FBI",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.history.com/articles/who-was-d-b-cooper",
+    "title": "Who Was the Mysterious Hijacker D.B. Cooper?",
+    "provider": "jina"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.fbi.gov/contact-us/field-offices/seattle/news/press-releases/update-on-investigation-of-1971-hijacking-by-d.b.-cooper",
+    "title": "Update on Investigation of 1971 Hijacking by D.B. Cooper — FBI",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://commons.wikimedia.org/wiki/Category:D._B._Cooper",
+    "title": "Category:D. B. Cooper - Wikimedia Commons",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/Aircraft_hijacking",
+    "title": "Aircraft hijacking",
+    "provider": "wikipedia"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://en.wikipedia.org/wiki/D._B._Cooper",
+   "site": "en.wikipedia.org",
+   "title": "D. B. Cooper",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 140614
+  },
+  {
+   "rank": 2,
+   "url": "https://commons.wikimedia.org/wiki/Category:D._B._Cooper",
+   "site": "commons.wikimedia.org",
+   "title": "Category:D. B. Cooper - Wikimedia Commons",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2143
+  },
+  {
+   "rank": 3,
+   "url": "https://a.osmarks.net/content/wikipedia_en_all_maxi_2020-08/A/D._B._Cooper",
+   "site": "a.osmarks.net",
+   "title": "D. B. Cooper",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 10209
+  },
+  {
+   "rank": 4,
+   "url": "https://en.wikipedia.org/wiki/Aircraft_hijacking",
+   "site": "en.wikipedia.org",
+   "title": "Aircraft hijacking",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 50310
+  },
+  {
+   "rank": 5,
+   "url": "https://www.britannica.com/biography/D-B-Cooper",
+   "site": "britannica.com",
+   "title": "D.B. Cooper | Hijacking, Investigation, Parachute, Money Serial Numbers, Suspects, & Facts | Britannica",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 9244
+  },
+  {
+   "rank": 6,
+   "url": "https://www.history.com/articles/who-was-d-b-cooper",
+   "site": "history.com",
+   "title": "Who Was the Mysterious Hijacker D.B. Cooper?",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 9859
+  },
+  {
+   "rank": 7,
+   "url": "http://taggedwiki.zubiaga.org/new_content/228a6051f22a845d8b2858f9e26e0c58",
+   "site": "taggedwiki.zubiaga.org",
+   "title": "D. B. Cooper - Wikipedia, the free encyclopedia",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 40550
+  },
+  {
+   "rank": 8,
+   "url": "https://www.fbi.gov/history/cases-and-criminals/db-cooper-hijacking",
+   "site": "fbi.gov",
+   "title": "D.B. Cooper Hijacking — FBI",
+   "verdict": "blocked",
+   "note": "HTTP 403",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 9,
+   "url": "https://www.fbi.gov/contact-us/field-offices/seattle/news/press-releases/update-on-investigation-of-1971-hijacking-by-d.b.-cooper",
+   "site": "fbi.gov",
+   "title": "Update on Investigation of 1971 Hijacking by D.B. Cooper — FBI",
+   "verdict": "blocked",
+   "note": "HTTP 403",
+   "via": "",
+   "chars": 0
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://www.britannica.com/biography/D-B-Cooper",
+   "title": "D.B. Cooper | Hijacking, Investigation, Parachute, Money Serial Numbers, Suspects, & Facts | Britannica",
+   "start": 5559,
+   "context": "",
+   "header": "",
+   "words": 78,
+   "text": "D.B. Cooper, was a criminal who in 1971 hijacked a commercial plane traveling from Portland, Oregon, to Seattle, Washington, and later parachuted out of the aircraft with the ransom money. An extensive manhunt ensued, but the hijacker was never identified or caught, resulting in one of the greatest unsolved mysteries in U.S history. The man used the alias Dan Cooper, but, in the subsequent news reporting, a reporter misheard the name as D.B. Cooper, which became widely used."
+  },
+  {
+   "id": "P2",
+   "url": "http://taggedwiki.zubiaga.org/new_content/228a6051f22a845d8b2858f9e26e0c58",
+   "title": "D. B. Cooper",
+   "start": 293,
+   "context": "",
+   "header": "",
+   "words": 158,
+   "text": "D. B. Cooper is the name attributed to a man who hijacked a Boeing 727 aircraft in the United States on November 24, 1971, received US$200,000[1] in ransom, and parachuted from the plane. The name he used to board the plane was Dan Cooper, but through a later press miscommunication, he became known as \"D. B. Cooper\". Despite hundreds of leads through the years, no conclusive evidence has ever surfaced regarding Cooper's true identity or whereabouts, and the bulk of the money has never been recovered. Several theories offer competing explanations of what happened after his famed jump, which the FBI believes he did not survive.[2]\nThe nature of Cooper's escape and the uncertainty of his fate continue to intrigue people. The Cooper case (code-named \"Norjak\" by the FBI)[3] is the only United States aircraft hijacking never to have been solved,[4] and one of the few such cases anywhere in the world, along with Malaysia Airlines Flight 653."
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/D._B._Cooper",
+   "title": "D. B. Cooper - Wikipedia",
+   "start": 646,
+   "context": "",
+   "header": "",
+   "words": 141,
+   "text": "On November 24, 1971, an unidentified man using the alias Dan Cooper, later erroneously known as D. B. Cooper, hijacked Northwest Orient Airlines Flight 305, a Boeing 727 aircraft flying from Portland, Oregon, to Seattle, Washington. Cooper told the flight crew he had a bomb, and demanded $200,000 in ransom (equivalent to $1,600,000 in 2025) and four parachutes upon landing in Seattle.\nAfter releasing the passengers in Seattle, Cooper directed the crew to refuel the aircraft and begin a second flight to Mexico City, with a refueling stop in Reno, Nevada. After taking off from Seattle, Cooper opened the aircraft's aft door, deployed the airstair and parachuted to an uncertain fate over a remote, heavily wooded area of Southwest Washington. Because of a reporter's error, the aircraft hijacker became known as D. B. Cooper. His true identity and fate remain unknown."
+  },
+  {
+   "id": "P4",
+   "url": "https://www.britannica.com/biography/D-B-Cooper",
+   "title": "D.B. Cooper | Hijacking, Investigation, Parachute, Money Serial Numbers, Suspects, & Facts | Britannica",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 157,
+   "text": "D.B. Cooper\n- \n                    Who was D.B. Cooper? D.B. Cooper is the alias of an unidentified man who hijacked a commercial plane in 1971, holding it for ransom before parachuting from the aircraft with $200,000. The crime occurred on November 24, 1971, when a man using the name Dan Cooper bought a ticket for Northwest Orient Airlines Flight 305. After the plane's takeoff, Cooper gave a note to a flight attendant, claiming he had a bomb. He demanded $200,000 and four parachutes in exchange for the passengers' safety. Once his demands were met, Cooper released the passengers but forced the crew to fly towards Mexico City. Somewhere between Seattle and Reno, he jumped from the plane and disappeared. Despite an extensive FBI investigation, D.B. Cooper was never found, and the case remains one of the greatest unsolved mysteries in U.S. history. 1 Britannica SourceCreated from Britannica articles using AI. AI can make mistakes, so verify using Britannica articles."
+  },
+  {
+   "id": "P5",
+   "url": "https://commons.wikimedia.org/wiki/Category:D._B._Cooper",
+   "title": "Category:D. B. Cooper - Wikimedia Commons",
+   "start": 601,
+   "context": "",
+   "header": "",
+   "words": 121,
+   "text": "English:  D. B. Cooper (or Dan Cooper) hijacked Northwest Orient Airlines flight 305 on 24 November 1971.  He took $200,000 in ransom, and jumped out the back of the Boeing 727-100 over Oregon or Washington state at night in heavy rain, never to be seen again.  He used the name \"Dan Cooper\" on his ticket, but the press mistakenly called him \"D. B. Cooper\".  His real identity, his fate, and most of the money have not been discovered.\nSubcategories\nThis category has the following 5 subcategories, out of 5 total.\n*\n- Sketches of D. B. Cooper (10 F)\nM\n- Richard McCoy Jr. (1 F)\nN\n- N467US (Boeing 727) (1 F)\nS\n- William J. Smith (navy veteran) (empty)"
+  },
+  {
+   "id": "P6",
+   "url": "https://www.history.com/articles/who-was-d-b-cooper",
+   "title": "Who Was the Mysterious Hijacker D.B. Cooper? | HISTORY",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 159,
+   "text": "By: Ella Morton\nWho Was the Mysterious Hijacker D.B. Cooper?\nAnd how did the infamous 1971 skyjacker vanish into thin air with $200,000? Some claim that new clues could finally crack the case.\nIt's the only unsolved hijacking case in the history of commercial aviation. On the afternoon of November 24, 1971—Thanksgiving Eve—a man aboard a flight from Portland to Seattle threatened to detonate a bomb if he didn't receive a hefty ransom. Once he got the money, the hijacker released all passengers and ordered the crew to fly to Mexico. En route, with cash in hand, the man parachuted from the aircraft.\nThis man was known as D.B. Cooper. After more than 50 years of FBI investigations, his identity, whereabouts and motive remain unconfirmed. No one even knows for certain whether he survived the jump. However, in 2023, the children of one of the prime suspects of the hijacking, reportedly shared evidence that could implicate their late father."
+  },
+  {
+   "id": "P7",
+   "url": "https://www.britannica.com/biography/D-B-Cooper",
+   "title": "D.B. Cooper | Hijacking, Investigation, Parachute, Money Serial Numbers, Suspects, & Facts | Britannica",
+   "start": 1779,
+   "context": "",
+   "header": "",
+   "words": 137,
+   "text": "How did D.B. Cooper carry out his hijacking? D.B. Cooper, a still unidentified criminal, hijacked a commercial plane on November 24, 1971. Shortly after takeoff from Portland, he handed a flight attendant a note claiming he had a bomb in his briefcase and demanded $200,000 and four parachutes. After the plane landed in Seattle, authorities provided the money and parachutes, and Cooper released the 36 passengers. He then forced two pilots, a flight engineer, and a flight attendant to remain on the plane and ordered the pilots to fly to Mexico City. Around 8:00 pm, while between Seattle and Reno, Cooper lowered the rear steps and jumped, disappearing afterward. The FBI launched an extensive investigation, but Cooper was never found. 1 Britannica SourceCreated from Britannica articles using AI. AI can make mistakes, so verify using Britannica articles."
+  },
+  {
+   "id": "P8",
+   "url": "http://taggedwiki.zubiaga.org/new_content/228a6051f22a845d8b2858f9e26e0c58",
+   "title": "D. B. Cooper",
+   "start": 166,
+   "context": "From Wikipedia, the free encyclopedia",
+   "header": "| D. B. Cooper |  | \n|  A 1972 FBI composite drawing of D. B. Cooper |  | \n| Other names | Dan Cooper | \n|---|---|",
+   "words": 26,
+   "text": "| Occupation | unknown | \n| Known for | Hijacking a Boeing 727 on November 24, 1971, and jumping out of the plane in flight |"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhat was the real name of the 1971 airliner hijacker known as D. B. Cooper?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from D.B. Cooper | Hijacking, Investigation, Parachute, Money Serial Numbers, Suspects, & Facts | Britannica)\nD.B. Cooper, was a criminal who in 1971 hijacked a commercial plane traveling from Portland, Oregon, to Seattle, Washington, and later parachuted out of the aircraft with the ransom money. An extensive manhunt ensued, but the hijacker was never identified or caught, resulting in one of the greatest unsolved mysteries in U.S history. The man used the alias Dan Cooper, but, in the subsequent news reporting, a reporter misheard the name as D.B. Cooper, which became widely used.\n\n[P2] (from D. B. Cooper)\nD. B. Cooper is the name attributed to a man who hijacked a Boeing 727 aircraft in the United States on November 24, 1971, received US$200,000[1] in ransom, and parachuted from the plane. The name he used to board the plane was Dan Cooper, but through a later press miscommunication, he became known as \"D. B. Cooper\". Despite hundreds of leads through the years, no conclusive evidence has ever surfaced regarding Cooper's true identity or whereabouts, and the bulk of the money has never been recovered. Several theories offer competing explanations of what happened after his famed jump, which the FBI believes he did not survive.[2]\nThe nature of Cooper's escape and the uncertainty of his fate continue to intrigue people. The Cooper case (code-named \"Norjak\" by the FBI)[3] is the only United States aircraft hijacking never to have been solved,[4] and one of the few such cases anywhere in the world, along with Malaysia Airlines Flight 653.\n\n[P3] (from D. B. Cooper - Wikipedia)\nOn November 24, 1971, an unidentified man using the alias Dan Cooper, later erroneously known as D. B. Cooper, hijacked Northwest Orient Airlines Flight 305, a Boeing 727 aircraft flying from Portland, Oregon, to Seattle, Washington. Cooper told the flight crew he had a bomb, and demanded $200,000 in ransom (equivalent to $1,600,000 in 2025) and four parachutes upon landing in Seattle.\nAfter releasing the passengers in Seattle, Cooper directed the crew to refuel the aircraft and begin a second flight to Mexico City, with a refueling stop in Reno, Nevada. After taking off from Seattle, Cooper opened the aircraft's aft door, deployed the airstair and parachuted to an uncertain fate over a remote, heavily wooded area of Southwest Washington. Because of a reporter's error, the aircraft hijacker became known as D. B. Cooper. His true identity and fate remain unknown.\n\n[P4] (from D.B. Cooper | Hijacking, Investigation, Parachute, Money Serial Numbers, Suspects, & Facts | Britannica)\nD.B. Cooper\n- \n                    Who was D.B. Cooper? D.B. Cooper is the alias of an unidentified man who hijacked a commercial plane in 1971, holding it for ransom before parachuting from the aircraft with $200,000. The crime occurred on November 24, 1971, when a man using the name Dan Cooper bought a ticket for Northwest Orient Airlines Flight 305. After the plane's takeoff, Cooper gave a note to a flight attendant, claiming he had a bomb. He demanded $200,000 and four parachutes in exchange for the passengers' safety. Once his demands were met, Cooper released the passengers but forced the crew to fly towards Mexico City. Somewhere between Seattle and Reno, he jumped from the plane and disappeared. Despite an extensive FBI investigation, D.B. Cooper was never found, and the case remains one of the greatest unsolved mysteries in U.S. history. 1 Britannica SourceCreated from Britannica articles using AI. AI can make mistakes, so verify using Britannica articles.\n\n[P5] (from Category:D. B. Cooper - Wikimedia Commons)\nEnglish:  D. B. Cooper (or Dan Cooper) hijacked Northwest Orient Airlines flight 305 on 24 November 1971.  He took $200,000 in ransom, and jumped out the back of the Boeing 727-100 over Oregon or Washington state at night in heavy rain, never to be seen again.  He used the name \"Dan Cooper\" on his ticket, but the press mistakenly called him \"D. B. Cooper\".  His real identity, his fate, and most of the money have not been discovered.\nSubcategories\nThis category has the following 5 subcategories, out of 5 total.\n*\n- Sketches of D. B. Cooper (10 F)\nM\n- Richard McCoy Jr. (1 F)\nN\n- N467US (Boeing 727) (1 F)\nS\n- William J. Smith (navy veteran) (empty)\n\n[P6] (from Who Was the Mysterious Hijacker D.B. Cooper? | HISTORY)\nBy: Ella Morton\nWho Was the Mysterious Hijacker D.B. Cooper?\nAnd how did the infamous 1971 skyjacker vanish into thin air with $200,000? Some claim that new clues could finally crack the case.\nIt's the only unsolved hijacking case in the history of commercial aviation. On the afternoon of November 24, 1971—Thanksgiving Eve—a man aboard a flight from Portland to Seattle threatened to detonate a bomb if he didn't receive a hefty ransom. Once he got the money, the hijacker released all passengers and ordered the crew to fly to Mexico. En route, with cash in hand, the man parachuted from the aircraft.\nThis man was known as D.B. Cooper. After more than 50 years of FBI investigations, his identity, whereabouts and motive remain unconfirmed. No one even knows for certain whether he survived the jump. However, in 2023, the children of one of the prime suspects of the hijacking, reportedly shared evidence that could implicate their late father.\n\n[P7] (from D.B. Cooper | Hijacking, Investigation, Parachute, Money Serial Numbers, Suspects, & Facts | Britannica)\nHow did D.B. Cooper carry out his hijacking? D.B. Cooper, a still unidentified criminal, hijacked a commercial plane on November 24, 1971. Shortly after takeoff from Portland, he handed a flight attendant a note claiming he had a bomb in his briefcase and demanded $200,000 and four parachutes. After the plane landed in Seattle, authorities provided the money and parachutes, and Cooper released the 36 passengers. He then forced two pilots, a flight engineer, and a flight attendant to remain on the plane and ordered the pilots to fly to Mexico City. Around 8:00 pm, while between Seattle and Reno, Cooper lowered the rear steps and jumped, disappearing afterward. The FBI launched an extensive investigation, but Cooper was never found. 1 Britannica SourceCreated from Britannica articles using AI. AI can make mistakes, so verify using Britannica articles.\n\n[P8] (from D. B. Cooper; From Wikipedia, the free encyclopedia)\n| D. B. Cooper |  | \n|  A 1972 FBI composite drawing of D. B. Cooper |  | \n| Other names | Dan Cooper | \n|---|---|\n| Occupation | unknown | \n| Known for | Hijacking a Boeing 727 on November 24, 1971, and jumping out of the plane in flight |\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2153,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1601,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 16.4
+}

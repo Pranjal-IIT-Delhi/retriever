@@ -1,0 +1,757 @@
+{
+ "id": "gen-093",
+ "question": "Why did Albert Einstein fail mathematics at school?",
+ "category": "false_premise",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Why did Albert Einstein fail mathematics at school?",
+  "Albert Einstein fail mathematics school"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "Albert Einstein fail mathematics school",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.188,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "Why did Albert Einstein fail mathematics at school?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.219,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "Albert Einstein fail mathematics school",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.235,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Albert Einstein fail mathematics school",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.282,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Why did Albert Einstein fail mathematics at school?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.282,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Why did Albert Einstein fail mathematics at school?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.454,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Albert Einstein fail mathematics school",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.079,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Why did Albert Einstein fail mathematics at school?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 3.719,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "Albert Einstein fail mathematics school": [
+   {
+    "rank": 1,
+    "url": "https://www.snopes.com/fact-check/einstein-math-rumor/",
+    "title": "Did Einstein fail math? Claim doesn't add up | Snopes.com",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://abakcus.com/quotes/albert-einstein-school-failed-me-and-i-failed-the-school",
+    "title": "Einstein: “School Failed Me, I Failed the School” · Abakcus",
+    "provider": "tavily"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.reddit.com/r/AskPhysics/comments/1557k5r/was_einstein_a_bad_mathematician/",
+    "title": "Was Einstein a bad mathematician? : r/AskPhysics",
+    "provider": "jina"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Mileva_Mari%C4%87",
+    "title": "Mileva Marić",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://content.time.com/time/specials/packages/article/0,28804,1936731_1936743_1936758,00.html",
+    "title": "Making the Grade - 20 Things You Need to Know About Einstein - TIME",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://debunked.info/terms/einstein-failed-math",
+    "title": "Einstein failed math in school: False",
+    "provider": "tavily"
+   }
+  ],
+  "Why did Albert Einstein fail mathematics at school?": [
+   {
+    "rank": 1,
+    "url": "https://www.ripleys.com/stories/einstein-fail-math",
+    "title": "Did Einstein Really Fail Math?",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.snopes.com/fact-check/einstein-math-rumor/",
+    "title": "Did Einstein fail math? Claim doesn't add up | Snopes.com",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://smartassfacts.com/facts/myths/einstein-failed-math-in-school",
+    "title": "Did Einstein Fail Math? The Swiss Grading-Scale Myth, With Sources | SmartAss Facts",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.britannica.com/one-good-fact/did-einstein-ever-fail-math",
+    "title": "One Good Fact about Einstein",
+    "provider": "jina"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+    "title": "Albert Einstein",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.history.com/articles/einsteins-life-facts-and-fiction",
+    "title": "Albert Einstein: Fact or Fiction? | HISTORY",
+    "provider": "exa"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://abakcus.com/quotes/albert-einstein-school-failed-me-and-i-failed-the-school",
+   "site": "abakcus.com",
+   "title": "Einstein: “School Failed Me, I Failed the School” · Abakcus",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 7861
+  },
+  {
+   "rank": 2,
+   "url": "https://debunked.info/terms/einstein-failed-math",
+   "site": "debunked.info",
+   "title": "Einstein failed math in school: False",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 4243
+  },
+  {
+   "rank": 3,
+   "url": "https://smartassfacts.com/facts/myths/einstein-failed-math-in-school",
+   "site": "smartassfacts.com",
+   "title": "Did Einstein Fail Math? The Swiss Grading-Scale Myth, With Sources | SmartAss Facts",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 9828
+  },
+  {
+   "rank": 4,
+   "url": "https://www.ripleys.com/stories/einstein-fail-math",
+   "site": "ripleys.com",
+   "title": "Did Einstein Really Fail Math?",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 4646
+  },
+  {
+   "rank": 5,
+   "url": "https://www.snopes.com/fact-check/einstein-math-rumor/",
+   "site": "snopes.com",
+   "title": "Did Einstein fail math? Claim doesn't add up | Snopes.com",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 7950
+  },
+  {
+   "rank": 6,
+   "url": "https://www.reddit.com/r/AskPhysics/comments/1557k5r/was_einstein_a_bad_mathematician/",
+   "site": "reddit.com",
+   "title": "Was Einstein a bad mathematician? : r/AskPhysics",
+   "verdict": "short",
+   "note": "too short (0 characters)",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://www.britannica.com/one-good-fact/did-einstein-ever-fail-math",
+   "site": "britannica.com",
+   "title": "One Good Fact about Einstein",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1349
+  },
+  {
+   "rank": 8,
+   "url": "https://content.time.com/time/specials/packages/article/0,28804,1936731_1936743_1936758,00.html",
+   "site": "content.time.com",
+   "title": "Making the Grade - 20 Things You Need to Know About Einstein - TIME",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1424
+  },
+  {
+   "rank": 9,
+   "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+   "site": "en.wikipedia.org",
+   "title": "Albert Einstein",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 10,
+   "url": "https://en.wikipedia.org/wiki/Mileva_Mari%C4%87",
+   "site": "en.wikipedia.org",
+   "title": "Mileva Marić",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 27899
+  },
+  {
+   "rank": 11,
+   "url": "https://www.history.com/articles/einsteins-life-facts-and-fiction",
+   "site": "history.com",
+   "title": "Albert Einstein: Fact or Fiction? | HISTORY",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 5032
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://debunked.info/terms/einstein-failed-math",
+   "title": "Einstein failed math in school: False - debunked.info",
+   "start": 0,
+   "context": "",
+   "words": 124,
+   "text": "Einstein failed math in school\nAlbert Einstein did not fail mathematics in school. Historical records show he excelled at both mathematics and physics from an early age. The myth may have originated from a reversal of the Swiss grading scale used during part of his schooling, where the number '6' briefly went from representing the lowest possible score to the highest.\nWhat we know\nThe claim that Albert Einstein, arguably history's most famous physicist, actually failed math as a schoolboy has circulated so widely and for so long that it has become a common motivational anecdote, frequently invoked to encourage struggling students by suggesting that even the greatest scientific minds started out poorly. Historical records of Einstein's actual academic performance directly contradict this claim."
+  },
+  {
+   "id": "P2",
+   "url": "https://smartassfacts.com/facts/myths/einstein-failed-math-in-school",
+   "title": "Did Einstein Really Fail Math in School? Setting the Record Straight",
+   "start": 0,
+   "context": "",
+   "words": 115,
+   "text": "Did Einstein Really Fail Math in School? Setting the Record Straight\nFalse. Einstein did not fail mathematics. He mastered calculus before the age of 15, consistently excelled in mathematics and physics throughout school, and described mathematics as his favourite subject. The myth originates from a misinterpretation of the Swiss grading system, where top marks are 6, not 10 — so his grade of 6 in maths was a perfect score, not a fail.\n\"Einstein Failed Math in School\" is a myth. The scientific consensus is clear, the primary sources are documented above, and the exact origin of the false belief can be traced. Read on for the full evidence.\n\"Einstein Failed Math in School\"\nFalse."
+  },
+  {
+   "id": "P3",
+   "url": "https://smartassfacts.com/facts/myths/einstein-failed-math-in-school",
+   "title": "Did Einstein Really Fail Math in School? Setting the Record Straight",
+   "start": 4361,
+   "context": "",
+   "words": 121,
+   "text": "The Verdict\nAlbert Einstein did not fail mathematics. He was an outstanding mathematics student who mastered calculus in his early teens, scored near the top of his class in mathematical subjects throughout his schooling, and regarded mathematics as his greatest academic strength. The myth likely originates from a misreading of the Swiss grading scale. It has been perpetuated because it serves a useful narrative purpose — the genius who struggled — and has been repeated without fact-checking by inspirational speakers, motivational posters, and even some educational materials. The actual story of Einstein's early intellectual development is more interesting than the myth: a boy who raced ahead of his teachers in mathematics while chafing against the rigid pedagogical structures of his day."
+  },
+  {
+   "id": "P4",
+   "url": "https://smartassfacts.com/facts/myths/einstein-failed-math-in-school",
+   "title": "Did Einstein Really Fail Math in School? Setting the Record Straight",
+   "start": 6421,
+   "context": "",
+   "words": 157,
+   "text": "Primary Sources\nFrequently Asked Questions\nDid Einstein fail math in school?\nNo. Einstein was excellent at mathematics from childhood. He mastered calculus by age 15, scored near the top of his class in maths and physics, and described mathematics as his best subject. The myth likely comes from misreading Swiss school grades where 6 is the top score, not a failing mark.\nWhat subjects did Einstein actually struggle with?\nEinstein struggled with rote memorisation and institutional compliance. He found memorisation-heavy subjects tedious, clashed with teachers who expected strict obedience, and initially failed the ETH Zürich entrance exam because of low French language scores — not mathematical ones.\nWhy do people think Einstein failed math?\nThe most likely cause is a misreading of a photograph of Einstein's school report. Switzerland uses a 6-point scale where 6 is the top score. Readers familiar with systems where 6/10 means near-failure may have misinterpreted his perfect maths scores as poor ones."
+  },
+  {
+   "id": "P5",
+   "url": "https://content.time.com/time/specials/packages/article/0,28804,1936731_1936743_1936758,00.html",
+   "title": "20 Things You Need to Know About Einstein - TIME",
+   "start": 0,
+   "context": "",
+   "words": 242,
+   "text": "Did Einstein flunk math?\nOne widely held belief about Einstein is that he failed math as a student, an assertion that is made, often accompanied by the phrase \"as everyone knows,\" by scores of books and thousands of websites designed to reassure underachieving students. A Google search of Einstein failed math turns up more than 500,000 references. The allegation even made it into the famous \"Ripley's Believe it or Not!\" newspaper column.\nAlas, Einstein's childhood offers history many savory ironies, but this is not one of them. In 1935, a rabbi in Princeton showed him a clipping of the Ripley's column with the headline \"Greatest living mathematician failed in mathematics.\" Einstein laughed. \"I never failed in mathematics,\" he replied, correctly. \"Before I was fifteen I had mastered differential and integral calculus.\" In primary school, he was at the top of his class and \"far above the school requirements\" in math. By age 12, his sister recalled, \"he already had a predilection for solving complicated problems in applied arithmetic,\" and he decided to see if he could jump ahead by learning geometry and algebra on his own. His parents bought him the textbooks in advance so that he could master them over summer vacation. Not only did he learn the proofs in the books, he also tackled the new theories by trying to prove them on his own. He even came up on his own with a way to prove the Pythagorean theory."
+  },
+  {
+   "id": "P6",
+   "url": "https://www.snopes.com/fact-check/einstein-math-rumor/",
+   "title": "Did Einstein fail math? Claim doesn't add up",
+   "start": 0,
+   "context": "",
+   "words": 116,
+   "text": "Since at least the 1920s, a persistent rumor has alleged Albert Einstein once failed math during his schooling years prior to becoming a famous theoretical physicist.\n\"Albert Einstein failed math,\" a 1997 newspaper article flatly claimed. Many other newspapers have promoted the rumor over past decades. The claim has also appeared on TV shows, for example \"The Big Bang Theory\" and \"Tiny Toon Adventures.\"\nOver and over again, our digging revealed examples of the claim on social media platforms, including Facebook (archived), Reddit (archived) and X (archived).\nA study of historical records found this claim to be false, however, and that Einstein had, by himself, mastered integral and differential calculus and analytical geometry by age 14."
+  },
+  {
+   "id": "P7",
+   "url": "https://debunked.info/terms/einstein-failed-math",
+   "title": "Einstein failed math in school: False - debunked.info",
+   "start": 3941,
+   "context": "",
+   "words": 42,
+   "text": "Common claims\n- Einstein failed mathematics in school.Not supported\n- Einstein excelled at math and physics from an early age.Accurate\n- The myth may stem from a Swiss grading scale reversal.Plausible explanation\n- Einstein had documented friction with rote-memorization teaching styles.Partly accurate"
+  },
+  {
+   "id": "P8",
+   "url": "https://abakcus.com/quotes/albert-einstein-school-failed-me-and-i-failed-the-school",
+   "title": "Einstein: “School Failed Me, I Failed the School” · Abakcus",
+   "start": 4741,
+   "context": "",
+   "words": 143,
+   "text": "Read next\n\n## Einstein: His Life and Universe\n\nWalter Isaacson · 2007\n\nThe most readable full biography, with a whole chapter on the Munich school he hated and the Aarau school he loved. It also settles the myth about his maths grades with the school records.\n\n[Get it on Amazon](https://www.amazon.com/dp/0743264746/?tag=abakcus02-20)\n\nQuestions\n\n## About this quote\n\n### Did Einstein say “School failed me, and I failed the school”?\n\nAs far as we know, he said something like it to William Hermanns in Berlin in 1930. Hermanns published his notes in Einstein and the Poet (1983), p. 8. It is not in anything Einstein wrote himself.\n\n### Did Einstein fail mathematics at school?\n\nNo. He had top marks in mathematics and physics. At sixteen he failed the general part of the Zurich Polytechnic's entrance exam, which he took two years early, but not the mathematics."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhy did Albert Einstein fail mathematics at school?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Einstein failed math in school: False - debunked.info)\nEinstein failed math in school\nAlbert Einstein did not fail mathematics in school. Historical records show he excelled at both mathematics and physics from an early age. The myth may have originated from a reversal of the Swiss grading scale used during part of his schooling, where the number '6' briefly went from representing the lowest possible score to the highest.\nWhat we know\nThe claim that Albert Einstein, arguably history's most famous physicist, actually failed math as a schoolboy has circulated so widely and for so long that it has become a common motivational anecdote, frequently invoked to encourage struggling students by suggesting that even the greatest scientific minds started out poorly. Historical records of Einstein's actual academic performance directly contradict this claim.\n\n[P2] (from Did Einstein Really Fail Math in School? Setting the Record Straight)\nDid Einstein Really Fail Math in School? Setting the Record Straight\nFalse. Einstein did not fail mathematics. He mastered calculus before the age of 15, consistently excelled in mathematics and physics throughout school, and described mathematics as his favourite subject. The myth originates from a misinterpretation of the Swiss grading system, where top marks are 6, not 10 — so his grade of 6 in maths was a perfect score, not a fail.\n\"Einstein Failed Math in School\" is a myth. The scientific consensus is clear, the primary sources are documented above, and the exact origin of the false belief can be traced. Read on for the full evidence.\n\"Einstein Failed Math in School\"\nFalse.\n\n[P3] (from Did Einstein Really Fail Math in School? Setting the Record Straight)\nThe Verdict\nAlbert Einstein did not fail mathematics. He was an outstanding mathematics student who mastered calculus in his early teens, scored near the top of his class in mathematical subjects throughout his schooling, and regarded mathematics as his greatest academic strength. The myth likely originates from a misreading of the Swiss grading scale. It has been perpetuated because it serves a useful narrative purpose — the genius who struggled — and has been repeated without fact-checking by inspirational speakers, motivational posters, and even some educational materials. The actual story of Einstein's early intellectual development is more interesting than the myth: a boy who raced ahead of his teachers in mathematics while chafing against the rigid pedagogical structures of his day.\n\n[P4] (from Did Einstein Really Fail Math in School? Setting the Record Straight)\nPrimary Sources\nFrequently Asked Questions\nDid Einstein fail math in school?\nNo. Einstein was excellent at mathematics from childhood. He mastered calculus by age 15, scored near the top of his class in maths and physics, and described mathematics as his best subject. The myth likely comes from misreading Swiss school grades where 6 is the top score, not a failing mark.\nWhat subjects did Einstein actually struggle with?\nEinstein struggled with rote memorisation and institutional compliance. He found memorisation-heavy subjects tedious, clashed with teachers who expected strict obedience, and initially failed the ETH Zürich entrance exam because of low French language scores — not mathematical ones.\nWhy do people think Einstein failed math?\nThe most likely cause is a misreading of a photograph of Einstein's school report. Switzerland uses a 6-point scale where 6 is the top score. Readers familiar with systems where 6/10 means near-failure may have misinterpreted his perfect maths scores as poor ones.\n\n[P5] (from 20 Things You Need to Know About Einstein - TIME)\nDid Einstein flunk math?\nOne widely held belief about Einstein is that he failed math as a student, an assertion that is made, often accompanied by the phrase \"as everyone knows,\" by scores of books and thousands of websites designed to reassure underachieving students. A Google search of Einstein failed math turns up more than 500,000 references. The allegation even made it into the famous \"Ripley's Believe it or Not!\" newspaper column.\nAlas, Einstein's childhood offers history many savory ironies, but this is not one of them. In 1935, a rabbi in Princeton showed him a clipping of the Ripley's column with the headline \"Greatest living mathematician failed in mathematics.\" Einstein laughed. \"I never failed in mathematics,\" he replied, correctly. \"Before I was fifteen I had mastered differential and integral calculus.\" In primary school, he was at the top of his class and \"far above the school requirements\" in math. By age 12, his sister recalled, \"he already had a predilection for solving complicated problems in applied arithmetic,\" and he decided to see if he could jump ahead by learning geometry and algebra on his own. His parents bought him the textbooks in advance so that he could master them over summer vacation. Not only did he learn the proofs in the books, he also tackled the new theories by trying to prove them on his own. He even came up on his own with a way to prove the Pythagorean theory.\n\n[P6] (from Did Einstein fail math? Claim doesn't add up)\nSince at least the 1920s, a persistent rumor has alleged Albert Einstein once failed math during his schooling years prior to becoming a famous theoretical physicist.\n\"Albert Einstein failed math,\" a 1997 newspaper article flatly claimed. Many other newspapers have promoted the rumor over past decades. The claim has also appeared on TV shows, for example \"The Big Bang Theory\" and \"Tiny Toon Adventures.\"\nOver and over again, our digging revealed examples of the claim on social media platforms, including Facebook (archived), Reddit (archived) and X (archived).\nA study of historical records found this claim to be false, however, and that Einstein had, by himself, mastered integral and differential calculus and analytical geometry by age 14.\n\n[P7] (from Einstein failed math in school: False - debunked.info)\nCommon claims\n- Einstein failed mathematics in school.Not supported\n- Einstein excelled at math and physics from an early age.Accurate\n- The myth may stem from a Swiss grading scale reversal.Plausible explanation\n- Einstein had documented friction with rote-memorization teaching styles.Partly accurate\n\n[P8] (from Einstein: “School Failed Me, I Failed the School” · Abakcus)\nRead next\n\n## Einstein: His Life and Universe\n\nWalter Isaacson · 2007\n\nThe most readable full biography, with a whole chapter on the Munich school he hated and the Aarau school he loved. It also settles the myth about his maths grades with the school records.\n\n[Get it on Amazon](https://www.amazon.com/dp/0743264746/?tag=abakcus02-20)\n\nQuestions\n\n## About this quote\n\n### Did Einstein say “School failed me, and I failed the school”?\n\nAs far as we know, he said something like it to William Hermanns in Berlin in 1930. Hermanns published his notes in Einstein and the Poet (1983), p. 8. It is not in anything Einstein wrote himself.\n\n### Did Einstein fail mathematics at school?\n\nNo. He had top marks in mathematics and physics. At sixteen he failed the general part of the Zurich Polytechnic's entrance exam, which he took two years early, but not the mathematics.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2065,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1513,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 7.9
+}

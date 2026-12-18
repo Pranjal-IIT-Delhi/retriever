@@ -117,7 +117,7 @@ def describe(item: ChecklistItem | dict) -> tuple[str, str, str]:
         "reading": "reading",
         "working": "working",
         "done": (f"{item.facts} verified fact{'s' * (item.facts != 1)}" + (f" from {item.pages} read" if item.pages else ""))
-        if item.kind in ("planned", "follow-up") else (item.note or "done"),
+        if item.kind in ("planned", "follow-up") and (item.facts or not item.note) else (item.note or "done"),
         "nothing": item.note or "nothing verified found",
         "error": item.note or "failed",
         "skipped": item.note or "skipped",

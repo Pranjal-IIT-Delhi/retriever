@@ -1,0 +1,717 @@
+{
+ "id": "fact-challenger",
+ "question": "What is the deepest known point in Earth's oceans?",
+ "category": "fact",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "What is the deepest known point in Earth's oceans?",
+  "deepest known point Earth's oceans"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "deepest known point Earth's oceans",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.86,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "deepest known point Earth's oceans",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.0,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "What is the deepest known point in Earth's oceans?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.047,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "deepest known point Earth's oceans",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.188,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "What is the deepest known point in Earth's oceans?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.485,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "What is the deepest known point in Earth's oceans?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.422,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "What is the deepest known point in Earth's oceans?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.516,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "deepest known point Earth's oceans",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 3.375,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "What is the deepest known point in Earth's oceans?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Challenger_Deep",
+    "title": "Challenger Deep",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://oceanexplorer.noaa.gov/ocean-fact/ocean-depth/",
+    "title": "How deep is the ocean? - NOAA Ocean Exploration",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.quora.com/What-is-the-maximum-depth-of-sea-ocean-on-earth",
+    "title": "What is the maximum depth of sea/ocean on earth?",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Mariana_Trench",
+    "title": "Mariana Trench",
+    "provider": "jina"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Ocean",
+    "title": "Ocean",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.rmg.co.uk/stories/ocean/challenger-deep-deepest-point-ocean",
+    "title": "Challenger Deep: the deepest point in the ocean | Royal Museums Greenwich",
+    "provider": "exa"
+   }
+  ],
+  "deepest known point Earth's oceans": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Challenger_Deep",
+    "title": "Challenger Deep",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://oceanexplorer.noaa.gov/ocean-fact/ocean-depth/",
+    "title": "How deep is the ocean? - NOAA Ocean Exploration",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.ncesc.com/geographic-faq/what-is-the-deepest-and-lowest-point-on-earth",
+    "title": "https://www.ncesc.com/geographic-faq/what-is-the-deepest-and-lowest-point-on-earth/",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Mariana_Trench",
+    "title": "Mariana Trench",
+    "provider": "jina"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Ocean",
+    "title": "Ocean",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.rmg.co.uk/stories/ocean/challenger-deep-deepest-point-ocean",
+    "title": "Challenger Deep: the deepest point in the ocean | Royal Museums Greenwich",
+    "provider": "exa"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.ncesc.com/geographic-faq/what-is-the-deepest-and-lowest-point-on-earth",
+   "site": "ncesc.com",
+   "title": "https://www.ncesc.com/geographic-faq/what-is-the-deepest-and-lowest-point-on-earth/",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 8649
+  },
+  {
+   "rank": 2,
+   "url": "https://en.wikipedia.org/wiki/Challenger_Deep",
+   "site": "en.wikipedia.org",
+   "title": "Challenger Deep",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 121288
+  },
+  {
+   "rank": 3,
+   "url": "https://www.quora.com/What-is-the-maximum-depth-of-sea-ocean-on-earth",
+   "site": "quora.com",
+   "title": "What is the maximum depth of sea/ocean on earth?",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 10154
+  },
+  {
+   "rank": 4,
+   "url": "https://www.rmg.co.uk/stories/ocean/challenger-deep-deepest-point-ocean",
+   "site": "rmg.co.uk",
+   "title": "Challenger Deep: the deepest point in the ocean | Royal Museums Greenwich",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 4408
+  },
+  {
+   "rank": 5,
+   "url": "https://en.wikipedia.org/wiki/Mariana_Trench",
+   "site": "en.wikipedia.org",
+   "title": "Mariana Trench",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 25798
+  },
+  {
+   "rank": 6,
+   "url": "https://oceanexplorer.noaa.gov/ocean-fact/ocean-depth/",
+   "site": "oceanexplorer.noaa.gov",
+   "title": "How deep is the ocean? - NOAA Ocean Exploration",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1806
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/Ocean",
+   "site": "en.wikipedia.org",
+   "title": "Ocean",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://www.ncesc.com/geographic-faq/what-is-the-deepest-and-lowest-point-on-earth",
+   "title": "https://www.ncesc.com/geographic-faq/what-is-the-deepest-and-lowest-point-on-earth/",
+   "start": 2283,
+   "context": "",
+   "words": 132,
+   "text": "### 5\\. What is the deepest known point in Earth’s oceans?\n\nThe deepest known point in Earth’s oceans is the Challenger Deep, located in the Mariana Trench. It has a depth of 11,034 meters (36,201 feet) below sea level.\n\n### 6\\. How deep is the Mariana Trench?\n\nThe Mariana Trench has a depth of 11,034 meters (36,201 feet) at its deepest point, which is the Challenger Deep.\n\n### 7\\. What is the depth of the Challenger Deep?\n\nThe Challenger Deep, located in the Mariana Trench, has a depth of 11,034 meters (36,201 feet) below sea level.\n\n### 8\\. Which is the deepest point on Earth’s surface?\n\nThe deepest point on Earth’s surface is the Challenger Deep in the Mariana Trench. It reaches a depth of 11,034 meters (36,201 feet) below sea level."
+  },
+  {
+   "id": "P2",
+   "url": "https://www.quora.com/What-is-the-maximum-depth-of-sea-ocean-on-earth",
+   "title": "What is the maximum depth of sea/ocean on earth?",
+   "start": 4394,
+   "context": "",
+   "words": 122,
+   "text": "The Mariana Trench is the deepest known point in Earth's oceans. In 2010 the United States Center for Coastal & Ocean Mapping measured the depth of the Challenger Deep at 10,994 meters (36,070 feet) below sea level with an estimated vertical accuracy of ± 40 meters. If Mount Everest, the highest mountain on Earth, were placed at this location it would be covered by over one mile of water.\n\n![Image 4](https://qph.cf2.quoracdn.net/main-qimg-2e5fbedcd592731d8f73aede7829253d-lq)\n\nDifferent Seas and Oceans are having different depths depends on the area. Below is the depths of oceans and sea.\n\nMax Depth(ft) Avg Depth(ft)\n\n1)Pacific Ocean 35820 13215\n\n2)Indian Ocean 24460 13002\n\n3)Atlantic Ocean 30246 12880\n\n4) Caribbean Sea 22788 8685\n\n5) South China Sea 16456 5419\n\n6)Japan Sea 12276 4429"
+  },
+  {
+   "id": "P3",
+   "url": "https://www.quora.com/What-is-the-maximum-depth-of-sea-ocean-on-earth",
+   "title": "What is the maximum depth of sea/ocean on earth?",
+   "start": 3682,
+   "context": "",
+   "words": 113,
+   "text": "The Mariana Trench is the deepest known point in Earth's oceans. In 2010 the United States Center for Coastal & Ocean Mapping measured the depth of the Challenger Deep at 10,994 meters (36,070 feet) below sea level with an estimated vertical accuracy of ± 40 meters. If Mount Everest, the highest mountain on Earth, were placed at this location it would be covered by over one mile of water.\n\n![Image 3](https://qph.cf2.quoracdn.net/main-qimg-2e5fbedcd592731d8f73aede7829253d-lq)\n\nDifferent Seas and Oceans are having different depths depends on the area. Below is the depths\n\nContinue Reading\n\nIf you are looking only for the sea depth then it is the Caribbean Sea with the max depth of 22788 ft (Max)6946 mts"
+  },
+  {
+   "id": "P4",
+   "url": "https://www.quora.com/What-is-the-maximum-depth-of-sea-ocean-on-earth",
+   "title": "What is the maximum depth of sea/ocean on earth?",
+   "start": 7978,
+   "context": "",
+   "words": 149,
+   "text": "A2A.\n\nThe Challenger Deep in the Mariana Trench is thedeepest known point in Earth's oceans.\n\n![Image 9](https://qph.cf2.quoracdn.net/main-qimg-35a8f91a4ee50e73bd4043e42b87f7e3.webp)\n\n​\n\nIt is located in the westernPacific Ocean, to the east of theMariana Islands.\n\n![Image 10](https://qph.cf2.quoracdn.net/main-qimg-7e60227db7c964f327e7150d8ec049b5.webp)\n\n​\n\nIn 2010 the United States Center for Coastal & Ocean Mapping measured the depth of the Challenger Deep at 10,994 meters (36,070 feet) below sea level with an estimated vertical accuracy of ± 40 meters.\n\n![Image 11](https://qph.cf2.quoracdn.net/main-qimg-b52e5ad627f19c1ca05b4493d626fca5.webp)\n\n​\n\nThanks for A2A​\n\n​\n\n​\n\n​\n\nContinue Reading\n\nA2A.\n\nThe Challenger Deep in the Mariana Trench is thedeepest known point in Earth's oceans.\n\n![Image 12](https://qph.cf2.quoracdn.net/main-qimg-35a8f91a4ee50e73bd4043e42b87f7e3.webp)\n\n​\n\nIt is located in the westernPacific Ocean, to the east of theMariana Islands.\n\n![Image 13](https://qph.cf2.quoracdn.net/main-qimg-7e60227db7c964f327e7150d8ec049b5.webp)\n\n​\n\nIn 2010 the United States Center for Coastal & Ocean Mapping measured the depth of the Challenger Deep at 10,994 meters (36,070 feet) below sea level with an estimated vertical accuracy of ± 40 meters."
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Challenger_Deep",
+   "title": "Challenger Deep - Wikipedia",
+   "start": 394,
+   "context": "",
+   "words": 118,
+   "text": "The Challenger Deep is the deepest known point of the seabed of Earth, located in the western Pacific Ocean at the southern end of the Mariana Trench, in the ocean territory of the Federated States of Micronesia.\nThe GEBCO Gazetteer of Undersea Feature Names indicates that the feature is situated at 11°22.4′N 142°35.5′E / 11.3733°N 142.5917°E and has an approximated maximum depth of 5,962 to 6,020 fathoms (10,903 to 11,009 m; 35,772 to 36,120 ft)[1] below sea level. A 2011 study placed the depth at 5,971 ± 5 fathoms (10,920 ± 9 m; 35,826 ± 30 ft)[2] with a 2021 study revising the value to 10,935 ± 6 m (35,876 ± 20 ft) at a 95% confidence level.[3]"
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Mariana_Trench",
+   "title": "Mariana Trench - Wikipedia",
+   "start": 448,
+   "context": "",
+   "words": 155,
+   "text": "The Mariana Trench is the deepest oceanic trench on Earth, located in the western Pacific Ocean, about 200 kilometers (124 mi) east of the Mariana Islands. It is crescent-shaped and measures about 2,550 km (1,580 mi) in length and 69 km (43 mi) in width. The maximum known depth is 10,935 ± 6 meters (35,876 ± 20 ft; 5,979.3 ± 3.3 fathoms; 6.7947 ± 0.0037 mi) at the southern end of a small slot-shaped valley in its floor known as the Challenger Deep.[1] This makes the deepest point of the trench more than 2 km (1.2 mi) farther from sea level than the peak of Mount Everest.[a]\nAt the bottom of the trench the water column above exerts a pressure of 111 MPa (16,100 psi), approximately 1,100 times the standard atmospheric pressure at sea level or eight tons per square inch.[3][4] The temperature at the bottom is 1 to 4 °C (34 to 39 °F).[5]"
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Challenger_Deep",
+   "title": "Challenger Deep - Wikipedia",
+   "start": 10043,
+   "context": "",
+   "words": 130,
+   "text": "In 2018-2019, the deepest points of each ocean were mapped using a full-ocean depth Kongsberg EM 124 multibeam echosounder aboard DSSV Pressure Drop. In 2021, a data paper was published by Cassandra Bongiovanni, Heather A. Stewart and Alan J. Jamieson regarding the gathered data donated to GEBCO. The deepest depth recorded in the 2019 Challenger Deep sonar mapping was 10,924 m (35,840 ft) ±15 m (49 ft) at 11°22′08″N 142°35′13″E / 11.369°N 142.587°E in the eastern basin. This depth closely agrees with the deepest point (10,925 m (35,843 ft) ±12 m (39 ft)) determined by the Van Haren et al. sonar bathymetry. The geodetic position of the deepest depth according to the Van Haren et al. significantly differs (about 42 km (26 mi) to the west) with the 2021 paper."
+  },
+  {
+   "id": "P8",
+   "url": "https://www.rmg.co.uk/stories/ocean/challenger-deep-deepest-point-ocean",
+   "title": "Challenger Deep: the deepest point in the ocean",
+   "start": 0,
+   "context": "",
+   "words": 148,
+   "text": "Challenger Deep is the deepest point in the deepest part of the ocean.\nIf you dropped Mount Everest into it, the peak wouldn’t just disappear beneath the waves: it would lie more than a mile underwater.\nChallenger Deep is a place of complete darkness and bone-crushing pressure. But humans have still left their mark there...\nLet's dive in:\nThe average depth of the ocean is around 3.7 kilometres (or 2.3 miles). Challenger Deep is nearly three times deeper.\n- Depth: around 10,935 metres (35,876 feet)\n- Pressure: over 1,000 times the standard pressure at sea level\n- Temperature: water in Challenger Deep is only just above freezing, between 1°C and 4°C.\nWhere is Challenger Deep?\nChallenger Deep is found within the Mariana Trench, a canyon in the western Pacific Ocean. The area is actually made up of three separate depressions or 'pools': the Western, Central and Eastern Pools."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhat is the deepest known point in Earth's oceans?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from https://www.ncesc.com/geographic-faq/what-is-the-deepest-and-lowest-point-on-earth/)\n### 5\\. What is the deepest known point in Earth’s oceans?\n\nThe deepest known point in Earth’s oceans is the Challenger Deep, located in the Mariana Trench. It has a depth of 11,034 meters (36,201 feet) below sea level.\n\n### 6\\. How deep is the Mariana Trench?\n\nThe Mariana Trench has a depth of 11,034 meters (36,201 feet) at its deepest point, which is the Challenger Deep.\n\n### 7\\. What is the depth of the Challenger Deep?\n\nThe Challenger Deep, located in the Mariana Trench, has a depth of 11,034 meters (36,201 feet) below sea level.\n\n### 8\\. Which is the deepest point on Earth’s surface?\n\nThe deepest point on Earth’s surface is the Challenger Deep in the Mariana Trench. It reaches a depth of 11,034 meters (36,201 feet) below sea level.\n\n[P2] (from What is the maximum depth of sea/ocean on earth?)\nThe Mariana Trench is the deepest known point in Earth's oceans. In 2010 the United States Center for Coastal & Ocean Mapping measured the depth of the Challenger Deep at 10,994 meters (36,070 feet) below sea level with an estimated vertical accuracy of ± 40 meters. If Mount Everest, the highest mountain on Earth, were placed at this location it would be covered by over one mile of water.\n\n![Image 4](https://qph.cf2.quoracdn.net/main-qimg-2e5fbedcd592731d8f73aede7829253d-lq)\n\nDifferent Seas and Oceans are having different depths depends on the area. Below is the depths of oceans and sea.\n\nMax Depth(ft) Avg Depth(ft)\n\n1)Pacific Ocean 35820 13215\n\n2)Indian Ocean 24460 13002\n\n3)Atlantic Ocean 30246 12880\n\n4) Caribbean Sea 22788 8685\n\n5) South China Sea 16456 5419\n\n6)Japan Sea 12276 4429\n\n[P3] (from What is the maximum depth of sea/ocean on earth?)\nThe Mariana Trench is the deepest known point in Earth's oceans. In 2010 the United States Center for Coastal & Ocean Mapping measured the depth of the Challenger Deep at 10,994 meters (36,070 feet) below sea level with an estimated vertical accuracy of ± 40 meters. If Mount Everest, the highest mountain on Earth, were placed at this location it would be covered by over one mile of water.\n\n![Image 3](https://qph.cf2.quoracdn.net/main-qimg-2e5fbedcd592731d8f73aede7829253d-lq)\n\nDifferent Seas and Oceans are having different depths depends on the area. Below is the depths\n\nContinue Reading\n\nIf you are looking only for the sea depth then it is the Caribbean Sea with the max depth of 22788 ft (Max)6946 mts\n\n[P4] (from What is the maximum depth of sea/ocean on earth?)\nA2A.\n\nThe Challenger Deep in the Mariana Trench is thedeepest known point in Earth's oceans.\n\n![Image 9](https://qph.cf2.quoracdn.net/main-qimg-35a8f91a4ee50e73bd4043e42b87f7e3.webp)\n\n​\n\nIt is located in the westernPacific Ocean, to the east of theMariana Islands.\n\n![Image 10](https://qph.cf2.quoracdn.net/main-qimg-7e60227db7c964f327e7150d8ec049b5.webp)\n\n​\n\nIn 2010 the United States Center for Coastal & Ocean Mapping measured the depth of the Challenger Deep at 10,994 meters (36,070 feet) below sea level with an estimated vertical accuracy of ± 40 meters.\n\n![Image 11](https://qph.cf2.quoracdn.net/main-qimg-b52e5ad627f19c1ca05b4493d626fca5.webp)\n\n​\n\nThanks for A2A​\n\n​\n\n​\n\n​\n\nContinue Reading\n\nA2A.\n\nThe Challenger Deep in the Mariana Trench is thedeepest known point in Earth's oceans.\n\n![Image 12](https://qph.cf2.quoracdn.net/main-qimg-35a8f91a4ee50e73bd4043e42b87f7e3.webp)\n\n​\n\nIt is located in the westernPacific Ocean, to the east of theMariana Islands.\n\n![Image 13](https://qph.cf2.quoracdn.net/main-qimg-7e60227db7c964f327e7150d8ec049b5.webp)\n\n​\n\nIn 2010 the United States Center for Coastal & Ocean Mapping measured the depth of the Challenger Deep at 10,994 meters (36,070 feet) below sea level with an estimated vertical accuracy of ± 40 meters.\n\n[P5] (from Challenger Deep - Wikipedia)\nThe Challenger Deep is the deepest known point of the seabed of Earth, located in the western Pacific Ocean at the southern end of the Mariana Trench, in the ocean territory of the Federated States of Micronesia.\nThe GEBCO Gazetteer of Undersea Feature Names indicates that the feature is situated at 11°22.4′N 142°35.5′E / 11.3733°N 142.5917°E and has an approximated maximum depth of 5,962 to 6,020 fathoms (10,903 to 11,009 m; 35,772 to 36,120 ft)[1] below sea level. A 2011 study placed the depth at 5,971 ± 5 fathoms (10,920 ± 9 m; 35,826 ± 30 ft)[2] with a 2021 study revising the value to 10,935 ± 6 m (35,876 ± 20 ft) at a 95% confidence level.[3]\n\n[P6] (from Mariana Trench - Wikipedia)\nThe Mariana Trench is the deepest oceanic trench on Earth, located in the western Pacific Ocean, about 200 kilometers (124 mi) east of the Mariana Islands. It is crescent-shaped and measures about 2,550 km (1,580 mi) in length and 69 km (43 mi) in width. The maximum known depth is 10,935 ± 6 meters (35,876 ± 20 ft; 5,979.3 ± 3.3 fathoms; 6.7947 ± 0.0037 mi) at the southern end of a small slot-shaped valley in its floor known as the Challenger Deep.[1] This makes the deepest point of the trench more than 2 km (1.2 mi) farther from sea level than the peak of Mount Everest.[a]\nAt the bottom of the trench the water column above exerts a pressure of 111 MPa (16,100 psi), approximately 1,100 times the standard atmospheric pressure at sea level or eight tons per square inch.[3][4] The temperature at the bottom is 1 to 4 °C (34 to 39 °F).[5]\n\n[P7] (from Challenger Deep - Wikipedia)\nIn 2018-2019, the deepest points of each ocean were mapped using a full-ocean depth Kongsberg EM 124 multibeam echosounder aboard DSSV Pressure Drop. In 2021, a data paper was published by Cassandra Bongiovanni, Heather A. Stewart and Alan J. Jamieson regarding the gathered data donated to GEBCO. The deepest depth recorded in the 2019 Challenger Deep sonar mapping was 10,924 m (35,840 ft) ±15 m (49 ft) at 11°22′08″N 142°35′13″E / 11.369°N 142.587°E in the eastern basin. This depth closely agrees with the deepest point (10,925 m (35,843 ft) ±12 m (39 ft)) determined by the Van Haren et al. sonar bathymetry. The geodetic position of the deepest depth according to the Van Haren et al. significantly differs (about 42 km (26 mi) to the west) with the 2021 paper.\n\n[P8] (from Challenger Deep: the deepest point in the ocean)\nChallenger Deep is the deepest point in the deepest part of the ocean.\nIf you dropped Mount Everest into it, the peak wouldn’t just disappear beneath the waves: it would lie more than a mile underwater.\nChallenger Deep is a place of complete darkness and bone-crushing pressure. But humans have still left their mark there...\nLet's dive in:\nThe average depth of the ocean is around 3.7 kilometres (or 2.3 miles). Challenger Deep is nearly three times deeper.\n- Depth: around 10,935 metres (35,876 feet)\n- Pressure: over 1,000 times the standard pressure at sea level\n- Temperature: water in Challenger Deep is only just above freezing, between 1°C and 4°C.\nWhere is Challenger Deep?\nChallenger Deep is found within the Mariana Trench, a canyon in the western Pacific Ocean. The area is actually made up of three separate depressions or 'pools': the Western, Central and Eastern Pools.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2590,
+ "input_tokens_system": 552,
+ "input_tokens_user": 2038,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 11.5
+}

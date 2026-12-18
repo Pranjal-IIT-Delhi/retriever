@@ -1,0 +1,727 @@
+{
+ "id": "gen-127",
+ "question": "Near which Ontario town was the Canadian scientist best known as a discoverer of insulin, who worked with Charles Best, born?",
+ "category": "multi_hop",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Near which Ontario town was the Canadian scientist best known as a discoverer of insulin, who worked with Charles Best, born?",
+  "Near Ontario town Canadian scientist best known discoverer insulin worked Charles Best born"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "Near Ontario town Canadian scientist best known discoverer insulin worked Charles Best born",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.922,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "Near which Ontario town was the Canadian scientist best known as a discoverer of insulin, who worked with Charles Best, born?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.094,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "Near Ontario town Canadian scientist best known discoverer insulin worked Charles Best born",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.265,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Near which Ontario town was the Canadian scientist best known as a discoverer of insulin, who worked with Charles Best, born?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.469,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Near which Ontario town was the Canadian scientist best known as a discoverer of insulin, who worked with Charles Best, born?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.516,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Near which Ontario town was the Canadian scientist best known as a discoverer of insulin, who worked with Charles Best, born?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.531,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Near Ontario town Canadian scientist best known discoverer insulin worked Charles Best born",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 3.578,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Near Ontario town Canadian scientist best known discoverer insulin worked Charles Best born",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 3.781,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "exa": 2,
+  "jina": 2,
+  "tavily": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "Near which Ontario town was the Canadian scientist best known as a discoverer of insulin, who worked with Charles Best, born?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Charles_Best_(medical_scientist)",
+    "title": "Charles Best (medical scientist)",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.sciencehistory.org/education/scientific-biographies/frederick-banting-charles-best-james-collip-and-john-macleod/",
+    "title": "Frederick Banting, Charles Best, James Collip, and John Macleod",
+    "provider": "jina"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.nobelprize.org/prizes/medicine/1923/banting/biographical/",
+    "title": "Frederick G. Banting – Biographical - NobelPrize.org",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://historyoftoronto.ca/blog/charles-best",
+    "title": "Charles Best: Insulin Co-Discoverer and Toronto Scientist",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Frederick_Banting",
+    "title": "Frederick Banting",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://collections.library.utoronto.ca/explore/insulin/about/banting",
+    "title": "Biography of Sir Frederick Grant Banting (1891-1941) · The Discovery and Early Development of Insulin · Explore Collections U of T",
+    "provider": "exa"
+   }
+  ],
+  "Near Ontario town Canadian scientist best known discoverer insulin worked Charles Best born": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Charles_Best_(medical_scientist)",
+    "title": "Charles Best (medical scientist)",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.nobelprize.org/prizes/medicine/1923/banting/biographical/",
+    "title": "Frederick G. Banting – Biographical - NobelPrize.org",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://thecanadianencyclopedia.ca/article/charles-best",
+    "title": "Charles Herbert Best | The Canadian Encyclopedia",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Frederick_Banting",
+    "title": "Frederick Banting",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://thecanadianencyclopedia.ca/en/article/sir-frederick-grant-banting",
+    "title": "Sir Frederick Banting | The Canadian Encyclopedia",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://historyoftoronto.ca/blog/charles-best",
+    "title": "Charles Best: Insulin Co-Discoverer and Toronto Scientist",
+    "provider": "tavily"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://thecanadianencyclopedia.ca/article/charles-best",
+   "site": "thecanadianencyclopedia.ca",
+   "title": "Charles Herbert Best | The Canadian Encyclopedia",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1903
+  },
+  {
+   "rank": 2,
+   "url": "https://en.wikipedia.org/wiki/Charles_Best_(medical_scientist)",
+   "site": "en.wikipedia.org",
+   "title": "Charles Best (medical scientist)",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 17925
+  },
+  {
+   "rank": 3,
+   "url": "https://historyoftoronto.ca/blog/charles-best",
+   "site": "historyoftoronto.ca",
+   "title": "Charles Best: Insulin Co-Discoverer and Toronto Scientist",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 9552
+  },
+  {
+   "rank": 4,
+   "url": "https://www.sciencehistory.org/education/scientific-biographies/frederick-banting-charles-best-james-collip-and-john-macleod/",
+   "site": "sciencehistory.org",
+   "title": "Frederick Banting, Charles Best, James Collip, and John Macleod",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 10535
+  },
+  {
+   "rank": 5,
+   "url": "https://thecanadianencyclopedia.ca/en/article/sir-frederick-grant-banting",
+   "site": "thecanadianencyclopedia.ca",
+   "title": "Sir Frederick Banting | The Canadian Encyclopedia",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 10814
+  },
+  {
+   "rank": 6,
+   "url": "https://en.wikipedia.org/wiki/Frederick_Banting",
+   "site": "en.wikipedia.org",
+   "title": "Frederick Banting",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 45957
+  },
+  {
+   "rank": 7,
+   "url": "https://collections.library.utoronto.ca/explore/insulin/about/banting",
+   "site": "collections.library.utoronto.ca",
+   "title": "Biography of Sir Frederick Grant Banting (1891-1941) · The Discovery and Early Development of Insulin · Explore Collections U of T",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 12310
+  },
+  {
+   "rank": 8,
+   "url": "https://www.nobelprize.org/prizes/medicine/1923/banting/biographical/",
+   "site": "nobelprize.org",
+   "title": "Frederick G. Banting – Biographical - NobelPrize.org",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 5392
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Charles_Best_(medical_scientist)",
+   "title": "Charles Best (medical scientist) - Wikipedia",
+   "start": 492,
+   "context": "",
+   "words": 129,
+   "text": "Charles Herbert Best (February 27, 1899 – March 31, 1978), was an American-Canadian medical scientist and one of the co-discoverers of insulin with Frederick Banting. He served as the chair of the Banting and Best Department of Medical Research at the University of Toronto and was further involved in research concerning choline and heparin.\nEarly life\n[edit]\n\n\n\nCharles Herbert Best was born in Pembroke, Maine, on February 27, 1899, to Luella (Lulu) Fisher and Herbert Huestis Best, a Canadian-born physician from Nova Scotia.[2] His father, Herbert Best, was a doctor in a small Maine town with a limited economy based mostly on sardine-packing.[2] His mother Lulu was a soprano singer, organist, and pianist. Charles Best grew up in Pembroke before going to Toronto, Ontario, to study medicine in 1915.[2]"
+  },
+  {
+   "id": "P2",
+   "url": "https://thecanadianencyclopedia.ca/article/charles-best",
+   "title": "Charles Herbert Best",
+   "start": 0,
+   "context": "",
+   "words": 299,
+   "text": "Charles Herbert Best, physiologist, co-discoverer of insulin (born 27 Feb 1899 in West Pembroke, Maine; died 31 March 1978 in Toronto, ON). Best is perhaps best known for his role in the discovery of insulin, a treatment for diabetes mellitus. He was posthumously inducted into Canada’s Walk of Fame in 2021.\n\nEducation and Early Career\nThe son of a Canadian-born physician, Charles Best had just completed his BA in physiology and biochemistry at University of Toronto in the spring of 1921, when his summer employer, John James Rickard Macleod, assigned him to work on a project devised by Frederick Banting. Charles Best allegedly won a coin toss with one of his classmates to see who would start working with Banting.\nDiscovery of Insulin\nFrederick Banting and Charles Best's exciting experiments in the summer of 1921 persuaded Macleod to support and expand the research. By the spring of 1922 a well-trained, well-funded team of researchers, including Macleod, Banting, James Bertram Collip and Best, had discovered the internal secretion of the pancreas, which they named insulin. (See also The Discovery of Insulin.)\n\t\nDid you know?\nWhen Frederick Banting learned he was co-recipient (with John James Rickard Macleod) of the 1923 Nobel Prize for Physiology or Medicine, Banting shared half of the prize money with Best.\nLegacy\nAfter completing his graduate training in England, Best succeeded John James Rickard Macleod as professor of physiology at the University of Toronto in 1929. He was an active researcher and director of students, publishing important studies of choline, heparin and histaminase, as well as much further work on carbohydrate metabolism. He co-authored a widely used physiology textbook, The Physiological Basis of Medical Practice (1937). Best’s contribution to the discovery of insulin was honoured in 2021, when he was posthumously inducted into Canada’s Walk of Fame."
+  },
+  {
+   "id": "P3",
+   "url": "https://historyoftoronto.ca/blog/charles-best",
+   "title": "Charles Best: The Toronto Scientist Behind Insulin",
+   "start": 0,
+   "context": "",
+   "words": 128,
+   "text": "Charles Herbert Best (February 27, 1899, to March 31, 1978) was the University of Toronto physiologist who, as a student assistant in 1921 and 1922, worked beside Frederick Banting on the extract that became insulin. He went on to direct insulin production at the Connaught Antitoxin Laboratories, to chair the university’s physiology department from 1929, and to lead the Banting and Best Department of Medical Research after Banting died in 1941.\nBest was born in Maine, the son of a Canadian-born country doctor, and spent almost all of his working life in Toronto. The Dictionary of Canadian Biography treats him as a central figure in the city’s medical science, and also as a man whose later accounts of the insulin story do not always match the primary records."
+  },
+  {
+   "id": "P4",
+   "url": "https://thecanadianencyclopedia.ca/en/article/sir-frederick-grant-banting",
+   "title": "Sir Frederick Banting",
+   "start": 0,
+   "context": "",
+   "words": 143,
+   "text": "Sir Frederick Grant Banting, KBE, MC, FRS, FRSC, co-discoverer of insulin, medical scientist, painter (born 14 November 1891 in Alliston, ON; died 21 February 1941 near Musgrave Harbour, Newfoundland). Banting is best known as one of the scientists who discovered insulin in 1922. After this breakthrough, he became Canada’s first professor of medical research at the University of Toronto. Banting was also an accomplished amateur painter. As an artist, he had links to A.Y. Jackson and the Group of Seven. In 2021 Banting was inducted into Canada's Walk of Fame.\nEducation and Early Career\nFrederick Banting was the youngest of six children. His parents were William Thompson Banting and Margaret Grant. His father’s extended family was of British descent and Methodist faith. They were hard-working, straight-laced and prosperous farmers. The family lived in the Alliston area, about 60 km north of Toronto, Ontario."
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Charles_Best_(medical_scientist)",
+   "title": "Charles Best (medical scientist) - Wikipedia",
+   "start": 2065,
+   "context": "",
+   "words": 167,
+   "text": "Co-discovery of insulin\n[edit]\nBest moved in 1915 to Toronto, Ontario, where he started studying towards a bachelor of arts degree at University College, University of Toronto. In 1918, he enlisted in the Canadian Army serving with the 2nd Canadian Tank Battalion. After the war, he completed his degree in physiology and biochemistry.[4]\nAs a 22-year-old medical student at the University of Toronto he worked as an assistant to the surgeon Dr. Frederick Banting[5] and contributed to the discovery of the pancreatic hormone insulin, which led to an effective treatment for diabetes. In the spring of 1921, Banting travelled to Toronto to visit John Macleod, professor of physiology at the University of Toronto, and asked Macleod if he could use his laboratory to isolate pancreatic extracts from dogs. Macleod was initially sceptical, but eventually agreed before leaving on holiday for the summer. Before leaving for Scotland he supplied Banting with ten dogs for experiment and two medical students, Charles Best and Edward Clark Noble, as lab assistants."
+  },
+  {
+   "id": "P6",
+   "url": "https://historyoftoronto.ca/blog/charles-best",
+   "title": "Charles Best: The Toronto Scientist Behind Insulin",
+   "start": 8167,
+   "context": "",
+   "words": 122,
+   "text": "Where was Charles Best born?\nIn Maine, to Canadian parents. The Dictionary of Canadian Biography says Pembroke and the Royal Canadian Institute says West Pembroke.\nWhat is the Charles H. Best Institute?\nA University of Toronto research building that opened in 1953 beside the Banting Institute. Check the university for what it houses today.\nLast verified: October 2026\nSources\n- Dictionary of Canadian Biography, “Best, Charles Herbert,” vol. 20\n- University of Toronto Libraries, “The Discovery and Early Development of Insulin,” page on Charles Best\n- Parks Canada, “Discovery of Insulin National Historic Event”\n- Dictionary of Canadian Biography, “Banting, Sir Frederick Grant,” vol. 17\n- Royal Canadian Institute for Science, “Charles H. Best (1899-1978),” 100 Lives\nRelated reading\nCite this page"
+  },
+  {
+   "id": "P7",
+   "url": "https://historyoftoronto.ca/blog/charles-best",
+   "title": "Charles Best: The Toronto Scientist Behind Insulin",
+   "start": 8971,
+   "context": "",
+   "words": 76,
+   "text": "APA: History of Toronto. (2026, October 23). Charles Best: The Toronto Scientist Behind Insulin. https://historyoftoronto.ca/blog/charles-best\nMLA: “Charles Best: The Toronto Scientist Behind Insulin.” History of Toronto, 23 Oct. 2026, https://historyoftoronto.ca/blog/charles-best. Accessed .\nChicago: History of Toronto. “Charles Best: The Toronto Scientist Behind Insulin.” Last modified October 23, 2026. https://historyoftoronto.ca/blog/charles-best.\nThe pages have no named author, so the site is given as the author. Add the date you read the page if your style asks for it."
+  },
+  {
+   "id": "P8",
+   "url": "https://collections.library.utoronto.ca/explore/insulin/about/banting",
+   "title": "Biography of Sir Frederick Grant Banting (1891-1941) · The Discovery and Early Development of Insulin",
+   "start": 0,
+   "context": "",
+   "words": 146,
+   "text": "The Discovery and Early Development of Insulin\nBiography of Sir Frederick Grant Banting (1891-1941)\n Born on a farm near Alliston, Ontario on 14 November 1891, Frederick Grant Banting was the fourth and youngest son of William Thompson Banting and Margaret (Grant) Banting's five children[1]. Fred Banting was an average student, described as a hard-working, shy, and serious child by local schoolteachers. His grades were sufficient to earn admission at the University of Toronto. In 1910 he enrolled in the general arts course at Victoria College, with tentative plans to pursue a degree in the Methodist ministry.\nThis plan, perhaps more a reflection of his parent's desires than his own, did not materialize and Banting left Victoria College before completing his first year. In the fall of 1912, Banting re-entered the University of Toronto, this time enrolling in the Faculty of Medicine with a specialty in surgery."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nNear which Ontario town was the Canadian scientist best known as a discoverer of insulin, who worked with Charles Best, born?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Charles Best (medical scientist) - Wikipedia)\nCharles Herbert Best (February 27, 1899 – March 31, 1978), was an American-Canadian medical scientist and one of the co-discoverers of insulin with Frederick Banting. He served as the chair of the Banting and Best Department of Medical Research at the University of Toronto and was further involved in research concerning choline and heparin.\nEarly life\n[edit]\n\n\n\nCharles Herbert Best was born in Pembroke, Maine, on February 27, 1899, to Luella (Lulu) Fisher and Herbert Huestis Best, a Canadian-born physician from Nova Scotia.[2] His father, Herbert Best, was a doctor in a small Maine town with a limited economy based mostly on sardine-packing.[2] His mother Lulu was a soprano singer, organist, and pianist. Charles Best grew up in Pembroke before going to Toronto, Ontario, to study medicine in 1915.[2]\n\n[P2] (from Charles Herbert Best)\nCharles Herbert Best, physiologist, co-discoverer of insulin (born 27 Feb 1899 in West Pembroke, Maine; died 31 March 1978 in Toronto, ON). Best is perhaps best known for his role in the discovery of insulin, a treatment for diabetes mellitus. He was posthumously inducted into Canada’s Walk of Fame in 2021.\n\nEducation and Early Career\nThe son of a Canadian-born physician, Charles Best had just completed his BA in physiology and biochemistry at University of Toronto in the spring of 1921, when his summer employer, John James Rickard Macleod, assigned him to work on a project devised by Frederick Banting. Charles Best allegedly won a coin toss with one of his classmates to see who would start working with Banting.\nDiscovery of Insulin\nFrederick Banting and Charles Best's exciting experiments in the summer of 1921 persuaded Macleod to support and expand the research. By the spring of 1922 a well-trained, well-funded team of researchers, including Macleod, Banting, James Bertram Collip and Best, had discovered the internal secretion of the pancreas, which they named insulin. (See also The Discovery of Insulin.)\n\t\nDid you know?\nWhen Frederick Banting learned he was co-recipient (with John James Rickard Macleod) of the 1923 Nobel Prize for Physiology or Medicine, Banting shared half of the prize money with Best.\nLegacy\nAfter completing his graduate training in England, Best succeeded John James Rickard Macleod as professor of physiology at the University of Toronto in 1929. He was an active researcher and director of students, publishing important studies of choline, heparin and histaminase, as well as much further work on carbohydrate metabolism. He co-authored a widely used physiology textbook, The Physiological Basis of Medical Practice (1937). Best’s contribution to the discovery of insulin was honoured in 2021, when he was posthumously inducted into Canada’s Walk of Fame.\n\n[P3] (from Charles Best: The Toronto Scientist Behind Insulin)\nCharles Herbert Best (February 27, 1899, to March 31, 1978) was the University of Toronto physiologist who, as a student assistant in 1921 and 1922, worked beside Frederick Banting on the extract that became insulin. He went on to direct insulin production at the Connaught Antitoxin Laboratories, to chair the university’s physiology department from 1929, and to lead the Banting and Best Department of Medical Research after Banting died in 1941.\nBest was born in Maine, the son of a Canadian-born country doctor, and spent almost all of his working life in Toronto. The Dictionary of Canadian Biography treats him as a central figure in the city’s medical science, and also as a man whose later accounts of the insulin story do not always match the primary records.\n\n[P4] (from Sir Frederick Banting)\nSir Frederick Grant Banting, KBE, MC, FRS, FRSC, co-discoverer of insulin, medical scientist, painter (born 14 November 1891 in Alliston, ON; died 21 February 1941 near Musgrave Harbour, Newfoundland). Banting is best known as one of the scientists who discovered insulin in 1922. After this breakthrough, he became Canada’s first professor of medical research at the University of Toronto. Banting was also an accomplished amateur painter. As an artist, he had links to A.Y. Jackson and the Group of Seven. In 2021 Banting was inducted into Canada's Walk of Fame.\nEducation and Early Career\nFrederick Banting was the youngest of six children. His parents were William Thompson Banting and Margaret Grant. His father’s extended family was of British descent and Methodist faith. They were hard-working, straight-laced and prosperous farmers. The family lived in the Alliston area, about 60 km north of Toronto, Ontario.\n\n[P5] (from Charles Best (medical scientist) - Wikipedia)\nCo-discovery of insulin\n[edit]\nBest moved in 1915 to Toronto, Ontario, where he started studying towards a bachelor of arts degree at University College, University of Toronto. In 1918, he enlisted in the Canadian Army serving with the 2nd Canadian Tank Battalion. After the war, he completed his degree in physiology and biochemistry.[4]\nAs a 22-year-old medical student at the University of Toronto he worked as an assistant to the surgeon Dr. Frederick Banting[5] and contributed to the discovery of the pancreatic hormone insulin, which led to an effective treatment for diabetes. In the spring of 1921, Banting travelled to Toronto to visit John Macleod, professor of physiology at the University of Toronto, and asked Macleod if he could use his laboratory to isolate pancreatic extracts from dogs. Macleod was initially sceptical, but eventually agreed before leaving on holiday for the summer. Before leaving for Scotland he supplied Banting with ten dogs for experiment and two medical students, Charles Best and Edward Clark Noble, as lab assistants.\n\n[P6] (from Charles Best: The Toronto Scientist Behind Insulin)\nWhere was Charles Best born?\nIn Maine, to Canadian parents. The Dictionary of Canadian Biography says Pembroke and the Royal Canadian Institute says West Pembroke.\nWhat is the Charles H. Best Institute?\nA University of Toronto research building that opened in 1953 beside the Banting Institute. Check the university for what it houses today.\nLast verified: October 2026\nSources\n- Dictionary of Canadian Biography, “Best, Charles Herbert,” vol. 20\n- University of Toronto Libraries, “The Discovery and Early Development of Insulin,” page on Charles Best\n- Parks Canada, “Discovery of Insulin National Historic Event”\n- Dictionary of Canadian Biography, “Banting, Sir Frederick Grant,” vol. 17\n- Royal Canadian Institute for Science, “Charles H. Best (1899-1978),” 100 Lives\nRelated reading\nCite this page\n\n[P7] (from Charles Best: The Toronto Scientist Behind Insulin)\nAPA: History of Toronto. (2026, October 23). Charles Best: The Toronto Scientist Behind Insulin. https://historyoftoronto.ca/blog/charles-best\nMLA: “Charles Best: The Toronto Scientist Behind Insulin.” History of Toronto, 23 Oct. 2026, https://historyoftoronto.ca/blog/charles-best. Accessed .\nChicago: History of Toronto. “Charles Best: The Toronto Scientist Behind Insulin.” Last modified October 23, 2026. https://historyoftoronto.ca/blog/charles-best.\nThe pages have no named author, so the site is given as the author. Add the date you read the page if your style asks for it.\n\n[P8] (from Biography of Sir Frederick Grant Banting (1891-1941) · The Discovery and Early Development of Insulin)\nThe Discovery and Early Development of Insulin\nBiography of Sir Frederick Grant Banting (1891-1941)\n Born on a farm near Alliston, Ontario on 14 November 1891, Frederick Grant Banting was the fourth and youngest son of William Thompson Banting and Margaret (Grant) Banting's five children[1]. Fred Banting was an average student, described as a hard-working, shy, and serious child by local schoolteachers. His grades were sufficient to earn admission at the University of Toronto. In 1910 he enrolled in the general arts course at Victoria College, with tentative plans to pursue a degree in the Methodist ministry.\nThis plan, perhaps more a reflection of his parent's desires than his own, did not materialize and Banting left Victoria College before completing his first year. In the fall of 1912, Banting re-entered the University of Toronto, this time enrolling in the Faculty of Medicine with a specialty in surgery.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2452,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1900,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 10.1
+}

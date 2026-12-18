@@ -1,0 +1,141 @@
+{"id": "gen-001", "question": "In what year was the 18th-century astronomical observatory built by Sawai Jai Singh II in Jaipur added to UNESCO's World Heritage List?", "category": "long_tail", "as_of": null}
+{"id": "gen-002", "question": "How high above sea level do the pylons of the cable-stayed bridge on the Copenhagen to Malmö fixed link rise?", "category": "long_tail", "as_of": null}
+{"id": "gen-004", "question": "Which novel won the Booker Prize in 1991, and who wrote it?", "category": "near_miss", "as_of": null}
+{"id": "gen-005", "question": "In what year did Marie Curie win her third Nobel Prize?", "category": "false_premise", "as_of": null}
+{"id": "gen-006", "question": "Why does the bell tower of Pisa Cathedral lean?", "category": "explain", "as_of": null}
+{"id": "gen-007", "question": "How many lines did Shakespeare's own handwritten manuscript of Hamlet contain?", "category": "unanswerable", "as_of": null}
+{"id": "gen-008", "question": "In the original Bitcoin white paper, roughly how large did Satoshi Nakamoto say a block header with no transactions would be?", "category": "document", "as_of": null}
+{"id": "gen-009", "question": "Which is taller, Taipei 101 or Petronas Tower 1 in Kuala Lumpur, and what are their architectural heights?", "category": "comparison", "as_of": null}
+{"id": "gen-010", "question": "What is the IATA code of the international airport in Paro, Bhutan?", "category": "long_tail", "as_of": null}
+{"id": "gen-011", "question": "In what year was the foundation stone of the Kiel Canal laid?", "category": "long_tail", "as_of": null}
+{"id": "gen-012", "question": "What was Kenya's position on the overall medal table at the Tokyo 2020 Olympic Games?", "category": "near_miss", "as_of": null}
+{"id": "gen-013", "question": "What is the three-digit numeric ISO 4217 code of the Kenyan shilling?", "category": "table", "as_of": null}
+{"id": "gen-014", "question": "Who was awarded the 2025 Nobel Prize in Literature?", "category": "recent", "as_of": "2026-12-15"}
+{"id": "gen-015", "question": "In what year was Albert Einstein awarded the Nobel Prize for his theory of relativity?", "category": "false_premise", "as_of": null}
+{"id": "gen-017", "question": "At what exact location is Genghis Khan buried?", "category": "unanswerable", "as_of": null}
+{"id": "gen-018", "question": "Which railway tunnel is longer, Switzerland's Gotthard Base Tunnel or Japan's Seikan Tunnel, and how long is each?", "category": "comparison", "as_of": null}
+{"id": "gen-019", "question": "Under the EU Artificial Intelligence Act, what is the maximum fixed-amount fine for breaching the ban on prohibited AI practices?", "category": "long_tail", "as_of": null}
+{"id": "gen-020", "question": "In what year was the founder of IKEA born?", "category": "multi_hop", "as_of": null}
+{"id": "gen-021", "question": "Which SI prefix stands for a factor of ten to the power 30?", "category": "table", "as_of": null}
+{"id": "gen-022", "question": "What mean wind speed range, in knots, corresponds to force 8 on the Beaufort scale?", "category": "near_miss", "as_of": null}
+{"id": "gen-023", "question": "According to the April Fools' RFC that defines the Hyper Text Coffee Pot Control Protocol, what error code should a teapot return when asked to brew coffee?", "category": "document", "as_of": null}
+{"id": "gen-024", "question": "Why did the Aral Sea shrink so dramatically in the second half of the 20th century?", "category": "explain", "as_of": null}
+{"id": "gen-025", "question": "On what date did the Wuppertal suspension railway (Schwebebahn) open to the general public?", "category": "non_english_source", "as_of": null}
+{"id": "gen-026", "question": "In what year did the architect of the glass pyramid in the courtyard of the Louvre win the Pritzker Architecture Prize?", "category": "multi_hop", "as_of": null}
+{"id": "gen-027", "question": "In which town was the first winner of the Nobel Prize in Physics born?", "category": "multi_hop", "as_of": null}
+{"id": "gen-028", "question": "In the original 'Attention Is All You Need' paper, how long did it take to train the big Transformer models?", "category": "document", "as_of": null}
+{"id": "gen-029", "question": "Which Apollo astronaut was the first to see the Great Wall of China with the naked eye from the Moon?", "category": "false_premise", "as_of": null}
+{"id": "gen-030", "question": "Which novel won the 2025 Booker Prize?", "category": "recent", "as_of": "2026-12-15"}
+{"id": "gen-031", "question": "What are the dimensions in millimetres of a B5 sheet of paper under the ISO 216 standard?", "category": "table", "as_of": null}
+{"id": "gen-032", "question": "Which reference mineral sits at hardness 8 on the Mohs scale?", "category": "near_miss", "as_of": null}
+{"id": "gen-033", "question": "What is the International Morse code for the letter Q?", "category": "table", "as_of": null}
+{"id": "gen-034", "question": "In what year did New Delhi's Lotus Temple, the Bahá'í House of Worship, open to the public?", "category": "long_tail", "as_of": null}
+{"id": "gen-035", "question": "On what date was Annapurna I first climbed to the summit?", "category": "long_tail", "as_of": null}
+{"id": "gen-036", "question": "In what month and year did the Museum of New Zealand Te Papa Tongarewa open in Wellington?", "category": "long_tail", "as_of": null}
+{"id": "gen-037", "question": "What is the real name of the person who created Bitcoin under the name Satoshi Nakamoto?", "category": "unanswerable", "as_of": "2026-12-15"}
+{"id": "gen-038", "question": "What language is the text of the Voynich manuscript written in?", "category": "unanswerable", "as_of": "2026-12-15"}
+{"id": "gen-039", "question": "Which carmaker was established first, Toyota Motor Co. or Honda Motor Co., and in what year was each founded?", "category": "comparison", "as_of": null}
+{"id": "gen-040", "question": "Why is the Dead Sea so much saltier than the ocean?", "category": "explain", "as_of": null}
+{"id": "gen-041", "question": "What range of sustained wind speeds in mph defines a Category 3 hurricane on the Saffir-Simpson scale?", "category": "near_miss", "as_of": null}
+{"id": "gen-042", "question": "Which London art museum, set in a converted power station, was designed by the same architects as Beijing's Olympic 'Bird's Nest' stadium?", "category": "multi_hop", "as_of": null}
+{"id": "gen-043", "question": "In what year did the composer of the music of Finland's national anthem die?", "category": "multi_hop", "as_of": null}
+{"id": "gen-044", "question": "According to the IPCC Sixth Assessment Report (Working Group I), how much warmer was global surface temperature in 2011–2020 than in 1850–1900?", "category": "document", "as_of": null}
+{"id": "gen-045", "question": "Who received the Abel Prize in mathematics for 2025?", "category": "recent", "as_of": null}
+{"id": "gen-046", "question": "Why was Napoleon Bonaparte so much shorter than the average Frenchman of his time?", "category": "false_premise", "as_of": null}
+{"id": "gen-047", "question": "On what exact day was William Shakespeare born?", "category": "unanswerable", "as_of": null}
+{"id": "gen-048", "question": "Why does chopping an onion make your eyes water?", "category": "explain", "as_of": null}
+{"id": "gen-049", "question": "Which South Korean group was founded first, Samsung or LG, and in what year did each start?", "category": "comparison", "as_of": null}
+{"id": "gen-050", "question": "On what date did climbers first reach the summit of K2?", "category": "long_tail", "as_of": null}
+{"id": "gen-051", "question": "What is the Unicode code point of the euro currency symbol?", "category": "table", "as_of": null}
+{"id": "gen-052", "question": "What is the ISO 639-1 two-letter code for the Swahili language?", "category": "table", "as_of": null}
+{"id": "gen-053", "question": "Which port number is registered for IMAP over TLS (IMAPS)?", "category": "table", "as_of": null}
+{"id": "gen-054", "question": "What is the IUPAC standard atomic weight of bismuth?", "category": "near_miss", "as_of": null}
+{"id": "gen-055", "question": "What is the wavelength, in nanometres, of the hydrogen H-beta (n = 4 to 2) Balmer line?", "category": "near_miss", "as_of": null}
+{"id": "gen-056", "question": "On what date was the foundation stone of Hamburg's Elbphilharmonie concert hall laid?", "category": "non_english_source", "as_of": null}
+{"id": "gen-057", "question": "Under the Charter of the United Nations, how many members does the Economic and Social Council have?", "category": "document", "as_of": null}
+{"id": "gen-058", "question": "Who won the 2025 Pritzker Architecture Prize?", "category": "recent", "as_of": null}
+{"id": "gen-059", "question": "In what year was construction of the Gateway of India in Mumbai completed?", "category": "long_tail", "as_of": null}
+{"id": "gen-060", "question": "Why did Viking warriors wear horned helmets into battle?", "category": "false_premise", "as_of": null}
+{"id": "gen-061", "question": "In what year was the ship that rescued the Titanic's survivors itself sunk?", "category": "multi_hop", "as_of": null}
+{"id": "gen-062", "question": "In which present-day country was the person born after whom the SI unit of magnetic flux density is named?", "category": "multi_hop", "as_of": null}
+{"id": "gen-063", "question": "In which Scottish county was the discoverer of penicillin born?", "category": "multi_hop", "as_of": null}
+{"id": "gen-064", "question": "In which country does the river that flows past Timbuktu have its source?", "category": "multi_hop", "as_of": null}
+{"id": "gen-065", "question": "Which article of the Universal Declaration of Human Rights sets out the right to rest and leisure, including holidays with pay?", "category": "document", "as_of": null}
+{"id": "gen-066", "question": "In the Kyoto Protocol's Annex B, what emission limit, as a percentage of base-year emissions, was set for Japan?", "category": "document", "as_of": null}
+{"id": "gen-067", "question": "On what date was Bhutan admitted to the United Nations?", "category": "long_tail", "as_of": null}
+{"id": "gen-068", "question": "On what date did the Kalka–Shimla railway open?", "category": "long_tail", "as_of": null}
+{"id": "gen-069", "question": "Who won the 1976 Formula One drivers' world championship?", "category": "table", "as_of": null}
+{"id": "gen-070", "question": "Why do we always see the same side of the Moon from Earth?", "category": "explain", "as_of": null}
+{"id": "gen-071", "question": "On the Enhanced Fujita scale used in the United States, what range of 3-second gust wind speeds in mph corresponds to an EF4 tornado?", "category": "near_miss", "as_of": null}
+{"id": "gen-072", "question": "What is the standard UTC offset of the time zone used in Kathmandu?", "category": "table", "as_of": null}
+{"id": "gen-073", "question": "In the Dewey Decimal Classification's ten main classes, which subject is assigned to the 200s?", "category": "table", "as_of": null}
+{"id": "gen-074", "question": "Which suspension bridge has the longer main span, Japan's Akashi Kaikyo Bridge or Denmark's Great Belt East Bridge, and how long is each span in metres?", "category": "comparison", "as_of": null}
+{"id": "gen-075", "question": "On what date was Lisbon's Santa Justa Lift officially opened to the public?", "category": "non_english_source", "as_of": null}
+{"id": "gen-076", "question": "Who won the general classification of the 2025 Tour de France?", "category": "recent", "as_of": null}
+{"id": "gen-077", "question": "At exactly which spot in Vienna's St. Marx Cemetery is Wolfgang Amadeus Mozart's body buried?", "category": "unanswerable", "as_of": "2026-12-15"}
+{"id": "gen-078", "question": "In which year did the Bauhaus school move from Weimar to Dessau?", "category": "long_tail", "as_of": null}
+{"id": "gen-079", "question": "Why do many tree leaves turn yellow, orange and red in autumn?", "category": "explain", "as_of": null}
+{"id": "gen-080", "question": "Why did Australia make Sydney its national capital when the colonies federated in 1901?", "category": "false_premise", "as_of": null}
+{"id": "gen-081", "question": "In what year did Iceland's general assembly, the Althing, first meet at Thingvellir?", "category": "long_tail", "as_of": null}
+{"id": "gen-082", "question": "In which year did the Kaiser Wilhelm Canal, now called the Kiel Canal, open?", "category": "long_tail", "as_of": null}
+{"id": "gen-083", "question": "In which year was the present Mysore Palace (Amba Vilas) completed, after fire destroyed the earlier wooden palace?", "category": "long_tail", "as_of": null}
+{"id": "gen-085", "question": "In the Köppen climate classification, how much precipitation must even the driest month receive for a climate to be classed as tropical rainforest (Af)?", "category": "table", "as_of": null}
+{"id": "gen-086", "question": "What is Switzerland's ISO 3166-1 alpha-3 country code?", "category": "table", "as_of": null}
+{"id": "gen-087", "question": "Under the Constitution of India, how many members of the Rajya Sabha (Council of States) are nominated by the President?", "category": "document", "as_of": null}
+{"id": "gen-088", "question": "Which opened first, Tokyo's first subway line (Asakusa–Ueno) or the Moscow Metro, and in what year did each open?", "category": "comparison", "as_of": null}
+{"id": "gen-089", "question": "In which town was the author of the novel 'One Hundred Years of Solitude' born?", "category": "multi_hop", "as_of": null}
+{"id": "gen-090", "question": "What is the official currency of the country where the temple of Angkor Wat stands?", "category": "multi_hop", "as_of": null}
+{"id": "gen-092", "question": "How many wickets did Deepti Sharma take in the final of the 2025 Women's Cricket World Cup, and for how many runs?", "category": "recent", "as_of": null}
+{"id": "gen-093", "question": "Why did Albert Einstein fail mathematics at school?", "category": "false_premise", "as_of": null}
+{"id": "gen-096", "question": "What was the real name of the 1971 airliner hijacker known as D. B. Cooper?", "category": "unanswerable", "as_of": "2026-12-15"}
+{"id": "gen-097", "question": "Why do we add an extra day to the calendar in leap years, and why is 1900 not a leap year?", "category": "explain", "as_of": null}
+{"id": "gen-098", "question": "How does a microwave oven cook food?", "category": "explain", "as_of": null}
+{"id": "gen-099", "question": "On what date was the first line of the Santiago Metro in Chile officially opened?", "category": "non_english_source", "as_of": null}
+{"id": "gen-100", "question": "How many medals in total did Kenya win at the Paris 2024 Olympic Games?", "category": "near_miss", "as_of": null}
+{"id": "gen-101", "question": "On what date did the International Court of Justice hold its inaugural sitting?", "category": "long_tail", "as_of": null}
+{"id": "gen-102", "question": "In what year was the Tata Iron and Steel Company (now Tata Steel) established?", "category": "long_tail", "as_of": null}
+{"id": "gen-103", "question": "In what year was Nairobi National Park gazetted as Kenya's first national park?", "category": "long_tail", "as_of": null}
+{"id": "gen-104", "question": "In what year was the Hermitage in Saint Petersburg founded by Catherine the Great?", "category": "near_miss", "as_of": null}
+{"id": "gen-105", "question": "Under the IFAB Laws of the Game, what circumference must a regulation football (Law 2) have?", "category": "document", "as_of": null}
+{"id": "gen-106", "question": "Under Article 21 of the Paris Agreement, at least how many Parties to the Convention had to ratify it before it could enter into force?", "category": "document", "as_of": null}
+{"id": "gen-107", "question": "In which city was the architect of Kuala Lumpur's Petronas Towers born?", "category": "multi_hop", "as_of": null}
+{"id": "gen-108", "question": "Which river runs through the capital city of the country that won the 2010 FIFA World Cup?", "category": "multi_hop", "as_of": null}
+{"id": "gen-109", "question": "Which university is older, the University of Tokyo or Peking University, and in what year was each founded?", "category": "comparison", "as_of": null}
+{"id": "gen-110", "question": "On what date was the Peace Palace in The Hague officially opened?", "category": "long_tail", "as_of": null}
+{"id": "gen-111", "question": "Who scored the only goal of the 2026 FIFA World Cup final?", "category": "recent", "as_of": null}
+{"id": "gen-113", "question": "On the global solar UV index, which exposure category covers index values from 8 to 10?", "category": "table", "as_of": null}
+{"id": "gen-114", "question": "Which IUCN Red List category is abbreviated EW?", "category": "table", "as_of": null}
+{"id": "gen-115", "question": "How many gold medals did host nation Japan win at the 1964 Tokyo Summer Olympics?", "category": "table", "as_of": null}
+{"id": "gen-117", "question": "Which Shakespeare play opened the Globe Theatre on Bankside in 1590?", "category": "false_premise", "as_of": null}
+{"id": "gen-118", "question": "What exactly caused the death of Alexander the Great?", "category": "unanswerable", "as_of": "2026-12-15"}
+{"id": "gen-119", "question": "Where exactly does the wreck of Amelia Earhart's Lockheed Electra lie?", "category": "unanswerable", "as_of": "2026-12-15"}
+{"id": "gen-120", "question": "In what year was construction of Bangladesh's National Parliament House (Jatiya Sangsad Bhaban), designed by Louis Kahn, completed?", "category": "long_tail", "as_of": null}
+{"id": "gen-121", "question": "Under Article 83(5) of the EU General Data Protection Regulation, what is the fixed euro ceiling on administrative fines for the most serious infringements?", "category": "document", "as_of": null}
+{"id": "gen-122", "question": "According to Article VI of the 1959 Antarctic Treaty, the treaty applies to the area south of which line of latitude?", "category": "document", "as_of": null}
+{"id": "gen-123", "question": "Under Article 24 of the World Health Organization's Constitution, as amended, how many persons make up the Executive Board?", "category": "document", "as_of": null}
+{"id": "gen-124", "question": "On what date was HMS Beagle, the ship of Charles Darwin's voyage, launched?", "category": "long_tail", "as_of": null}
+{"id": "gen-125", "question": "Which college of the University of Oxford did Tim Berners-Lee attend as an undergraduate?", "category": "long_tail", "as_of": null}
+{"id": "gen-126", "question": "In which city was the architect who designed the Sydney Opera House born?", "category": "multi_hop", "as_of": null}
+{"id": "gen-127", "question": "Near which Ontario town was the Canadian scientist best known as a discoverer of insulin, who worked with Charles Best, born?", "category": "multi_hop", "as_of": null}
+{"id": "gen-128", "question": "In which city was the creator of the Linux kernel born?", "category": "multi_hop", "as_of": null}
+{"id": "gen-129", "question": "Why do health authorities recommend getting a flu vaccine every year rather than just once?", "category": "explain", "as_of": null}
+{"id": "gen-130", "question": "Why do the prices of existing fixed-rate bonds fall when market interest rates rise?", "category": "explain", "as_of": null}
+{"id": "gen-131", "question": "What descriptive name does the Beaufort wind scale give to force 10?", "category": "table", "as_of": null}
+{"id": "gen-132", "question": "Which SI prefix stands for a factor of 10 to the power of minus 18?", "category": "table", "as_of": null}
+{"id": "gen-133", "question": "On India's National Air Quality Index, which category covers AQI values from 201 to 300?", "category": "table", "as_of": null}
+{"id": "gen-134", "question": "In the Globally Harmonized System (GHS) of chemical labelling, what symbol does the pictogram coded GHS07 show?", "category": "table", "as_of": null}
+{"id": "gen-135", "question": "Which opened to the public first as an art museum, the Louvre in Paris or the Prado in Madrid, and when did each open?", "category": "comparison", "as_of": null}
+{"id": "gen-136", "question": "What are the architectural heights of the Burj Khalifa and the Shanghai Tower, and which is taller?", "category": "comparison", "as_of": null}
+{"id": "gen-137", "question": "In what year did the Rijksmuseum in Amsterdam open in its present building designed by Pierre Cuypers?", "category": "long_tail", "as_of": null}
+{"id": "gen-138", "question": "On what date was the world's first human-to-human heart transplant performed at Groote Schuur Hospital in Cape Town?", "category": "long_tail", "as_of": null}
+{"id": "gen-139", "question": "On what date did the Supreme Court of India hold its inaugural sitting?", "category": "long_tail", "as_of": null}
+{"id": "gen-140", "question": "On what date did Singapore's Changi Airport begin operations?", "category": "long_tail", "as_of": null}
+{"id": "gen-141", "question": "Under Article 22 of the 1961 Vienna Convention on Diplomatic Relations, what legal status do the premises of a diplomatic mission have?", "category": "document", "as_of": null}
+{"id": "gen-142", "question": "Under Article 36(1) of the Rome Statute, how many judges does the International Criminal Court have?", "category": "document", "as_of": null}
+{"id": "gen-143", "question": "In which city was the physicist after whom the SI unit of electrical resistance is named born?", "category": "multi_hop", "as_of": null}
+{"id": "gen-144", "question": "In which Tuscan city was the composer of the opera Madama Butterfly born?", "category": "multi_hop", "as_of": null}
+{"id": "gen-145", "question": "At which institution did the author of the novel Things Fall Apart enrol in 1948?", "category": "multi_hop", "as_of": null}
+{"id": "gen-147", "question": "On what date was Brasília inaugurated as the new capital of Brazil?", "category": "non_english_source", "as_of": null}
+{"id": "gen-149", "question": "On what date did the Kolkata Metro, India's first metro railway, begin service?", "category": "long_tail", "as_of": null}
+{"id": "gen-150", "question": "Why is the summit of Mount Everest the point on Earth's surface farthest from the planet's centre?", "category": "false_premise", "as_of": null}
+{"id": "gen-151", "question": "Who finished runner-up in the men's race at the 2025 Boston Marathon?", "category": "recent", "as_of": null}

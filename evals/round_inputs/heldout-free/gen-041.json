@@ -1,0 +1,681 @@
+{
+ "id": "gen-041",
+ "question": "What range of sustained wind speeds in mph defines a Category 3 hurricane on the Saffir-Simpson scale?",
+ "category": "near_miss",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "What range of sustained wind speeds in mph defines a Category 3 hurricane on the Saffir-Simpson scale?",
+  "range sustained wind speeds mph defines Category 3 hurricane Saffir-Simpson scale"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "What range of sustained wind speeds in mph defines a Category 3 hurricane on the Saffir-Simpson scale?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.361,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "range sustained wind speeds mph defines Category 3 hurricane Saffir-Simpson scale",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.241,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "What range of sustained wind speeds in mph defines a Category 3 hurricane on the Saffir-Simpson scale?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.305,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "range sustained wind speeds mph defines Category 3 hurricane Saffir-Simpson scale",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 6.382,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "ddgs": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 6.0,
+ "search_results": {
+  "What range of sustained wind speeds in mph defines a Category 3 hurricane on the Saffir-Simpson scale?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Saffir%E2%80%93Simpson_scale",
+    "title": "Saffir–Simpson scale",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://time.com/4946730/hurricane-categories/",
+    "title": "Hurricane Categories: What Categories 1, 2, 3, 4, 5, 6 Mean",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/2025_Atlantic_hurricane_season",
+    "title": "2025 Atlantic hurricane season",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.nhc.noaa.gov/aboutsshws.php",
+    "title": "Saffir-Simpson Hurricane Wind Scale",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Hurricane_Otis",
+    "title": "Hurricane Otis",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/2026_Atlantic_hurricane_season",
+    "title": "2026 Atlantic hurricane season",
+    "provider": "wikipedia"
+   }
+  ],
+  "range sustained wind speeds mph defines Category 3 hurricane Saffir-Simpson scale": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Saffir%E2%80%93Simpson_scale",
+    "title": "Saffir–Simpson scale",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.nhc.noaa.gov/aboutsshws.php",
+    "title": "Saffir-Simpson Hurricane Wind Scale",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/2025_Atlantic_hurricane_season",
+    "title": "2025 Atlantic hurricane season",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://time.com/4946730/hurricane-categories/",
+    "title": "Hurricane Categories: What Categories 1, 2, 3, 4, 5, 6 Mean",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Hurricane_Otis",
+    "title": "Hurricane Otis",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/2026_Atlantic_hurricane_season",
+    "title": "2026 Atlantic hurricane season",
+    "provider": "wikipedia"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://en.wikipedia.org/wiki/Saffir%E2%80%93Simpson_scale",
+   "site": "en.wikipedia.org",
+   "title": "Saffir–Simpson scale",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 26838
+  },
+  {
+   "rank": 2,
+   "url": "https://time.com/4946730/hurricane-categories/",
+   "site": "time.com",
+   "title": "Hurricane Categories: What Categories 1, 2, 3, 4, 5, 6 Mean",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 3,
+   "url": "https://en.wikipedia.org/wiki/2025_Atlantic_hurricane_season",
+   "site": "en.wikipedia.org",
+   "title": "2025 Atlantic hurricane season",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 81522
+  },
+  {
+   "rank": 4,
+   "url": "https://www.nhc.noaa.gov/aboutsshws.php",
+   "site": "nhc.noaa.gov",
+   "title": "Saffir-Simpson Hurricane Wind Scale",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 5,
+   "url": "https://en.wikipedia.org/wiki/Hurricane_Otis",
+   "site": "en.wikipedia.org",
+   "title": "Hurricane Otis",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 62762
+  },
+  {
+   "rank": 6,
+   "url": "https://en.wikipedia.org/wiki/2026_Atlantic_hurricane_season",
+   "site": "en.wikipedia.org",
+   "title": "2026 Atlantic hurricane season",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 55536
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Saffir%E2%80%93Simpson_scale",
+   "title": "Saffir–Simpson scale - Wikipedia",
+   "start": 465,
+   "context": "",
+   "header": "",
+   "words": 130,
+   "text": "The Saffir–Simpson hurricane wind scale (SSHWS) is a tropical cyclone intensity scale that classifies hurricanes—which in the Western Hemisphere are tropical cyclones that exceed the intensities of tropical depressions and tropical storms—into five categories distinguished by the intensities of their sustained winds. This measuring system was formerly known as the Saffir–Simpson hurricane scale, or SSHS.\nTo be classified as a hurricane, a tropical cyclone must have one-minute-average maximum sustained winds at 10 m (33 ft) above the surface of at least 74 mph (64 kn, 119 km/h; Category 1).[1] The highest classification in the scale, Category 5, consists of storms with sustained winds of at least 157 mph (137 kn, 252 km/h). The classifications can provide some indication of the potential damage and flooding a hurricane will cause upon landfall."
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Saffir%E2%80%93Simpson_scale",
+   "title": "Saffir–Simpson scale - Wikipedia",
+   "start": 4361,
+   "context": "",
+   "header": "",
+   "words": 51,
+   "text": "Saffir gave the proposed scale to the NHC for their use, where Simpson changed the terminology from \"grade\" to \"category\", organized them by sustained wind speeds of 1 minute duration, and added storm surge height ranges, adding barometric pressure ranges later on. In 1975, the Saffir–Simpson scale was first published publicly.[6][8][10]"
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Saffir%E2%80%93Simpson_scale",
+   "title": "Saffir–Simpson scale - Wikipedia",
+   "start": 1321,
+   "context": "",
+   "header": "",
+   "words": 90,
+   "text": "The Saffir–Simpson hurricane wind scale is based on the highest wind speed averaged over a one-minute interval 10 m above the surface. Although the scale shows wind speeds in continuous speed ranges, the US National Hurricane Center and the Central Pacific Hurricane Center assign tropical cyclone intensities in 5-knot (kn) increments (e.g., 100, 105, 110, 115 kn, etc.) because of the inherent uncertainty in estimating the strength of tropical cyclones. Wind speeds in knots are then converted to other units and rounded to the nearest 5 mph or 5 km/h.[2]"
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Hurricane_Otis",
+   "title": "Hurricane Otis - Wikipedia",
+   "start": 6882,
+   "context": "",
+   "header": "",
+   "words": 119,
+   "text": "[2] Operationally, the NHC had only upgraded Otis to a Category 1 hurricane on the Saffir-Simpson scale.[15] Explosive intensification continued throughout the day into the nighttime hours, in what was described as a \"nightmare scenario\" by Eric Blake at the NHC.[16][17] A prominent pinhole eye developed as the night progressed, surrounded by intense convection reaching −103 to −112 °F (−75 to −80 °C).[2] Otis reached its peak intensity as a Category 5 hurricane with maximum sustained winds of 165 mph (270 km/h) and a minimum central pressure of 922 mb (27.23 inHg) at 03:00 UTC on October 25 (10:00 p.m. CDT, October 24)–just nine hours after attaining Category 3 intensity–while located just 60 mi (95 km) south-southeast of Acapulco."
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/2025_Atlantic_hurricane_season",
+   "title": "2025 Atlantic hurricane season - Wikipedia",
+   "start": 30351,
+   "context": "",
+   "header": "",
+   "words": 223,
+   "text": "Between September 18 and 19, a tropical wave moved offshore from the west coast of Africa. For several days, the wave was located amidst a mass of mostly dry air. Eventually, convection began to increase with a cyclonic wind pattern developing. Low-level circulation became well-defined by September 24, resulting in the formation of Tropical Storm Humberto that afternoon, about 605 mi (970 km) east-northeast of the northern Leeward Islands. Humberto initially traversed an environment of moderate wind shear, warm SSTs, and a moist atmosphere, allowing for the system to strengthen. Humberto was moving to the west-northwest for the first few days due to the subtropical ridge. A trough would weaken the ridge, causing Humberto to slow to less than 6 mph (9.7 km/h) from September 25 to September 27. The storm strengthened into a Category 1 hurricane on September 26 and an inner core formed due to a weakening in wind shear. The ridge would soon restrengthen, allowing Humberto to return to speed. At the same time, Humberto would undergo rapid intensification until late on September 27, when Humberto attained Category 5 strength, about 345 mi (555 km) north-northeast of the northern Leeward Islands. At 00:00 UTC on September 28, Humberto attained its peak intensity, with maximum sustained winds of 160 mph (260 km/h) and minimum central pressure of 918 mb (27.11 inHg).[129]"
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/2025_Atlantic_hurricane_season",
+   "title": "2025 Atlantic hurricane season - Wikipedia",
+   "start": 5944,
+   "context": "",
+   "header": "",
+   "words": 171,
+   "text": "According to NOAA and CSU, the average hurricane season between 1991 and 2020 contained about 14 named storms, 7 hurricanes, and 3 major hurricanes (Category 3 and higher), as well as an accumulated cyclone energy (ACE) index of 72–111 units. Broadly speaking, ACE is the measure of the power of a tropical or subtropical cyclone multiplied by the length of time it existed. ACE is only calculated for full advisories on specific tropical or subtropical cyclones reaching wind speeds of 39 mph (63 km/h) or higher. NOAA typically describes a season as above-average, average, or below-average depending on the cumulative ACE index, but the number of tropical storms, hurricanes or major hurricanes can also be considered.\nPre-season forecasts\n[edit]\nOn December 10, 2024, Tropical Storm Risk (TSR) released its extended range forecast for the 2025 season, predicting an average season with 15 named storms, 7 hurricanes, and 3 major hurricanes,[nb 1] and an ACE index of 129, but noted that the forecast had higher than normal uncertainty due to environmental factors.[3]"
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/2026_Atlantic_hurricane_season",
+   "title": "2026 Atlantic hurricane season - Wikipedia",
+   "start": 4406,
+   "context": "",
+   "header": "",
+   "words": 120,
+   "text": "According to NOAA and CSU, the average hurricane season between 1991 and 2020 contained about fourteen named storms, seven hurricanes, and three major hurricanes (Category 3 and higher), as well as a median accumulated cyclone energy (ACE) index of 71.04–123.14 units.[3] Broadly speaking, ACE is the measure of the power of a tropical or subtropical cyclone multiplied by the length of time it existed. ACE is only calculated for full advisories on specific tropical or subtropical cyclones reaching wind speeds of 39 mph (63 km/h) or higher. NOAA typically describes a season as above-average, average, or below-average depending on the cumulative ACE index, but the number of tropical storms, hurricanes or major hurricanes can also be considered.\nPre-season forecasts\n[edit]"
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/2026_Atlantic_hurricane_season",
+   "title": "2026 Atlantic hurricane season - Wikipedia",
+   "start": 23578,
+   "context": "Hurricane Isaias",
+   "header": "| Category 3 hurricane (SSHWS) |  | \n|   |  | \n| Duration | October 6 – October 10 | \n|---|---|",
+   "words": 13,
+   "text": "| Peak intensity | 120 mph (195 km/h) (1-min); 958 mbar (hPa) |"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhat range of sustained wind speeds in mph defines a Category 3 hurricane on the Saffir-Simpson scale?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Saffir–Simpson scale - Wikipedia)\nThe Saffir–Simpson hurricane wind scale (SSHWS) is a tropical cyclone intensity scale that classifies hurricanes—which in the Western Hemisphere are tropical cyclones that exceed the intensities of tropical depressions and tropical storms—into five categories distinguished by the intensities of their sustained winds. This measuring system was formerly known as the Saffir–Simpson hurricane scale, or SSHS.\nTo be classified as a hurricane, a tropical cyclone must have one-minute-average maximum sustained winds at 10 m (33 ft) above the surface of at least 74 mph (64 kn, 119 km/h; Category 1).[1] The highest classification in the scale, Category 5, consists of storms with sustained winds of at least 157 mph (137 kn, 252 km/h). The classifications can provide some indication of the potential damage and flooding a hurricane will cause upon landfall.\n\n[P2] (from Saffir–Simpson scale - Wikipedia)\nSaffir gave the proposed scale to the NHC for their use, where Simpson changed the terminology from \"grade\" to \"category\", organized them by sustained wind speeds of 1 minute duration, and added storm surge height ranges, adding barometric pressure ranges later on. In 1975, the Saffir–Simpson scale was first published publicly.[6][8][10]\n\n[P3] (from Saffir–Simpson scale - Wikipedia)\nThe Saffir–Simpson hurricane wind scale is based on the highest wind speed averaged over a one-minute interval 10 m above the surface. Although the scale shows wind speeds in continuous speed ranges, the US National Hurricane Center and the Central Pacific Hurricane Center assign tropical cyclone intensities in 5-knot (kn) increments (e.g., 100, 105, 110, 115 kn, etc.) because of the inherent uncertainty in estimating the strength of tropical cyclones. Wind speeds in knots are then converted to other units and rounded to the nearest 5 mph or 5 km/h.[2]\n\n[P4] (from Hurricane Otis - Wikipedia)\n[2] Operationally, the NHC had only upgraded Otis to a Category 1 hurricane on the Saffir-Simpson scale.[15] Explosive intensification continued throughout the day into the nighttime hours, in what was described as a \"nightmare scenario\" by Eric Blake at the NHC.[16][17] A prominent pinhole eye developed as the night progressed, surrounded by intense convection reaching −103 to −112 °F (−75 to −80 °C).[2] Otis reached its peak intensity as a Category 5 hurricane with maximum sustained winds of 165 mph (270 km/h) and a minimum central pressure of 922 mb (27.23 inHg) at 03:00 UTC on October 25 (10:00 p.m. CDT, October 24)–just nine hours after attaining Category 3 intensity–while located just 60 mi (95 km) south-southeast of Acapulco.\n\n[P5] (from 2025 Atlantic hurricane season - Wikipedia)\nBetween September 18 and 19, a tropical wave moved offshore from the west coast of Africa. For several days, the wave was located amidst a mass of mostly dry air. Eventually, convection began to increase with a cyclonic wind pattern developing. Low-level circulation became well-defined by September 24, resulting in the formation of Tropical Storm Humberto that afternoon, about 605 mi (970 km) east-northeast of the northern Leeward Islands. Humberto initially traversed an environment of moderate wind shear, warm SSTs, and a moist atmosphere, allowing for the system to strengthen. Humberto was moving to the west-northwest for the first few days due to the subtropical ridge. A trough would weaken the ridge, causing Humberto to slow to less than 6 mph (9.7 km/h) from September 25 to September 27. The storm strengthened into a Category 1 hurricane on September 26 and an inner core formed due to a weakening in wind shear. The ridge would soon restrengthen, allowing Humberto to return to speed. At the same time, Humberto would undergo rapid intensification until late on September 27, when Humberto attained Category 5 strength, about 345 mi (555 km) north-northeast of the northern Leeward Islands. At 00:00 UTC on September 28, Humberto attained its peak intensity, with maximum sustained winds of 160 mph (260 km/h) and minimum central pressure of 918 mb (27.11 inHg).[129]\n\n[P6] (from 2025 Atlantic hurricane season - Wikipedia)\nAccording to NOAA and CSU, the average hurricane season between 1991 and 2020 contained about 14 named storms, 7 hurricanes, and 3 major hurricanes (Category 3 and higher), as well as an accumulated cyclone energy (ACE) index of 72–111 units. Broadly speaking, ACE is the measure of the power of a tropical or subtropical cyclone multiplied by the length of time it existed. ACE is only calculated for full advisories on specific tropical or subtropical cyclones reaching wind speeds of 39 mph (63 km/h) or higher. NOAA typically describes a season as above-average, average, or below-average depending on the cumulative ACE index, but the number of tropical storms, hurricanes or major hurricanes can also be considered.\nPre-season forecasts\n[edit]\nOn December 10, 2024, Tropical Storm Risk (TSR) released its extended range forecast for the 2025 season, predicting an average season with 15 named storms, 7 hurricanes, and 3 major hurricanes,[nb 1] and an ACE index of 129, but noted that the forecast had higher than normal uncertainty due to environmental factors.[3]\n\n[P7] (from 2026 Atlantic hurricane season - Wikipedia)\nAccording to NOAA and CSU, the average hurricane season between 1991 and 2020 contained about fourteen named storms, seven hurricanes, and three major hurricanes (Category 3 and higher), as well as a median accumulated cyclone energy (ACE) index of 71.04–123.14 units.[3] Broadly speaking, ACE is the measure of the power of a tropical or subtropical cyclone multiplied by the length of time it existed. ACE is only calculated for full advisories on specific tropical or subtropical cyclones reaching wind speeds of 39 mph (63 km/h) or higher. NOAA typically describes a season as above-average, average, or below-average depending on the cumulative ACE index, but the number of tropical storms, hurricanes or major hurricanes can also be considered.\nPre-season forecasts\n[edit]\n\n[P8] (from 2026 Atlantic hurricane season - Wikipedia; Hurricane Isaias)\n| Category 3 hurricane (SSHWS) |  | \n|   |  | \n| Duration | October 6 – October 10 | \n|---|---|\n| Peak intensity | 120 mph (195 km/h) (1-min); 958 mbar (hPa) |\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2079,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1527,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 11.0
+}

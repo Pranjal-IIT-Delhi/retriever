@@ -1,0 +1,747 @@
+{
+ "id": "gen-124",
+ "question": "On what date was HMS Beagle, the ship of Charles Darwin's voyage, launched?",
+ "category": "long_tail",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "On what date was HMS Beagle, the ship of Charles Darwin's voyage, launched?",
+  "HMS Beagle ship Charles Darwin's voyage launched"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "On what date was HMS Beagle, the ship of Charles Darwin's voyage, launched?",
+   "outcome": "empty",
+   "results": 0,
+   "seconds": 0.704,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "HMS Beagle ship Charles Darwin's voyage launched",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.922,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "HMS Beagle ship Charles Darwin's voyage launched",
+   "outcome": "empty",
+   "results": 0,
+   "seconds": 0.985,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "On what date was HMS Beagle, the ship of Charles Darwin's voyage, launched?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.079,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "On what date was HMS Beagle, the ship of Charles Darwin's voyage, launched?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.157,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "HMS Beagle ship Charles Darwin's voyage launched",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.0,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "On what date was HMS Beagle, the ship of Charles Darwin's voyage, launched?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.375,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "HMS Beagle ship Charles Darwin's voyage launched",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.922,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "On what date was HMS Beagle, the ship of Charles Darwin's voyage, launched?": [
+   {
+    "rank": 1,
+    "url": "https://www.rmg.co.uk/stories/maritime-history/curatorial/200-years-hms-beagle-charles-darwin-galapagos-enduring-legacy",
+    "title": "200 years of HMS Beagle: Charles Darwin, Galapagos, and an enduring legacy | Royal Museums Greenwich",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/HMS_Beagle",
+    "title": "HMS Beagle",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.britannica.com/print/article/57161",
+    "title": "Beagle | Ship, Voyage, Darwin, Map, & History | Britannica",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/The_Voyage_of_the_Beagle",
+    "title": "The Voyage of the Beagle",
+    "provider": "jina"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.royalmint.com/stories/commemorate/a-groundbreaking-voyage-of-exploration/",
+    "title": "A Groundbreaking Voyage of Exploration | The Royal Mint",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://beaglebrook.com/index.php?path=guides%2Fhms-beagle",
+    "title": "HMS Beagle: Darwin’s Ship, Its Voyages & Its Name",
+    "provider": "tavily"
+   }
+  ],
+  "HMS Beagle ship Charles Darwin's voyage launched": [
+   {
+    "rank": 1,
+    "url": "https://www.rmg.co.uk/stories/maritime-history/hms-beagle",
+    "title": "HMS Beagle | Royal Museums Greenwich",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.rmg.co.uk/stories/maritime-history/curatorial/200-years-hms-beagle-charles-darwin-galapagos-enduring-legacy",
+    "title": "200 years of HMS Beagle: Charles Darwin, Galapagos, and an enduring legacy | Royal Museums Greenwich",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.si.edu/collections/snapshot/origin-species-charles-darwin",
+    "title": "On the Origin of Species by Charles Darwin | Smithsonian Institution",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.preceden.com/timeline/hms-beagle",
+    "title": "HMS Beagle Timeline | Preceden",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/The_Voyage_of_the_Beagle",
+    "title": "The Voyage of the Beagle",
+    "provider": "jina"
+   },
+   {
+    "rank": 6,
+    "url": "https://todayinconservation.com/2018/05/may-11-hms-beagle-launched-1820",
+    "title": "May 11 — “HMS Beagle” Launched (1820) – Today in Conservation",
+    "provider": "tavily"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://todayinconservation.com/2018/05/may-11-hms-beagle-launched-1820",
+   "site": "todayinconservation.com",
+   "title": "May 11 — “HMS Beagle” Launched (1820) – Today in Conservation",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 4232
+  },
+  {
+   "rank": 2,
+   "url": "https://www.britannica.com/print/article/57161",
+   "site": "britannica.com",
+   "title": "Beagle | Ship, Voyage, Darwin, Map, & History | Britannica",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 3065
+  },
+  {
+   "rank": 3,
+   "url": "https://en.wikipedia.org/wiki/The_Voyage_of_the_Beagle",
+   "site": "en.wikipedia.org",
+   "title": "The Voyage of the Beagle",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 24980
+  },
+  {
+   "rank": 4,
+   "url": "https://www.preceden.com/timeline/hms-beagle",
+   "site": "preceden.com",
+   "title": "HMS Beagle Timeline | Preceden",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 8169
+  },
+  {
+   "rank": 5,
+   "url": "https://www.si.edu/collections/snapshot/origin-species-charles-darwin",
+   "site": "si.edu",
+   "title": "On the Origin of Species by Charles Darwin | Smithsonian Institution",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 1768
+  },
+  {
+   "rank": 6,
+   "url": "https://www.rmg.co.uk/stories/maritime-history/hms-beagle",
+   "site": "rmg.co.uk",
+   "title": "HMS Beagle | Royal Museums Greenwich",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2731
+  },
+  {
+   "rank": 7,
+   "url": "https://www.rmg.co.uk/stories/maritime-history/curatorial/200-years-hms-beagle-charles-darwin-galapagos-enduring-legacy",
+   "site": "rmg.co.uk",
+   "title": "200 years of HMS Beagle: Charles Darwin, Galapagos, and an enduring legacy | Royal Museums Greenwich",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 4275
+  },
+  {
+   "rank": 8,
+   "url": "https://www.royalmint.com/stories/commemorate/a-groundbreaking-voyage-of-exploration/",
+   "site": "royalmint.com",
+   "title": "A Groundbreaking Voyage of Exploration | The Royal Mint",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 9,
+   "url": "https://beaglebrook.com/index.php?path=guides%2Fhms-beagle",
+   "site": "beaglebrook.com",
+   "title": "HMS Beagle: Darwin’s Ship, Its Voyages & Its Name",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 10,
+   "url": "https://en.wikipedia.org/wiki/HMS_Beagle",
+   "site": "en.wikipedia.org",
+   "title": "HMS Beagle",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 26660
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/HMS_Beagle",
+   "title": "HMS Beagle - Wikipedia",
+   "start": 1065,
+   "context": "",
+   "words": 179,
+   "text": "HMS Beagle was a Cherokee-class 10-gun brig-sloop of the Royal Navy, one of more than 100 ships of this class. The vessel, constructed at a cost of £7,803, was launched on 11 May 1820 from the Woolwich Dockyard on the River Thames. Later reports say the ship took part in celebrations of the coronation of George IV, passing under the old London Bridge, and was the first rigged man-of-war afloat upriver of the bridge.[2][3] There was no immediate need for Beagle, so she \"lay in ordinary\", moored afloat but without masts or rigging. She was then adapted as a survey barque and took part in three survey expeditions.\nThe second voyage of HMS Beagle is notable for carrying the recently graduated naturalist Charles Darwin around the world. While the survey work was carried out, Darwin travelled and researched geology, natural history and ethnology onshore. He gained fame by publishing his diary journal, best known as The Voyage of the Beagle, and his findings played a pivotal role in the formation of his scientific theories on evolution and natural selection.[4][5]"
+  },
+  {
+   "id": "P2",
+   "url": "https://www.rmg.co.uk/stories/maritime-history/curatorial/200-years-hms-beagle-charles-darwin-galapagos-enduring-legacy",
+   "title": "200 years of HMS Beagle: Charles Darwin, Galapagos, and an enduring legacy",
+   "start": 0,
+   "context": "",
+   "words": 148,
+   "text": "On 11 May 1820 the ship that would later carry Charles Darwin to the Galapagos Islands was launched. Find out more about the remarkable legacy of HMS Beagle.\nBeagle was not a remarkable ship, being one of more than 115 10-gun warships ordered to the same design between 1807 and 1830. However, this class of ship was very versatile, with ships fitted out for anti-slavery patrols, as mail ships, surveying ships and tenders to flagships in British and foreign ports.\nBeagle was completed as a survey ship between September 1825 and March 1826 ‘to survey Magellan’s Streights’.\nHaving left in May 1826 the commission did not end until October 1830, when Beagle returned home under the command of Commander Robert FitzRoy – his predecessor had died by suicide in 1828. Despite this devastating event during the voyage, the survey was deemed a success and a commemorative token struck."
+  },
+  {
+   "id": "P3",
+   "url": "https://www.britannica.com/print/article/57161",
+   "title": "Beagle | Ship, Voyage, Darwin, Map, & History | Britannica",
+   "start": 0,
+   "context": "",
+   "words": 150,
+   "text": "Beagle\nBeagle, British naval vessel aboard which Charles Darwin served as naturalist on a voyage to South America and around the world (1831–36). The specimens and observations accumulated on this voyage gave Darwin the essential materials for his theory of evolution by natural selection.\nHMS Beagle (the third of nine vessels to bear this name) was launched on May 11, 1820, at Woolwich, the site of the Royal Navy’s dockyards on the River Thames near London. The ship was designed as a flush-decked, 10-gun brig (a two-masted vessel intended for scouting, courier duty, and other light assignments). It carried eight 18-pounder carronades and two 6-pounder long guns; its length was 90 feet 4 inches (about 28 metres), its beam 24 feet 6 inches (about 8 metres). At the naval review for King George IV in 1820, it became the first ship to pass fully rigged under the old London Bridge."
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/The_Voyage_of_the_Beagle",
+   "title": "The Voyage of the Beagle - Wikipedia",
+   "start": 218,
+   "context": "",
+   "words": 125,
+   "text": "The Voyage of the Beagle, originally published as Journal and Remarks, is an 1839 book written by Charles Darwin, covering his research and activities during the second survey expedition of the ship HMS Beagle, bringing him considerable fame and respect. This was the third volume of The Narrative of the Voyages of H.M. Ships Adventure and Beagle, the other volumes of which were written or edited by the commanders of the ships. Due to the popularity of Darwin's account, the publisher reissued it later in 1839 as Darwin's Journal of Researches, and the revised second edition published in 1845 also used this title. A republication of the book in 1905 introduced the title The Voyage of the Beagle, by which it is now best known.[1]"
+  },
+  {
+   "id": "P5",
+   "url": "https://www.rmg.co.uk/stories/maritime-history/hms-beagle",
+   "title": "HMS Beagle",
+   "start": 0,
+   "context": "",
+   "words": 154,
+   "text": "Beagle was a Royal Navy ship, famed for taking English naturalist Charles Darwin on his first expedition around the world between 1831 and 1836.\nBeagle was launched at Woolwich Dockyard, London, in 1820. She was originally a 10-gun brig sloop, but as there was no immediate active use for her, she was refitted and allocated as a surveying vessel, under the command of Captain Robert FitzRoy.\nHer most famous passenger was the English naturalist Charles Darwin, who wrote about his five-year expedition aboard her in his travel memoir, The Voyage of the Beagle.\nWhat exploratory voyages did Beagle go on?\nBeagle's first voyage of exploration was to South America, surveying Patagonia and Tierra del Fuego between 1826 and 1830.\nThe second voyage (1831–36) took her to South America and then around the world. Darwin was on board during this voyage, which became one of the most famous and important voyages of exploration ever made."
+  },
+  {
+   "id": "P6",
+   "url": "https://www.si.edu/collections/snapshot/origin-species-charles-darwin",
+   "title": "On the Origin of Species by Charles Darwin | Smithsonian Institution",
+   "start": 0,
+   "context": "",
+   "words": 286,
+   "text": "On the Origin of Species by Charles Darwin | Smithsonian Institution\n\n# On the Origin of Species by Charles Darwin \n\n May 9, 2012 \n\n \n\n On the Origin of Species by Charles Darwin, 1859, Smithsonian Institution Libraries \n\nThis Smithsonian Snapshot marks the May 11, 1820, anniversary of the launch of HMS Beagle, the ship that took Charles Darwin on his scientific voyage.\n\nIn 1820, Beagle was launched from the Woolwich Dockyard on the River Thames in London. It was moored afloat for years until it was finally adapted as an exploration bark and took part in three expeditions.\n\nOn Dec. 27, 1831, Beagle began its second survey voyage. Darwin, the young naturalist hired to provide advice on geology, was on board. His work would eventually make Beagle one of the most famous ships in history.\n\nDuring this five-year scientific voyage to South America and the Galápagos Islands, Darwin collected animal fossils, inspected plant specimens and studied the geology of islands and coral reefs. Darwin’s theory of evolution by natural selection grew out of his work aboard the Beagle.\n\nIn 1859, he published his theory in On the Origin of Species, a revolutionary book that changed the course of modern science. It soon found supporters at the Smithsonian. Joseph Henry, the first Secretary of the Smithsonian, held the book in high regard. Darwin’s theory continues to guide research of experts at the Smithsonian’s National Museum of Natural History to this day.\n\nThis important first edition is registered with the Darwin Census, no. 10143, and was acquired by the Smithsonian Libraries in 1976.\n\nTo learn more about the living species known to science, visit the Encyclopedia of Life’s website.\n\nTo learn more about this item, visit the Smithsonian Libraries website."
+  },
+  {
+   "id": "P7",
+   "url": "https://www.rmg.co.uk/stories/maritime-history/curatorial/200-years-hms-beagle-charles-darwin-galapagos-enduring-legacy",
+   "title": "200 years of HMS Beagle: Charles Darwin, Galapagos, and an enduring legacy",
+   "start": 883,
+   "context": "",
+   "words": 140,
+   "text": "Charles Darwin and the Beagle\nIn 1831 the ship was refitted for what is now its most famous voyage to survey the South American coast and the Galapagos Islands, before returning to England via the Pacific. The expedition lasted five years.\nThe Beagle was once again under FitzRoy’s command, but this time the 22-year old Charles Darwin was on board as naturalist.\nDarwin was allowed to explore inland while the ship continued to survey the coasts, assisting in his understanding of the geological changes that had happened over millennia. The results of Darwin’s collecting, analysis, and recording led him to develop his theories of evolution by natural selection – finally published in 1859 as On the Origin of Species.\nThe voyage’s legacy not only includes Darwin’s published works, but also the charts (like the one above) from surveying by FitzRoy."
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/HMS_Beagle",
+   "title": "HMS Beagle - Wikipedia",
+   "start": 3087,
+   "context": "",
+   "words": 132,
+   "text": "First voyage (1826–1830)\n[edit]\nPringle Stokes was appointed captain of Beagle on 7 September 1825, and the ship was allocated to the surveying section of the Hydrographic Office. On 27 September 1825 The Beagle docked at Woolwich to be repaired and fitted out for her new duties. Her guns were reduced from ten cannons to six and a mizzen mast was added to improve her handling, thereby changing her from a brig to a bark (or barque).[7]\nThe Beagle set sail from Plymouth on 22 May 1826 on her first voyage, under the command of Stokes. The mission was to accompany the larger ship HMS Adventure (380 tons) on a hydrographic survey of Patagonia and Tierra del Fuego, under the overall command of the Australian Captain Phillip Parker King, commander and surveyor.[8][9]"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nOn what date was HMS Beagle, the ship of Charles Darwin's voyage, launched?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from HMS Beagle - Wikipedia)\nHMS Beagle was a Cherokee-class 10-gun brig-sloop of the Royal Navy, one of more than 100 ships of this class. The vessel, constructed at a cost of £7,803, was launched on 11 May 1820 from the Woolwich Dockyard on the River Thames. Later reports say the ship took part in celebrations of the coronation of George IV, passing under the old London Bridge, and was the first rigged man-of-war afloat upriver of the bridge.[2][3] There was no immediate need for Beagle, so she \"lay in ordinary\", moored afloat but without masts or rigging. She was then adapted as a survey barque and took part in three survey expeditions.\nThe second voyage of HMS Beagle is notable for carrying the recently graduated naturalist Charles Darwin around the world. While the survey work was carried out, Darwin travelled and researched geology, natural history and ethnology onshore. He gained fame by publishing his diary journal, best known as The Voyage of the Beagle, and his findings played a pivotal role in the formation of his scientific theories on evolution and natural selection.[4][5]\n\n[P2] (from 200 years of HMS Beagle: Charles Darwin, Galapagos, and an enduring legacy)\nOn 11 May 1820 the ship that would later carry Charles Darwin to the Galapagos Islands was launched. Find out more about the remarkable legacy of HMS Beagle.\nBeagle was not a remarkable ship, being one of more than 115 10-gun warships ordered to the same design between 1807 and 1830. However, this class of ship was very versatile, with ships fitted out for anti-slavery patrols, as mail ships, surveying ships and tenders to flagships in British and foreign ports.\nBeagle was completed as a survey ship between September 1825 and March 1826 ‘to survey Magellan’s Streights’.\nHaving left in May 1826 the commission did not end until October 1830, when Beagle returned home under the command of Commander Robert FitzRoy – his predecessor had died by suicide in 1828. Despite this devastating event during the voyage, the survey was deemed a success and a commemorative token struck.\n\n[P3] (from Beagle | Ship, Voyage, Darwin, Map, & History | Britannica)\nBeagle\nBeagle, British naval vessel aboard which Charles Darwin served as naturalist on a voyage to South America and around the world (1831–36). The specimens and observations accumulated on this voyage gave Darwin the essential materials for his theory of evolution by natural selection.\nHMS Beagle (the third of nine vessels to bear this name) was launched on May 11, 1820, at Woolwich, the site of the Royal Navy’s dockyards on the River Thames near London. The ship was designed as a flush-decked, 10-gun brig (a two-masted vessel intended for scouting, courier duty, and other light assignments). It carried eight 18-pounder carronades and two 6-pounder long guns; its length was 90 feet 4 inches (about 28 metres), its beam 24 feet 6 inches (about 8 metres). At the naval review for King George IV in 1820, it became the first ship to pass fully rigged under the old London Bridge.\n\n[P4] (from The Voyage of the Beagle - Wikipedia)\nThe Voyage of the Beagle, originally published as Journal and Remarks, is an 1839 book written by Charles Darwin, covering his research and activities during the second survey expedition of the ship HMS Beagle, bringing him considerable fame and respect. This was the third volume of The Narrative of the Voyages of H.M. Ships Adventure and Beagle, the other volumes of which were written or edited by the commanders of the ships. Due to the popularity of Darwin's account, the publisher reissued it later in 1839 as Darwin's Journal of Researches, and the revised second edition published in 1845 also used this title. A republication of the book in 1905 introduced the title The Voyage of the Beagle, by which it is now best known.[1]\n\n[P5] (from HMS Beagle)\nBeagle was a Royal Navy ship, famed for taking English naturalist Charles Darwin on his first expedition around the world between 1831 and 1836.\nBeagle was launched at Woolwich Dockyard, London, in 1820. She was originally a 10-gun brig sloop, but as there was no immediate active use for her, she was refitted and allocated as a surveying vessel, under the command of Captain Robert FitzRoy.\nHer most famous passenger was the English naturalist Charles Darwin, who wrote about his five-year expedition aboard her in his travel memoir, The Voyage of the Beagle.\nWhat exploratory voyages did Beagle go on?\nBeagle's first voyage of exploration was to South America, surveying Patagonia and Tierra del Fuego between 1826 and 1830.\nThe second voyage (1831–36) took her to South America and then around the world. Darwin was on board during this voyage, which became one of the most famous and important voyages of exploration ever made.\n\n[P6] (from On the Origin of Species by Charles Darwin | Smithsonian Institution)\nOn the Origin of Species by Charles Darwin | Smithsonian Institution\n\n# On the Origin of Species by Charles Darwin \n\n May 9, 2012 \n\n \n\n On the Origin of Species by Charles Darwin, 1859, Smithsonian Institution Libraries \n\nThis Smithsonian Snapshot marks the May 11, 1820, anniversary of the launch of HMS Beagle, the ship that took Charles Darwin on his scientific voyage.\n\nIn 1820, Beagle was launched from the Woolwich Dockyard on the River Thames in London. It was moored afloat for years until it was finally adapted as an exploration bark and took part in three expeditions.\n\nOn Dec. 27, 1831, Beagle began its second survey voyage. Darwin, the young naturalist hired to provide advice on geology, was on board. His work would eventually make Beagle one of the most famous ships in history.\n\nDuring this five-year scientific voyage to South America and the Galápagos Islands, Darwin collected animal fossils, inspected plant specimens and studied the geology of islands and coral reefs. Darwin’s theory of evolution by natural selection grew out of his work aboard the Beagle.\n\nIn 1859, he published his theory in On the Origin of Species, a revolutionary book that changed the course of modern science. It soon found supporters at the Smithsonian. Joseph Henry, the first Secretary of the Smithsonian, held the book in high regard. Darwin’s theory continues to guide research of experts at the Smithsonian’s National Museum of Natural History to this day.\n\nThis important first edition is registered with the Darwin Census, no. 10143, and was acquired by the Smithsonian Libraries in 1976.\n\nTo learn more about the living species known to science, visit the Encyclopedia of Life’s website.\n\nTo learn more about this item, visit the Smithsonian Libraries website.\n\n[P7] (from 200 years of HMS Beagle: Charles Darwin, Galapagos, and an enduring legacy)\nCharles Darwin and the Beagle\nIn 1831 the ship was refitted for what is now its most famous voyage to survey the South American coast and the Galapagos Islands, before returning to England via the Pacific. The expedition lasted five years.\nThe Beagle was once again under FitzRoy’s command, but this time the 22-year old Charles Darwin was on board as naturalist.\nDarwin was allowed to explore inland while the ship continued to survey the coasts, assisting in his understanding of the geological changes that had happened over millennia. The results of Darwin’s collecting, analysis, and recording led him to develop his theories of evolution by natural selection – finally published in 1859 as On the Origin of Species.\nThe voyage’s legacy not only includes Darwin’s published works, but also the charts (like the one above) from surveying by FitzRoy.\n\n[P8] (from HMS Beagle - Wikipedia)\nFirst voyage (1826–1830)\n[edit]\nPringle Stokes was appointed captain of Beagle on 7 September 1825, and the ship was allocated to the surveying section of the Hydrographic Office. On 27 September 1825 The Beagle docked at Woolwich to be repaired and fitted out for her new duties. Her guns were reduced from ten cannons to six and a mizzen mast was added to improve her handling, thereby changing her from a brig to a bark (or barque).[7]\nThe Beagle set sail from Plymouth on 22 May 1826 on her first voyage, under the command of Stokes. The mission was to accompany the larger ship HMS Adventure (380 tons) on a hydrographic survey of Patagonia and Tierra del Fuego, under the overall command of the Australian Captain Phillip Parker King, commander and surveyor.[8][9]\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2466,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1914,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 8.3
+}

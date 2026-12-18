@@ -1,0 +1,745 @@
+{
+ "id": "gen-055",
+ "question": "What is the wavelength, in nanometres, of the hydrogen H-beta (n = 4 to 2) Balmer line?",
+ "category": "near_miss",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "What is the wavelength, in nanometres, of the hydrogen H-beta (n = 4 to 2) Balmer line?",
+  "wavelength nanometres hydrogen H-beta n 4 2 Balmer line"
+ ],
+ "search_calls": [
+  {
+   "provider": "tavily",
+   "query": "wavelength nanometres hydrogen H-beta n 4 2 Balmer line",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.0,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "What is the wavelength, in nanometres, of the hydrogen H-beta (n = 4 to 2) Balmer line?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.156,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "wavelength nanometres hydrogen H-beta n 4 2 Balmer line",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.438,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "What is the wavelength, in nanometres, of the hydrogen H-beta (n = 4 to 2) Balmer line?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.438,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "What is the wavelength, in nanometres, of the hydrogen H-beta (n = 4 to 2) Balmer line?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 4.203,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "wavelength nanometres hydrogen H-beta n 4 2 Balmer line",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 5.969,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "What is the wavelength, in nanometres, of the hydrogen H-beta (n = 4 to 2) Balmer line?",
+   "outcome": "results",
+   "results": 1,
+   "seconds": 12.86,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "wavelength nanometres hydrogen H-beta n 4 2 Balmer line",
+   "outcome": "results",
+   "results": 1,
+   "seconds": 18.938,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "tavily": 2,
+  "exa": 2,
+  "jina": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 12.0,
+ "search_results": {
+  "What is the wavelength, in nanometres, of the hydrogen H-beta (n = 4 to 2) Balmer line?": [
+   {
+    "rank": 1,
+    "url": "https://sc.edu/study/colleges_schools/artsandsciences/physics_and_astronomy/my_physics/200_level_laboratories/documents/2x2_lab_instructions/balmer_series_fall2018.pdf",
+    "title": "The Balmer Series",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://phys.libretexts.org/Bookshelves/Astronomy__Cosmology/Stellar_Atmospheres_%28Tatum%29/07%3A_Atomic_Spectroscopy/7.03%3A_The_Hydrogen_Spectrum",
+    "title": "7.3: The Hydrogen Spectrum",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.blkpn.com/hydrogen-balmer-lines-quantum-proof",
+    "title": "Hydrogen Balmer Lines Explained: The Visible Proof of Quantum Jumps - blkpn.com",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Balmer_series",
+    "title": "Balmer series",
+    "provider": "jina"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Glossary_of_physics",
+    "title": "Glossary of physics",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://dictionary.obspm.fr/terms/h-beta/",
+    "title": "H-beta — An Etymological Dictionary of Astronomy and Astrophysics",
+    "provider": "exa"
+   }
+  ],
+  "wavelength nanometres hydrogen H-beta n 4 2 Balmer line": [
+   {
+    "rank": 1,
+    "url": "https://sc.edu/study/colleges_schools/artsandsciences/physics_and_astronomy/my_physics/200_level_laboratories/documents/2x2_lab_instructions/balmer_series_fall2018.pdf",
+    "title": "The Balmer Series",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://chemed.chem.purdue.edu/genchem/topicreview/bp/ch6/orig_bohr.html",
+    "title": "Emission Spectrum of Hydrogen",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.numerade.com/ask/question/2below-are-the-balmer-spectral-lines-of-hydrogen-transition-of-3-2-4-2-52-6-2-72-8-2-92-name-h-aba-ah-ba-h-ba-yh-5ba-h-eba-e-h-zbaz-h-nba-n-wavelength-nm2-6563-4861-4341-4102-3970-3889-3835--22948",
+    "title": "2. Below are the Balmer spectral lines of...",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Balmer_series",
+    "title": "Balmer series",
+    "provider": "jina"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Glossary_of_physics",
+    "title": "Glossary of physics",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.phys.nthu.edu.tw/~gplab/file/English/Spring%20semester/Lab%2023%20Spectrum%20of%20atomic%20hydrogen%20and%20Planck%20constant_en%20(2023).pdf",
+    "title": "Spectrum of Atomic Hydrogen and Planck Constant",
+    "provider": "exa"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://en.wikipedia.org/wiki/Balmer_series",
+   "site": "en.wikipedia.org",
+   "title": "Balmer series",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 7749
+  },
+  {
+   "rank": 2,
+   "url": "https://www.numerade.com/ask/question/2below-are-the-balmer-spectral-lines-of-hydrogen-transition-of-3-2-4-2-52-6-2-72-8-2-92-name-h-aba-ah-ba-h-ba-yh-5ba-h-eba-e-h-zbaz-h-nba-n-wavelength-nm2-6563-4861-4341-4102-3970-3889-3835--22948",
+   "site": "numerade.com",
+   "title": "2. Below are the Balmer spectral lines of...",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2207
+  },
+  {
+   "rank": 3,
+   "url": "https://dictionary.obspm.fr/terms/h-beta/",
+   "site": "dictionary.obspm.fr",
+   "title": "H-beta — An Etymological Dictionary of Astronomy and Astrophysics",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 332
+  },
+  {
+   "rank": 4,
+   "url": "https://www.blkpn.com/hydrogen-balmer-lines-quantum-proof",
+   "site": "blkpn.com",
+   "title": "Hydrogen Balmer Lines Explained: The Visible Proof of Quantum Jumps - blkpn.com",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 18347
+  },
+  {
+   "rank": 5,
+   "url": "https://phys.libretexts.org/Bookshelves/Astronomy__Cosmology/Stellar_Atmospheres_%28Tatum%29/07%3A_Atomic_Spectroscopy/7.03%3A_The_Hydrogen_Spectrum",
+   "site": "phys.libretexts.org",
+   "title": "7.3: The Hydrogen Spectrum",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 5860
+  },
+  {
+   "rank": 6,
+   "url": "https://sc.edu/study/colleges_schools/artsandsciences/physics_and_astronomy/my_physics/200_level_laboratories/documents/2x2_lab_instructions/balmer_series_fall2018.pdf",
+   "site": "sc.edu",
+   "title": "The Balmer Series",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 4673
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/Glossary_of_physics",
+   "site": "en.wikipedia.org",
+   "title": "Glossary of physics",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 80581
+  },
+  {
+   "rank": 8,
+   "url": "https://chemed.chem.purdue.edu/genchem/topicreview/bp/ch6/orig_bohr.html",
+   "site": "chemed.chem.purdue.edu",
+   "title": "Emission Spectrum of Hydrogen",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 11544
+  },
+  {
+   "rank": 9,
+   "url": "https://www.phys.nthu.edu.tw/~gplab/file/English/Spring%20semester/Lab%2023%20Spectrum%20of%20atomic%20hydrogen%20and%20Planck%20constant_en%20(2023).pdf",
+   "site": "phys.nthu.edu.tw",
+   "title": "Spectrum of Atomic Hydrogen and Planck Constant",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Balmer_series",
+   "title": "Balmer series - Wikipedia",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 125,
+   "text": "Balmer series\n\nThe Balmer series, or Balmer lines in atomic physics, is one of a set of six named series describing the spectral line emissions of the hydrogen atom. The Balmer series is calculated using the Balmer formula, an empirical equation discovered by Johann Balmer in 1885.\nThe visible spectrum of light from hydrogen displays four wavelengths, 410 nm, 434 nm, 486 nm, and 656 nm, that correspond to emissions of photons by electrons in excited states transitioning to the quantum level described by the principal quantum number n equals 2.[1] There are several prominent ultraviolet Balmer lines with wavelengths shorter than 400 nm. The series continues with an infinite number of lines whose wavelengths asymptotically approach the limit of 364.5 nm in the ultraviolet."
+  },
+  {
+   "id": "P2",
+   "url": "https://dictionary.obspm.fr/terms/h-beta/",
+   "title": "An Etymological Dictionary of Astronomy and Astrophysics",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 64,
+   "text": "| H-beta H-betâ (#) Fr.: H-beta (Hβ)   The → Balmer series spectral line of hydrogen which results from → atomic transition between the → energy levels 2 and 4. It has a wavelength of 486.1 nm and falls in the → blue region of the → visible spectrum. See also: H, symbol of → hydrogen; beta (β), the second letter of Gk. alphabet. |"
+  },
+  {
+   "id": "P3",
+   "url": "https://www.blkpn.com/hydrogen-balmer-lines-quantum-proof",
+   "title": "Hydrogen Balmer Lines Explained: The Visible Proof of Quantum Jumps",
+   "start": 933,
+   "context": "",
+   "header": "",
+   "words": 120,
+   "text": "What Are the Hydrogen Balmer Lines?\nKey Takeaway: The Balmer lines are four distinctive spectral lines observed in the visible region of the hydrogen spectrum, providing the first critical empirical data that suggested atomic energy emissions are quantized. Their accurate measurement and subsequent mathematical description fundamentally validated the principles of atomic spectroscopy.\nThe study of light emitted by superheated or electrically excited elements reveals one of the most fundamental characteristics of matter: atoms do not radiate energy continuously. Instead, they emit light only at specific, discrete wavelengths, producing what are known as atomic emission spectra.\nThe Hydrogen Balmer Lines refer specifically to a series of these precise wavelengths that fall within the range detectable by the human eye—the visible spectrum."
+  },
+  {
+   "id": "P4",
+   "url": "https://www.blkpn.com/hydrogen-balmer-lines-quantum-proof",
+   "title": "Hydrogen Balmer Lines Explained: The Visible Proof of Quantum Jumps",
+   "start": 8914,
+   "context": "",
+   "header": "",
+   "words": 146,
+   "text": "H-alpha (Red): The Transition from n=3 to n=2\nThe H-alpha line is the brightest and most characteristic member of the Balmer series, visually defining the signature red glow of hydrogen gas. This prominent feature originates from the lowest-energy visible transition possible in the hydrogen atom, representing what is the energy transition for h-alpha.\nSpecifically, the electron falls from the third excited state ($ni=3$) down to the second energy level ($nf=2$). This quantum jump releases a photon with a highly precise wavelength of 656.3 nm, placing it firmly within the red portion of the visible emission spectrum. This line is paramount for identifying hydrogen in both terrestrial experiments and astronomical observations.\nH-beta (Aqua): The Transition from n=4 to n=2\nMoving to higher energy, the next visible line is the H-beta line, observed at 486.1 nm. This substantially shorter wavelength dictates the characteristic aqua-blue appearance of the line."
+  },
+  {
+   "id": "P5",
+   "url": "https://www.blkpn.com/hydrogen-balmer-lines-quantum-proof",
+   "title": "Hydrogen Balmer Lines Explained: The Visible Proof of Quantum Jumps",
+   "start": 17183,
+   "context": "",
+   "header": "",
+   "words": 142,
+   "text": "The difference lies solely in the electron's initial principal quantum state. The H-alpha (Hα) line is the longest wavelength and highest intensity line in the series, corresponding to the transition from n=3 down to n=2, producing a distinct red photon (656.3 nm). The H-beta (Hβ) line is the next transition, occurring when the electron falls from n=4 down to n=2, producing a shorter wavelength aqua-blue photon (486.1 nm). Both transitions end at the n=2 state, classifying them as part of the Balmer series, but the initial energy level dictates the specific color and energy of the resulting line.\nThe hydrogen Balmer lines are more than just colors in a prism; they are the visible fingerprint of quantum mechanics. Their simple mathematical relationship, described by the Rydberg formula, validated the Bohr model and provided the bedrock for modern atomic theory and astronomical spectroscopy."
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Balmer_series",
+   "title": "Balmer series - Wikipedia",
+   "start": 3222,
+   "context": "",
+   "header": "",
+   "words": 150,
+   "text": "Balmer's formula\n[edit]\nBalmer noticed that a single wavelength had a relation to every line in the hydrogen spectrum that was in the visible light region. That wavelength was 364.50682 nm. When any integer higher than 2 was squared and then divided by itself squared minus 4, then that number multiplied by 364.50682 nm (see equation below) gave the wavelength of another line in the hydrogen spectrum. By this formula, he was able to show that some measurements of lines made in his time by spectroscopy were slightly inaccurate, and his formula also predicted lines that had not yet been observed but were found later. His number also proved to be the limit of the sequence. The Balmer equation could be used to find the wavelength of the absorption/emission lines and was originally presented as follows (save for a notation change to give Balmer's constant as B):[citation needed ] where"
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Balmer_series",
+   "title": "Balmer series - Wikipedia",
+   "start": 4115,
+   "context": "",
+   "header": "",
+   "words": 140,
+   "text": "- λ is the wavelength.\n- B is a constant with the value of 3.6450682×10−7 m or 364.50682 nm.\n- m is the initial state .\n- n is the final state generally, and for the Balmer series.\nIn 1888 the physicist Johannes Rydberg generalized the Balmer equation for all transitions of hydrogen. The equation commonly used to calculate the Balmer series is a specific example of the Rydberg formula and follows as a simple reciprocal mathematical rearrangement of the formula above (conventionally using a notation of m for n as the single integral constant needed):\nwhere λ is the wavelength of the absorbed/emitted light and RH is the Rydberg constant for hydrogen. The Rydberg constant is seen to be equal to 4/B in Balmer's formula, and this value, for an infinitely heavy nucleus, is 4/3.6450682×10−7 m = 10973731.57 m−1.[3]"
+  },
+  {
+   "id": "P8",
+   "url": "https://chemed.chem.purdue.edu/genchem/topicreview/bp/ch6/orig_bohr.html",
+   "title": "Emission Spectrum of Hydrogen",
+   "start": 6459,
+   "context": "",
+   "header": "",
+   "words": 56,
+   "text": "| Practice Problem 6: Calculate the wavelength of the light given off by a hydrogen atom when an electron falls from the n = 4 to the n = 2 orbit in the Bohr model. Click here to check your answer to Practice Problem 6 Click here to see a solution to Practice Problem 6 |"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhat is the wavelength, in nanometres, of the hydrogen H-beta (n = 4 to 2) Balmer line?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Balmer series - Wikipedia)\nBalmer series\n\nThe Balmer series, or Balmer lines in atomic physics, is one of a set of six named series describing the spectral line emissions of the hydrogen atom. The Balmer series is calculated using the Balmer formula, an empirical equation discovered by Johann Balmer in 1885.\nThe visible spectrum of light from hydrogen displays four wavelengths, 410 nm, 434 nm, 486 nm, and 656 nm, that correspond to emissions of photons by electrons in excited states transitioning to the quantum level described by the principal quantum number n equals 2.[1] There are several prominent ultraviolet Balmer lines with wavelengths shorter than 400 nm. The series continues with an infinite number of lines whose wavelengths asymptotically approach the limit of 364.5 nm in the ultraviolet.\n\n[P2] (from An Etymological Dictionary of Astronomy and Astrophysics)\n| H-beta H-betâ (#) Fr.: H-beta (Hβ)   The → Balmer series spectral line of hydrogen which results from → atomic transition between the → energy levels 2 and 4. It has a wavelength of 486.1 nm and falls in the → blue region of the → visible spectrum. See also: H, symbol of → hydrogen; beta (β), the second letter of Gk. alphabet. |\n\n[P3] (from Hydrogen Balmer Lines Explained: The Visible Proof of Quantum Jumps)\nWhat Are the Hydrogen Balmer Lines?\nKey Takeaway: The Balmer lines are four distinctive spectral lines observed in the visible region of the hydrogen spectrum, providing the first critical empirical data that suggested atomic energy emissions are quantized. Their accurate measurement and subsequent mathematical description fundamentally validated the principles of atomic spectroscopy.\nThe study of light emitted by superheated or electrically excited elements reveals one of the most fundamental characteristics of matter: atoms do not radiate energy continuously. Instead, they emit light only at specific, discrete wavelengths, producing what are known as atomic emission spectra.\nThe Hydrogen Balmer Lines refer specifically to a series of these precise wavelengths that fall within the range detectable by the human eye—the visible spectrum.\n\n[P4] (from Hydrogen Balmer Lines Explained: The Visible Proof of Quantum Jumps)\nH-alpha (Red): The Transition from n=3 to n=2\nThe H-alpha line is the brightest and most characteristic member of the Balmer series, visually defining the signature red glow of hydrogen gas. This prominent feature originates from the lowest-energy visible transition possible in the hydrogen atom, representing what is the energy transition for h-alpha.\nSpecifically, the electron falls from the third excited state ($ni=3$) down to the second energy level ($nf=2$). This quantum jump releases a photon with a highly precise wavelength of 656.3 nm, placing it firmly within the red portion of the visible emission spectrum. This line is paramount for identifying hydrogen in both terrestrial experiments and astronomical observations.\nH-beta (Aqua): The Transition from n=4 to n=2\nMoving to higher energy, the next visible line is the H-beta line, observed at 486.1 nm. This substantially shorter wavelength dictates the characteristic aqua-blue appearance of the line.\n\n[P5] (from Hydrogen Balmer Lines Explained: The Visible Proof of Quantum Jumps)\nThe difference lies solely in the electron's initial principal quantum state. The H-alpha (Hα) line is the longest wavelength and highest intensity line in the series, corresponding to the transition from n=3 down to n=2, producing a distinct red photon (656.3 nm). The H-beta (Hβ) line is the next transition, occurring when the electron falls from n=4 down to n=2, producing a shorter wavelength aqua-blue photon (486.1 nm). Both transitions end at the n=2 state, classifying them as part of the Balmer series, but the initial energy level dictates the specific color and energy of the resulting line.\nThe hydrogen Balmer lines are more than just colors in a prism; they are the visible fingerprint of quantum mechanics. Their simple mathematical relationship, described by the Rydberg formula, validated the Bohr model and provided the bedrock for modern atomic theory and astronomical spectroscopy.\n\n[P6] (from Balmer series - Wikipedia)\nBalmer's formula\n[edit]\nBalmer noticed that a single wavelength had a relation to every line in the hydrogen spectrum that was in the visible light region. That wavelength was 364.50682 nm. When any integer higher than 2 was squared and then divided by itself squared minus 4, then that number multiplied by 364.50682 nm (see equation below) gave the wavelength of another line in the hydrogen spectrum. By this formula, he was able to show that some measurements of lines made in his time by spectroscopy were slightly inaccurate, and his formula also predicted lines that had not yet been observed but were found later. His number also proved to be the limit of the sequence. The Balmer equation could be used to find the wavelength of the absorption/emission lines and was originally presented as follows (save for a notation change to give Balmer's constant as B):[citation needed ] where\n\n[P7] (from Balmer series - Wikipedia)\n- λ is the wavelength.\n- B is a constant with the value of 3.6450682×10−7 m or 364.50682 nm.\n- m is the initial state .\n- n is the final state generally, and for the Balmer series.\nIn 1888 the physicist Johannes Rydberg generalized the Balmer equation for all transitions of hydrogen. The equation commonly used to calculate the Balmer series is a specific example of the Rydberg formula and follows as a simple reciprocal mathematical rearrangement of the formula above (conventionally using a notation of m for n as the single integral constant needed):\nwhere λ is the wavelength of the absorbed/emitted light and RH is the Rydberg constant for hydrogen. The Rydberg constant is seen to be equal to 4/B in Balmer's formula, and this value, for an infinitely heavy nucleus, is 4/3.6450682×10−7 m = 10973731.57 m−1.[3]\n\n[P8] (from Emission Spectrum of Hydrogen)\n| Practice Problem 6: Calculate the wavelength of the light given off by a hydrogen atom when an electron falls from the n = 4 to the n = 2 orbit in the Bohr model. Click here to check your answer to Practice Problem 6 Click here to see a solution to Practice Problem 6 |\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 1960,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1408,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 25.4
+}

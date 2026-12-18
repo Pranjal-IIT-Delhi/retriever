@@ -290,3 +290,117 @@ def test_the_assumption_reads_a_table_passage_as_row_sentences():
                   docs={doc.url: doc})
     (claim,) = passage_claims(shown)
     assert claim.row_sentence == claim.quote and "Order: 13; Name: Mohammad Nawaz Khokhar" in claim.quote
+
+
+# One page, two facts: the passage answering the follow-up sits on the page round 1 read
+STUDIO = ("Alpha Engine history.\n\n"
+          "The Alpha Engine was first released in March 2019 by the Northwind group after four years of work "
+          "on its physics core, and it is written mostly in Rust for game studios.\n\n"
+          "Northwind group background.\n\n"
+          "The Northwind group was founded by Ada Lindqvist in Uppsala in 2009 and it makes tools for "
+          "game studios, employing about forty people across two offices today.")
+STUDIO_PAGES = {**PAGES, "https://s.org/studio": Document(url="https://s.org/studio", title="Studio", text=STUDIO),
+                "https://other.org/misc": Document(url="https://other.org/misc", title="Misc",
+                                                   text="Misc notes.\nNothing about engines or founders here at all.")}
+
+
+async def run_studio(settings, handler, results, question):
+    llm = FakeLLM({"RoundReply": handler})
+    tools = FakeTools(results, STUDIO_PAGES)
+    report = await ResearchPipeline(settings, llm=llm, tools=tools, on_event=lambda k, m: None).run(question)
+    return report, llm, tools
+
+
+def studio_handler(follow_up):
+    def handler(user):
+        if "founded by Ada" in user:
+            return reply(facts=[("F1", pid(user, "founded by Ada"), "The Northwind group was founded by Ada Lindqvist")],
+                         tldr="Ada Lindqvist founded the Northwind group.", tldr_claims=["F1", "C1"])
+        if "[P1]" in user:
+            return reply(facts=[("F1", pid(user, "March 2019"), "first released in March 2019 by the Northwind group")],
+                         tldr="The Northwind group released the Alpha Engine.", tldr_claims=["F1"],
+                         follow_ups=[follow_up])
+        return reply()  # shown nothing that answers
+    return handler
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("earlier", [True, False])
+async def test_a_follow_up_chooses_from_the_pages_an_earlier_round_read(rounds, earlier):
+    """gen-027/107/126 (2026-12-17): round 1 read the second hop's page (Röntgen's, Pelli's, Utzon's
+    biography) but ranked the birthplace passage low against the first question. The follow-up ranks
+    that page's passages against its own question, even when its search brings nothing new."""
+    rounds.passages_per_subquestion = 1  # round 1 shows one passage of the page
+    rounds.whole_page_words = 0
+    rounds.passage_words = 40
+    rounds.rerank_earlier_pages = earlier
+    question = "When was the Alpha Engine released, and who founded its maker?"
+    follow_up = "Who founded the Northwind group?"
+    results = {question: [SearchHit(url="https://s.org/studio", title="Studio")],
+               follow_up: [SearchHit(url="https://other.org/misc", title="Misc")]}  # the follow-up's search misses
+    report, llm, _ = await run_studio(rounds, studio_handler(follow_up), results, question)
+    first = llm.calls[0][1]
+    assert "March 2019" in first and "founded by Ada" not in first  # round 1 exactly as before
+    if earlier:
+        assert len(llm.calls) == 2 and "founded by Ada" in llm.calls[1][1]
+        assert report.draft.tldr.claims == ["C2", "C1"]
+        assert report.findings[1].pages_read == ["https://other.org/misc"]  # pages read in that round only
+    else:  # as before: the follow-up chooses from its own page only, which does not answer
+        assert len(llm.calls) == 2 and "founded by Ada" not in llm.calls[1][1] and "Misc notes" in llm.calls[1][1]
+        assert report.draft.tldr.claims == ["C1"]
+
+
+@pytest.mark.asyncio
+async def test_a_follow_up_whose_search_returns_nothing_still_chooses_from_earlier_pages(rounds):
+    rounds.passages_per_subquestion = 1
+    rounds.whole_page_words = 0
+    rounds.passage_words = 40
+    question = "When was the Alpha Engine released, and who founded its maker?"
+    follow_up = "Who founded the Northwind group?"
+    results = {question: [SearchHit(url="https://s.org/studio", title="Studio")]}  # no results for the follow-up
+    report, llm, _ = await run_studio(rounds, studio_handler(follow_up), results, question)
+    assert len(llm.calls) == 2 and "founded by Ada" in llm.calls[1][1]
+    assert report.findings[1].status == "answered"
+
+
+@pytest.mark.asyncio
+async def test_parallel_follow_ups_see_the_same_earlier_pages_not_each_others(rounds):
+    """Follow-ups of one round run together: each chooses from the earlier rounds' pages and its own,
+    never from a sibling's, so what it sees does not depend on which one finished reading first."""
+    rounds.max_followups_per_round = 2
+    question = "Who made the Alpha and Beta engines?"
+    ups = ["Who founded the Northwind group?", "When did Beta Engine ship?"]
+
+    def handler(user):
+        if "[P1]" in user:
+            return reply(facts=[("F1", "P1", "first released in March 2019 by the Northwind group")],
+                         tldr="Northwind made Alpha.", tldr_claims=["F1"], follow_ups=ups)
+        return reply()
+
+    results = {question: hits("https://a.org/alpha"), ups[0]: hits("https://n.org/northwind"),
+               ups[1]: hits("https://b.org/beta")}
+    report, _, _, _ = await run(rounds, handler, results, question)
+    steps = [t for t in report.stats.timings if t["step"] == "passages"]
+    assert [t["pages"] for t in steps] == [1, 2, 2]  # round 1; each follow-up: its own page + round 1's
+    assert [t["earlier_pages"] for t in steps] == [0, 1, 1]
+
+
+@pytest.mark.asyncio
+async def test_failed_pages_are_forgotten_only_before_a_later_round(rounds, monkeypatch):
+    import retriever.rounds as rounds_module
+
+    calls = []
+    monkeypatch.setattr(rounds_module, "forget_failures", lambda ctx: calls.append(ctx.stats.llm_calls) or [])
+    question = "Who founded the group that released the Alpha Engine?"
+    follow_up = "Who founded the Northwind group?"
+
+    def handler(user):
+        if "founded by Ada" not in user:
+            return reply(facts=[("F1", pid(user, "March 2019"), "first released in March 2019 by the Northwind group")],
+                         tldr="Northwind.", tldr_claims=["F1"], follow_ups=[follow_up])
+        return reply(facts=[("F1", pid(user, "founded by Ada"), "The Northwind group was founded by Ada Lindqvist")],
+                     tldr="Ada Lindqvist.", tldr_claims=["F1"])
+
+    results = {question: hits("https://a.org/alpha"), follow_up: hits("https://n.org/northwind")}
+    await run(rounds, handler, results, question)
+    assert calls == [1]  # once, after round 1's model call: never before round 1

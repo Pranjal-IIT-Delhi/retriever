@@ -1,0 +1,721 @@
+{
+ "id": "gen-027",
+ "question": "In which town was the first winner of the Nobel Prize in Physics born?",
+ "category": "multi_hop",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "In which town was the first winner of the Nobel Prize in Physics born?",
+  "town first winner Nobel Prize Physics born"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "In which town was the first winner of the Nobel Prize in Physics born?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.399,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "In which town was the first winner of the Nobel Prize in Physics born?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.289,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "town first winner Nobel Prize Physics born",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.296,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "town first winner Nobel Prize Physics born",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 44.878,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "ddgs": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 1,
+ "wikimedia_wait_seconds": 44.0,
+ "search_results": {
+  "In which town was the first winner of the Nobel Prize in Physics born?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/List_of_Jewish_Nobel_laureates",
+    "title": "List of Jewish Nobel laureates",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.nobelprize.org/prizes/physics/1954/born/biographical/",
+    "title": "Max Born – Biographical - NobelPrize.org",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/List_of_nominees_for_the_Nobel_Prize_in_Physics",
+    "title": "List of nominees for the Nobel Prize in Physics",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Donna_Strickland",
+    "title": "Donna Strickland - Wikipedia",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/List_of_Nobel_laureates_in_Physics",
+    "title": "List of Nobel laureates in Physics",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.tripletrad.com/nobel-prize-immigrants/",
+    "title": "Immigrant Nobel Prize Winners: 143 of America's 412 Prizes",
+    "provider": "ddgs"
+   }
+  ],
+  "town first winner Nobel Prize Physics born": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/List_of_Jewish_Nobel_laureates",
+    "title": "List of Jewish Nobel laureates",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.nobelprize.org/",
+    "title": "The official website of the Nobel Prize - NobelPrize.org",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/List_of_nominees_for_the_Nobel_Prize_in_Physics",
+    "title": "List of nominees for the Nobel Prize in Physics",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Nobel_Prize_in_Physics",
+    "title": "Nobel Prize in Physics - Wikipedia",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/List_of_Christian_Nobel_laureates",
+    "title": "List of Christian Nobel laureates",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://simple.wikipedia.org/wiki/Wilhelm_Röntgen",
+    "title": "Wilhelm Röntgen - Simple English Wikipedia, the free encyclopedia",
+    "provider": "ddgs"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.nobelprize.org/prizes/physics/1954/born/biographical/",
+   "site": "nobelprize.org",
+   "title": "Max Born – Biographical - NobelPrize.org",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 2,
+   "url": "https://en.wikipedia.org/wiki/Nobel_Prize_in_Physics",
+   "site": "en.wikipedia.org",
+   "title": "Nobel Prize in Physics - Wikipedia",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 14728
+  },
+  {
+   "rank": 3,
+   "url": "https://simple.wikipedia.org/wiki/Wilhelm_Röntgen",
+   "site": "simple.wikipedia.org",
+   "title": "Wilhelm Röntgen - Simple English Wikipedia, the free encyclopedia",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 4,
+   "url": "https://en.wikipedia.org/wiki/List_of_Nobel_laureates_in_Physics",
+   "site": "en.wikipedia.org",
+   "title": "List of Nobel laureates in Physics",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 47844
+  },
+  {
+   "rank": 5,
+   "url": "https://en.wikipedia.org/wiki/Donna_Strickland",
+   "site": "en.wikipedia.org",
+   "title": "Donna Strickland - Wikipedia",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 17554
+  },
+  {
+   "rank": 6,
+   "url": "https://www.tripletrad.com/nobel-prize-immigrants/",
+   "site": "tripletrad.com",
+   "title": "Immigrant Nobel Prize Winners: 143 of America's 412 Prizes",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/List_of_nominees_for_the_Nobel_Prize_in_Physics",
+   "site": "en.wikipedia.org",
+   "title": "List of nominees for the Nobel Prize in Physics",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 243249
+  },
+  {
+   "rank": 8,
+   "url": "https://en.wikipedia.org/wiki/List_of_Christian_Nobel_laureates",
+   "site": "en.wikipedia.org",
+   "title": "List of Christian Nobel laureates",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 71636
+  },
+  {
+   "rank": 9,
+   "url": "https://www.nobelprize.org/",
+   "site": "nobelprize.org",
+   "title": "The official website of the Nobel Prize - NobelPrize.org",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 10,
+   "url": "https://en.wikipedia.org/wiki/List_of_Jewish_Nobel_laureates",
+   "site": "en.wikipedia.org",
+   "title": "List of Jewish Nobel laureates",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Nobel_Prize_in_Physics",
+   "title": "Nobel Prize in Physics - Wikipedia",
+   "start": 1195,
+   "context": "",
+   "header": "",
+   "words": 82,
+   "text": "The first Nobel Prize in Physics was awarded to German physicist Wilhelm Röntgen in recognition of the extraordinary services he rendered by the discovery of X-rays.[2] This award is administered by the Nobel Foundation and is widely regarded as the most prestigious award that a scientist can receive in physics.[3] It is presented in Stockholm at an annual ceremony on 10 December, the anniversary of Nobel's death. As of 2026[update], a total of 230 people have been awarded the prize.[4]\nBackground\n[edit]"
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/List_of_Nobel_laureates_in_Physics",
+   "title": "List of Nobel laureates in Physics - Wikipedia",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 166,
+   "text": "List of Nobel laureates in Physics\n \n\nThe Nobel Prize in Physics (Swedish: Nobelpriset i fysik) is awarded annually by the Royal Swedish Academy of Sciences to scientists in the various fields of physics. It is one of the five Nobel Prizes established by the 1895 will of Alfred Nobel (who died in 1896), awarded for outstanding contributions in physics.[1] As dictated by Nobel's will, the award is administered by the Nobel Foundation and awarded by the Royal Swedish Academy of Sciences.[2] The award is presented in Stockholm at an annual ceremony on 10 December, the anniversary of Nobel's death.[3] Each recipient receives a medal, a diploma and a monetary award prize that has varied throughout the years.[4]\nStatistics\n[edit]\nThe Nobel Prize in Physics has been awarded to 229 individuals as of 2025.[5] The first prize in physics was awarded in 1901 to Wilhelm Conrad Röntgen, of Germany, who received 150,782 SEK. John Bardeen is the only laureate to win the prize twice—in 1956 and 1972."
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Nobel_Prize_in_Physics",
+   "title": "Nobel Prize in Physics - Wikipedia",
+   "start": 453,
+   "context": "",
+   "header": "",
+   "words": 127,
+   "text": "The Nobel Prize in Physics[a] is an annual award given by the Royal Swedish Academy of Sciences for those who have made the most outstanding contributions to humankind in the field of physics. It is one of the five Nobel Prizes established by the will of Alfred Nobel in 1895 and awarded since 1901, the others being the Nobel Prize in Chemistry, Nobel Prize in Literature, Nobel Peace Prize, and Nobel Prize in Physiology or Medicine. Physics is traditionally the first award presented in the Nobel Prize ceremony.\nThe prize consists of a medal along with a diploma and a certificate for the monetary award. The front side of the medal displays the same profile of Alfred Nobel depicted on the medals for Physics, Chemistry, and Literature."
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/List_of_nominees_for_the_Nobel_Prize_in_Physics",
+   "title": "List of nominees for the Nobel Prize in Physics - Wikipedia",
+   "start": 84092,
+   "context": "1950–1959",
+   "header": "| Picture | Name | Born | Died | Years Nominated | Notes | \n|---|---|---|---|---|---|",
+   "words": 196,
+   "text": "|  | Robert Hofstadter | February 5, 1915 New York City, United States | November 17, 1990 Stanford, California, United States | 1958, 1959, 1960, 1961 | [401]Shared the 1961 Nobel Prize in Physics “for his pioneering studies of electron scattering in atomic nuclei and for his thereby achieved discoveries concerning the structure of the nucleons” with R.L.Mössbauer. | \n|  | Charles H. Townes | July 28, 1915 Greenville, South Carolina, United States | January 27, 2015 Oakland, California, United States | 1958, 1959, 1960, 1961, 1962, 1963, 1964, 1965 | [402]Shared the 1964 Nobel Prize in Physics with Al.M.Prokhorov and N.G.Basov “for fundamental work in the field of quantum electronics, which has led to the construction of oscillators and amplifiers based on the maser-laser principle” | \n|  | Abdus Salam | January 29, 1926 Jhang, now Pakistan | November 21, 1996 Oxford, United Kingdom | 1958, 1966, 1967, 1968, 1969, 1970, 1971, 1972, 1973, 1974, 1975 | [403]Shared the 1979 Nobel Prize in Physics with St.Weinberg and Sh.L.Glashow “for their contributions to the theory of the unified weak and electromagnetic interaction between elementary particles, including, inter alia, the prediction of the weak neutral current”}} |"
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/List_of_nominees_for_the_Nobel_Prize_in_Physics",
+   "title": "List of nominees for the Nobel Prize in Physics - Wikipedia",
+   "start": 91110,
+   "context": "1960–1969",
+   "header": "| Picture | Name | Born | Died | Years Nominated | Notes | \n|---|---|---|---|---|---|",
+   "words": 217,
+   "text": "| 1960 |  |  |  |  |  | \n|  | Alexander Prokhorov | July 11, 1916 Peeramon, Queensland, Australia | January 8, 2002 Moscow, Russia | 1960, 1962, 1963, 1964 | [438] Shared the 1964 Nobel Prize in Physics with Ch.H.Townes “for fundamental work in the field of quantum electronics, which has led to the construction of oscillators and amplifiers based on the maser-laser principle” [439] | \n|  | Nikolay Basov | December 14, 1922 Usman, Russian Empire | July 1, 2001 Moscow, Russia |  |  | \n|  | Murray Gell-Mann | September 15, 1929 Manhattan, New York City, United States | May 24, 2019 Santa Fe, New Mexico, United States | 1960, 1961, 1964, 1965, 1966, 1967, 1968, 1969 | [440]Won the 1969 Nobel Prize in Physics “for his contributions and discoveries concerning the classification of elementary particles and their interactions” | \n|  | Abraham Pais | May 19, 1918 Amsterdam, Netherlands | July 28, 2000 Copenhagen, Denmark | 1960, 1968 | Nominated jointly with M.Gell-Mann only.[441] | \n|  | Nicolaas Bloembergen | March 11, 1920 Dordrecht, Netherlands | September 5, 2017 Tucson, Arizona, United States | 1960, 1962, 1963, 1969, 1972, 1973, 1974 | [442]Shared the 1981 Nobel Prize in Physics with A.L.Schawlow “for their contribution to the development of laser spectroscopy” and K.M.B.Siegbahn |"
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/List_of_nominees_for_the_Nobel_Prize_in_Physics",
+   "title": "List of nominees for the Nobel Prize in Physics - Wikipedia",
+   "start": 1021,
+   "context": "",
+   "header": "",
+   "words": 145,
+   "text": "From 1901 to 1974, 672 scientists were nominated for the prize, 100 of which were awarded either jointly or individually. 30 more scientists from these nominees were awarded after 1974. Of the 13 women nominees, only two were awarded the prize in physics. The first woman to be nominated was Marie Curie in 1902 by German scientist Emil Warburg and French mathematician Gaston Darboux, and she won the prize the next year. She is the only woman to win a Nobel Prize twice: Physics (1903) and Chemistry (1911).[3] Besides 27 and 3 scientists from these nominees won the prizes in Chemistry (including two more women) and in Physiology or Medicine correspondingly (including years after 1974). Only one informal corporation - the Nuclear scientists (1946 and 1947) and three organizations: CERN (1970 and 1975), Brookhaven National Laboratory(1975) and SLAC National Accelerator Laboratory (1975) have been nominated."
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/List_of_Nobel_laureates_in_Physics",
+   "title": "List of Nobel laureates in Physics - Wikipedia",
+   "start": 999,
+   "context": "",
+   "header": "",
+   "words": 125,
+   "text": "William Lawrence Bragg was the youngest Nobel laureate in physics; he won the prize in 1915 at the age of 25. He was also the youngest laureate for any Nobel prize until 2014 (when Malala Yousafzai won the Nobel Peace Prize at the age of 17).[6] The oldest Nobel Prize laureate in physics was Arthur Ashkin who was 96 years old when he was awarded the prize in 2018.[7]\nOnly five women have won the prize: Maria Skłodowska-Curie (1903), Maria Goeppert-Mayer (1963), Donna Strickland (2018), Andrea Ghez (2020), and Anne L'Huillier (2023).[8] Before L'Huillier, each woman only ever received a quarter share of the prize, although Maria Skłodowska-Curie did receive an unshared Nobel prize in chemistry in 1911. In 2023, L'Huillier received a one-third share."
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/List_of_Nobel_laureates_in_Physics",
+   "title": "List of Nobel laureates in Physics - Wikipedia",
+   "start": 1758,
+   "context": "",
+   "header": "",
+   "words": 126,
+   "text": "There have been six years for which the Nobel Prize in Physics was not awarded (1916, 1931, 1934, 1940–1942). There were also nine years for which the Nobel Prize in Physics was delayed for one year:\n- The 1914 prize awarded to Max von Laue was announced only in November 1915.[9]\n- The Prize was not awarded in 1917, as the Nobel Committee for Physics decided that none of that year's nominations met the necessary criteria, but was awarded to Charles Glover Barkla in 1918 and counted as the 1917 prize.[10]\n- This precedent was followed for the 1918 prize awarded to Max Planck in 1919,[11]\n- the 1921 prize awarded to Albert Einstein in 1922,[12]\n- the 1924 prize awarded to Manne Siegbahn in 1925,[13]"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nIn which town was the first winner of the Nobel Prize in Physics born?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Nobel Prize in Physics - Wikipedia)\nThe first Nobel Prize in Physics was awarded to German physicist Wilhelm Röntgen in recognition of the extraordinary services he rendered by the discovery of X-rays.[2] This award is administered by the Nobel Foundation and is widely regarded as the most prestigious award that a scientist can receive in physics.[3] It is presented in Stockholm at an annual ceremony on 10 December, the anniversary of Nobel's death. As of 2026[update], a total of 230 people have been awarded the prize.[4]\nBackground\n[edit]\n\n[P2] (from List of Nobel laureates in Physics - Wikipedia)\nList of Nobel laureates in Physics\n \n\nThe Nobel Prize in Physics (Swedish: Nobelpriset i fysik) is awarded annually by the Royal Swedish Academy of Sciences to scientists in the various fields of physics. It is one of the five Nobel Prizes established by the 1895 will of Alfred Nobel (who died in 1896), awarded for outstanding contributions in physics.[1] As dictated by Nobel's will, the award is administered by the Nobel Foundation and awarded by the Royal Swedish Academy of Sciences.[2] The award is presented in Stockholm at an annual ceremony on 10 December, the anniversary of Nobel's death.[3] Each recipient receives a medal, a diploma and a monetary award prize that has varied throughout the years.[4]\nStatistics\n[edit]\nThe Nobel Prize in Physics has been awarded to 229 individuals as of 2025.[5] The first prize in physics was awarded in 1901 to Wilhelm Conrad Röntgen, of Germany, who received 150,782 SEK. John Bardeen is the only laureate to win the prize twice—in 1956 and 1972.\n\n[P3] (from Nobel Prize in Physics - Wikipedia)\nThe Nobel Prize in Physics[a] is an annual award given by the Royal Swedish Academy of Sciences for those who have made the most outstanding contributions to humankind in the field of physics. It is one of the five Nobel Prizes established by the will of Alfred Nobel in 1895 and awarded since 1901, the others being the Nobel Prize in Chemistry, Nobel Prize in Literature, Nobel Peace Prize, and Nobel Prize in Physiology or Medicine. Physics is traditionally the first award presented in the Nobel Prize ceremony.\nThe prize consists of a medal along with a diploma and a certificate for the monetary award. The front side of the medal displays the same profile of Alfred Nobel depicted on the medals for Physics, Chemistry, and Literature.\n\n[P4] (from List of nominees for the Nobel Prize in Physics - Wikipedia; 1950–1959)\n| Picture | Name | Born | Died | Years Nominated | Notes | \n|---|---|---|---|---|---|\n|  | Robert Hofstadter | February 5, 1915 New York City, United States | November 17, 1990 Stanford, California, United States | 1958, 1959, 1960, 1961 | [401]Shared the 1961 Nobel Prize in Physics “for his pioneering studies of electron scattering in atomic nuclei and for his thereby achieved discoveries concerning the structure of the nucleons” with R.L.Mössbauer. | \n|  | Charles H. Townes | July 28, 1915 Greenville, South Carolina, United States | January 27, 2015 Oakland, California, United States | 1958, 1959, 1960, 1961, 1962, 1963, 1964, 1965 | [402]Shared the 1964 Nobel Prize in Physics with Al.M.Prokhorov and N.G.Basov “for fundamental work in the field of quantum electronics, which has led to the construction of oscillators and amplifiers based on the maser-laser principle” | \n|  | Abdus Salam | January 29, 1926 Jhang, now Pakistan | November 21, 1996 Oxford, United Kingdom | 1958, 1966, 1967, 1968, 1969, 1970, 1971, 1972, 1973, 1974, 1975 | [403]Shared the 1979 Nobel Prize in Physics with St.Weinberg and Sh.L.Glashow “for their contributions to the theory of the unified weak and electromagnetic interaction between elementary particles, including, inter alia, the prediction of the weak neutral current”}} |\n\n[P5] (from List of nominees for the Nobel Prize in Physics - Wikipedia; 1960–1969)\n| Picture | Name | Born | Died | Years Nominated | Notes | \n|---|---|---|---|---|---|\n| 1960 |  |  |  |  |  | \n|  | Alexander Prokhorov | July 11, 1916 Peeramon, Queensland, Australia | January 8, 2002 Moscow, Russia | 1960, 1962, 1963, 1964 | [438] Shared the 1964 Nobel Prize in Physics with Ch.H.Townes “for fundamental work in the field of quantum electronics, which has led to the construction of oscillators and amplifiers based on the maser-laser principle” [439] | \n|  | Nikolay Basov | December 14, 1922 Usman, Russian Empire | July 1, 2001 Moscow, Russia |  |  | \n|  | Murray Gell-Mann | September 15, 1929 Manhattan, New York City, United States | May 24, 2019 Santa Fe, New Mexico, United States | 1960, 1961, 1964, 1965, 1966, 1967, 1968, 1969 | [440]Won the 1969 Nobel Prize in Physics “for his contributions and discoveries concerning the classification of elementary particles and their interactions” | \n|  | Abraham Pais | May 19, 1918 Amsterdam, Netherlands | July 28, 2000 Copenhagen, Denmark | 1960, 1968 | Nominated jointly with M.Gell-Mann only.[441] | \n|  | Nicolaas Bloembergen | March 11, 1920 Dordrecht, Netherlands | September 5, 2017 Tucson, Arizona, United States | 1960, 1962, 1963, 1969, 1972, 1973, 1974 | [442]Shared the 1981 Nobel Prize in Physics with A.L.Schawlow “for their contribution to the development of laser spectroscopy” and K.M.B.Siegbahn |\n\n[P6] (from List of nominees for the Nobel Prize in Physics - Wikipedia)\nFrom 1901 to 1974, 672 scientists were nominated for the prize, 100 of which were awarded either jointly or individually. 30 more scientists from these nominees were awarded after 1974. Of the 13 women nominees, only two were awarded the prize in physics. The first woman to be nominated was Marie Curie in 1902 by German scientist Emil Warburg and French mathematician Gaston Darboux, and she won the prize the next year. She is the only woman to win a Nobel Prize twice: Physics (1903) and Chemistry (1911).[3] Besides 27 and 3 scientists from these nominees won the prizes in Chemistry (including two more women) and in Physiology or Medicine correspondingly (including years after 1974). Only one informal corporation - the Nuclear scientists (1946 and 1947) and three organizations: CERN (1970 and 1975), Brookhaven National Laboratory(1975) and SLAC National Accelerator Laboratory (1975) have been nominated.\n\n[P7] (from List of Nobel laureates in Physics - Wikipedia)\nWilliam Lawrence Bragg was the youngest Nobel laureate in physics; he won the prize in 1915 at the age of 25. He was also the youngest laureate for any Nobel prize until 2014 (when Malala Yousafzai won the Nobel Peace Prize at the age of 17).[6] The oldest Nobel Prize laureate in physics was Arthur Ashkin who was 96 years old when he was awarded the prize in 2018.[7]\nOnly five women have won the prize: Maria Skłodowska-Curie (1903), Maria Goeppert-Mayer (1963), Donna Strickland (2018), Andrea Ghez (2020), and Anne L'Huillier (2023).[8] Before L'Huillier, each woman only ever received a quarter share of the prize, although Maria Skłodowska-Curie did receive an unshared Nobel prize in chemistry in 1911. In 2023, L'Huillier received a one-third share.\n\n[P8] (from List of Nobel laureates in Physics - Wikipedia)\nThere have been six years for which the Nobel Prize in Physics was not awarded (1916, 1931, 1934, 1940–1942). There were also nine years for which the Nobel Prize in Physics was delayed for one year:\n- The 1914 prize awarded to Max von Laue was announced only in November 1915.[9]\n- The Prize was not awarded in 1917, as the Nobel Committee for Physics decided that none of that year's nominations met the necessary criteria, but was awarded to Charles Glover Barkla in 1918 and counted as the 1917 prize.[10]\n- This precedent was followed for the 1918 prize awarded to Max Planck in 1919,[11]\n- the 1921 prize awarded to Albert Einstein in 1922,[12]\n- the 1924 prize awarded to Manne Siegbahn in 1925,[13]\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2653,
+ "input_tokens_system": 552,
+ "input_tokens_user": 2101,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 54.7
+}
