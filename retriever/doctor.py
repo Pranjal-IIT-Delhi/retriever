@@ -95,8 +95,8 @@ async def run_checks(settings: Settings) -> list[Check]:
         # 3b. Whether search may scrape result pages (web_scraping)
         note = scraping_note(settings)
         checks.append(Check("Web scraping", "warn" if note else "info", SCRAPING_MODES[settings.web_scraping],
-                            note or "Change it with `retriever config set web_scraping on|off|auto` or /scraping in "
-                            "the console"))
+                            note or "Change it with `retriever config set web_scraping on|off|auto`, or type "
+                            "`scraping off` in the console"))
 
         # 4. Who Wikimedia is told is asking (its User-Agent policy and rate-limit tiers)
         if settings.wikimedia_contact.strip():

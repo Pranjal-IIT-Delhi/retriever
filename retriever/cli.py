@@ -303,7 +303,7 @@ def _ask(argv: list[str]) -> None:
     parser = argparse.ArgumentParser(
         prog="retriever",
         description="Answers where every sentence links to a verified, highlighted quote.",
-        epilog="With no question: the console, where /help lists commands to see and change settings. "
+        epilog="With no question: the console, where `guide` shows your settings and how to change them. "
         "Other commands: `retriever add <folder>`, `retriever folders`, `retriever config`, `retriever web`, "
         "`retriever setup`, `retriever doctor`.",
     )
@@ -330,7 +330,7 @@ def _ask(argv: list[str]) -> None:
         if not Path(folder).expanduser().is_dir():
             console.print(f"[red]Not a folder: {folder}[/red]")
             sys.exit(2)
-    # flags are this session's changes: in the console, /settings shows them as such and /save keeps them
+    # flags are this session's changes: in the console, guide marks them and save keeps them
     session = {k: v for k, v in (("budget", args.budget), ("sources", args.sources)) if v is not None}
     if args.folder:
         session["folders"] = [*load_settings().folders, *(normalize_folder(f) for f in args.folder)]
@@ -456,7 +456,7 @@ def _config_command(argv: list[str]) -> None:
         elif not args.name:
             raise edit.SettingError(f"Usage: retriever config {args.action} NAME" + (" VALUE" if args.action == "set" else ""))
         elif args.action == "get":
-            repl.cmd_get([args.name])
+            repl.cmd_show([args.name])
         elif args.action == "unset":
             repl.cmd_unset([args.name])
         else:

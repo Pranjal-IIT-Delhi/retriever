@@ -1,51 +1,124 @@
 """The console: `retriever` with no question.
 
-Type a question to research it, or a command that starts with `/` to see and change settings
-without editing files. A change lasts for the session until `/save` writes it to the user config
-file (the one `retriever setup` writes). Line editing and Tab completion of commands and setting
-names come from the standard library's readline where it exists (Linux, macOS); Windows gets the
-same console without completion.
+Type a question to research it, or a command to see and change settings without editing files:
+`guide` shows the settings that matter and how to change them. Commands are plain words, no slash
+(`scraping off`, `budget large`, `save`); `/scraping off` works too.
+
+A line is a command only when its first word is a command and the rest has that command's shape
+(`scraping` alone or with one word, `set` followed by a real setting's name, `write` followed by a
+file name...), and it does not end with "?". Anything else is a question: "set theory in one
+paragraph" and "mode of transport in Delhi?" are researched. `ask` in front forces a question.
+
+A change lasts for the session until `save` writes it to the user config file (the one
+`retriever setup` writes). Line editing and Tab completion come from the standard library's readline
+where it exists (Linux, macOS); Windows gets the same console without completion.
 """
 
 from __future__ import annotations
 
 import asyncio
+import re
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
-from rich.console import Console
+from rich.console import Console, Group
 from rich.markup import escape
+from rich.padding import Padding
 from rich.table import Table
 from rich.text import Text
 
 from . import settings_edit as edit
 from .config import Settings, config_file
 
-HELP = [
-    ("/help", "this list"),
-    ("/settings [WORD]", "every setting, or those whose name holds WORD: value and where it comes from"),
-    ("/get NAME", "one setting: value, where it comes from, default and what it does"),
-    ("/set NAME VALUE", "change a setting for this session (a list: a,b or JSON; a switch: on or off)"),
-    ("/save", "keep this session's changes in the config file"),
-    ("/reset [NAME]", "drop this session's change to NAME (or every change)"),
-    ("/unset NAME", "also remove NAME from the config file: back to its default"),
-    ("/scraping [on|off|auto]", "show or set web scraping (free search engines and SearXNG)"),
-    ("/providers", "the search providers: which can run, and which are asked first or as the fallback"),
-    ("/engines [NAMES]", "show or set the free search engines (ddgs_backends), e.g. /engines yandex,bing"),
-    ("/budget [small|standard|large]", "show or set how much the model may do"),
-    ("/mode [plan|rounds|framework]", "show or set how research runs"),
-    ("/rerank [onnx|auto|off]", "show or set the passage reranker"),
-    ("/folders", "the folders searched before the web"),
-    ("/doctor", "check the model, search and page reading"),
-    ("/write FILE", "save the last answer as Markdown"),
-    ("/config", "where the config file is"),
-    ("/quit", "leave (also Ctrl+D or Ctrl+C)"),
-]
+# The settings `guide` changes by name: command, setting, the choices shown, what it does.
 SHORTCUTS = {"scraping": "web_scraping", "engines": "ddgs_backends", "budget": "budget", "mode": "mode",
              "rerank": "rerank"}
-COMMANDS = sorted({h[0].split()[0] for h in HELP} | {"/exit", "/q", "/?"})
-NAME_COMMANDS = ("/get", "/set", "/reset", "/unset", "/settings")
+CHANGE = [
+    ("scraping", "on | off | auto", "may search scrape engines' result pages"),
+    ("engines", "yandex, bing, ...", "the free search engines"),
+    ("budget", "small | standard | large", "how much the model may do"),
+    ("mode", "plan | rounds | framework", "how research runs"),
+    ("rerank", "onnx | auto | off", "the passage reranker"),
+    ("set", "NAME VALUE", "any other setting"),
+]
+MORE = [
+    ("settings [WORD]", "every setting (or those whose name holds WORD)"),
+    ("show NAME", "one setting in full"),
+    ("providers", "which search providers run first, which wait"),
+    ("save", "keep this session's changes for next time"),
+    ("reset [NAME]", "undo this session's changes"),
+    ("unset NAME", "remove a saved value, back to the default"),
+    ("folders", "the folders searched before the web"),
+    ("doctor", "check the model, search and page reading"),
+    ("write FILE", "save the last answer as Markdown"),
+    ("config", "where your settings are saved"),
+    ("quit", "leave (or Ctrl+D)"),
+]
+SCRAPING_SHORT = {
+    "auto": "free engines join while fewer than 2 API keys work",
+    "on": "free engines first, API keys as the fallback",
+    "off": "API keys and Wikipedia only, no scraping",
+}
+ALONE = {"guide", "help", "save", "providers", "folders", "doctor", "config", "quit", "exit", "q", "?"}
+WORDS = sorted(ALONE | set(SHORTCUTS) | {"settings", "show", "get", "set", "reset", "unset", "write", "ask"})
+COMMANDS = WORDS  # Tab completion
+NAME_COMMANDS = ("show", "get", "set", "reset", "unset", "settings")
+ALIASES = {"help": "guide", "?": "guide", "get": "show", "exit": "quit", "q": "quit"}
+FILE_LIKE = re.compile(r"[\\/]|\.(md|markdown|txt)$", re.IGNORECASE)
+
+
+def _is_name(word: str) -> bool:
+    try:
+        edit.check_name(word)
+    except edit.SettingError:
+        return False
+    return True
+
+
+def parse_command(line: str) -> tuple[str, list[str]] | None:
+    """(command, its words) when `line` is a command, None when it is a question (module docstring)."""
+    line = line.strip()
+    forced = line.startswith("/")
+    words = line.lstrip("/").split()  # not shlex: a Windows path keeps its backslashes
+    if not words:
+        return None
+    word, rest = words[0].lower(), words[1:]
+    if word == "ask":
+        return None
+    if word not in WORDS:
+        return (word, rest) if forced else None
+    command = ALIASES.get(word, word)
+    if forced:
+        return command, rest
+    if line.endswith("?") and word != "?":
+        return None
+    if word in ALONE:
+        fits = not rest
+    elif word in SHORTCUTS:
+        if word == "engines":
+            from .search import DDGS_ENGINES
+
+            parts = [p for p in re.split(r"[,\s]+", " ".join(rest).strip("[]")) if p.strip("\"'")]
+            # one word is taken as a command (an unknown engine is then refused with the names that work)
+            fits = len(rest) <= 1 or all(p.strip("\"'").lower() in (*DDGS_ENGINES, "auto") for p in parts)
+        else:
+            fits = len(rest) <= 1
+    elif word == "settings":
+        fits = len(rest) <= 1
+    elif word in ("show", "get"):
+        fits = len(rest) == 1 and _is_name(rest[0])
+    elif word == "set":
+        fits = len(rest) >= 2 and _is_name(rest[0])
+    elif word == "reset":
+        fits = all(_is_name(r) for r in rest)
+    elif word == "unset":
+        fits = bool(rest) and all(_is_name(r) for r in rest)
+    elif word == "write":
+        fits = bool(rest) and bool(FILE_LIKE.search(" ".join(rest).strip("\"'")))
+    else:
+        fits = False
+    return (command, rest) if fits else None
 
 
 class Repl:
@@ -69,23 +142,21 @@ class Repl:
         line = line.strip()
         if not line:
             return True
-        if not line.startswith("/"):
-            self.ask(line)
+        parsed = parse_command(line)
+        if parsed is None:
+            self.ask(line[4:].strip() if line.lower().startswith("ask ") else line)
             return True
-        words = line.split()  # not shlex: a Windows path keeps its backslashes
-        command, rest = words[0].lower(), words[1:]
-        if command in ("/quit", "/exit", "/q"):
+        command, rest = parsed
+        if command == "quit":
             return False
-        handler = getattr(self, "cmd_" + command[1:].replace("-", "_"), None)
-        if command == "/?":
-            handler = self.cmd_help
+        handler = getattr(self, "cmd_" + command.replace("-", "_"), None)
         if handler is None:
-            self.say(f"Unknown command {command}. /help lists them.", "yellow")
+            self.say(f"Unknown command {escape(command)}. Type guide to see the commands.", "yellow")
             return True
         try:
             handler(rest)
         except edit.SettingError as exc:
-            self.say(str(exc), "red")
+            self.say(escape(str(exc)), "red")
         return True
 
     def ask(self, question: str) -> None:
@@ -103,16 +174,13 @@ class Repl:
         trial = {**self.session, name: value}
         self.settings = edit.build(trial)  # raises SettingError before anything changes
         self.session = trial
-        self.say(f"{name} = {escape(edit.show(name, getattr(self.settings, name)))}  [dim](this session; /save keeps it)[/dim]")
+        self.say(f"[bold]{name}[/bold] → {escape(edit.show(name, getattr(self.settings, name)))}   "
+                 "[dim]for this session · type save to keep it[/dim]")
         if name == "web_scraping":
             self._scraping_line()
 
-    def cmd_help(self, rest: list[str]) -> None:
-        table = Table.grid(padding=(0, 2))
-        for command, what in HELP:
-            table.add_row(f"[bold]{escape(command)}[/bold]", escape(what))
-        self.out.print(table)
-        self.say("Anything else is a question to research.", "dim")
+    def cmd_guide(self, rest: list[str]) -> None:
+        self.out.print(guide_view(self.settings, self.session))
 
     def cmd_settings(self, rest: list[str]) -> None:
         word = " ".join(rest).lower().replace("-", "_")
@@ -134,11 +202,11 @@ class Repl:
             return
         self.out.print(table)
         if self.session:
-            self.say(f"{len(self.session)} changed this session: /save keeps them.", "dim")
+            self.say(f"{len(self.session)} changed this session: type save to keep them.", "dim")
 
-    def cmd_get(self, rest: list[str]) -> None:
+    def cmd_show(self, rest: list[str]) -> None:
         if not rest:
-            raise edit.SettingError("Usage: /get NAME")
+            raise edit.SettingError("Usage: show NAME")
         name = edit.check_name(rest[0])
         self.say(f"[bold]{name}[/bold] = {escape(edit.show(name, getattr(self.settings, name)))}")
         self.say(f"from: {edit.source(name, self.session, self.settings)} · env: {edit.env_name(name)} · default: "
@@ -150,7 +218,7 @@ class Repl:
 
     def cmd_set(self, rest: list[str]) -> None:
         if len(rest) < 2:
-            raise edit.SettingError("Usage: /set NAME VALUE  (a list: a,b or JSON; an empty text: \"\")")
+            raise edit.SettingError("Usage: set NAME VALUE  (a list: a,b or JSON; an empty text: \"\")")
         name = edit.check_name(rest[0])
         self._change(name, edit.parse_value(name, " ".join(rest[1:])))
 
@@ -180,7 +248,7 @@ class Repl:
 
     def cmd_unset(self, rest: list[str]) -> None:
         if not rest:
-            raise edit.SettingError("Usage: /unset NAME")
+            raise edit.SettingError("Usage: unset NAME")
         names = [edit.check_name(r) for r in rest]
         for name in names:
             self.session.pop(name, None)
@@ -194,7 +262,7 @@ class Repl:
         if rest:
             self._change(name, edit.parse_value(name, " ".join(rest)))
         else:
-            self.cmd_get([name])
+            self.cmd_show([name])
 
     def cmd_scraping(self, rest: list[str]) -> None:
         if rest:
@@ -205,12 +273,11 @@ class Repl:
         self._scraping_line()
 
     def _scraping_line(self) -> None:
-        from .doctor import SCRAPING_MODES
         from .search import scraping_note
 
-        self.say(SCRAPING_MODES[self.settings.web_scraping], "dim")
-        if note := scraping_note(self.settings):
-            self.say(note, "yellow")
+        self.say(SCRAPING_SHORT[self.settings.web_scraping], "dim")
+        if scraping_note(self.settings):
+            self.say(NO_WEB, "yellow")
 
     def cmd_engines(self, rest: list[str]) -> None:
         self._shortcut("ddgs_backends", rest)
@@ -231,7 +298,7 @@ class Repl:
     def cmd_folders(self, rest: list[str]) -> None:
         folders = self.settings.folders
         if not folders:
-            self.say("No folders yet. Add one with `retriever add <folder>`, or /set folders PATH,PATH.")
+            self.say("No folders yet. Add one with `retriever add <folder>`, or set folders PATH,PATH.")
             return
         for folder in folders:
             missing = "" if Path(folder).expanduser().is_dir() else "  [red](not found)[/red]"
@@ -244,7 +311,7 @@ class Repl:
 
     def cmd_write(self, rest: list[str]) -> None:
         if not rest:
-            raise edit.SettingError("Usage: /write FILE")
+            raise edit.SettingError("Usage: write FILE")
         if self.last_report is None:
             self.say("No answer yet this session.", "yellow")
             return
@@ -308,6 +375,69 @@ def providers_table(settings: Settings) -> Table:
     return table
 
 
+def _rows(rows: list[tuple[str, ...]]) -> Table:
+    """Rows of a guide section: the first column bold, the last dim, any between plain."""
+    table = Table.grid(padding=(0, 2))
+    width = len(rows[0])
+    for i in range(width):
+        table.add_column(no_wrap=i < width - 1, style="bold" if i == 0 else ("dim" if i == width - 1 else ""))
+    for row in rows:
+        table.add_row(*row)
+    return table
+
+
+def _heading(text: str) -> Text:
+    return Text(text, style="bold cyan")
+
+
+NO_WEB = "Only Wikipedia is searched: add a search API key, or type scraping on."
+
+
+def current_rows(settings: Settings, session: dict[str, Any]) -> list[tuple[str, str, str]]:
+    """The settings `guide` shows: what they are now, in a few words each."""
+    from .context import RunContext
+    from .search import fallback_providers, primary_providers
+
+    first = primary_providers(RunContext(settings=settings, question=""))
+    backup = fallback_providers(settings, first)
+    search = ", ".join(first) or "none"
+    model = settings.llm_model or "found automatically"
+    if settings.llm_base_url:
+        model += f" at {settings.llm_base_url}"
+    folders = f"{len(settings.folders)} folder{'s' if len(settings.folders) != 1 else ''}" if settings.folders else "no folders"
+
+    def mark(name: str) -> str:
+        return " •" if name in session else ""
+
+    return [
+        ("web scraping", settings.web_scraping + mark("web_scraping"), SCRAPING_SHORT[settings.web_scraping]),
+        ("search", search, f"then {', '.join(backup)} if nothing is found" if backup else "asked on every search"),
+        ("free engines", ", ".join(settings.ddgs_backends) + mark("ddgs_backends"),
+         "used by ddgs" if "ddgs" in first + backup else "not used: ddgs is off"),
+        ("budget", settings.budget + mark("budget"), f"up to {settings.max_llm_calls} model calls a question"),
+        ("mode", settings.mode + mark("mode"), "the default" if settings.mode == "plan" else "experimental"),
+        ("reranker", settings.rerank + mark("rerank"), "re-scores passages" if settings.rerank != "off" else "off"),
+        ("model", model + mark("llm_model"), ""),
+        ("sources", settings.sources + mark("sources"), folders),
+    ]
+
+
+def guide_view(settings: Settings, session: dict[str, Any]) -> Group:
+    """`guide`: the settings that matter as they are now, then the commands that change them."""
+    from .search import scraping_note
+
+    parts: list = [_heading("Your settings"), Padding(_rows(current_rows(settings, session)), (0, 0, 0, 2))]
+    if session:
+        parts.append(Padding(Text(f"• changed this session ({len(session)}): type save to keep "
+                                  f"{'it' if len(session) == 1 else 'them'}", style="green"), (0, 0, 0, 2)))
+    if scraping_note(settings):
+        parts.append(Padding(Text(NO_WEB, style="yellow"), (0, 0, 0, 2)))
+    parts += ["", _heading("Change them"), Padding(_rows(CHANGE), (0, 0, 0, 2)),
+              "", _heading("More"), Padding(_rows(MORE), (0, 0, 0, 2)),
+              "", Text("Anything else you type is a question to research.", style="dim")]
+    return Group(*parts)
+
+
 def install_completion() -> None:
     """Tab completion of commands, setting names and their values, where readline exists."""
     try:
@@ -317,15 +447,16 @@ def install_completion() -> None:
 
     def complete(text: str, state: int) -> str | None:
         line = readline.get_line_buffer()
-        words = line.split()
+        words = line.lstrip("/").split()
+        first = words[0].lower() if words else ""
         if len(words) <= 1 and not line.endswith(" "):
-            options = [c for c in COMMANDS if c.startswith(text)]
-        elif words[0] in NAME_COMMANDS and (len(words) == 1 or (len(words) == 2 and not line.endswith(" "))):
+            options = [c for c in COMMANDS if c.startswith(text.lstrip("/"))]
+        elif first in NAME_COMMANDS and (len(words) == 1 or (len(words) == 2 and not line.endswith(" "))):
             options = [n for n in edit.names() if n.startswith(text)]
-        elif words[0] == "/set" and len(words) >= 2 and words[1] in edit.names():
+        elif first == "set" and len(words) >= 2 and words[1] in edit.names():
             options = [c for c in edit.choices(words[1]) if c.startswith(text)]
-        elif words[0][1:] in SHORTCUTS:
-            options = [c for c in edit.choices(SHORTCUTS[words[0][1:]]) if c.startswith(text)]
+        elif first in SHORTCUTS:
+            options = [c for c in edit.choices(SHORTCUTS[first]) if c.startswith(text)]
         else:
             options = []
         return options[state] if state < len(options) else None
@@ -335,18 +466,23 @@ def install_completion() -> None:
     readline.parse_and_bind("bind ^I rl_complete" if "libedit" in (readline.__doc__ or "") else "tab: complete")
 
 
+def welcome() -> Group:
+    """What the console says when it opens: two short lines."""
+    return Group(
+        Text.assemble(("retriever", "bold cyan"), ("  every sentence linked to its source", "dim")),
+        Text.assemble("Ask a question, or type ", ("guide", "bold"), " to see and change your settings."),
+    )
+
+
 def run(out: Console, session: dict[str, Any], run_question: Callable[[Settings, str], Any]) -> None:
-    """The console loop, until /quit, Ctrl+D or Ctrl+C."""
+    """The console loop, until quit, Ctrl+D or Ctrl+C."""
     repl = Repl(out, session, run_question)
     if out.is_terminal:
         install_completion()
-    out.print("[bold]retriever[/bold]: ask a question, or type /help for commands (/quit to leave)", highlight=False)
-    out.print(f"[dim]web scraping {repl.settings.web_scraping} · budget {repl.settings.budget} · "
-              f"mode {repl.settings.mode}[/dim]", highlight=False)
-    out.print(f"[dim]config file: {escape(str(config_file()))}[/dim]", highlight=False, soft_wrap=True)
+    out.print(welcome())
     while True:
         try:
-            line = out.input("\n[bold green]> [/bold green]")
+            line = out.input("\n[bold green]›[/bold green] ")
         except (EOFError, KeyboardInterrupt):
             break
         if not repl.handle(line):

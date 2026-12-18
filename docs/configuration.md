@@ -23,20 +23,24 @@ Every setting is named `RETRIEVER_` plus the name below, in capitals: `max_llm_c
 
 Settings can be seen and changed without editing a file, in two ways. Both write the same user config file as `retriever setup`.
 
-**The console.** Run `retriever` with no question. Type a question to research it, or a command that starts with `/`:
+**The console.** Run `retriever` with no question. It opens with one line: ask a question, or type `guide` to see and change your settings. `guide` (or `help`) shows the settings that matter as they are now (web scraping, the search providers asked first and as the fallback, the free engines, budget, mode, reranker, model, sources) and the commands that change them. Commands are plain words, with no slash:
 
 ```
-> /scraping off                  web scraping off for this session
-> /providers                     which search providers run first, which wait as the fallback, which are off and why
-> /set ddgs_backends yandex,bing a list: comma-separated or JSON
-> /set retry_failed_pages off    a switch: on or off
-> /get rerank                    the value, where it comes from, the default and what it does
-> /settings search               every setting whose name holds "search"
-> How tall is the Eiffel Tower?  research it with the settings as they are now
-> /save                          keep this session's changes in the config file
+› guide                         your settings now, and the commands that change them
+› scraping off                  web scraping off for this session
+› engines yandex, bing          the free search engines
+› budget large                  also: mode, rerank
+› set retry_failed_pages off    any other setting (a list: a,b or JSON; a switch: on or off)
+› show rerank                   one setting in full: value, default, where it comes from
+› settings search               every setting whose name holds "search"
+› providers                     which providers run first, which wait as the fallback, which are off and why
+› How tall is the Eiffel Tower? research it with the settings as they are now
+› save                          keep this session's changes in the config file
 ```
 
-A change lasts for the session until `/save`. `/reset NAME` drops a session change, `/unset NAME` also removes it from the config file, and `/help` lists every command (also `/engines`, `/budget`, `/mode`, `/rerank`, `/folders`, `/doctor`, `/write FILE` for the last answer, `/config`, `/quit`). Values are checked before they are taken: a value out of range, a choice a setting does not have, or an unknown search provider or free search engine is refused with what it takes. API keys are shown by their last four characters. Flags given with `retriever` (`--budget`, `--sources`, `--folder`) start the console as session changes. Tab completes commands, setting names and their choices on Linux and macOS; on Windows the console is the same without Tab completion.
+**Command or question?** A line is a command only when its first word is a command and the rest has that command's shape: `scraping`, `budget`, `mode` and `rerank` alone or with one word; `engines` with engine names; `set` followed by a real setting's name; `show` with one setting's name; `write` with a file name; `guide`, `save`, `providers`, `folders`, `doctor`, `config` and `quit` alone. A line ending in `?` is always a question. Anything else is researched, so "set theory in one paragraph", "mode of transport in Delhi" and "guide to Rome for three days" are questions. Put `ask` in front to force a question (`ask guide`); the old `/scraping off` forms still work.
+
+A change lasts for the session until `save`, and `guide` marks it with •. `reset NAME` drops a session change, `unset NAME` also removes it from the config file, `write FILE` saves the last answer, `doctor` checks the setup, `config` shows where settings are saved, and `quit` (or Ctrl+D) leaves. Values are checked before they are taken: a value out of range, a choice a setting does not have, or an unknown search provider or free search engine is refused with what it takes. API keys are shown by their last four characters. Flags given with `retriever` (`--budget`, `--sources`, `--folder`) start the console as session changes. Tab completes commands, setting names and their choices on Linux and macOS; on Windows the console is the same without Tab completion.
 
 **`retriever config`**, for scripts and one-off changes:
 
@@ -165,7 +169,7 @@ Where the reasoning count comes from:
 |---|---|---|
 | `search_providers` | `["brave","searxng","exa","tavily","jina","wikipedia","ddgs"]` | Providers to use, if configured. All configured ones are queried in parallel, and their results fused by reciprocal rank. Free search (`ddgs`) is left out of this first round while two or more web search providers with a key are working (see `ddgs_primary`) |
 | `search_fallback` | `["wikipedia","ddgs"]` | Free providers asked when a search found nothing, or when every web search provider asked (`brave`, `searxng`, `exa`, `tavily`, `jina`, `ddgs`) found nothing or failed, whatever Wikipedia found (only `wikipedia` and `ddgs` are allowed here; a provider already asked is not asked again) |
-| `web_scraping` | `auto` | Whether search may scrape search engines' public result pages: free search (`ddgs`) and a SearXNG server (a metasearch engine that scrapes from where it runs) do; the search APIs with a key (`brave`, `exa`, `tavily`, `jina`) and Wikipedia's API do not. `off`: no scraping at all; only the search APIs with a key and Wikipedia are asked, and `ddgs` is left out of `search_fallback` too (with no key set, only Wikipedia is searched, and the run and `retriever doctor` say so). `on`: free search and SearXNG are asked first, beside Wikipedia, and the search APIs with a key are kept as the fallback, asked only when the free ones found nothing or failed (when no scraping provider can run, the APIs are asked first). `auto`: the rule of `ddgs_primary` below, unchanged from before the switch. Change it with `/scraping` in the console or `retriever config set web_scraping off` |
+| `web_scraping` | `auto` | Whether search may scrape search engines' public result pages: free search (`ddgs`) and a SearXNG server (a metasearch engine that scrapes from where it runs) do; the search APIs with a key (`brave`, `exa`, `tavily`, `jina`) and Wikipedia's API do not. `off`: no scraping at all; only the search APIs with a key and Wikipedia are asked, and `ddgs` is left out of `search_fallback` too (with no key set, only Wikipedia is searched, and the run and `retriever doctor` say so). `on`: free search and SearXNG are asked first, beside Wikipedia, and the search APIs with a key are kept as the fallback, asked only when the free ones found nothing or failed (when no scraping provider can run, the APIs are asked first). `auto`: the rule of `ddgs_primary` below, unchanged from before the switch. Change it with `scraping off` in the console or `retriever config set web_scraping off` |
 | `ddgs_primary` | `auto` | `auto`: free search runs beside the others only while fewer than 2 of `brave`, `searxng`, `exa`, `tavily` and `jina` are configured and working (a provider that fails twice in a row stops counting until it succeeds again), and otherwise waits for `search_fallback`. `always`: it runs on every search |
 | `ddgs_backends` | `["yandex"]` | The engines free search (`ddgs`) asks: any of `brave`, `duckduckgo`, `bing`, `google`, `mojeek`, `yahoo`, `yandex`, `startpage`, `wikipedia`, `grokipedia`. Each engine is asked on its own, all at once, and their results are fused by reciprocal rank as providers' are; an engine that fails or is blocked (an HTTP status other than 200, or a robot check) does not stop the others, and one that failed twice in a row is left out for the rest of the run. `bing`, `google` and `yandex` are switched off inside ddgs and are called here directly. `["auto"]` lets ddgs pick (Wikipedia and Grokipedia first, then others, two at a time, until it has enough results). The default comes from a probe on 2026-12-17 from a cloud container (`evals/probe_ddgs_engines.py`, 10 SimpleQA questions per engine): only Yandex answered every search; Brave (429), DuckDuckGo (202), Google and Mojeek (403) and Yahoo (500) were blocked, and Bing answered for one word of each query. Engines blocked from a cloud address may answer from a home one: run the probe there and add the ones that answer. ddgs's own `wikipedia` engine is left out because the `wikipedia` provider covers it; Grokipedia's pages are in `skip_domains` |
 | `wikipedia_language` | `en` | The Wikipedia edition the `wikipedia` provider searches |

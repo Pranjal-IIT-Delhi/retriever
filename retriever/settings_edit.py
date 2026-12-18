@@ -49,7 +49,7 @@ def check_name(name: str) -> str:
     if key in Settings.model_fields:
         return key
     close = [n for n in names() if key and key in n]
-    hint = f" Did you mean: {', '.join(close[:5])}?" if close else " `/settings` lists them all."
+    hint = f" Did you mean: {', '.join(close[:5])}?" if close else " `settings` lists them all."
     raise SettingError(f"No setting named {name!r}.{hint}")
 
 
