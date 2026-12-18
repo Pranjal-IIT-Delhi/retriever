@@ -97,9 +97,10 @@ def test_ticked_search_apis_are_the_search_and_none_ticked_is_web_scraping(clean
     s = repl.settings
     assert "tavily" not in s.search_providers and "exa" in s.search_providers and "wikipedia" in s.search_providers
     assert "brave" in s.search_providers and "jina" in s.search_providers  # no key: left as they were
-    assert s.paid_search is True and s.web_scraping == "off"
-    assert "RETRIEVER_SEARCH_PROVIDERS=" in saved() and "RETRIEVER_WEB_SCRAPING=off" in saved()
-    assert "exa, wikipedia" in drawn(m) and "web scraping" not in drawn(m).split("search with")[1].splitlines()[0]
+    assert s.paid_search is True and s.web_scraping == "auto"  # the free engines only as the fallback
+    assert "RETRIEVER_SEARCH_PROVIDERS=" in saved() and "RETRIEVER_WEB_SCRAPING=auto" in saved()
+    row = drawn(m).split("search with")[1].splitlines()[0]
+    assert "exa, wikipedia" in row and "+ web scraping" not in row and "steps in when under 2" in row
     m.press("enter")
     assert m.ticked == {"wikipedia", "exa"}
     m.sub = 2  # exa off: no search API left

@@ -4,8 +4,9 @@ Press Enter on an empty line (or type `guide`) and the menu opens in place: each
 current value. Up and Down move, Enter (or Right) opens a setting's choices just below it, Enter picks
 one, Esc closes them. A pick is saved to the config file at once, so there is no save step.
 
-- search with: Wikipedia, always, and the search APIs whose key is set, each ticked on or off. With
-  none ticked (or no key set), web scraping does the search: free search engines, no API that charges.
+- search with: Wikipedia, always, and the search APIs whose key is set, each ticked on or off. The
+  free search engines step in only while fewer than 2 ticked APIs answer. With none ticked (or no key
+  set), web scraping does the search: free search engines, no API that charges.
 - llm: the model picked below, or mock (search only, no model call).
 - model: the models the model server lists for your key, each with its limits, to pick from.
 - Tests: the question sets and how many questions; a run follows the settings above.
@@ -242,7 +243,8 @@ class Menu:
         chosen += [p for p in apis if p not in chosen]
         if "wikipedia" not in chosen:
             chosen.append("wikipedia")
-        self.keep({"search_providers": chosen, "paid_search": True, "web_scraping": "off"})
+        # web scraping auto: the free engines join only while fewer than 2 of these answer
+        self.keep({"search_providers": chosen, "paid_search": True, "web_scraping": "auto"})
 
     def keep(self, changes: dict[str, Any]) -> bool:
         """Save these settings to the config file now; False (and the reason shown) when refused."""
@@ -264,8 +266,9 @@ class Menu:
             if not apis:
                 return "web scraping, wikipedia", ("Enter to pick search APIs instead" if self.keyed()
                                                    else "no search API key is set")
-            value = ", ".join([*apis, "wikipedia"]) + (" + web scraping" if s.web_scraping != "off" else "")
-            return value, "Enter to tick search APIs on or off"
+            value = ", ".join([*apis, "wikipedia"]) + (" + web scraping" if s.web_scraping == "on" else "")
+            return value, ("web scraping steps in when under 2 of them answer" if s.web_scraping == "auto"
+                           else "Enter to tick search APIs on or off")
         if row.kind == "llm":
             if s.mock_llm:
                 return "mock", "search only, no model call"
