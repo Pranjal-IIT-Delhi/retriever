@@ -9,6 +9,10 @@ whose engines (Yandex by default; `ddgs_backends`) are each asked on their own. 
 result pages, so an engine can be rate-limited or blocked; the others go on, and an engine that
 failed twice in a row is left out for the rest of the run.
 For heavier use, add a Brave Search API key or point to a SearXNG instance.
+
+`web_scraping` decides whether scraping providers (ddgs, SearXNG) take part: off leaves only the
+search APIs with a key and Wikipedia's API; on asks the free ones first and keeps the search APIs
+with a key as the fallback; auto (the default) is the rule in `primary_providers`.
 """
 
 from __future__ import annotations
@@ -471,7 +475,16 @@ PROVIDERS = {"brave": _brave, "searxng": _searxng, "exa": _exa, "tavily": _tavil
              "wikipedia": _wikipedia, "ddgs": _ddgs}
 
 
+# Providers that scrape search engines' public result pages: free search (ddgs) does, and a SearXNG
+# server is a metasearch engine that does the same from where it runs. `web_scraping` off leaves them out.
+SCRAPING_PROVIDERS = ("searxng", "ddgs")
+# Search APIs with a key: paid or metered. `web_scraping` on asks them only as the fallback.
+API_PROVIDERS = ("brave", "exa", "tavily", "jina")
+
+
 def enabled_providers(s: Settings) -> list[str]:
+    """The providers in `search_providers` that can run: those with their key or server set, and,
+    with `web_scraping` off, none that scrapes."""
     available = {
         "brave": bool(s.brave_api_key),
         "searxng": bool(s.searxng_url),
@@ -481,7 +494,8 @@ def enabled_providers(s: Settings) -> list[str]:
         "wikipedia": True,
         "ddgs": True,
     }
-    return [p for p in s.search_providers if available.get(p)]
+    return [p for p in s.search_providers if available.get(p)
+            and not (s.web_scraping == "off" and p in SCRAPING_PROVIDERS)]
 
 
 # Providers that search the whole web with a key or a server of the user's own. Wikipedia only
@@ -503,9 +517,14 @@ def working_web_providers(ctx: RunContext) -> list[str]:
 
 
 def primary_providers(ctx: RunContext) -> list[str]:
-    """The providers asked first. Free search is slow and often rate-limited, so with enough working
-    web providers it is left to the fallback (unless ddgs_primary is "always")."""
+    """The providers asked first. With `web_scraping` on, the free ones (scraping and Wikipedia), the
+    search APIs with a key waiting for the fallback; when no scraping provider can run, every one. With
+    it auto, free search is slow and often rate-limited, so with enough working web providers it is left
+    to the fallback (unless ddgs_primary is "always"). With it off, no scraping provider is enabled."""
     names = enabled_providers(ctx.settings)
+    if ctx.settings.web_scraping == "on":
+        free = [n for n in names if n not in API_PROVIDERS]
+        return free if any(n in SCRAPING_PROVIDERS for n in free) else names
     if ("ddgs" in names and ctx.settings.ddgs_primary == "auto"
             and len(working_web_providers(ctx)) >= WEB_PROVIDERS_TO_SKIP_DDGS):
         names = [n for n in names if n != "ddgs"]
@@ -513,9 +532,27 @@ def primary_providers(ctx: RunContext) -> list[str]:
 
 
 def fallback_providers(s: Settings, asked: list[str] | None = None) -> list[str]:
-    """Free providers to ask when the first ones found nothing, minus those already asked."""
-    used = set(enabled_providers(s) if asked is None else asked)
-    return [p for p in dict.fromkeys(s.search_fallback) if p in ("wikipedia", "ddgs") and p not in used]
+    """Providers to ask when the first ones found nothing, minus those already asked (all enabled ones
+    when `asked` is not given): the free ones in `search_fallback` (never ddgs with `web_scraping` off),
+    and, with `web_scraping` on, first the search APIs with a key, the paid fallback."""
+    enabled = enabled_providers(s)
+    used = set(enabled if asked is None else asked)
+    free = [p for p in s.search_fallback if p in ("wikipedia", "ddgs")
+            and not (s.web_scraping == "off" and p in SCRAPING_PROVIDERS)]
+    paid = [p for p in enabled if p in API_PROVIDERS] if s.web_scraping == "on" else []
+    return [p for p in dict.fromkeys(paid + free) if p not in used]
+
+
+def scraping_note(s: Settings) -> str:
+    """A warning when `web_scraping` off leaves no web search at all: no search API key is set."""
+    if s.web_scraping == "off" and "wikipedia" in s.search_providers and not any(
+            p in API_PROVIDERS for p in enabled_providers(s)):
+        return ("Web scraping is off and no search API key is set (brave, exa, tavily, jina), so only Wikipedia "
+                "is searched. Add a key, or turn web scraping on (RETRIEVER_WEB_SCRAPING=on).")
+    if s.web_scraping == "off" and not enabled_providers(s):
+        return ("Web scraping is off and no search API key is set, so the web is not searched. Add a key, or "
+                "turn web scraping on (RETRIEVER_WEB_SCRAPING=on).")
+    return ""
 
 
 def needs_fallback(names: list[str], result_lists: list[list[SearchHit]]) -> bool:
@@ -557,6 +594,9 @@ async def web_search(ctx: RunContext, query: str, limit: int | None = None) -> l
     s = ctx.settings
     limit = limit or s.search_results_per_query
     names = primary_providers(ctx)
+    if (note := scraping_note(s)) and not ctx.extras.get("scraping_note_said"):
+        ctx.extras["scraping_note_said"] = True
+        ctx.emit("warning", note)
 
     async def one(name: str) -> list[SearchHit]:
         with ctx.timed("search", provider=name, query=query) as t:

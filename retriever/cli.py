@@ -1,7 +1,8 @@
 """Command line.
 
     retriever "your question"          research and print the answer
-    retriever                          interactive mode
+    retriever                          the console: questions, and /commands to see and change settings
+    retriever config [get|set|unset]   list, show or change settings in the config file
     retriever add <folder>...          search these folders before the web
     retriever remove <folder>...       stop searching these folders
     retriever folders                  list the folders and how many files each holds
@@ -22,6 +23,7 @@ from pathlib import Path
 from rich.console import Console, Group
 from rich.live import Live
 from rich.markdown import Markdown
+from rich.markup import escape
 from rich.table import Table
 from rich.text import Text
 
@@ -34,7 +36,8 @@ from .pipeline import NoFolders, ResearchPipeline
 from .render import render_markdown
 
 console = Console()
-COMMANDS = ("web", "setup", "doctor", "folders")
+COMMANDS = ("web", "setup", "doctor", "folders", "config")
+CONFIG_ACTIONS = ("list", "get", "set", "unset", "path")
 FOLDER_COMMANDS = ("add", "remove")
 
 
@@ -269,7 +272,7 @@ async def _ask_user(question: str) -> str:
     return await asyncio.to_thread(console.input, "[yellow]Your answer (Enter to skip): [/yellow]")
 
 
-async def _run_once(pipeline: ResearchPipeline, question: str, args: argparse.Namespace) -> None:
+async def _run_once(pipeline: ResearchPipeline, question: str, args: argparse.Namespace):
     try:
         report = await pipeline.run(question)
     finally:
@@ -288,6 +291,7 @@ async def _run_once(pipeline: ResearchPipeline, question: str, args: argparse.Na
     if args.output:
         await asyncio.to_thread(_write, args.output, report.markdown)
         console.print(f"\n[green]Saved to {args.output}[/green]")
+    return report
 
 
 def _write(path: str, text: str) -> None:
@@ -299,10 +303,11 @@ def _ask(argv: list[str]) -> None:
     parser = argparse.ArgumentParser(
         prog="retriever",
         description="Answers where every sentence links to a verified, highlighted quote.",
-        epilog="Other commands: `retriever add <folder>`, `retriever folders`, `retriever web`, "
+        epilog="With no question: the console, where /help lists commands to see and change settings. "
+        "Other commands: `retriever add <folder>`, `retriever folders`, `retriever config`, `retriever web`, "
         "`retriever setup`, `retriever doctor`.",
     )
-    parser.add_argument("question", nargs="*", help="Question to research (omit for interactive mode)")
+    parser.add_argument("question", nargs="*", help="Question to research (omit for the console)")
     parser.add_argument("-b", "--budget", choices=["small", "standard", "large"],
                         help="How much the model may do: calls, tokens, sub-questions, rounds (search reads the same)")
     parser.add_argument("-o", "--output", help="Also save the Markdown answer to this file")
@@ -321,35 +326,56 @@ def _ask(argv: list[str]) -> None:
     args = parser.parse_args(argv)
 
     logging.basicConfig(level=logging.DEBUG if args.verbose else logging.ERROR, format="%(levelname)s %(name)s: %(message)s")
-    settings = load_settings(budget=args.budget, sources=args.sources)
     for folder in args.folder:
         if not Path(folder).expanduser().is_dir():
             console.print(f"[red]Not a folder: {folder}[/red]")
             sys.exit(2)
-        settings.folders = [*settings.folders, normalize_folder(folder)]
-    pipeline = ResearchPipeline(
-        settings,
-        on_event=None if (args.quiet or args.json) else Progress(console).on_event,
-        # ask only someone at a terminal: piped runs get the note at the top of the answer instead
-        ask_user=None if (args.no_clarify or args.json or not sys.stdin.isatty()) else _ask_user,
-    )
+    # flags are this session's changes: in the console, /settings shows them as such and /save keeps them
+    session = {k: v for k, v in (("budget", args.budget), ("sources", args.sources)) if v is not None}
+    if args.folder:
+        session["folders"] = [*load_settings().folders, *(normalize_folder(f) for f in args.folder)]
+
+    def make_pipeline(settings) -> ResearchPipeline:
+        return ResearchPipeline(
+            settings,
+            on_event=None if (args.quiet or args.json) else Progress(console).on_event,
+            # ask only someone at a terminal: piped runs get the note at the top of the answer instead
+            ask_user=None if (args.no_clarify or args.json or not sys.stdin.isatty()) else _ask_user,
+        )
+
+    if args.question:
+        try:
+            asyncio.run(_run_once(make_pipeline(load_settings(**session)), " ".join(args.question), args))
+        except (NoModelServer, NoFolders) as exc:
+            console.print(f"[red]{exc}[/red]", highlight=False)
+            sys.exit(2)
+        except KeyboardInterrupt:
+            sys.exit(130)
+        return
+
+    held: dict = {"key": None, "pipeline": None}
+
+    def run_question(settings, question: str):
+        """One question in the console. The pipeline (and the model it found) is kept until a setting changes."""
+        key = settings.model_dump_json()
+        if held["key"] != key:
+            held["key"], held["pipeline"] = key, make_pipeline(settings)
+        try:
+            return asyncio.run(_run_once(held["pipeline"], question, args))
+        except (NoModelServer, NoFolders) as exc:
+            console.print(f"[red]{exc}[/red]", highlight=False)
+        except KeyboardInterrupt:
+            console.print("[yellow]Stopped.[/yellow]")
+        return None
+
+    from .repl import run as run_console
+    from .settings_edit import SettingError
+
     try:
-        if args.question:
-            asyncio.run(_run_once(pipeline, " ".join(args.question), args))
-            return
-        console.print("[bold]retriever[/bold]: ask a question (Ctrl+C to quit)")
-        while True:
-            try:
-                question = console.input("\n[bold green]> [/bold green]").strip()
-            except (EOFError, KeyboardInterrupt):
-                break
-            if question:
-                asyncio.run(_run_once(pipeline, question, args))
-    except (NoModelServer, NoFolders) as exc:
+        run_console(console, session, run_question)
+    except SettingError as exc:  # a broken value in the config file or the environment
         console.print(f"[red]{exc}[/red]", highlight=False)
         sys.exit(2)
-    except KeyboardInterrupt:
-        sys.exit(130)
 
 
 def _configured_folders() -> list[str]:
@@ -408,11 +434,55 @@ def _folders_command(name: str, argv: list[str]) -> None:
             console.print(f"Removed {target} ({removed} files dropped from the index)", highlight=False)
 
 
+def _config_command(argv: list[str]) -> None:
+    """`retriever config`: list the settings, or show, set or remove one in the user config file."""
+    from . import settings_edit as edit
+    from .repl import Repl, check_known
+
+    parser = argparse.ArgumentParser(
+        prog="retriever config", description="List, show or change settings in the user config file.",
+        epilog="Examples: `retriever config set web_scraping off`, `retriever config get ddgs_backends`, "
+        "`retriever config set ddgs_backends yandex,bing`, `retriever config unset web_scraping`.")
+    parser.add_argument("action", nargs="?", default="list", choices=CONFIG_ACTIONS)
+    parser.add_argument("name", nargs="?", help="A setting (for list: only those whose name holds it)")
+    parser.add_argument("value", nargs="*", help="The new value (a list: a,b or JSON; a switch: on or off)")
+    args = parser.parse_args(argv)
+    try:
+        repl = Repl(console)
+        if args.action == "list":
+            repl.cmd_settings([args.name] if args.name else [])
+        elif args.action == "path":
+            repl.cmd_config([])
+        elif not args.name:
+            raise edit.SettingError(f"Usage: retriever config {args.action} NAME" + (" VALUE" if args.action == "set" else ""))
+        elif args.action == "get":
+            repl.cmd_get([args.name])
+        elif args.action == "unset":
+            repl.cmd_unset([args.name])
+        else:
+            if not args.value:
+                raise edit.SettingError("Usage: retriever config set NAME VALUE")
+            name = edit.check_name(args.name)
+            value = edit.parse_value(name, " ".join(args.value))
+            check_known(name, value)
+            edit.build({name: value})  # checked before it is written
+            path = edit.save({name: value})
+            console.print(f"[green]{name} = {escape(edit.show(name, value))}[/green]  [dim](saved to {escape(str(path))})[/dim]",
+                          highlight=False)
+            if where := edit.overridden(name):
+                console.print(f"[yellow]{where} is set too and wins over the config file.[/yellow]", highlight=False)
+    except edit.SettingError as exc:
+        console.print(f"[red]{exc}[/red]", highlight=False)
+        sys.exit(2)
+
+
 def is_command(argv: list[str]) -> bool:
     """`retriever setup` is a command; `retriever setup a vpn on linux?` is a question. Likewise
     `retriever add ~/notes` is a command only when every argument is a folder."""
     if not argv:
         return False
+    if argv[0] == "config" and len(argv) > 1 and argv[1] in CONFIG_ACTIONS:
+        return True  # `retriever config set ...`; a question rarely starts with "config get"
     if argv[0] in COMMANDS:
         return len(argv) == 1 or argv[1].startswith("-")
     if argv[0] in FOLDER_COMMANDS and len(argv) > 1:
@@ -427,6 +497,8 @@ def is_command(argv: list[str]) -> bool:
 def _command(name: str, argv: list[str]) -> None:
     if name in ("add", "remove", "folders"):
         _folders_command(name, argv)
+    elif name == "config":
+        _config_command(argv)
     elif name == "web":
         parser = argparse.ArgumentParser(prog="retriever web", description="Open the local web interface.")
         parser.add_argument("--port", type=int, default=8765)

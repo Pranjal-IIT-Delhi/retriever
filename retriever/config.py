@@ -212,6 +212,14 @@ class Settings(BaseSettings):
         "providers with a key (brave, searxng, exa, tavily, jina) are working, and is otherwise kept for "
         "search_fallback; always: it runs on every search",
     )
+    web_scraping: Literal["auto", "on", "off"] = Field(
+        default="auto",
+        description="Search by scraping public result pages: free search (ddgs) and a SearXNG server. off: never; "
+        "only the search APIs with a key (brave, exa, tavily, jina) and Wikipedia's API are asked. on: free search "
+        "and SearXNG are asked first, beside Wikipedia, and the search APIs with a key only when they found nothing "
+        "or failed (the paid fallback). auto: free search runs beside the search APIs while fewer than 2 of them "
+        "work, and is otherwise kept for search_fallback (see ddgs_primary)",
+    )
     ddgs_backends: list[str] = Field(
         default_factory=lambda: list(DEFAULT_DDGS_BACKENDS),
         description="The engines free search (ddgs) asks, each on its own and all at once, their results fused: "

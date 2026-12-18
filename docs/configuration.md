@@ -19,6 +19,38 @@ Every setting is named `RETRIEVER_` plus the name below, in capitals: `max_llm_c
 
 `retriever doctor` shows which config file is in use and checks each part of the setup.
 
+## Changing settings from the terminal
+
+Settings can be seen and changed without editing a file, in two ways. Both write the same user config file as `retriever setup`.
+
+**The console.** Run `retriever` with no question. Type a question to research it, or a command that starts with `/`:
+
+```
+> /scraping off                  web scraping off for this session
+> /providers                     which search providers run first, which wait as the fallback, which are off and why
+> /set ddgs_backends yandex,bing a list: comma-separated or JSON
+> /set retry_failed_pages off    a switch: on or off
+> /get rerank                    the value, where it comes from, the default and what it does
+> /settings search               every setting whose name holds "search"
+> How tall is the Eiffel Tower?  research it with the settings as they are now
+> /save                          keep this session's changes in the config file
+```
+
+A change lasts for the session until `/save`. `/reset NAME` drops a session change, `/unset NAME` also removes it from the config file, and `/help` lists every command (also `/engines`, `/budget`, `/mode`, `/rerank`, `/folders`, `/doctor`, `/write FILE` for the last answer, `/config`, `/quit`). Values are checked before they are taken: a value out of range, a choice a setting does not have, or an unknown search provider or free search engine is refused with what it takes. API keys are shown by their last four characters. Flags given with `retriever` (`--budget`, `--sources`, `--folder`) start the console as session changes. Tab completes commands, setting names and their choices on Linux and macOS; on Windows the console is the same without Tab completion.
+
+**`retriever config`**, for scripts and one-off changes:
+
+```bash
+retriever config                         # every setting, its value and where it comes from
+retriever config list scraping           # only those whose name holds "scraping"
+retriever config get web_scraping
+retriever config set web_scraping off    # checked, then saved to the config file
+retriever config unset web_scraping      # back to the default
+retriever config path
+```
+
+An environment variable or a `./.env` file still wins over the config file; both ways say so when a value you save is hidden by one.
+
 ## Model budget
 
 `budget` (`small`, `standard`, `large`; default `standard`; `--budget` on the command line) sets the model's budgets below at once. A budget you set yourself always wins over the preset.
@@ -133,6 +165,7 @@ Where the reasoning count comes from:
 |---|---|---|
 | `search_providers` | `["brave","searxng","exa","tavily","jina","wikipedia","ddgs"]` | Providers to use, if configured. All configured ones are queried in parallel, and their results fused by reciprocal rank. Free search (`ddgs`) is left out of this first round while two or more web search providers with a key are working (see `ddgs_primary`) |
 | `search_fallback` | `["wikipedia","ddgs"]` | Free providers asked when a search found nothing, or when every web search provider asked (`brave`, `searxng`, `exa`, `tavily`, `jina`, `ddgs`) found nothing or failed, whatever Wikipedia found (only `wikipedia` and `ddgs` are allowed here; a provider already asked is not asked again) |
+| `web_scraping` | `auto` | Whether search may scrape search engines' public result pages: free search (`ddgs`) and a SearXNG server (a metasearch engine that scrapes from where it runs) do; the search APIs with a key (`brave`, `exa`, `tavily`, `jina`) and Wikipedia's API do not. `off`: no scraping at all; only the search APIs with a key and Wikipedia are asked, and `ddgs` is left out of `search_fallback` too (with no key set, only Wikipedia is searched, and the run and `retriever doctor` say so). `on`: free search and SearXNG are asked first, beside Wikipedia, and the search APIs with a key are kept as the fallback, asked only when the free ones found nothing or failed (when no scraping provider can run, the APIs are asked first). `auto`: the rule of `ddgs_primary` below, unchanged from before the switch. Change it with `/scraping` in the console or `retriever config set web_scraping off` |
 | `ddgs_primary` | `auto` | `auto`: free search runs beside the others only while fewer than 2 of `brave`, `searxng`, `exa`, `tavily` and `jina` are configured and working (a provider that fails twice in a row stops counting until it succeeds again), and otherwise waits for `search_fallback`. `always`: it runs on every search |
 | `ddgs_backends` | `["yandex"]` | The engines free search (`ddgs`) asks: any of `brave`, `duckduckgo`, `bing`, `google`, `mojeek`, `yahoo`, `yandex`, `startpage`, `wikipedia`, `grokipedia`. Each engine is asked on its own, all at once, and their results are fused by reciprocal rank as providers' are; an engine that fails or is blocked (an HTTP status other than 200, or a robot check) does not stop the others, and one that failed twice in a row is left out for the rest of the run. `bing`, `google` and `yandex` are switched off inside ddgs and are called here directly. `["auto"]` lets ddgs pick (Wikipedia and Grokipedia first, then others, two at a time, until it has enough results). The default comes from a probe on 2026-12-17 from a cloud container (`evals/probe_ddgs_engines.py`, 10 SimpleQA questions per engine): only Yandex answered every search; Brave (429), DuckDuckGo (202), Google and Mojeek (403) and Yahoo (500) were blocked, and Bing answered for one word of each query. Engines blocked from a cloud address may answer from a home one: run the probe there and add the ones that answer. ddgs's own `wikipedia` engine is left out because the `wikipedia` provider covers it; Grokipedia's pages are in `skip_domains` |
 | `wikipedia_language` | `en` | The Wikipedia edition the `wikipedia` provider searches |
@@ -148,7 +181,7 @@ Where the reasoning count comes from:
 | `skip_domains` | video and social sites, grokipedia.com | Never read these sites |
 | `unreliable_sources` | fan wikis and fan fiction, alternate-history forums, story subreddits, satire sites (`DEFAULT_UNRELIABLE_SOURCES` in `config.py`) | Never read as evidence. Each entry is a site with its subdomains (`fandom.com`) or a site and a path under it (`reddit.com/r/writingprompts`). Setting it replaces the list. Pages anywhere whose own schema.org metadata says they are satire or fiction (`SatiricalArticle`, or a `genre` such as satire, parody, fiction, fan fiction) are skipped too |
 
-Free search (`ddgs`) and Wikipedia's own search (`wikipedia`) need no key and are always available. A provider that needs a key (`brave`, `exa`, `tavily`, `jina`) or a server (`searxng`) is asked only when it is set; without it, it is skipped with no warning.
+Free search (`ddgs`) and Wikipedia's own search (`wikipedia`) need no key and are always available (free search unless `web_scraping` is `off`). A provider that needs a key (`brave`, `exa`, `tavily`, `jina`) or a server (`searxng`) is asked only when it is set; without it, it is skipped with no warning.
 
 ## Your folders
 

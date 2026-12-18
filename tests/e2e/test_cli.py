@@ -97,3 +97,35 @@ def test_in_auto_mode_a_question_the_files_answer_does_not_read_web_pages(fake, 
     report = ask(fake, tmp_path, "When is our visit to the Eiffel Tower booked?", "--folder", str(notes))
     assert [c["url"].split(":")[0] for c in report["claims"]] == ["file"]
     assert not any(path.startswith("/eiffel") for path in fake.web)  # the scout may search; no page is read
+
+
+def test_the_console_changes_a_setting_then_answers_with_it(fake, tmp_path):
+    """`retriever` with no question, its lines piped in: a /set, a question, /save, /quit."""
+    env = {k: v for k, v in os.environ.items() if not k.startswith("RETRIEVER_")}
+    env.update({
+        "RETRIEVER_CONFIG_DIR": str(tmp_path / "config"),
+        "RETRIEVER_LLM_BASE_URL": f"{fake.base}/v1",
+        "RETRIEVER_LLM_MODEL": "fake-model",
+        "RETRIEVER_SEARCH_PROVIDERS": '["searxng"]',
+        "RETRIEVER_SEARCH_FALLBACK": "[]",
+        "RETRIEVER_SEARXNG_URL": fake.base,
+        "RETRIEVER_HHEM_MODEL": "",
+        "NO_PROXY": "127.0.0.1,localhost",
+        "no_proxy": "127.0.0.1,localhost",
+        "PYTHONIOENCODING": "utf-8",
+    })
+    lines = "/set web_scraping on\n/set budget small\nHow tall is the Eiffel Tower?\n/save\n/quit\n"
+    done = subprocess.run([sys.executable, "-m", "retriever", "--no-clarify", "-q"], cwd=tmp_path, env=env,
+                          input=lines, capture_output=True, check=False, text=True, encoding="utf-8", timeout=120)
+    assert done.returncode == 0, done.stderr
+    assert "web_scraping = on" in done.stdout and "330 metres tall" in done.stdout
+    saved = (tmp_path / "config" / "config.env").read_text(encoding="utf-8")
+    assert "RETRIEVER_WEB_SCRAPING=on" in saved and "RETRIEVER_BUDGET=small" in saved
+
+
+def test_config_set_writes_the_config_file(fake, tmp_path):
+    done = run(fake, tmp_path, "config", "set", "web_scraping", "off")
+    assert done.returncode == 0, done.stderr
+    assert "RETRIEVER_WEB_SCRAPING=off" in (tmp_path / "config" / "config.env").read_text(encoding="utf-8")
+    done = run(fake, tmp_path, "config", "get", "web_scraping")
+    assert "web_scraping = off" in done.stdout and "config file" in done.stdout
