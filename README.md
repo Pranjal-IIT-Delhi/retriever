@@ -82,7 +82,7 @@ That is all the setup. retriever finds Ollama, LM Studio, llama.cpp or vLLM runn
 ```bash
 retriever "Compare LFP and NMC battery chemistries"   # answer in the terminal
 retriever web                                          # the same in your browser
-retriever                                              # the console: type guide for settings
+retriever                                              # the console: Enter opens the settings menu
 ```
 
 | Command / flag | What it does |
@@ -93,7 +93,7 @@ retriever                                              # the console: type guide
 | `retriever add ~/notes` | Search this folder before the web (see below) |
 | `--folder PATH` | Also search a folder for this question only |
 | `--sources local` / `--sources web` | Only your folders / only the web (default: folders first, then the web) |
-| `retriever` (no question) | The console: ask questions one after another. Type `guide` to see your settings and the commands that change them, all plain words: `scraping on\|off\|auto`, `paid off`, `mock_llm on`, `budget large`, `set NAME VALUE`, `save`. `test` runs a question set from `evals/` with the live page grid and one report |
+| `retriever` (no question) | The console: ask questions one after another. Press Enter on an empty line for a menu of your settings and question sets, moved through with the arrow keys; Enter opens a setting's choices below it. The same changes can be typed, all plain words: `scraping on\|off\|auto`, `paid off`, `mock_llm on`, `budget large`, `set NAME VALUE`, `save`. `test` runs a question set from `evals/` with the live page grid and one report |
 | `retriever config set NAME VALUE` | Change a setting in the config file (`retriever config` lists them, `get` and `unset` too) |
 | `retriever setup` | Pick a hosted model, add a search key, set a default model budget |
 | `retriever doctor` | Check the model, search and page reading, and say how to fix what fails |
@@ -124,7 +124,7 @@ Most people need none. The three that matter, as environment variables or via `r
 | `RETRIEVER_LLM_MODEL` | the first chat model offered | `qwen/qwen-2.5-72b-instruct` |
 | `RETRIEVER_LLM_API_KEY` | none | your provider's key |
 
-`RETRIEVER_BUDGET` (`small`, `standard`, `large`) sets every model budget at once; search reads the same amount at any budget. `RETRIEVER_WEB_SCRAPING` (`auto`, `on`, `off`) decides whether search may scrape search engines' result pages: `off` uses only search APIs with a key and Wikipedia; `on` scrapes first and keeps the APIs as the fallback. `RETRIEVER_PAID_SEARCH=false` never asks the search APIs that charge (exa, tavily, jina, brave). `RETRIEVER_MOCK_LLM=true` runs search only: pages are searched and read, passages chosen, and the model is never called. Any setting can also be changed in the console (`guide` shows how, `save` keeps it) or with `retriever config set`. Every other setting is listed in [docs/configuration.md](docs/configuration.md).
+`RETRIEVER_BUDGET` (`small`, `standard`, `large`) sets every model budget at once; search reads the same amount at any budget. `RETRIEVER_WEB_SCRAPING` (`auto`, `on`, `off`) decides whether search may scrape search engines' result pages: `off` uses only search APIs with a key and Wikipedia; `on` scrapes first and keeps the APIs as the fallback. `RETRIEVER_PAID_SEARCH=false` never asks the search APIs that charge (exa, tavily, jina, brave). `RETRIEVER_MOCK_LLM=true` runs search only: pages are searched and read, passages chosen, and the model is never called. Any setting can also be changed in the console (Enter opens the menu, `save` keeps a change) or with `retriever config set`. Every other setting is listed in [docs/configuration.md](docs/configuration.md).
 
 ## Optional upgrades
 
@@ -202,7 +202,8 @@ retriever/
   render.py     Markdown and HTML with highlight links
   pipeline.py   the run, end to end
   cli.py        command line
-  repl.py       the console (`retriever` with no question): `guide`, and plain-word commands for settings
+  repl.py       the console (`retriever` with no question): plain-word commands for settings
+  menu.py       the console's arrow-key menu of settings and question sets
   settings_edit.py  settings by name: parse, check, save to the config file, tell where a value comes from
   suites.py     the question sets in evals/ run from the console (`test`), and the one report every run ends in
   web.py        local web page (`retriever web`), standard library only

@@ -1,7 +1,8 @@
 """The console: `retriever` with no question.
 
-Type a question to research it, or a command to see and change settings without editing files:
-`guide` shows the settings that matter and how to change them. Commands are plain words, no slash
+Type a question to research it, or press Enter on an empty line for the arrow-key menu of settings
+and question sets (menu.py). Commands change the same settings by typing; `commands` lists them, and
+`guide` prints that list where the input is piped. Commands are plain words, no slash
 (`scraping off`, `budget large`, `save`); `/scraping off` works too.
 
 A line is a command only when its first word is a command and the rest has that command's shape
@@ -48,6 +49,8 @@ CHANGE = [
     ("set", "NAME VALUE", "any other setting"),
 ]
 MORE = [
+    ("guide", "the menu: pick settings and tests with the arrow keys"),
+    ("commands", "this list"),
     ("test [SET] [N]", "run a question set with the live grid, then its report"),
     ("settings [WORD]", "every setting (or those whose name holds WORD)"),
     ("show NAME", "one setting in full"),
@@ -66,12 +69,12 @@ SCRAPING_SHORT = {
     "on": "free engines first, API keys as the fallback",
     "off": "API keys and Wikipedia only, no scraping",
 }
-ALONE = {"guide", "help", "save", "providers", "folders", "doctor", "config", "quit", "exit", "q", "?"}
+ALONE = {"guide", "help", "menu", "commands", "save", "providers", "folders", "doctor", "config", "quit", "exit", "q", "?"}
 WORDS = sorted(ALONE | set(SHORTCUTS) | {"settings", "show", "get", "set", "reset", "unset", "write", "ask", "test", "tests",
                                        "mock", "paid_search"})
 COMMANDS = WORDS  # Tab completion
 NAME_COMMANDS = ("show", "get", "set", "reset", "unset", "settings")
-ALIASES = {"help": "guide", "?": "guide", "get": "show", "exit": "quit", "q": "quit", "tests": "test",
+ALIASES = {"help": "guide", "?": "guide", "menu": "guide", "get": "show", "exit": "quit", "q": "quit", "tests": "test",
            "mock": "mock_llm", "paid_search": "paid"}
 FILE_LIKE = re.compile(r"[\\/]|\.(md|markdown|txt)$", re.IGNORECASE)
 
@@ -142,6 +145,7 @@ class Repl:
         self.run_question = run_question
         self.last_report = None
         self.settings = edit.build(self.session)
+        self.interactive = False  # set by run() when both ends are a terminal: the arrow-key menu
 
     # --- the loop ---
 
@@ -152,6 +156,8 @@ class Repl:
         """Run one line: a command or a question. False when the console should close."""
         line = line.strip()
         if not line:
+            if self.interactive:
+                self.cmd_menu([])
             return True
         parsed = parse_command(line)
         if parsed is None:
@@ -180,20 +186,66 @@ class Repl:
 
     # --- settings ---
 
-    def _change(self, name: str, value: Any) -> None:
+    def apply(self, name: str, value: Any) -> list[tuple[str, str]]:
+        """Change a setting for this session; the lines that say what it did, (text, style)."""
+        from .search import scraping_note
+
         check_known(name, value)
         trial = {**self.session, name: value}
         self.settings = edit.build(trial)  # raises SettingError before anything changes
         self.session = trial
+        lines = []
+        if name in ("web_scraping", "paid_search"):
+            lines.append((SCRAPING_SHORT[self.settings.web_scraping]
+                          + ("" if self.settings.paid_search else " · paid search off"), "dim"))
+            if scraping_note(self.settings):
+                lines.append((no_web_line(self.settings), "yellow"))
+        elif name == "mock_llm":
+            lines.append(("search only: questions search and read pages, and the model is never called" if value
+                          else "the model reads the passages and writes the answer", "dim"))
+        return [(f"{name} → {edit.show(name, getattr(self.settings, name))} for this session", ""), *lines]
+
+    def _change(self, name: str, value: Any) -> None:
+        lines = self.apply(name, value)
         self.say(f"[bold]{name}[/bold] → {escape(edit.show(name, getattr(self.settings, name)))}   "
                  "[dim]for this session · type save to keep it[/dim]")
-        if name in ("web_scraping", "paid_search"):
-            self._scraping_line()
-        elif name == "mock_llm":
-            self.say("search only: questions search and read pages, and the model is never called" if value
-                     else "the model reads the passages and writes the answer", "dim")
+        for text, style in lines[1:]:
+            self.say(escape(text), style)
+
+    def save(self) -> tuple[Path, list[str]]:
+        """Write this session's changes to the config file; the file, and a line for each change
+        an environment variable or .env will still override."""
+        path = edit.save(self.session)
+        overridden = [f"{name}: {where} is set too and wins over the config file next time."
+                      for name in self.session if (where := edit.overridden(name))]
+        self.session = {}
+        self.settings = edit.build(self.session)
+        return path, overridden
+
+    def cmd_menu(self, rest: list[str], start: str | None = None) -> None:
+        """The arrow-key menu (menu.py) where the terminal allows it, else the typed guide."""
+        from . import menu
+
+        if not self.interactive:
+            self.cmd_commands(rest)
+            return
+        outcome = menu.open_menu(self, start=start).outcome
+        if self.session:
+            self.say(f"{len(self.session)} changed this session: {', '.join(self.session)}", "dim")
+        if outcome is None:
+            return
+        if outcome[0] == "run":
+            _, name, limit, llm = outcome
+            self.run_set(name, limit, llm)
+        elif outcome[0] == "providers":
+            self.cmd_providers([])
+        elif outcome[0] == "doctor":
+            self.cmd_doctor([])
 
     def cmd_guide(self, rest: list[str]) -> None:
+        self.cmd_menu(rest)
+
+    def cmd_commands(self, rest: list[str]) -> None:
         self.out.print(guide_view(self.settings, self.session))
 
     def cmd_settings(self, rest: list[str]) -> None:
@@ -240,13 +292,11 @@ class Repl:
         if not self.session:
             self.say("Nothing changed this session.", "dim")
             return
-        path = edit.save(self.session)
-        self.say(f"Saved {', '.join(self.session)} to {escape(str(path))}", "green")
-        for name in self.session:
-            if where := edit.overridden(name):
-                self.say(f"{name}: {where} is set too and wins over the config file next time.", "yellow")
-        self.session = {}
-        self.settings = edit.build(self.session)
+        names = ", ".join(self.session)
+        path, overridden = self.save()
+        self.say(f"Saved {names} to {escape(str(path))}", "green")
+        for line in overridden:
+            self.say(escape(line), "yellow")
 
     def cmd_reset(self, rest: list[str]) -> None:
         if not rest:
@@ -302,11 +352,13 @@ class Repl:
 
     def cmd_test(self, rest: list[str]) -> None:
         from . import suites
-        from .endpoint import NoModelServer
 
         sets = suites.question_sets()
         if not sets:
             self.say(suites.no_sets_line(), "yellow")
+            return
+        if not rest and self.interactive:
+            self.cmd_menu(rest, start="tests")
             return
         if not rest:
             self.out.print(_heading("Question sets"))
@@ -318,8 +370,16 @@ class Repl:
         name = rest[0].lower()
         if name not in sets:
             raise edit.SettingError(f"No question set named {name}. The sets: {', '.join(sets)}")
+        self.run_set(name, int(rest[1]) if len(rest) > 1 else None)
+
+    def run_set(self, name: str, limit: int | None, llm: bool | None = None) -> None:
+        """Run a question set with these settings; `llm` False runs it search only (mock_llm)."""
+        from . import suites
+        from .endpoint import NoModelServer
+
+        settings = self.settings if llm is None else self.settings.model_copy(update={"mock_llm": not llm})
         try:
-            suites.run_set(self.out, self.settings, name, int(rest[1]) if len(rest) > 1 else None)
+            suites.run_set(self.out, settings, name, limit)
         except NoModelServer as exc:
             self.say(escape(str(exc)), "red")
 
@@ -530,20 +590,24 @@ def install_completion() -> None:
     readline.parse_and_bind("bind ^I rl_complete" if "libedit" in (readline.__doc__ or "") else "tab: complete")
 
 
-def welcome() -> Group:
+def welcome(interactive: bool = False) -> Group:
     """What the console says when it opens: two short lines."""
     return Group(
         Text.assemble(("retriever", "bold cyan"), ("  every sentence linked to its source", "dim")),
-        Text.assemble("Ask a question, or type ", ("guide", "bold"), " to see and change your settings."),
+        Text.assemble("Ask a question, or press ", ("Enter", "bold"), " for your settings and tests.") if interactive
+        else Text.assemble("Ask a question, or type ", ("guide", "bold"), " to see and change your settings."),
     )
 
 
 def run(out: Console, session: dict[str, Any], run_question: Callable[[Settings, str], Any]) -> None:
     """The console loop, until quit, Ctrl+D or Ctrl+C."""
+    from .menu import can_open
+
     repl = Repl(out, session, run_question)
+    repl.interactive = out.is_terminal and can_open()
     if out.is_terminal:
         install_completion()
-    out.print(welcome())
+    out.print(welcome(repl.interactive))
     while True:
         try:
             line = out.input("\n[bold green]›[/bold green] ")

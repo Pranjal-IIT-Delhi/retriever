@@ -23,10 +23,14 @@ Every setting is named `RETRIEVER_` plus the name below, in capitals: `max_llm_c
 
 Settings can be seen and changed without editing a file, in two ways. Both write the same user config file as `retriever setup`.
 
-**The console.** Run `retriever` with no question. It opens with one line: ask a question, or type `guide` to see and change your settings. `guide` (or `help`) shows the settings that matter as they are now (web scraping, paid search, the search providers asked first and as the fallback, the free engines, budget, mode and where it comes from, mock llm, reranker, model, sources) and the commands that change them. Commands are plain words, with no slash:
+**The console.** Run `retriever` with no question. It opens with one line: ask a question, or press Enter for your settings and tests.
+
+**The menu.** Enter on an empty line (or `guide`, `menu`, `help`) opens a menu in place: each setting that matters with its value now (web scraping, paid search, mock llm, mode, budget, reranker, free engines, sources, and the search providers and model as they stand), then Tests, then Save changes, Undo changes, Search providers, Check setup and Back. Up and Down move. Enter (or Right) opens a setting's choices just below it, with the current one marked ●; Enter picks one for the session, Esc closes them without a change. Free engines are ticked with Space and kept with Enter; `auto` stands alone. Tests lists the question sets in `evals/` with their sizes, above two choices changed with Left and Right: llm on or off (off runs the set search only, without changing mock llm) and how many questions (all, 1, 5, 10 or 25); Enter on a set runs it with the live page grid, then its report. Esc leaves the menu for the prompt, where a line is a question. The menu reads keys itself (msvcrt on Windows, termios on Linux and macOS), so it works in Windows Terminal and PowerShell with nothing to install; when input is piped, `guide` prints the list of commands instead. A mouse click does nothing in it.
+
+**Typed commands** still work, and `commands` lists them with the settings as they are now. Commands are plain words, with no slash:
 
 ```
-› guide                         your settings now, and the commands that change them
+› guide                         the menu (where input is piped: the settings and the commands)
 › scraping off                  web scraping off for this session
 › paid off                      no search API that charges is asked (exa, tavily, jina, brave)
 › mock_llm on                   search only: search and read pages, never call the model
