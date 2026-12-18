@@ -56,10 +56,11 @@ def test_each_row_shows_its_value_and_enter_opens_its_choices_below_it(clean_env
     repl, _ = make()
     m = Menu(repl)
     view = drawn(m)
-    for label in ("search with", "llm", "model", "mode", "budget", "sources", "Tests"):
+    for label in ("search with", "model", "mode", "budget", "sources", "Tests"):
         assert label in view
     labels = [line[3:16].strip() for line in view.splitlines()]
-    for gone in ("search type", "mock llm", "reranker", "free engines", "web scraping", "paid search", "Back"):
+    assert "mock" in next(line for line in view.splitlines() if line[3:16].strip() == "model")  # no model key
+    for gone in ("search type", "llm", "mock llm", "reranker", "free engines", "web scraping", "paid search"):
         assert gone not in labels  # gone from the menu, or internal
     assert "rounds" in view and "web scraping, wikipedia" in view and "no search API key is set" in view
     go_to(m, "mode")
@@ -112,19 +113,6 @@ def test_ticked_search_apis_are_the_search_and_none_ticked_is_web_scraping(clean
     assert m.ticked == {"wikipedia"}
 
 
-def test_llm_is_the_model_or_mock_and_saved_at_once(clean_env):
-    repl, _ = make()
-    m = Menu(repl)
-    go_to(m, "mock_llm")
-    m.press("enter")
-    assert "● the model" in drawn(m) and "○ mock" in drawn(m)
-    m.press("down")
-    m.press("enter")
-    assert repl.settings.mock_llm is True and "RETRIEVER_MOCK_LLM=true" in saved() and repl.session == {}
-    view = drawn(m)
-    assert "mock_llm → on, saved" in view and "not used: llm is mock" in view
-
-
 def test_the_model_row_lists_the_servers_models_with_their_limits(clean_env, monkeypatch):
     models = [("llama-3.1-8b", "131k context · 8k reply"), ("qwen-2.5-72b", "32k context")]
     monkeypatch.setattr(menu, "fetch_models", lambda settings: ("http://localhost:8000/v1", models))
@@ -134,11 +122,20 @@ def test_the_model_row_lists_the_servers_models_with_their_limits(clean_env, mon
     m.press("enter")
     view = drawn(m)
     assert m.open == "llm_model" and "llama-3.1-8b" in view and "131k context · 8k reply" in view
-    m.press("down")
-    m.press("enter")
-    assert repl.settings.llm_model == "qwen-2.5-72b" and repl.settings.llm_base_url == "http://localhost:8000/v1"
-    assert "RETRIEVER_LLM_MODEL=qwen-2.5-72b" in saved()
+    assert "● mock" in view and m.sub == 0  # no model key set: mock, the first choice, is the default
+    for key in ("down", "down", "enter"):
+        m.press(key)
+    s = repl.settings
+    assert s.llm_model == "qwen-2.5-72b" and s.llm_base_url == "http://localhost:8000/v1" and s.mock_llm is False
+    assert "RETRIEVER_LLM_MODEL=qwen-2.5-72b" in saved() and "RETRIEVER_MOCK_LLM=false" in saved()
     assert "32k context" in drawn(m)
+    m.press("enter")
+    assert "● qwen-2.5-72b" in drawn(m) and m.sub == 2
+    m.press("up")
+    m.press("up")
+    m.press("enter")  # back to mock: search only, the model kept for later
+    assert repl.settings.mock_llm is True and repl.settings.llm_model == "qwen-2.5-72b"
+    assert "search only, no model call" in drawn(m)
 
 
 def test_the_model_row_says_so_when_no_list_comes(clean_env, monkeypatch):
@@ -147,7 +144,8 @@ def test_the_model_row_says_so_when_no_list_comes(clean_env, monkeypatch):
     m = Menu(repl)
     go_to(m, "llm_model")
     m.press("enter")
-    assert m.open is None and "Could not list the models at https://api.example.com/v1" in drawn(m)
+    assert m.open == "llm_model" and m.choices(m.rows[m.cursor]) == ["mock"]
+    assert "Could not list the models at https://api.example.com/v1" in drawn(m)
 
 
 def test_a_long_list_scrolls(clean_env, monkeypatch):
@@ -182,12 +180,12 @@ def test_tests_lists_the_sets_and_runs_one_with_the_settings_above(clean_env, mo
     assert m.open == "tests" and "alpha" in drawn(m) and "beta" in drawn(m) and "llm" not in drawn(m).split("Tests")[1]
     for key in ("up", "right", "right", "down", "down", "enter"):  # 5 each, beta
         m.press(key)
-    assert m.done and m.outcome == ("run", "beta", 5, True)
+    assert m.done and m.outcome == ("run", "beta", 5, False)  # the model is mock: search only
     repl.run_set(*m.outcome[1:])
-    assert runs == [("beta", 5, False)]
-    repl.keep({"mock_llm": True})  # llm: mock, so the run is search only
+    assert runs == [("beta", 5, True)]
+    repl.keep({"mock_llm": False})  # a model picked: the model answers
     m = open_menu(repl, keys=iter(["up", "enter", "enter"]))
-    assert m.outcome == ("run", "alpha", None, False)
+    assert m.outcome == ("run", "alpha", None, True)
 
 
 def test_an_empty_line_opens_the_menu_in_a_terminal(clean_env, monkeypatch):
@@ -196,18 +194,19 @@ def test_an_empty_line_opens_the_menu_in_a_terminal(clean_env, monkeypatch):
 
     def fake_open(repl, start=None):
         opened.append(start)
-        return real(repl, keys=iter(["enter"] if start else ["down", "enter", "down", "enter", "esc"]),
+        return real(repl, keys=iter(["enter"] if start else ["down", "enter", "down", "enter", "esc"]),  # model m1
                     start=start)
 
     monkeypatch.setattr(menu, "open_menu", fake_open)
+    monkeypatch.setattr(menu, "fetch_models", lambda settings: ("", [("m1", "")]))
     runs = []
     monkeypatch.setattr(suites, "run_set", lambda out, settings, name, limit: runs.append((name, limit)))
     repl, out = make()
     repl.handle("")
     assert opened == [] and out.getvalue() == ""  # not a terminal: an empty line does nothing
     repl.interactive = True
-    repl.handle("")  # llm: the model -> mock, saved
-    assert opened == [None] and repl.settings.mock_llm is True and "RETRIEVER_MOCK_LLM=true" in saved()
+    repl.handle("")  # model: mock -> m1, saved
+    assert opened == [None] and repl.settings.llm_model == "m1" and "RETRIEVER_MOCK_LLM=false" in saved()
     repl.handle("test")  # opens on Tests at the first set; Enter runs it
     assert opened == [None, "tests"] and runs and runs[0][0] == "alpha"
 

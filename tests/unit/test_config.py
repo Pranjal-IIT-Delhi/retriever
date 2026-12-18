@@ -79,3 +79,12 @@ def test_unprefixed_names_are_ignored(clean_env, monkeypatch):
     monkeypatch.setenv("LLM_MODEL", "old-style")
     assert load_settings().llm_model == ""
 
+
+
+def test_mock_is_the_default_until_a_model_key_or_model_is_set(clean_env, monkeypatch):
+    assert load_settings().mock_llm is True  # no model key, no model picked: search only
+    assert load_settings(llm_model="m").mock_llm is False
+    monkeypatch.setenv("RETRIEVER_LLM_API_KEY", "sk-x")
+    assert load_settings().mock_llm is False
+    monkeypatch.setenv("RETRIEVER_MOCK_LLM", "true")
+    assert load_settings().mock_llm is True

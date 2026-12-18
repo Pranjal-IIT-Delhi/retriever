@@ -7,8 +7,8 @@ one, Esc closes them. A pick is saved to the config file at once, so there is no
 - search with: Wikipedia, always, and the search APIs whose key is set, each ticked on or off. The
   free search engines step in only while fewer than 2 ticked APIs answer. With none ticked (or no key
   set), web scraping does the search: free search engines, no API that charges.
-- llm: the model picked below, or mock (search only, no model call).
-- model: the models the model server lists for your key, each with its limits, to pick from.
+- model: mock (search only, no model call; the default with no model key set or model picked) and the
+  models the model server lists for your key, each with its limits, to pick from.
 - Tests: the question sets and how many questions; a run follows the settings above.
 
 Esc leaves the menu for the prompt, where any line is still a question to research and every typed
@@ -45,7 +45,6 @@ API_KEYS = {"brave": "brave_api_key", "exa": "exa_api_key", "tavily": "tavily_ap
 # (label, key, kind) of the menu's rows, in order
 ROWS = [
     ("search with", "search_with", "providers"),
-    ("llm", "mock_llm", "llm"),
     ("model", "llm_model", "models"),
     ("mode", "mode", "setting"),
     ("budget", "budget", "setting"),
@@ -100,10 +99,8 @@ class Menu:
             return edit.choices(row.key)
         if row.kind == "providers":
             return ["wikipedia", *API_KEYS]
-        if row.kind == "llm":
-            return [self.settings.llm_model or "the model", "mock"]
         if row.kind == "models":
-            return [m for m, _ in self.models or []]
+            return ["mock", *(m for m, _ in self.models or [])]
         if row.kind == "tests":
             return ["how many", *self.sets()]
         return []
@@ -169,12 +166,11 @@ class Menu:
             return
         if row.kind == "models":
             self.models_from, self.models = self.fetch_models(self.settings)
-            if not self.models:
+            if not self.models:  # mock is still there to pick
                 self.status = [((f"Could not list the models at {self.models_from}. Check the address and key "
                                  "with `retriever setup`, or type set llm_model NAME.") if self.models_from else
                                 ("No model server was found: start a local one (Ollama, LM Studio), or set an "
                                  "address and key with `retriever setup`."), "yellow")]
-                return
         options = self.choices(row)
         self.open = row.key
         if row.kind == "tests":
@@ -184,10 +180,7 @@ class Menu:
 
                 self.status = [(no_sets_line(), "yellow")]
             return
-        if row.kind == "llm":
-            self.sub = 1 if self.settings.mock_llm else 0
-            return
-        current = self.value(row.key)
+        current = "mock" if row.kind == "models" and self.settings.mock_llm else self.value(row.key)
         self.sub = options.index(current) if current in options else 0
 
     def open_providers(self) -> None:
@@ -220,11 +213,11 @@ class Menu:
         if row.kind == "providers":  # Enter keeps the ticks
             self.keep_providers()
             return
-        if row.kind == "llm":
-            self.keep({"mock_llm": self.sub == 1})
-            return
         if row.kind == "models":
-            changes: dict[str, Any] = {"llm_model": options[self.sub]}
+            if self.sub == 0:
+                self.keep({"mock_llm": True})
+                return
+            changes: dict[str, Any] = {"llm_model": options[self.sub], "mock_llm": False}
             if not self.settings.llm_base_url and self.models_from:
                 changes["llm_base_url"] = self.models_from  # the local server the list came from
             self.keep(changes)
@@ -269,16 +262,12 @@ class Menu:
             value = ", ".join([*apis, "wikipedia"]) + (" + web scraping" if s.web_scraping == "on" else "")
             return value, ("web scraping steps in when under 2 of them answer" if s.web_scraping == "auto"
                            else "Enter to tick search APIs on or off")
-        if row.kind == "llm":
-            if s.mock_llm:
-                return "mock", "search only, no model call"
-            return s.llm_model or "the model", "the model below writes the answer"
         if row.kind == "models":
             model = s.llm_model or "found automatically"
             limits = dict(self.models or []).get(s.llm_model, "")
             where = s.llm_base_url.split("//")[-1].split("/")[0] if s.llm_base_url else "a local server"
             if s.mock_llm:
-                return model, "not used: llm is mock"
+                return "mock", "search only, no model call"
             return model, " · ".join(p for p in (limits, where) if p)
         if row.kind == "tests":
             return f"{len(self.sets())} question sets", "run one with the settings above, then its report"
@@ -335,14 +324,12 @@ class Menu:
                 note = "always searched" if name == "wikipedia" else "key set" if name in keyed else "no key set"
                 style = self._chosen(j) or ("" if name in keyed or name == "wikipedia" else "dim")
                 lines.append(("", Text(f"{box} {name}", style=style), note))
-        elif row.kind == "llm":
-            for j, option in enumerate(options):
-                on = (j == 1) == self.settings.mock_llm
-                note = "search only, no model call" if j == 1 else "the model writes the answer"
-                lines.append(("", Text(f"{'●' if on else '○'} {option}", style=self._chosen(j)), note))
         elif row.kind == "models":
-            current = self.settings.llm_model
-            for j, (name, limits) in enumerate(self.models or []):
+            mock = self.settings.mock_llm
+            current = None if mock else self.settings.llm_model
+            lines.append(("", Text(f"{'●' if mock else '○'} mock", style=self._chosen(0)),
+                          "search only, no model call"))
+            for j, (name, limits) in enumerate(self.models or [], start=1):
                 mark = "●" if name == current else "○"
                 lines.append(("", Text(f"{mark} {name}", style=self._chosen(j)), limits))
         else:

@@ -167,7 +167,9 @@ class Settings(BaseSettings):
         default=False,
         description="Search only: discovery and extraction run (code makes the queries, searches, reads the pages "
         "and selects the passages, as round 1 of rounds mode does), and the model is never called. The answer "
-        "lists the passages found with their sources instead of a written answer. No model server is needed",
+        "lists the passages found with their sources instead of a written answer. No model server is needed. "
+        "When set nowhere, it is on while no model key (llm_api_key) is set and no model is picked: the console's "
+        "model row then shows mock, and picking a model there turns it off",
     )
     reader_model: str = Field(
         default="onnx-community/roberta-base-squad2-ONNX",
@@ -520,9 +522,14 @@ def config_value(name: str) -> str | None:
 
 def load_settings(**overrides) -> Settings:
     """Settings from the user config file, `./.env`, `RETRIEVER_*` variables, then `overrides`;
-    CONSOLE_ONLY settings from the config file and `overrides` only."""
+    CONSOLE_ONLY settings from the config file and `overrides` only. mock_llm, when set nowhere, is on
+    while no model key is set and no model is picked."""
     overrides = {k: v for k, v in overrides.items() if v is not None}
     for name in CONSOLE_ONLY:
         if name not in overrides:
             overrides[name] = config_value(name) or Settings.model_fields[name].default
-    return Settings(_env_file=(config_file(), Path(".env")), **overrides)
+    settings = Settings(_env_file=(config_file(), Path(".env")), **overrides)
+    if not settings.model_fields_set & {"mock_llm", "llm_api_key"} and not settings.llm_model:
+        # no model key set and no model picked: search only (mock) until a model is picked in the console
+        settings = Settings(_env_file=(config_file(), Path(".env")), **overrides, mock_llm=True)
+    return settings
