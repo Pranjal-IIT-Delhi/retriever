@@ -236,6 +236,12 @@ class RoundFact(ModelReply):
                        "character for character")
 
 
+class RoundSentenceFact(ModelReply):
+    id: str = Field(description="A new id for this fact: F1, F2, ...")
+    sentences: list[str] = Field(description="Ids of the 1 to 3 consecutive sentences of ONE passage that state the "
+                                 "fact, e.g. [\"P2.3\"] or [\"P2.3\", \"P2.4\"]")
+
+
 class RoundReply(ModelReply):
     """Rounds mode: everything the model does in one round, in one reply (rounds.py)."""
 
@@ -250,6 +256,12 @@ class RoundReply(ModelReply):
     )
     follow_ups: list[str] = Field(
         default_factory=list, description="Standalone questions for what is still missing; empty when nothing is")
+
+
+class RoundSentenceReply(RoundReply):
+    """Rounds mode with `round_citations` sentence: facts cite numbered sentences instead of copying quotes."""
+
+    facts: list[RoundSentenceFact] = Field(default_factory=list, description="The sentences the answer relies on")
 
 
 # ---------------------------------------------------------------------------

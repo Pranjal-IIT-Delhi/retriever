@@ -450,6 +450,12 @@ class Settings(BaseSettings):
         description="quote: the model copies the exact words; sentence: the model cites numbered sentences "
         "and code builds the quote (fewer output tokens)",
     )
+    round_citations: Literal["sentence", "quote"] = Field(
+        default="sentence",
+        description="Rounds mode. sentence: the passages' sentences are numbered and the model cites them "
+        "(P2.3), so code builds each quote from the page and the reply spends fewer output tokens; quote: "
+        "the model copies the exact words and code finds them in the passage",
+    )
     quote_match_threshold: float = Field(default=90.0, ge=50, le=100)
     min_quote_words: int = Field(default=4, ge=1)
     support_check: Literal["auto", "minicheck", "llm", "off"] = "auto"

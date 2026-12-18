@@ -46,6 +46,7 @@ def settings() -> Settings:
     return Settings(
         _env_file=None,
         mode="plan",  # most unit tests drive the plan path with canned replies; rounds tests set mode="rounds"
+        round_citations="quote",  # canned round replies copy quotes; tests of numbered sentences set "sentence"
         support_check="off",
         answer_check="off",
         embedding_model="",  # unit tests stay offline; tests/unit/test_semantic.py covers it

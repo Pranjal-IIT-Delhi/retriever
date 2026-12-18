@@ -85,6 +85,7 @@ STAGES = {
     "AnswerDraft": "write",
     "ShortAnswer": "write",
     "RoundReply": "round",
+    "RoundSentenceReply": "round",
 }
 
 _REASONING_WORDS = ("reasoning", "chat_template", "enable_thinking", "think")

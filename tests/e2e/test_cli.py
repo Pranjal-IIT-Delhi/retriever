@@ -88,7 +88,7 @@ def test_rounds_is_the_default(fake, tmp_path):
     done = run(fake, tmp_path, "-b", "small", "--no-clarify", "-q", "--json", "How tall is the Eiffel Tower?", mode=None)
     assert done.returncode == 0, done.stderr
     report = json.loads(done.stdout)
-    assert "RoundReply" in fake.calls and "Plan" not in fake.calls
+    assert "RoundSentenceReply" in fake.calls and "Plan" not in fake.calls
     assert "330 metres tall" in report["markdown"]
     assert [c["url"] for c in report["claims"]] == [f"{fake.base}/eiffel"]
 

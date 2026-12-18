@@ -404,3 +404,52 @@ async def test_failed_pages_are_forgotten_only_before_a_later_round(rounds, monk
     results = {question: hits("https://a.org/alpha"), follow_up: hits("https://n.org/northwind")}
     await run(rounds, handler, results, question)
     assert calls == [1]  # once, after round 1's model call: never before round 1
+
+
+@pytest.mark.asyncio
+async def test_with_numbered_sentences_the_model_cites_ids_and_code_builds_the_quote(rounds):
+    rounds.round_citations = "sentence"
+    question = "When was the Alpha Engine released?"
+    seen = []
+
+    def handler(user):
+        seen.append(user)
+        assert re.search(r"\[P1\] \(from Alpha\)\n\{1\} Alpha Engine overview\.\n\{2\} The Alpha Engine was first", user)
+        return {"facts": [{"id": "F1", "sentences": ["P1.2"]}],
+                "answer": {"title": "Answer", "tldr": {"text": "The Alpha Engine was released in March 2019.",
+                                                       "claims": ["F1"]}}}
+
+    llm = FakeLLM({"RoundSentenceReply": handler})
+    report = await ResearchPipeline(rounds, llm=llm, tools=FakeTools({question: hits("https://a.org/alpha")}, PAGES)
+                                    ).run(question)
+    assert [name for name, _ in llm.calls] == ["RoundSentenceReply"]
+    assert len(seen) == 1
+    (claim,) = report.claims
+    sentence = "The Alpha Engine was first released in March 2019 by the Northwind group after four years of work."
+    assert claim.quote == sentence and claim.start == ALPHA.index(sentence)  # the page's own words, placed
+    assert report.draft.tldr.claims == ["C1"]
+
+
+def test_keep_facts_with_sentence_ids_keeps_only_sentences_shown(ctx):
+    from retriever.models import RoundSentenceFact
+
+    doc = PAGES["https://a.org/alpha"]
+    shown = Shown(passages={"P1": Passage(id="P1", url=doc.url, title="Alpha", text=ALPHA, start=0)},
+                  docs={doc.url: doc}, unit={"P1": "R1"})
+    facts = [RoundSentenceFact(id="F1", sentences=["P1.2", "[P1.3]"]),  # a run of two sentences
+             RoundSentenceFact(id="F2", sentences=["P1.9"]),  # no such sentence
+             RoundSentenceFact(id="F3", sentences=["P7.1"]),  # no such passage
+             RoundSentenceFact(id="F4", sentences=["P1.1", "P1.4"]),  # out of range end: the first is kept
+             RoundSentenceFact(id="F5", sentences=[])]
+    kept = keep_facts(ctx, facts, shown, {})
+    assert kept == {"F1": "C1", "F4": "C2"} and ctx.stats.claims_quote_not_found == 3
+    assert ctx.claims["C1"].quote == " ".join(ALPHA.split("\n", 1)[1].split())  # layout folded, as for quotes
+    assert ctx.claims["C2"].quote == "Alpha Engine overview."
+
+
+def test_the_round_prompt_asks_for_quotes_or_sentence_ids():
+    from retriever.prompts import ROUND_QUOTE_FACTS, ROUND_SENTENCE_FACTS, ROUND_SYSTEM
+
+    for facts in (ROUND_QUOTE_FACTS, ROUND_SENTENCE_FACTS):
+        text = ROUND_SYSTEM.format(today="2026-12-18", max_followups=2, sentence_note="", facts_step=facts)
+        assert facts in text and "{facts_step}" not in text and "{today}" not in text
