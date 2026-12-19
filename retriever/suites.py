@@ -193,8 +193,10 @@ def averages_line(rows: list[dict]) -> str:
 def engine_counts(rows: list[dict]) -> dict[str, dict]:
     """Each search engine over the run, from the rows' timings: searches, answered, empty, and the
     failures by reason. A free engine is counted on its own (the search_engine steps); the ddgs
-    search that merges them is not counted again."""
+    search that merges them is not counted again. Failures of one kind (one error type) count
+    together: messages that differ only in a number ("a pause of 23s", "of 17s") are one reason."""
     counts: dict[str, dict] = {}
+    kinds: dict[str, dict[str, Counter]] = {}
     for row in rows:
         for t in row.get("timings") or []:
             if t.get("step") == "search_engine":
@@ -208,20 +210,36 @@ def engine_counts(rows: list[dict]) -> dict[str, dict]:
             if t.get("outcome") in ("results", "empty"):
                 c[t["outcome"]] += 1
             else:
-                c["failed"][_reason(name, t)] += 1
+                kind = str(t.get("outcome") or "failed")
+                kinds.setdefault(name, {}).setdefault(kind, Counter())[_message(name, t)] += 1
+    for name, by_kind in kinds.items():
+        for kind, messages in by_kind.items():
+            counts[name]["failed"][_reason(kind, messages)] += sum(messages.values())
     return counts
 
 
-def _reason(name: str, timing: dict) -> str:
-    """Why a search failed, short: the error without the engine's name in front ("HTTP 429")."""
-    error = str(timing.get("error") or "").strip()
+def _message(name: str, timing: dict) -> str:
+    """A failed search's error, without the engine's name in front ("brave: HTTP 429" → "HTTP 429")."""
+    error = " ".join(str(timing.get("error") or "").split())
     if error.lower().startswith(f"{name.lower()}:"):
         error = error[len(name) + 1:].strip()
-    error = " ".join(error.split()) or str(timing.get("outcome") or "failed")
-    return error if len(error) <= REASON_CHARS else error[:REASON_CHARS - 1] + "…"
+    return error
 
 
-REASON_CHARS = 40
+def _reason(kind: str, messages: Counter) -> str:
+    """One label for failures of one kind: their message when they share one, else the words their
+    messages start with, then "…"; the error type when they share none."""
+    texts = [m for m in messages if m]
+    if len(texts) == 1 and len(messages) == 1:
+        label = texts[0]
+    else:
+        common = os.path.commonprefix(texts) if texts else ""
+        common = common[:common.rfind(" ") + 1].strip() if " " in common else ""
+        label = f"{common} …" if common else kind
+    return label if len(label) <= REASON_CHARS else label[:REASON_CHARS - 1] + "…"
+
+
+REASON_CHARS = 48
 REASONS_SHOWN = 2  # the commonest reasons an engine failed; the rest are counted as "other"
 
 
@@ -231,8 +249,9 @@ def engine_table(rows: list[dict]) -> Table | None:
     if not counts:
         return None
     table = Table.grid(padding=(0, 2))
-    for justify in ("left", "right", "right", "right", "right", "left"):
+    for justify in ("left", "right", "right", "right", "right"):
         table.add_column(justify=justify, no_wrap=True)
+    table.add_column(ratio=1, overflow="fold")  # the reasons wrap: the counts stay whole in a narrow console
     for name, c in sorted(counts.items(), key=lambda kv: (-kv[1]["searches"], kv[0])):
         failed = sum(c["failed"].values())
         reasons = [f"{why} ×{k}" for why, k in c["failed"].most_common(REASONS_SHOWN)]

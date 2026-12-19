@@ -195,10 +195,33 @@ def test_the_report_ends_with_each_search_engine_over_the_whole_run():
 def test_an_engine_with_many_failure_reasons_shows_the_commonest_and_counts_the_rest():
     from retriever.suites import report_view
 
-    fails = [{"step": "search_engine", "engine": "mojeek", "outcome": "E", "error": f"mojeek: {why}"}
-             for why in ["HTTP 403"] * 3 + ["HTTP 500"] * 2 + ["timed out", "reset"]]
+    fails = [{"step": "search_engine", "engine": "mojeek", "outcome": kind, "error": f"mojeek: {why}"}
+             for kind, why in [("Blocked", "HTTP 403")] * 3 + [("ServerError", "HTTP 500")] * 2
+             + [("ReadTimeout", "timed out"), ("ConnectError", "reset")]]
     report = draw(report_view([_engine_row(*fails)], title="t"), width=140)
     assert "HTTP 403 ×3, HTTP 500 ×2, other ×2" in report
+
+
+def test_failures_of_one_kind_that_differ_only_in_a_number_are_one_reason():
+    from retriever.suites import engine_counts
+
+    pauses = [{"step": "search", "provider": "wikipedia", "outcome": "WikimediaPaused",
+               "error": f"en.wikipedia.org asked for a pause of {s}s"} for s in (23, 17, 17, 4)]
+    odd = [{"step": "search", "provider": "wikipedia", "outcome": "ReadTimeout", "error": ""},
+           {"step": "search", "provider": "wikipedia", "outcome": "ReadTimeout", "error": ""}]
+    failed = engine_counts([_engine_row(*pauses, *odd)])["wikipedia"]["failed"]
+    assert dict(failed) == {"en.wikipedia.org asked for a pause of …": 4, "ReadTimeout": 2}
+
+
+def test_the_engine_lines_keep_their_counts_whole_in_a_narrow_console():
+    from retriever.suites import report_view
+
+    fails = [{"step": "search", "provider": "wikipedia", "outcome": "WikimediaPaused",
+              "error": f"en.wikipedia.org asked for a pause of {s}s"} for s in range(1, 90)]
+    report = draw(report_view([_engine_row(*fails)], title="t"), width=80)
+    line = next(line for line in report.splitlines() if line.startswith("wikipedia"))
+    assert "89 searches" in line and "0 answered" in line and "89 failed" in line
+    assert "×89" in report
 
 
 def test_a_report_with_no_searches_has_no_engine_lines():

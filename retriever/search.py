@@ -590,6 +590,23 @@ def keep_provider_text(ctx: RunContext, result_lists: list[list[SearchHit]]) -> 
                     store[key] = {"text": hit.content, "title": hit.title, "provider": hit.provider}
 
 
+# What a provider is sent for a query, when it is not the query itself: Wikipedia's search gets the
+# query's keywords (_wikipedia), so two queries with the same keywords are one Wikipedia search.
+SENT_QUERY = {"wikipedia": keyword_query}
+
+
+async def _shared(task: asyncio.Task) -> list[SearchHit]:
+    """The results of a provider search another query started: the same hits, no second request.
+    The search failing or stopped gives no hits here (its own query counts the failure); this
+    query being stopped stops only this wait."""
+    try:
+        return list(await asyncio.shield(task))
+    except asyncio.CancelledError:
+        if task.cancelled() and not asyncio.current_task().cancelling():
+            return []
+        raise
+
+
 def query_key(query: str) -> str:
     """Queries that differ only in case, spacing or end punctuation are the same search."""
     return " ".join(query.lower().split()).strip(" ?!.,;:")
@@ -615,9 +632,21 @@ async def web_search(ctx: RunContext, query: str, limit: int | None = None) -> l
         ctx.emit("warning", note)
 
     async def one(name: str) -> list[SearchHit]:
+        # a provider that rewords the query (Wikipedia gets its keywords) is asked once for what it
+        # is sent: the question and its keyword query send Wikipedia the same words
+        sent = SENT_QUERY.get(name, str)(query)
+        n = cut if name in SCRAPING_PROVIDERS else limit
+        asked = ctx.extras.setdefault("provider_searches", {})
+        if (name, query_key(sent), n) in asked:
+            return await _shared(asked[name, query_key(sent), n])
+        task = asyncio.ensure_future(ask(name, n))
+        asked[name, query_key(sent), n] = task
+        return await task
+
+    async def ask(name: str, n: int) -> list[SearchHit]:
         with ctx.timed("search", provider=name, query=query) as t:
             try:
-                found = await PROVIDERS[name](ctx, query, cut if name in SCRAPING_PROVIDERS else limit)
+                found = await PROVIDERS[name](ctx, query, n)
             except Exception as exc:  # one failing provider must not sink the search
                 logger.warning("search provider %s failed for %r: %s", name, query, exc)
                 t["outcome"], t["error"] = type(exc).__name__, str(exc)[:200]
