@@ -154,14 +154,54 @@ def test_the_console_box_splits_tokens_the_same_way():
     assert token_split(*stats_tokens(stats)) == "1,026 in (+1,348 cached) · 60 out (+324 reasoning)"
 
 
-def test_each_box_has_one_speed_line_from_its_timings():
+def test_a_box_shows_no_speed_line_it_stays_in_the_results_file():
     timings = [{"step": "search", "start": 0.0, "seconds": 1.8},
-               {"step": "page_rerank", "start": 1.8, "seconds": 0.2},
                {"step": "download", "start": 2.0, "seconds": 1.0, "url": "https://www.example.org/a"},
-               {"step": "extract", "start": 3.0, "seconds": 0.5, "url": "https://www.example.org/a"},
                {"step": "passages", "start": 3.5, "seconds": 0.7}]
-    shown = draw(result_box(search_row(timings=timings), GRIDS, outcome="found"))
-    speed = [line for line in shown.splitlines() if "Speed" in line]
-    assert len(speed) == 1
-    assert "Speed      search 1.8 s · read 1.5 s · passages 0.7 s · read waited on extraction example.org" in speed[0]
-    assert "Speed" not in draw(result_box(search_row(), GRIDS, outcome="found"))  # no timings, no line
+    shown = draw(result_box(search_row(timings=timings, speed="search 1.8 s · read 1.5 s"), GRIDS, outcome="found"))
+    assert "Speed" not in shown and "search 1.8 s" not in shown
+
+
+def _engine_row(*timings: dict) -> dict:
+    return {"id": "q", "search_only": True, "passages": 1, "found": True, "timings": list(timings)}
+
+
+def test_the_report_ends_with_each_search_engine_over_the_whole_run():
+    from retriever.suites import engine_counts, report_view
+
+    rows = [_engine_row({"step": "search", "provider": "ddgs", "outcome": "results"},
+                        {"step": "search_engine", "engine": "brave", "outcome": "EngineBlocked",
+                         "error": "brave: HTTP 429"},
+                        {"step": "search_engine", "engine": "bing", "outcome": "empty", "results": 0},
+                        {"step": "search", "provider": "wikipedia", "outcome": "results", "results": 5}),
+            _engine_row({"step": "search_engine", "engine": "brave", "outcome": "results", "results": 20},
+                        {"step": "search_engine", "engine": "brave", "outcome": "EngineBlocked",
+                         "error": "brave: HTTP 429"},
+                        {"step": "search_engine", "engine": "bing", "outcome": "ReadTimeout", "error": ""},
+                        {"step": "download", "url": "https://a.org"})]
+    counts = engine_counts(rows)
+    assert set(counts) == {"brave", "bing", "wikipedia"}  # the merged ddgs search is not counted again
+    assert counts["brave"]["searches"] == 3 and counts["brave"]["results"] == 1
+    assert dict(counts["brave"]["failed"]) == {"HTTP 429": 2}
+    assert counts["bing"]["empty"] == 1 and dict(counts["bing"]["failed"]) == {"ReadTimeout": 1}
+    report = draw(report_view(rows, title="older48"), width=140)
+    lines = report.splitlines()
+    assert "search engines, over the whole run:" in report
+    brave = next(line for line in lines if line.startswith("brave"))
+    assert "3 searches" in brave and "1 answered" in brave and "2 failed" in brave and "HTTP 429 ×2" in brave
+    assert lines.index(brave) > next(i for i, line in enumerate(lines) if line.startswith("per question"))
+
+
+def test_an_engine_with_many_failure_reasons_shows_the_commonest_and_counts_the_rest():
+    from retriever.suites import report_view
+
+    fails = [{"step": "search_engine", "engine": "mojeek", "outcome": "E", "error": f"mojeek: {why}"}
+             for why in ["HTTP 403"] * 3 + ["HTTP 500"] * 2 + ["timed out", "reset"]]
+    report = draw(report_view([_engine_row(*fails)], title="t"), width=140)
+    assert "HTTP 403 ×3, HTTP 500 ×2, other ×2" in report
+
+
+def test_a_report_with_no_searches_has_no_engine_lines():
+    from retriever.suites import report_view
+
+    assert "search engines" not in draw(report_view([_engine_row()], title="t"), width=140)

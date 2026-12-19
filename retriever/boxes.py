@@ -8,8 +8,7 @@ Two kinds of box, drawn the same way:
   never has to wrap a line the live view did not count.
 * the result box, once it ends (`result_box`): the question in full, the sites (one line each), the
   passage the ranker put first with its site, the expected answer with found or not, and the model's
-  answer when the model is on, then one speed line from its timings (speed.py): search · read ·
-  passages · what reading waited on. Its border and the mark in its foot say the outcome at a glance.
+  answer when the model is on. Its border and the mark in its foot say the outcome at a glance.
 
 Nothing here changes what is searched, read or ranked: it shows the row evals/run_evals.py made
 from the run, or the search-only report of a single question.
@@ -241,22 +240,11 @@ def result_box(row: dict, grids: dict[str, dict], *, label: str = "", outcome: s
         rows += [("", None), *_answer_rows(row, values)]
     if "error" not in row:
         rows += [("", None), ("Expected", _expected(row, from_row, mark, style))]
-    if line := speed_of(row):
-        rows += [("Speed", Text(line, style="dim"))]
     stats = _stats(row)
     foot = foot_text(from_row, row.get("seconds"))
     if stats:
         foot = Text.assemble((stats + " · ", "dim"), foot)
     return _box(_labelled(rows), title=label, foot=foot, style=_border(from_row), width=width)
-
-
-def speed_of(row: dict) -> str:
-    """The row's speed line (speed.py): search · read · passages · what reading waited on."""
-    from .config import Settings
-    from .speed import speed_line
-
-    budget = row.get("page_budget_seconds") or Settings.model_fields["page_budget_seconds"].default
-    return speed_line(row.get("timings") or [], budget)
 
 
 def _border(outcome: str) -> str:
