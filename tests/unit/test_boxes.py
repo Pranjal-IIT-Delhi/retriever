@@ -152,3 +152,16 @@ def test_the_console_box_splits_tokens_the_same_way():
 
     stats = RunStats(prompt_tokens=2374, instruction_tokens=1348, completion_tokens=384, reasoning_tokens=324)
     assert token_split(*stats_tokens(stats)) == "1,026 in (+1,348 cached) · 60 out (+324 reasoning)"
+
+
+def test_each_box_has_one_speed_line_from_its_timings():
+    timings = [{"step": "search", "start": 0.0, "seconds": 1.8},
+               {"step": "page_rerank", "start": 1.8, "seconds": 0.2},
+               {"step": "download", "start": 2.0, "seconds": 1.0, "url": "https://www.example.org/a"},
+               {"step": "extract", "start": 3.0, "seconds": 0.5, "url": "https://www.example.org/a"},
+               {"step": "passages", "start": 3.5, "seconds": 0.7}]
+    shown = draw(result_box(search_row(timings=timings), GRIDS, outcome="found"))
+    speed = [line for line in shown.splitlines() if "Speed" in line]
+    assert len(speed) == 1
+    assert "Speed      search 1.8 s · read 1.5 s · passages 0.7 s · read waited on extraction example.org" in speed[0]
+    assert "Speed" not in draw(result_box(search_row(), GRIDS, outcome="found"))  # no timings, no line
