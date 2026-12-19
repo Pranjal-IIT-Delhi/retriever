@@ -358,7 +358,7 @@ async def test_when_a_copy_arrives_first_the_better_ranked_address_keeps_the_slo
     settings.pages_per_subquestion = 2
     text = doc("https://orig.org/x").text
     fake = FakeFetcher({"https://orig.org/x": (0.03, doc("https://orig.org/x"), None),
-                        "https://other.org/y": (0.01, doc("https://other.org/y"), None),
+                        "https://other.org/y": (0.1, doc("https://other.org/y"), None),
                         "https://mirror.org/x": (0, Document(url="https://mirror.org/x", text=text), None)})
     ctx = RunContext(settings=settings, question="q")
     sent = events(ctx)
@@ -369,13 +369,27 @@ async def test_when_a_copy_arrives_first_the_better_ranked_address_keeps_the_slo
     assert sent[-1]["cards"][2]["note"] == "same page as https://orig.org/x"
 
 
-async def test_a_better_ranked_page_still_loading_is_waited_for(settings):
-    """Enough pages in is not enough: a slower page ranked above them may be the better one."""
+async def test_a_better_ranked_page_still_loading_is_not_waited_for(settings):
+    """Once enough good pages are in, reading ends: a slower page ranked above them is left out."""
     settings.pages_per_subquestion = 1
-    fake = FakeFetcher({"https://slow.org/x": (0.05, doc("https://slow.org/x"), None),
+    fake = FakeFetcher({"https://slow.org/x": (0.5, doc("https://slow.org/x"), None),
                         "https://fast.org/x": (0, doc("https://fast.org/x"), None)})
+    started = time.monotonic()
     reading = await read_pages(RunContext(settings=settings, question="q"), fake, hits(*fake.pages), grid="S1")
-    assert [d.url for d in reading.docs] == ["https://slow.org/x", "https://fast.org/x"]  # all that arrived, by rank
+    assert time.monotonic() - started < 0.3
+    assert [d.url for d in reading.docs] == ["https://fast.org/x"]
+    assert reading.states["https://slow.org/x"] == "not needed"
+
+
+async def test_a_better_ranked_page_that_has_arrived_when_reading_ends_still_counts(settings):
+    """Pages that finished together are all taken, in rank order, even past the number wanted."""
+    settings.pages_per_subquestion = 1
+    fake = FakeFetcher({"https://top.org/x": (0, doc("https://top.org/x"), None),
+                        "https://next.org/x": (0, doc("https://next.org/x"), None),
+                        "https://slow.org/x": (0.5, doc("https://slow.org/x"), None)})
+    reading = await read_pages(RunContext(settings=settings, question="q"), fake, hits(*fake.pages), grid="S1")
+    assert [d.url for d in reading.docs] == ["https://top.org/x", "https://next.org/x"]
+    assert reading.states["https://slow.org/x"] == "not needed"
 
 
 async def test_the_time_budget_stops_waiting_once_a_good_page_is_in(settings):
