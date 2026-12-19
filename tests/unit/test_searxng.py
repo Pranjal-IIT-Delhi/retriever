@@ -252,8 +252,9 @@ def test_a_step_logs_everything_and_shows_uvs_progress_lines(tmp_path):
 def test_on_windows_a_stand_in_pwd_module_lets_searxng_start(monkeypatch, tmp_path):
     site = tmp_path / "venv" / "Lib" / "site-packages"
     site.mkdir(parents=True)
+    monkeypatch.setattr(sys, "platform", "linux")
     searxng.windows_shims(tmp_path)
-    assert not (site / "pwd.py").exists()  # not on this system
+    assert not (site / "pwd.py").exists()  # Linux and macOS have pwd
     monkeypatch.setattr(sys, "platform", "win32")
     searxng.windows_shims(tmp_path)
     shim = site / "pwd.py"
