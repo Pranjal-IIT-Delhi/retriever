@@ -315,10 +315,10 @@ class Settings(BaseSettings):
         "other down; -1 means one fewer than the CPUs, at most 4; 0 extracts in this process, one page at a time",
     )
     page_fallbacks: list[Literal["provider", "doi", "browser", "reader", "archive"]] = Field(
-        default_factory=lambda: ["provider", "doi", "browser", "reader", "archive"],
+        default_factory=lambda: ["provider", "doi", "browser", "reader"],
         description="Other routes to a page that is walled, failed or too short, in order, for the best-ranked "
         "results only: the search provider's own copy, an open-access copy of a DOI, a headless browser, the "
-        "Jina Reader, an archived copy (Internet Archive)",
+        "Jina Reader, an archived copy (Internet Archive; off by default: slow and it recovered no pages in tests)",
     )
     blocked_site_limit: int = Field(
         default=2, ge=1, le=20, description="After this many walled pages from one site, its other results are skipped"

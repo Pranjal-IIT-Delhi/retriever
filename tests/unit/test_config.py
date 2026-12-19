@@ -20,6 +20,13 @@ def test_defaults_need_no_configuration(clean_env):
     assert s.search_providers[-1] == "ddgs"
 
 
+def test_the_archive_is_not_a_default_page_fallback(clean_env, monkeypatch):
+    """It took up to 10 s a page and recovered nothing in tests; it stays available when asked for."""
+    assert load_settings().page_fallbacks == ["provider", "doi", "browser", "reader"]
+    monkeypatch.setenv("RETRIEVER_PAGE_FALLBACKS", '["reader", "archive"]')
+    assert load_settings().page_fallbacks == ["reader", "archive"]
+
+
 @pytest.mark.parametrize("budget", ["small", "standard", "large"])
 def test_budget_presets_set_the_model_budgets(clean_env, budget):
     s = load_settings(budget=budget)
