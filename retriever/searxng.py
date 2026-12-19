@@ -95,13 +95,46 @@ def settings_text(engines: list[str], port: int, secret: str) -> str:
     }, indent=2)
 
 
-def _run(cmd: list[str], log: Path) -> None:
+# uv's (and pip's) lines worth showing while it works: what it downloads, and each phase's time
+PROGRESS = ("Resolved", "Downloading", "Downloaded", "Prepared", "Installed", "Uninstalled", "Audited",
+            "Successfully installed")  # the last: pip's
+
+
+def _run(cmd: list[str], log: Path, say=None) -> None:
+    """Run a step, its output into the log as it comes; uv's progress lines also to `say`."""
     with log.open("a", encoding="utf-8") as out:
         out.write(f"$ {' '.join(cmd)}\n")
         out.flush()
-        done = subprocess.run(cmd, stdout=out, stderr=subprocess.STDOUT, check=False)
-    if done.returncode:
-        raise RuntimeError(f"{Path(cmd[0]).name} failed (exit {done.returncode}); see {log}")
+        proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                                encoding="utf-8", errors="replace")
+        for line in proc.stdout:
+            out.write(line)
+            out.flush()
+            if say and line.strip().startswith(PROGRESS):
+                say(line.strip())
+        code = proc.wait()
+    if code:
+        raise RuntimeError(f"{Path(cmd[0]).name} failed (exit {code}); see {log}")
+
+
+# SearXNG imports the Unix-only pwd module (searx/valkeydb.py), only to word an error about a Valkey
+# server, which these settings never use: on Windows a stand-in lets it start.
+PWD_SHIM = '''"""Stand-in for the Unix-only pwd module, written by retriever (searxng.py): SearXNG imports it,
+and uses it only to word an error about a Valkey server, which retriever's settings never use."""
+
+
+def getpwuid(uid):
+    raise KeyError(uid)
+'''
+
+
+def windows_shims(folder: Path) -> None:
+    """On Windows, the stand-in pwd module in SearXNG's environment (also mending an older install)."""
+    if sys.platform != "win32":
+        return
+    shim = folder / "venv" / "Lib" / "site-packages" / "pwd.py"
+    if shim.parent.is_dir() and not shim.is_file():
+        shim.write_text(PWD_SHIM, encoding="utf-8")
 
 
 def find_uv() -> str | None:
@@ -138,11 +171,11 @@ def install(folder: Path, download=None, say=None) -> None:
     if uv:
         if not python.is_file():
             _run([uv, "venv", "--quiet", "--python", sys.executable, str(folder / "venv")], log)
-        _run([uv, "pip", "install", "--quiet", "--python", str(python), "-r", requirements], log)
+        _run([uv, "pip", "install", "--python", str(python), "-r", requirements], log, say)
     else:
         if not python.is_file():
             _run([sys.executable, "-m", "venv", str(folder / "venv")], log)
-        _run([str(python), "-m", "pip", "install", "--quiet", "-r", requirements], log)
+        _run([str(python), "-m", "pip", "install", "--progress-bar", "off", "-r", requirements], log, say)
     say(f"installed in {time.monotonic() - started:.1f} s")
     (folder / "installed.json").write_text(json.dumps({"source": SOURCE_ZIP, "when": time.strftime("%Y-%m-%d %H:%M")}),
                                            encoding="utf-8")
@@ -196,6 +229,7 @@ class LocalSearxng:
             return self.base
 
     def _start(self, folder: Path, engines: list[str]) -> str:
+        windows_shims(folder)
         secret_file = folder / "secret"
         if not secret_file.is_file():
             secret_file.write_text(secrets.token_hex(24), encoding="utf-8")

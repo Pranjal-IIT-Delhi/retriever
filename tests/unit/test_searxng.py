@@ -50,7 +50,7 @@ def fake_source() -> bytes:
 def test_install_unpacks_the_source_and_installs_its_requirements_apart(monkeypatch, tmp_path, uv):
     ran = []
 
-    def run(cmd, log):
+    def run(cmd, log, say=None):
         ran.append(cmd)
         if "venv" in cmd:
             python = searxng.venv_python(tmp_path)
@@ -179,7 +179,7 @@ async def test_a_search_never_installs_searxng_it_says_how_to_once(monkeypatch, 
 
 def test_setup_installs_then_starts_saying_each_step(monkeypatch, tmp_path, settings):
     said = []
-    monkeypatch.setattr(searxng, "_run", lambda cmd, log: (searxng.venv_python(tmp_path).parent.mkdir(
+    monkeypatch.setattr(searxng, "_run", lambda cmd, log, say=None: (searxng.venv_python(tmp_path).parent.mkdir(
         parents=True, exist_ok=True), searxng.venv_python(tmp_path).write_text("")) if "venv" in cmd else None)
     monkeypatch.setattr(searxng, "find_uv", lambda: "/usr/bin/uv")
 
@@ -233,3 +233,38 @@ async def test_a_searxng_that_cannot_start_fails_the_provider_not_the_search(mon
     assert [h.provider for h in hits] == ["wikipedia"] and ctx.provider_failures["searxng"] == 1
     failed = [t for t in ctx.stats.timings if t["step"] == "search" and t["provider"] == "searxng"]
     assert "pip failed" in failed[0]["error"]
+
+
+def test_a_step_logs_everything_and_shows_uvs_progress_lines(tmp_path):
+    said = []
+    script = ("print('Resolved 17 packages in 1.20s'); print('some detail'); "
+              "print('Downloading curl-cffi (5.2MiB)'); print('Prepared 17 packages in 9.81s'); "
+              "print('Installed 17 packages in 2.04s')")
+    log = tmp_path / "install.log"
+    searxng._run([sys.executable, "-c", script], log, said.append)
+    assert said == ["Resolved 17 packages in 1.20s", "Downloading curl-cffi (5.2MiB)",
+                    "Prepared 17 packages in 9.81s", "Installed 17 packages in 2.04s"]
+    assert "some detail" in log.read_text(encoding="utf-8")
+    with pytest.raises(RuntimeError, match="exit 4"):
+        searxng._run([sys.executable, "-c", "raise SystemExit(4)"], log, said.append)
+
+
+def test_on_windows_a_stand_in_pwd_module_lets_searxng_start(monkeypatch, tmp_path):
+    site = tmp_path / "venv" / "Lib" / "site-packages"
+    site.mkdir(parents=True)
+    searxng.windows_shims(tmp_path)
+    assert not (site / "pwd.py").exists()  # not on this system
+    monkeypatch.setattr(sys, "platform", "win32")
+    searxng.windows_shims(tmp_path)
+    shim = site / "pwd.py"
+    assert shim.is_file()
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("pwd_shim", shim)  # Linux's own pwd is built in
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    with pytest.raises(KeyError):
+        module.getpwuid(0)
+    shim.write_text("# mine", encoding="utf-8")
+    searxng.windows_shims(tmp_path)
+    assert shim.read_text(encoding="utf-8") == "# mine"  # written once, never over a file there
