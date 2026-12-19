@@ -56,12 +56,22 @@ def _ignore_interrupt() -> None:
     signal.signal(signal.SIGINT, signal.SIG_IGN)
 
 
+AUTO_CAP = 4  # extract_workers -1: at most this many
+
+
+def cpu_count() -> int:
+    """The logical CPUs this process may use (os.process_cpu_count where there is one: it counts
+    only the CPUs the process is allowed on), at least 1."""
+    counter = getattr(os, "process_cpu_count", None) or os.cpu_count
+    return counter() or 1
+
+
 def worker_count(setting: int) -> int:
     """The number of extraction processes for `extract_workers`: as set, or for -1 one fewer than
-    the CPUs (the event loop and the rerankers need one), at most 4; 0 means none."""
+    the CPUs (the event loop and the rerankers need one), at most AUTO_CAP; 0 means none."""
     if setting >= 0:
         return setting
-    return max(0, min(4, (os.cpu_count() or 1) - 1))
+    return max(0, min(AUTO_CAP, cpu_count() - 1))
 
 
 def _warm() -> bool:

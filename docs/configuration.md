@@ -220,7 +220,7 @@ Free search (`ddgs`) and Wikipedia's own search (`wikipedia`) need no key and ar
 | `fetch_concurrency` | 16 | Pages downloaded at once (it was 8; a sub-question now tries up to `page_candidates` at once) |
 | `per_host_concurrency` | 2 | Pages downloaded at once from one site |
 | `fetch_timeout` | 15 | Seconds per page |
-| `extract_workers` | -1 | Worker processes that turn downloaded pages into text. Extraction holds Python's GIL, so pages extracted at once in threads slow each other down (8 large pages: 12.6 s in threads, 1.3 s in 4 processes). -1 means one fewer than the CPUs, at most 4; 0 extracts in this process, one page at a time |
+| `extract_workers` | -1 | Worker processes that turn downloaded pages into text. Extraction holds Python's GIL, so pages extracted at once in threads slow each other down (8 large pages: 12.6 s in threads, 1.3 s in 4 processes). -1 means one fewer than the CPUs, at most 4; 0 extracts in this process, one page at a time. The CPUs counted are the logical ones this process may use (`os.process_cpu_count()` where Python has it), which can be more than the physical cores; each worker takes about 100 MB of memory (95 MB measured). The menu's `cores` row sets it |
 | `max_page_bytes` | 8000000 | Larger pages are skipped |
 | `max_pdf_pages` | 60 | PDF pages read |
 | `min_document_chars` | 200 | Pages with less text are treated as failed |

@@ -310,7 +310,7 @@ class Settings(BaseSettings):
         description="Reading stops after this long once at least one good page is in, without waiting for slow pages",
     )
     extract_workers: int = Field(
-        default=-1, ge=-1, le=16,
+        default=-1, ge=-1, le=256,
         description="Worker processes that turn downloaded pages into text, so pages read at once do not slow each "
         "other down; -1 means one fewer than the CPUs, at most 4; 0 extracts in this process, one page at a time",
     )

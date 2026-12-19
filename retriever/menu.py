@@ -9,6 +9,8 @@ one, Esc closes them. A pick is saved to the config file at once, so there is no
   set), web scraping does the search: free search engines, no API that charges.
 - model: mock (search only, no model call; the default with no model key set or model picked) and the
   models the model server lists for your key, each with its limits, to pick from.
+- cores: how many worker processes turn downloaded pages into text (extract_workers): auto, a
+  number up to this computer's logical CPUs, or off (in the program's own process, one page at a time).
 - Tests: the question sets and how many questions; a run follows the settings above.
 
 Esc leaves the menu for the prompt, where any line is still a question to research and every typed
@@ -49,6 +51,7 @@ ROWS = [
     ("mode", "mode", "setting"),
     ("budget", "budget", "setting"),
     ("sources", "sources", "setting"),
+    ("cores", "extract_workers", "cores"),
     ("Tests", "tests", "tests"),
 ]
 NOTES = {
@@ -56,6 +59,36 @@ NOTES = {
     "budget": {"small": "up to 20 model calls a question", "standard": "up to 50 model calls a question",
                "large": "up to 120 model calls a question"},
 }
+
+
+CORES_HINT = ("logical CPUs, which can be more than the physical cores; each worker uses about 100 MB of "
+              "memory")
+
+
+def core_choices(cpus: int) -> list[str]:
+    """The cores row's choices: auto, 1, 2, 4, 6, ... up to the CPUs (and the CPUs themselves), off."""
+    numbers = [n for n in (1, 2, *range(4, cpus + 1, 2)) if n <= cpus]
+    if cpus not in numbers:
+        numbers.append(cpus)
+    return ["auto", *map(str, numbers), "off"]
+
+
+def core_value(setting: int) -> str:
+    return "auto" if setting < 0 else "off" if setting == 0 else str(setting)
+
+
+def core_setting(choice: str) -> int:
+    return -1 if choice == "auto" else 0 if choice == "off" else int(choice)
+
+
+def core_note(choice: str, cpus: int) -> str:
+    from .extract import worker_count
+
+    if choice == "auto":
+        return f"{worker_count(-1)} of {cpus} (one fewer than the CPUs, at most 4)"
+    if choice == "off":
+        return "pages turned into text in this process, one at a time"
+    return f"{choice} of {cpus}"
 
 
 @dataclass
@@ -103,7 +136,14 @@ class Menu:
             return ["mock", *(m for m, _ in self.models or [])]
         if row.kind == "tests":
             return ["how many", *self.sets()]
+        if row.kind == "cores":
+            return core_choices(self.cpus())
         return []
+
+    def cpus(self) -> int:
+        from .extract import cpu_count
+
+        return cpu_count()
 
     def sets(self) -> list[str]:
         from .suites import question_sets
@@ -180,7 +220,10 @@ class Menu:
 
                 self.status = [(no_sets_line(), "yellow")]
             return
-        current = "mock" if row.kind == "models" and self.settings.mock_llm else self.value(row.key)
+        if row.kind == "cores":
+            current = core_value(self.settings.extract_workers)
+        else:
+            current = "mock" if row.kind == "models" and self.settings.mock_llm else self.value(row.key)
         self.sub = options.index(current) if current in options else 0
 
     def open_providers(self) -> None:
@@ -221,6 +264,9 @@ class Menu:
             if not self.settings.llm_base_url and self.models_from:
                 changes["llm_base_url"] = self.models_from  # the local server the list came from
             self.keep(changes)
+            return
+        if row.kind == "cores":
+            self.keep({"extract_workers": core_setting(options[self.sub])})
             return
         self.keep({row.key: edit.parse_value(row.key, options[self.sub])})
 
@@ -271,6 +317,9 @@ class Menu:
             return model, " · ".join(p for p in (limits, where) if p)
         if row.kind == "tests":
             return f"{len(self.sets())} question sets", "run one with the settings above, then its report"
+        if row.kind == "cores":
+            value = core_value(s.extract_workers)
+            return value, core_note(value, self.cpus())
         value = self.value(row.key)
         notes = NOTES.get(row.key, {})
         if row.key == "mode":
@@ -298,6 +347,8 @@ class Menu:
                 for line in self.option_rows(row):
                     table.add_row(*line)
         parts: list = [Text("Settings", style="bold cyan"), table]
+        if self.open == "extract_workers":
+            parts.append(Text(f"  Counted in {CORES_HINT}.", style="dim"))
         parts += [Text("  " + line, style=style) for line, style in self.status]
         parts.append(Text(self.keys_line(), style="dim"))
         return Group(*parts)
@@ -324,6 +375,11 @@ class Menu:
                 note = "always searched" if name == "wikipedia" else "key set" if name in keyed else "no key set"
                 style = self._chosen(j) or ("" if name in keyed or name == "wikipedia" else "dim")
                 lines.append(("", Text(f"{box} {name}", style=style), note))
+        elif row.kind == "cores":
+            cpus, current = self.cpus(), core_value(self.settings.extract_workers)
+            for j, option in enumerate(options):
+                lines.append(("", Text(f"{'●' if option == current else '○'} {option}", style=self._chosen(j)),
+                              core_note(option, cpus)))
         elif row.kind == "models":
             mock = self.settings.mock_llm
             current = None if mock else self.settings.llm_model

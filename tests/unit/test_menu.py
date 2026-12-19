@@ -237,3 +237,45 @@ def test_ctrl_c_leaves_the_menu_not_the_console(clean_env):
 
     repl, _ = make()
     assert open_menu(repl, keys=keys()).done
+
+
+@pytest.mark.parametrize(("cpus", "choices"), [
+    (1, ["auto", "1", "off"]),
+    (4, ["auto", "1", "2", "4", "off"]),
+    (7, ["auto", "1", "2", "4", "6", "7", "off"]),
+    (16, ["auto", "1", "2", "4", "6", "8", "10", "12", "14", "16", "off"]),
+])
+def test_the_cores_choices_come_from_the_cpu_count(cpus, choices):
+    assert menu.core_choices(cpus) == choices
+
+
+def test_the_cores_row_picks_and_saves_the_extraction_workers(clean_env, monkeypatch):
+    from retriever import extract
+
+    monkeypatch.setattr(extract, "cpu_count", lambda: 8)
+    repl, _ = make()
+    m = Menu(repl)
+    line = next(line for line in drawn(m).splitlines() if line[3:16].strip() == "cores")
+    assert "auto" in line and "4 of 8" in line  # one fewer than the CPUs, at most 4
+    go_to(m, "extract_workers")
+    m.press("enter")
+    view = drawn(m)
+    assert "● auto" in view and "○ 6" in view and "6 of 8" in view and "○ off" in view
+    assert "more than the physical cores" in view and "100 MB" in view
+    m.press("down")  # 1
+    m.press("down")  # 2
+    m.press("down")  # 4
+    m.press("down")  # 6
+    m.press("enter")
+    assert repl.settings.extract_workers == 6 and "extract_workers" in saved().lower()
+    assert m.open is None and "6 of 8" in drawn(m)
+    go_to(m, "extract_workers")
+    m.press("enter")
+    m.press("up")  # 4
+    m.press("up")  # 2
+    m.press("up")  # 1
+    m.press("up")  # auto
+    m.press("up")  # off, round the list
+    m.press("enter")
+    assert repl.settings.extract_workers == 0
+    assert make()[0].settings.extract_workers == 0  # read back from the config file
