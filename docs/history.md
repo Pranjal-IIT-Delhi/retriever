@@ -848,6 +848,40 @@ reader-check crash on `cmp-http3` (fixed since) and 6 of 198 statements with unq
 - [ ] Phase 6: `retriever check`, MCP server
 - [ ] Phase 7: teaching mode
 
+## 2026-12-19: passage ranking measured on 350 questions (evals/passage_bench.py)
+
+The reranker chosen on 2026-12-15 (jina-reranker-v1-turbo, 19 against 17 of 20 SimpleQA answers) was
+checked on two larger pools with retriever's own `select_passages`: CRAG task 1 (198 questions whose
+5 web pages hold the answer somewhere; stats tables, news, shops) and 152 of our verified and older-48
+questions with the Wikipedia pages their saved runs found. Counted: a chosen passage states the answer
+at place 1, in the first 3, in the 8. Sign tests are on the questions where two variants differ.
+
+| Variant (one change against the defaults before) | CRAG place 1 | CRAG top 8 | Wikipedia place 1 | Wikipedia top 3 | Wikipedia top 8 |
+| --- | --- | --- | --- | --- | --- |
+| before: jina turbo, joined query | 49.5% | 82.8% | 59.2% | 77.6% | 85.5% |
+| jina turbo, question alone | 50.5% | 84.3% | 59.2% | 78.9% | 86.8% |
+| MiniLM-L6, question alone | 62.1% | 84.8% | 58.6% | 80.9% | 86.2% |
+| MiniLM-L12, question alone | 60.1% | 85.9% | 61.2% | 80.3% | 86.8% |
+| MiniLM-L6 + gte-modernbert int8 on its top 10 | 61.1% | 86.4% | 63.2% | 83.6% | 86.8% |
+| MiniLM-L6 + page titles and headings | 59.1% | 87.9% | 58.6% | 82.2% | 88.8% |
+| MiniLM-L6 + heading splits | 58.1% | 83.3% | 59.2% | 79.6% | 84.9% |
+| MiniLM-L6 + reference lists below place 3 | 61.1% | 84.8% | 61.8% | 80.3% | 85.5% |
+| **after**: MiniLM-L6 + titles + reference lists below 3 | 59.6% | 87.9% | 59.9% | 82.2% | 88.8% |
+
+After against before: CRAG place 1 better on 34 questions, worse on 14 (p = 0.006), top 8 12 to 2
+(p = 0.013); Wikipedia place 1 14 to 13, top 3 12 to 5, top 8 8 to 3; the older-48 pages alone (41
+questions, Wikipedia only) place 1 80.5% against 82.9% (1 to 2), top 8 97.6% against 95.1%.
+Reference lists are moved down only among the passages already chosen: moved before the cut, the
+per-page cap dropped simpleqa-3849's answer, which only a References line of its one page held. The fixed grader changes none of
+these by more than one question. Seconds for the choice, each alone on 4 cores, first 25 questions of
+each pool: before 1.05 (Wikipedia) and 0.53 (CRAG), after 1.01 and 0.62; MiniLM-L6 then gte int8 on
+the top 10, 1.84 and 1.28. MiniLM-L12 and gte as a second pass were not better at place 1 and cost
+twice the time; heading splits lost answers at place 1 on CRAG (2 to 10 against MiniLM-L6 alone).
+Discovery, same day: on 172 held-out questions (Yandex), the question and its keyword query put a
+page known to hold the answer in the top 10 for 8 questions the question alone missed, 1 the other
+way (p = 0.04), so the keyword query went back for the free engines (keyword_query). A cap of 2 pages
+a site would have lost 7 free-run answers found only on a site's third page (heldout-free), so none.
+
 ## Working notes, 2026-12-14 to 2026-12-16 (moved from ROADMAP.md)
 
 ### Phase 6: discovery, as it stood on 2026-12-16

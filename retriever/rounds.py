@@ -1,8 +1,7 @@
 """Rounds mode: discovery is code, and the model is called once a round (ROADMAP, Design and Phase 7).
 
-    round 1: code searches the question as written (once: a second, keyword query cost about one
-             top-3 answer in 48 on older48 but doubled every engine's requests; Wikipedia gets the
-             question's keywords anyway), picks pages, reads them and selects passages
+    round 1: code searches the question as written, and the free engines its keyword query too
+             (keyword_query), picks pages, reads them and selects passages
     later rounds: each follow-up the same way, but choosing its passages from the pages earlier
              rounds read as well as its own (`rerank_earlier_pages`), and reading again a page that
              failed before if its search returns it (`retry_failed_pages`, fetch.forget_failures)
@@ -60,8 +59,8 @@ from .models import (
     VerifiedClaim,
 )
 from .pages import mark_used, read_pages
-from .prompts import ROUND_QUOTE_FACTS, ROUND_SENTENCE_FACTS, ROUND_SYSTEM, ROUND_USER
-from .search import choose_pages
+from .prompts import BLOCKED_SITES, ROUND_QUOTE_FACTS, ROUND_SENTENCE_FACTS, ROUND_SYSTEM, ROUND_USER
+from .search import choose_pages, code_queries, query_key
 from .verify import _sentence_refs, _verified, locate_quote
 from .writer import sanitize
 
@@ -81,9 +80,10 @@ class Shown:
     # this round's until the round ends (end_round), so parallel follow-ups see the same earlier set
     read: dict[str, dict[str, Document]] = field(default_factory=dict)
     reading: dict[str, dict[str, Document]] = field(default_factory=dict)
-    # the web pages the run tried to read, read or not: S id -> site; ids run on through the run
+    # the web pages that blocked us (blocked, or skipped because their site blocked earlier pages):
+    # S id -> site; ids run on through the run, and every round lists them all again
     sites: dict[str, SiteRef] = field(default_factory=dict)
-    new_sites: list[str] = field(default_factory=list)  # S ids not listed to the model yet
+    site_ids: int = 0  # S ids given out so far (a site read in a later round leaves the list, not its id)
 
     def end_round(self) -> None:
         for what, docs in self.reading.items():
@@ -107,6 +107,18 @@ class RoundsResult:
 # --- discovery: code only ------------------------------------------------------------------------
 
 
+def keyword_queries(ctx: RunContext, question: str) -> list[str]:
+    """The question without its question words, as a second search (`keyword_query`). With "scraping"
+    only the free engines are sent it: on 172 held-out questions (Yandex, 2026-12-19) the two queries
+    found a page known to hold the answer for 8 questions the question alone missed, 1 the other way;
+    the search APIs, which charge a search, find it with the question alone almost every time."""
+    mode = ctx.settings.keyword_query
+    extra = code_queries(question) if mode != "off" else []
+    if extra and mode == "scraping":
+        ctx.extras.setdefault("scraping_only_queries", set()).update(query_key(q) for q in extra)
+    return extra
+
+
 async def discover(ctx: RunContext, tools, unit: str, question: str, shown: Shown, local=None,
                    follow_up: bool = False) -> tuple[Finding, list[Passage]]:
     """Search the question as written, read the best pages and select the
@@ -116,7 +128,7 @@ async def discover(ctx: RunContext, tools, unit: str, question: str, shown: Show
     cannot tell whether the files' new passages do (plan mode searches the web for what its
     extraction found missing). Never with the sources set to local only; with `file_privacy`
     strict, web searches carry no word seen in the files (privacy.py)."""
-    queries = [question]
+    queries = [question, *keyword_queries(ctx, question)]
     finding = Finding(subquestion_id=unit, question=question, queries=queries)
     ctx.checklist.update(unit, state="searching", searches=list(queries))
     files: list[Passage] = []
@@ -195,34 +207,39 @@ async def _read_and_select(ctx, tools, unit: str, question: str, focus: str, mod
     return passages
 
 
-UNREAD = ("blocked", "failed", "skipped")  # read_pages states of a page that could not be read
+BLOCKED = ("blocked", "skipped")  # read_pages states of a page that blocked us ("skipped": its site did earlier)
 
 
 def note_sites(shown: Shown, hits, states: dict[str, str], docs: dict[str, Document]) -> None:
-    """Give each page read, or that could not be read, an S id, once a run."""
-    listed = {site.url for site in shown.sites.values()}
+    """Give each page that blocked us an S id, once a run; one read after all leaves the list."""
+    listed = {site.url: sid for sid, site in shown.sites.items()}
     for hit in hits:
-        state = states.get(hit.url, "")
-        if hit.url in listed or not (hit.url in docs or state in UNREAD):
+        if hit.url in docs:
+            shown.sites.pop(listed.pop(hit.url, ""), None)
             continue
-        sid = f"S{len(shown.sites) + 1}"
-        title = docs[hit.url].title if hit.url in docs else hit.title
-        shown.sites[sid] = SiteRef(url=hit.url, title=" ".join((title or "").split()), blocked=hit.url not in docs)
-        shown.new_sites.append(sid)
-        listed.add(hit.url)
+        if hit.url in listed or states.get(hit.url, "") not in BLOCKED:
+            continue
+        shown.site_ids += 1
+        sid = f"S{shown.site_ids}"
+        shown.sites[sid] = SiteRef(url=hit.url, title=" ".join((hit.title or "").split()), blocked=True)
+        listed[hit.url] = sid
 
 
 def sites_text(shown: Shown) -> str:
-    """The sites not listed before, one short line each; marks them listed."""
+    """The sites that blocked us so far, one short line each; "" when none did."""
     from .context import domain_of
 
     lines = []
-    for sid in shown.new_sites:
-        site = shown.sites[sid]
+    for sid, site in shown.sites.items():
         title = site.title if len(site.title) <= 60 else site.title[:57].rsplit(" ", 1)[0] + "..."
-        lines.append(f"{sid} {title} ({domain_of(site.url)})" + (" - could not be read" if site.blocked else ""))
-    shown.new_sites = []
-    return "\n".join(lines) or NOTHING_YET
+        lines.append(f"{sid} {title} ({domain_of(site.url)})")
+    return "\n".join(lines)
+
+
+def round_user(question: str, draft: str, facts: str, sites: str, passages: str) -> str:
+    """One round's user message; the blocked-sites section only when a site blocked us."""
+    blocked = BLOCKED_SITES.format(sites=sites) if sites else ""
+    return ROUND_USER.format(question=question, draft=draft, facts=facts, blocked_sites=blocked, passages=passages)
 
 
 def more_sites(ids: list[str], shown: Shown) -> list[SiteRef]:
@@ -393,8 +410,8 @@ async def run_rounds(ctx: RunContext, llm, tools, local=None) -> RoundsResult:
             reply = await llm.structured(
                 ctx,
                 system=system,
-                user=ROUND_USER.format(question=ctx.question, draft=draft_text(result.draft), facts=facts_text(ctx),
-                                       sites=sites_text(shown), passages=passages_text(new, by_sentence)),
+                user=round_user(ctx.question, draft_text(result.draft), facts_text(ctx), sites_text(shown),
+                                passages_text(new, by_sentence)),
                 schema=RoundSentenceReply if by_sentence else RoundReply,
                 max_tokens=3000,
                 reserved=n == 1,  # the first round writes the answer; later ones stop at the research share
@@ -466,4 +483,4 @@ def passage_claims(shown: Shown) -> list[VerifiedClaim]:
 
 
 __all__ = ["RoundsResult", "Shown", "cite_verified", "discover", "keep_facts", "more_sites", "note_sites",
-           "passage_claims", "run_rounds", "search_only", "sites_text"]
+           "passage_claims", "round_user", "run_rounds", "search_only", "sites_text"]

@@ -204,7 +204,7 @@ def table_ruler(settings: Settings):
 
 def split_passages(
     doc: Document, target_words: int, headers: bool = True, tables=None, whole_page_words: int = 0,
-    titles: bool = False,
+    titles: bool = False, prose_titles: bool = False, heading_splits: bool = False,
 ) -> list[Passage]:
     """Passages of about `target_words`. No text is dropped, but for a table's header and the
     heading line above it, which every section of the table shows instead: a short piece (a
@@ -225,7 +225,10 @@ def split_passages(
     if (whole_page_words and doc.text.strip() and not tables_found
             and _cell_words(doc.text) <= whole_page_words):
         raw = doc.text
-        return [Passage(url=doc.url, title=doc.title, text=raw.strip(), start=_lstrip_len(raw))]
+        whole = Passage(url=doc.url, title=doc.title, text=raw.strip(), start=_lstrip_len(raw))
+        if prose_titles:
+            whole.scored_title = doc.title.strip()
+        return [whole]
     passages: list[Passage] = []
     sections: set[int] = set()  # indexes in `passages` of table sections
     group: list[tuple[int, int]] = []
@@ -248,6 +251,9 @@ def split_passages(
     line_at = {offset: i for i, (offset, _) in enumerate(lines)}
     done_tables: set[int] = set()
     for span in _segments(doc.text, max_words=target_words * 2):
+        if (heading_splits and group and words >= MIN_PASSAGE_WORDS and span[0] in line_at
+                and is_heading_line(doc.text[span[0]:span[1]])):
+            flush()  # a section heading starts a new passage, so one passage never spans two sections
         table = next((i for i, (a, b, _) in enumerate(tables_found) if a <= span[0] < b), None)
         if table is not None:
             if table not in done_tables:
@@ -284,6 +290,10 @@ def split_passages(
         for i, p in enumerate(passages):
             if i not in sections:
                 p.context = block_context(doc.text, p.start)
+    if prose_titles:
+        for i, p in enumerate(passages):
+            if i not in sections:
+                p.scored_title = prose_title(doc, lines, p.start)
     return passages
 
 
@@ -323,6 +333,38 @@ def _heading_above(lines: list[tuple[int, str]], first: int) -> str:
               if _BRACKETED_RE.sub("", line).strip() and _line_kind(line) != "table"]
     return next((b for b in reversed(before)
                  if len(b.split()) <= MAX_HEADING_WORDS and not b.endswith((".", ":", ";", ","))), "")
+
+
+MAX_SECTION_HEADING_WORDS = 10
+
+
+def is_heading_line(line: str) -> bool:
+    """A line that reads as a section heading in trafilatura's text: short, alone on its line, no
+    sentence end, not a list item or table row, not brackets only (Wikipedia's "[edit]")."""
+    line = line.strip()
+    if not line or _line_kind(line) or not _BRACKETED_RE.sub("", line).strip():
+        return False
+    return len(line.split()) <= MAX_SECTION_HEADING_WORDS and not line.endswith((".", ":", ";", ",", "!", "?", '"', "”"))
+
+
+def section_heading(lines: list[tuple[int, str]], start: int) -> str:
+    """The nearest section heading above the line holding `start`: the heading the passage sits under."""
+    at = max(i for i, (o, _) in enumerate(lines) if o <= start)
+    return next((lines[i][1].strip() for i in range(at - 1, -1, -1) if is_heading_line(lines[i][1])), "")
+
+
+def prose_title(doc: Document, lines: list[tuple[int, str]], start: int) -> str:
+    """What the cross-encoder reads in front of a prose passage (passage_titles): its page's title and
+    the section heading it sits under, when the passage does not start with that heading. A passage
+    saying "He received the award in 1995" names nobody; under "David DeWitt" and "Awards" it does
+    (simpleqa-4223, the other bench of 2026-12-19)."""
+    title = doc.title.strip()
+    parts = [title] if title else []
+    first_line = doc.text[start:].lstrip().split("\n", 1)[0]
+    heading = "" if is_heading_line(first_line) else section_heading(lines, start)  # a passage may open with its own
+    if heading and heading != title:
+        parts.append(heading)
+    return "\n".join(parts)
 
 
 def block_context(text: str, start: int) -> str:
@@ -646,6 +688,62 @@ async def rerank(query: str, passages: list[Passage], settings: Settings, known:
     return sorted(rescored, key=lambda p: p.score, reverse=True) + rest
 
 
+async def second_rerank(query: str, ranked: list[Passage], settings: Settings) -> list[Passage]:
+    """A second, larger cross-encoder over the first one's best `second_rerank_top` (second_rerank=onnx):
+    those are put in its order, the rest keep theirs. Off, or a model that cannot load: unchanged."""
+    s = settings
+    if s.second_rerank == "off" or s.rerank == "off" or len(ranked) < 2:
+        return ranked
+    model = await asyncio.to_thread(load_cross_encoder, s.second_rerank_onnx_model, s.second_rerank_onnx_file,
+                                    s.second_rerank_onnx_tokenizer)
+    if model is None:
+        return ranked
+    top, rest = ranked[: s.second_rerank_top], ranked[s.second_rerank_top :]
+    values = await asyncio.to_thread(model.score, [(query, scored_text(p)) for p in top])
+    order = sorted(range(len(top)), key=lambda i: -values[i])
+    return [top[i] for i in order] + rest
+
+
+_CITATION_LINE = re.compile(r"^\s*(?:[-*•]\s*)?(?:↑|\^|\[\d+\])|Retrieved \d|Archived from|\bISBN\b|\bdoi:", re.MULTILINE)
+
+
+def is_reference_list(p: Passage) -> bool:
+    """A references or external-links block: at least half its lines are citations ("↑ ...",
+    "Retrieved 5 May 2026", "Archived from the original", ISBN, doi). In the free run of 2026-12-17,
+    15% of the passages shown were these (Wikipedia's References), full of the question's names."""
+    lines = [line for line in p.text.split("\n") if line.strip()]
+    if len(lines) < 2:
+        return bool(lines) and len(_CITATION_LINE.findall(p.text)) >= 2
+    return sum(1 for line in lines if _CITATION_LINE.search(line)) * 2 >= len(lines)
+
+
+REFERENCE_LIST_PLACE = 3  # below3: a reference list never takes the first places
+
+
+def place_reference_lists(ranked: list[Passage], mode: str) -> list[Passage]:
+    """keep: as ranked; below3: no reference list in the first REFERENCE_LIST_PLACE places (one ranked
+    higher waits until that many other passages are placed, then follows them; a lower one keeps its
+    place; select_passages applies it to the passages chosen, so it only reorders them); drop: none at
+    all (unless nothing else is left)."""
+    if mode == "keep" or not any(is_reference_list(p) for p in ranked):
+        return ranked
+    if mode == "drop":
+        return [p for p in ranked if not is_reference_list(p)] or ranked
+    out: list[Passage] = []
+    waiting: list[Passage] = []
+    placed = 0
+    for p in ranked:
+        if is_reference_list(p):
+            (waiting if placed < REFERENCE_LIST_PLACE else out).append(p)
+            continue
+        out.append(p)
+        placed += 1
+        if placed == REFERENCE_LIST_PLACE:
+            out += waiting
+            waiting = []
+    return out + waiting
+
+
 _WORD = re.compile(r"\w+")
 
 
@@ -680,7 +778,7 @@ def diversify(passages: list[Passage], limit: int, per_source: int) -> list[Pass
 
 def _split(doc: Document, settings: Settings, ruler) -> list[Passage]:
     return split_passages(doc, settings.passage_words, settings.table_headers, ruler, settings.whole_page_words,
-                          settings.table_section_titles)
+                          settings.table_section_titles, settings.passage_titles, settings.heading_splits)
 
 
 async def select_passages(
@@ -702,7 +800,14 @@ async def select_passages(
     candidates = await asyncio.to_thread(hybrid_rank, query, passages, settings, known)
     ranked = await rerank(rerank_query or query, candidates, settings, scores.cross if scores is not None else None,
                           scores.counts if scores is not None else None)
+    ranked = await second_rerank(rerank_query or query, ranked, settings)
+    if settings.reference_lists == "drop":
+        ranked = place_reference_lists(ranked, "drop")
     selected = diversify(ranked, settings.passages_per_subquestion, settings.max_passages_per_source)
+    if settings.reference_lists == "below3":
+        # after the cut, so a list moved down keeps its slot: moved first, the per-page cap could
+        # drop it (simpleqa-3849, 2026-12-19: the answer was in a References line of the one page)
+        selected = place_reference_lists(selected, "below3")
     for i, p in enumerate(selected, 1):
         p.id = f"P{i}"
     return selected

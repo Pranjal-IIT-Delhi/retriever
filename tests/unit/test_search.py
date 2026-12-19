@@ -657,3 +657,31 @@ async def test_stopping_one_query_does_not_stop_the_wikipedia_search_the_other_w
         assert [h.url for h in await owner] == ["https://en.wikipedia.org/wiki/W"]
     with pytest.raises(asyncio.CancelledError):
         await waiter
+
+
+async def test_a_keyword_query_goes_to_the_free_engines_only(monkeypatch):
+    """keyword_query=scraping: the question goes to every provider, its keyword query to SearXNG and ddgs only."""
+    from retriever import search
+    from retriever.config import Settings
+    from retriever.context import RunContext
+    from retriever.models import SearchHit
+
+    asked = []
+
+    def provider(name):
+        async def run(ctx, query, limit):
+            asked.append((name, query))
+            return [SearchHit(url=f"https://{name}.example/{len(asked)}", title=query)]
+        return run
+
+    for name in ("searxng", "exa", "wikipedia"):
+        monkeypatch.setitem(search.PROVIDERS, name, provider(name))
+    s = Settings(search_providers=["searxng", "exa", "wikipedia"], exa_api_key="k", searxng_url="http://127.0.0.1:1",
+                 web_scraping="on", paid_search=True)
+    ctx = RunContext(question="When was the Alpha Engine released?", settings=s)
+    monkeypatch.setattr(search, "primary_providers", lambda ctx: ["searxng", "exa", "wikipedia"])
+    ctx.extras["scraping_only_queries"] = {search.query_key("Alpha Engine released")}
+    await search.web_search(ctx, "When was the Alpha Engine released?")
+    await search.web_search(ctx, "Alpha Engine released")
+    assert {n for n, q in asked if q == "Alpha Engine released"} == {"searxng"}
+    assert {n for n, q in asked if q.startswith("When")} == {"searxng", "exa", "wikipedia"}

@@ -271,7 +271,7 @@ def record_searxng_engines(ctx: RunContext, query: str, data: dict) -> None:
 
 async def _searxng_ask(ctx: RunContext, http, base: str, query: str, ours: bool) -> dict:
     s = ctx.settings
-    params = {"q": query, "format": "json"}
+    params = {"q": query, "format": "json", "safesearch": str(s.searxng_safesearch)}
     if ours:  # SearXNG ships some engines switched off (Yandex, Mojeek): naming them asks them anyway
         from .searxng import engines_of
 
@@ -681,6 +681,10 @@ async def web_search(ctx: RunContext, query: str, limit: int | None = None) -> l
     cut = limit or max(s.search_results_per_query, s.page_candidates)
     limit = limit or s.search_results_per_query
     names = primary_providers(ctx)
+    if key in ctx.extras.get("scraping_only_queries", ()):
+        names = [n for n in names if n in SCRAPING_PROVIDERS]  # keyword_query=scraping: the free engines only
+        if not names:
+            return []
     if (note := scraping_note(s)) and not ctx.extras.get("scraping_note_said"):
         ctx.extras["scraping_note_said"] = True
         ctx.emit("warning", note)

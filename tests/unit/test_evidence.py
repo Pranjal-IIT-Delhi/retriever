@@ -665,3 +665,66 @@ async def test_passages_excluded_at_the_end_are_left_out(settings):
     assert shown.isdisjoint({(p.url, p.start) for p in chosen})
     assert [(p.url, p.start) for p in chosen] == [(p.url, p.start) for p in
                                                   await select_passages("cats sleep", docs, settings, exclude=shown)]
+
+
+def _page_with_sections():
+    from retriever.models import Document
+
+    text = ("David DeWitt\nDavid DeWitt is a computer scientist known for databases and much else besides that.\n"
+            "Early life\nHe was born in 1948 in a small town and studied at a college nearby for years.\n"
+            "Awards\nHe received the Codd Innovations Award in 1995 for his work on parallel database systems.\n"
+            "References\n[edit]\n- ↑ Smith, J. (2001). Retrieved 5 May 2020.\n- ↑ \"DeWitt\". Archived from the original on 3 March 2016.\n")
+    return Document(url="https://en.wikipedia.org/wiki/David_DeWitt", title="David DeWitt", text=text)
+
+
+def test_passage_titles_give_the_reranker_the_page_and_section():
+    from retriever import evidence as ev
+
+    passages = ev.split_passages(_page_with_sections(), 30, prose_titles=True, heading_splits=True)
+    awards = next(p for p in passages if "Codd" in p.text)
+    assert awards.text.startswith("Awards") and awards.scored_title == "David DeWitt"  # its own heading is in its text
+    early = next(p for p in passages if "born in 1948" in p.text)
+    assert ev.scored_text(early).startswith("David DeWitt")
+    plain = ev.split_passages(_page_with_sections(), 30)
+    assert all(not p.scored_title for p in plain)  # off by default
+
+
+def test_heading_splits_start_a_passage_at_each_section():
+    from retriever import evidence as ev
+
+    passages = ev.split_passages(_page_with_sections(), 30, heading_splits=True)
+    assert any(p.text.startswith("Awards") for p in passages)
+    assert not any("Early life" in p.text and "Awards" in p.text for p in passages)
+
+
+def test_reference_lists_are_found_and_kept_out_of_the_first_places():
+    from retriever import evidence as ev
+    from retriever.models import Passage
+
+    passages = ev.split_passages(_page_with_sections(), 30, heading_splits=True)
+    refs = [p for p in passages if ev.is_reference_list(p)]
+    assert len(refs) == 1 and "Retrieved" in refs[0].text
+    assert not any(ev.is_reference_list(p) for p in passages if "Codd" in p.text)
+    ranked = [refs[0]] + [Passage(url="b", text=f"text {i}", start=i) for i in range(5)]
+    assert [p.text for p in ev.place_reference_lists(ranked, "below3")][3] == refs[0].text
+    assert ev.place_reference_lists(ranked, "keep") == ranked
+    assert refs[0] not in ev.place_reference_lists(ranked, "drop")
+    late = [Passage(url="b", text=f"text {i}", start=i) for i in range(5)] + [refs[0]]
+    assert ev.place_reference_lists(late, "below3") == late  # one ranked lower keeps its place
+
+
+async def test_a_second_reranker_reorders_only_the_first_ones_best(monkeypatch):
+    from retriever import evidence as ev
+    from retriever.config import Settings
+    from retriever.models import Passage
+
+    class Reverse:
+        def score(self, pairs):
+            return [float(i) for i in range(len(pairs))]  # the last of the top scores highest
+
+    monkeypatch.setattr(ev, "load_cross_encoder", lambda *a: Reverse())
+    ranked = [Passage(url="u", text=f"p{i}", start=i) for i in range(6)]
+    s = Settings(second_rerank="onnx", second_rerank_top=3)
+    out = await ev.second_rerank("q", ranked, s)
+    assert [p.text for p in out] == ["p2", "p1", "p0", "p3", "p4", "p5"]
+    assert await ev.second_rerank("q", ranked, Settings()) == ranked  # off by default

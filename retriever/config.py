@@ -16,6 +16,7 @@ below are fixed values, not tied to a budget.
 from __future__ import annotations
 
 import os
+import platform
 import sys
 from pathlib import Path
 from typing import Literal
@@ -26,10 +27,11 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 # HHEM-2.1-Open as ONNX fp16 (220 MB), made from vectara/hallucination_evaluation_model at revision
 # de9a5e6b and checked against it (99.7% the same verdicts on 300 RAGTruth pairs); the repository
 # holds the export script. Pinned: a change to the repository needs a release of retriever.
-# jina-reranker-v1-turbo-en (Apache-2.0), int8: 38 MB. On the saved SimpleQA fixtures it brought 19 of 20
-# answers to the extractor at standard depth and 18 at quick (17 and 16 without it); MS MARCO MiniLM-L6
-# gained none and lost two others (2026-12-15: docs/history.md, working notes, Phase 6, step 3)
-RERANK_ONNX_MODEL = "jinaai/jina-reranker-v1-turbo-en"
+# MS MARCO MiniLM-L6 (Apache-2.0) as int8 ONNX, 23 MB, pinned. On 2026-12-19 (evals/passage_bench.py, scored
+# against the question alone) it put the answer in passage 1 for 62% of 198 CRAG web questions against 50%
+# for jina-reranker-v1-turbo-en (the default from 2026-12-15, chosen on 20 SimpleQA questions), and the same
+# on 152 of our questions' Wikipedia pages (59%); same speed on 4 cores. Its int8 export is per CPU family.
+RERANK_ONNX_MODEL = "cross-encoder/ms-marco-MiniLM-L6-v2@233902d25c440f23af6f7d6e94d2946bac0bee0a"
 # ddgs is deprecated (2026-12-19): SearXNG (searxng.py) answered better on older48 (top 3 41 and 41 against
 # 38 and 38 for Yandex through ddgs); it runs only when search_providers lists it.
 # Free search engines asked by default (ddgs_backends). Probe of 2026-12-17 (evals/probe_ddgs_engines.py,
@@ -41,7 +43,11 @@ RERANK_ONNX_MODEL = "jinaai/jina-reranker-v1-turbo-en"
 # provider (Wikipedia's API) covers it. Grokipedia's pages are in skip_domains. Engines blocked from a
 # cloud address may answer from a home one: probe there before adding them.
 DEFAULT_DDGS_BACKENDS = ("yandex",)
-RERANK_ONNX_FILE = "onnx/model_int8.onnx"
+RERANK_ONNX_FILE = ("onnx/model_qint8_arm64.onnx" if platform.machine().lower() in ("arm64", "aarch64")
+                    else "onnx/model_quint8_avx2.onnx")
+# gte-reranker-modernbert-base (Apache-2.0) as int8 ONNX, 151 MB: the optional second pass (second_rerank).
+SECOND_RERANK_ONNX_MODEL = "Alibaba-NLP/gte-reranker-modernbert-base@f7481e6055501a30fb19d090657df9ec1f79ab2c"
+SECOND_RERANK_ONNX_FILE = "onnx/model_int8.onnx"
 HHEM_MODEL = "pranjal278/hhem-2.1-open-onnx@04e4b5f7de1d6275c0535a5852eacc671eb2b8d4"
 HHEM_TOKENIZER = "google/flan-t5-base@7bcac572ce56db69c1ea7c8af255c5d7c9672fc2"
 
@@ -274,6 +280,18 @@ class Settings(BaseSettings):
         "startpage, qwant. One that blocks is suspended by SearXNG and does not stop the others. From a cloud "
         "address (2026-12-19) DuckDuckGo, Yandex and Mojeek answered; Bing gave unrelated pages, so it is off")
     searxng_dir: str = Field(default="", description="Folder of the local SearXNG; empty: retriever's data folder")
+    searxng_safesearch: int = Field(
+        default=1, ge=0, le=2,
+        description="SearXNG's safe search: 0 off, 1 moderate, 2 strict. Bing through SearXNG, searching one word of "
+        "a question, returned adult sites (2026-12-19 bench); moderate keeps them out",
+    )
+    keyword_query: Literal["off", "scraping", "all"] = Field(
+        default="scraping",
+        description="Round 1 also searches the question without its question words. scraping: free engines only "
+        "(they cost nothing a search); all: the search APIs too; off: the question alone. On 172 held-out "
+        "questions (Yandex, 2026-12-19) the two queries put a page known to hold the answer in the top 10 for 8 "
+        "questions the question alone missed, against 1 the other way",
+    )
 
     # --- Your folders (searched before the web) ---
     folders: list[str] = Field(default_factory=list, description="Folders to search; managed by `retriever add`")
@@ -458,7 +476,7 @@ class Settings(BaseSettings):
         "(with table_sections on). 0: off",
     )
     rerank_query: Literal["joined", "question"] = Field(
-        default="joined",
+        default="question",
         description="What the cross-encoder scores pages and passages against: joined, the sub-question and its "
         "search queries together; question, the sub-question alone (BM25 and meaning still use them all)",
     )
@@ -467,6 +485,33 @@ class Settings(BaseSettings):
         description="A passage that starts inside a list (or a table, with table_sections off) carries the heading "
         "above it and the table's header row, for ranking and for the extractor to read (never as quotable text)",
     )
+    passage_titles: bool = Field(
+        default=True,
+        description="The cross-encoder reads every prose passage with its page's title and the section heading it "
+        "sits under in front (a passage saying \"He received the award\" names nobody); the model sees the page "
+        "under the source label as before",
+    )
+    heading_splits: bool = Field(
+        default=False,
+        description="A section heading starts a new passage, so one passage never runs across two sections",
+    )
+    reference_lists: Literal["keep", "below3", "drop"] = Field(
+        default="below3",
+        description="Passages that are reference or external-link lists (most lines citations): keep, as ranked; "
+        "below3, chosen as ranked but never shown in the first 3 places; drop, never shown unless nothing else is left",
+    )
+    second_rerank: Literal["off", "onnx"] = Field(
+        default="off",
+        description="A second, larger cross-encoder re-orders the first one's best second_rerank_top passages. "
+        "Slower: see docs/history.md for its measured gain and cost",
+    )
+    second_rerank_onnx_model: str = Field(
+        default=SECOND_RERANK_ONNX_MODEL, description="The second cross-encoder: a Hugging Face repository "
+        "(owner/name or owner/name@commit), a local folder or a local file",
+    )
+    second_rerank_onnx_file: str = Field(default=SECOND_RERANK_ONNX_FILE, description="Its ONNX file")
+    second_rerank_onnx_tokenizer: str = Field(default="", description="Its tokenizer.json; empty: beside the model")
+    second_rerank_top: int = Field(default=12, ge=2, le=100, description="How many passages the second cross-encoder re-orders")
     page_rerank: Literal["onnx", "fuse", "off"] = Field(
         default="onnx",
         description="Order the merged search results by the ONNX cross-encoder (question and queries "
