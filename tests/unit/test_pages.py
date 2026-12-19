@@ -392,6 +392,67 @@ async def test_a_better_ranked_page_that_has_arrived_when_reading_ends_still_cou
     assert reading.states["https://slow.org/x"] == "not needed"
 
 
+class ExtractingFetcher(FakeFetcher):
+    """Pages by address: (download seconds, seconds turning it into text, Document). The card reads
+    "reading" between the two, as fetch.py sets it once the download is in."""
+
+    async def fetch(self, ctx, url, title_hint=""):
+        self.asked.append(url)
+        download, extract, page = self.pages[url]
+        try:
+            await asyncio.sleep(download)
+            ctx.pages.update(url, state="reading")
+            await asyncio.sleep(extract)
+        except asyncio.CancelledError:
+            self.cancelled.append(url)
+            raise
+        ctx.page_verdicts[url] = PageVerdict(state="read")
+        return page
+
+
+async def test_a_better_ranked_page_being_turned_into_text_is_waited_for(settings):
+    """simpleqa-295 (PC run 6dd43750): Wikipedia's Black_hole, ranked 1, was downloaded but lost its
+    slot to five small "Marcia" name pages that were read while its 1.7 MB were turned into text."""
+    settings.pages_per_subquestion, settings.page_rank_wait_seconds = 2, 1.0
+    fake = ExtractingFetcher({"https://big.org/x": (0, 0.2, doc("https://big.org/x")),
+                              "https://small.org/a": (0, 0, doc("https://small.org/a")),
+                              "https://small.org/b": (0.01, 0, doc("https://small.org/b"))})
+    reading = await read_pages(RunContext(settings=settings, question="q"), fake, hits(*fake.pages), grid="S1")
+    assert [d.url for d in reading.docs] == ["https://big.org/x", "https://small.org/a", "https://small.org/b"]
+    assert fake.cancelled == []
+
+
+async def test_the_wait_for_better_ranked_pages_is_capped(settings):
+    settings.pages_per_subquestion, settings.page_rank_wait_seconds = 1, 0.05
+    fake = ExtractingFetcher({"https://big.org/x": (0, 5, doc("https://big.org/x")),
+                              "https://small.org/a": (0, 0, doc("https://small.org/a"))})
+    started = time.monotonic()
+    reading = await read_pages(RunContext(settings=settings, question="q"), fake, hits(*fake.pages), grid="S1")
+    assert time.monotonic() - started < 1
+    assert [d.url for d in reading.docs] == ["https://small.org/a"]
+    assert reading.states["https://big.org/x"] == "not needed"
+
+
+async def test_lower_ranked_pages_being_turned_into_text_are_not_waited_for(settings):
+    settings.pages_per_subquestion, settings.page_rank_wait_seconds = 1, 5
+    fake = ExtractingFetcher({"https://small.org/a": (0, 0, doc("https://small.org/a")),
+                              "https://big.org/x": (0, 5, doc("https://big.org/x"))})
+    started = time.monotonic()
+    reading = await read_pages(RunContext(settings=settings, question="q"), fake, hits(*fake.pages), grid="S1")
+    assert time.monotonic() - started < 1
+    assert [d.url for d in reading.docs] == ["https://small.org/a"]
+
+
+async def test_no_rank_wait_reads_the_fastest_pages(settings):
+    settings.pages_per_subquestion, settings.page_rank_wait_seconds = 1, 0
+    fake = ExtractingFetcher({"https://big.org/x": (0, 0.5, doc("https://big.org/x")),
+                              "https://small.org/a": (0, 0, doc("https://small.org/a"))})
+    started = time.monotonic()
+    reading = await read_pages(RunContext(settings=settings, question="q"), fake, hits(*fake.pages), grid="S1")
+    assert time.monotonic() - started < 0.3
+    assert [d.url for d in reading.docs] == ["https://small.org/a"]
+
+
 async def test_the_time_budget_stops_waiting_once_a_good_page_is_in(settings):
     settings.pages_per_subquestion, settings.page_budget_seconds = 2, 0.05
     fake = FakeFetcher({"https://slow.org/x": (5, doc("https://slow.org/x"), None),

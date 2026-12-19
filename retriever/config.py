@@ -326,6 +326,12 @@ class Settings(BaseSettings):
         default=10.0, ge=1,
         description="Reading stops after this long once at least one good page is in, without waiting for slow pages",
     )
+    page_rank_wait_seconds: float = Field(
+        default=2.0, ge=0,
+        description="Once enough good pages are in, reading waits up to this long more for better-ranked pages "
+        "already downloaded and being turned into text (large pages take 1-2 s), so a fast low-ranked page does not "
+        "take the slot of the best one; pages still downloading are not waited for; 0 turns the wait off",
+    )
     extract_workers: int = Field(
         default=-1, ge=-1, le=256,
         description="Worker processes that turn downloaded pages into text, so pages read at once do not slow each "
