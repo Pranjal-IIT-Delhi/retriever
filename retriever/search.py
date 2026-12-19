@@ -225,11 +225,13 @@ async def _searxng(ctx: RunContext, query: str, limit: int) -> list[SearchHit]:
     if s.searxng_url:
         base, http, own = s.searxng_url.rstrip("/"), ctx.http, None
     else:
-        from .searxng import INSTALL_SIZE, home, installed, local
+        from .searxng import NOT_INSTALLED, home, installed, local
 
-        if not installed(home(s)) and not ctx.extras.get("searxng_install_said"):
-            ctx.extras["searxng_install_said"] = True
-            ctx.emit("warning", f"Installing SearXNG on this computer, once ({INSTALL_SIZE}, in {home(s)}).")
+        if not installed(home(s)):  # never installed by a search: the menu asks first
+            if not ctx.extras.get("searxng_install_said"):
+                ctx.extras["searxng_install_said"] = True
+                ctx.emit("warning", NOT_INSTALLED + ".")
+            raise RuntimeError(NOT_INSTALLED)
         base = await asyncio.to_thread(local.url, s)
         http = own = httpx.AsyncClient(trust_env=False)  # this computer: never through a proxy
     try:

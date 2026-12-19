@@ -9,7 +9,8 @@ Yandex and Mojeek answered (DuckDuckGo and Mojeek were blocked there through ddg
 Qwant and Startpage were refused; Bing answered with unrelated pages (a months calendar for a wedding
 date), as it does through ddgs.
 
-- install: SearXNG's source from GitHub (its newest, as its engines' parsers are fixed there; it is
+- install (setup, from the menu when SearXNG is ticked, after asking; never by a search): SearXNG's
+  source from GitHub (its newest, as its engines' parsers are fixed there; it is
   not on PyPI), and its requirements in an environment of its own: they are pinned to exact versions
   that retriever's own packages need not match. With uv the packages are linked from uv's cache, so a
   package both use is stored once. About 120 MB in all; nothing is trimmed, as SearXNG reads its
@@ -103,13 +104,24 @@ def _run(cmd: list[str], log: Path) -> None:
         raise RuntimeError(f"{Path(cmd[0]).name} failed (exit {done.returncode}); see {log}")
 
 
-def install(folder: Path, download=None) -> None:
+def find_uv() -> str | None:
+    """uv: the one running retriever (`uv run` sets UV), else on the PATH."""
+    if (uv := os.environ.get("UV")) and Path(uv).is_file():
+        return uv
+    return shutil.which("uv")
+
+
+def install(folder: Path, download=None, say=None) -> None:
     """SearXNG's source and an environment with its requirements, in `folder`. `download` gives the
-    source zip's bytes (tests pass their own)."""
+    source zip's bytes (tests pass their own); `say` gets each step and what it took."""
+    say = say or (lambda line: None)
     folder.mkdir(parents=True, exist_ok=True)
     log = folder / "install.log"
     if not (folder / "src" / "searx" / "webapp.py").is_file():
+        say("downloading SearXNG's source from GitHub")
+        started = time.monotonic()
         data = (download or _download)()
+        say(f"downloaded {len(data) / 1e6:.1f} MB in {time.monotonic() - started:.1f} s")
         unpacked = folder / "src.new"
         shutil.rmtree(unpacked, ignore_errors=True)
         with zipfile.ZipFile(io.BytesIO(data)) as zf:
@@ -120,7 +132,10 @@ def install(folder: Path, download=None) -> None:
         shutil.rmtree(unpacked, ignore_errors=True)
     python = venv_python(folder)
     requirements = str(folder / "src" / "requirements.txt")
-    if uv := shutil.which("uv"):
+    uv = find_uv()
+    say(f"installing its packages {'with uv' if uv else 'with pip (uv not found: slower)'}")
+    started = time.monotonic()
+    if uv:
         if not python.is_file():
             _run([uv, "venv", "--quiet", "--python", sys.executable, str(folder / "venv")], log)
         _run([uv, "pip", "install", "--quiet", "--python", str(python), "-r", requirements], log)
@@ -128,6 +143,7 @@ def install(folder: Path, download=None) -> None:
         if not python.is_file():
             _run([sys.executable, "-m", "venv", str(folder / "venv")], log)
         _run([str(python), "-m", "pip", "install", "--quiet", "-r", requirements], log)
+    say(f"installed in {time.monotonic() - started:.1f} s")
     (folder / "installed.json").write_text(json.dumps({"source": SOURCE_ZIP, "when": time.strftime("%Y-%m-%d %H:%M")}),
                                            encoding="utf-8")
 
@@ -135,9 +151,9 @@ def install(folder: Path, download=None) -> None:
 def _download() -> bytes:
     import httpx
 
-    resp = httpx.get(SOURCE_ZIP, follow_redirects=True, timeout=120)
-    resp.raise_for_status()
-    return resp.content
+    with httpx.stream("GET", SOURCE_ZIP, follow_redirects=True, timeout=120) as resp:
+        resp.raise_for_status()
+        return b"".join(resp.iter_bytes(1 << 16))
 
 
 def free_port() -> int:
@@ -157,7 +173,7 @@ class LocalSearxng:
         self.base = ""
         self.broken = ""  # why it could not start: not tried again in this process
 
-    def url(self, settings, download=None) -> str:
+    def url(self, settings) -> str:
         engines = engines_of(settings)
         if not engines:
             raise RuntimeError("no SearXNG engine is ticked (searxng_engines)")
@@ -168,9 +184,9 @@ class LocalSearxng:
                 return self.base
             self.stop()
             folder = home(settings)
+            if not installed(folder):  # a search never installs: the menu asks first (setup)
+                raise RuntimeError(NOT_INSTALLED)
             try:
-                if not installed(folder):
-                    install(folder, download)
                 self.base = self._start(folder, engines)
             except Exception as exc:
                 self.stop()
@@ -224,6 +240,39 @@ def wait_until_up(base: str, proc: subprocess.Popen, log: Path, wait: float = ST
             pass
         time.sleep(0.3)
     raise RuntimeError(f"no answer from {base} in {wait:.0f} s; see {log}")
+
+
+NOT_INSTALLED = "SearXNG is not installed: tick it in the menu's engine row (Enter at the prompt) to install it"
+
+
+def setup(settings, say=None, download=None) -> float:
+    """Install SearXNG (when it is not) and start it, saying each step: the menu's install, after the
+    person said yes. The server stays up for this session. The seconds it took."""
+    say = say or (lambda line: None)
+    started = time.monotonic()
+    folder = home(settings)
+    if not installed(folder):
+        install(folder, download, say)
+    local.broken = ""  # an earlier failure in this session is tried again
+    say("starting it")
+    t = time.monotonic()
+    local.url(settings)
+    say(f"started in {time.monotonic() - t:.1f} s, at {local.base}")
+    return time.monotonic() - started
+
+
+def warm(settings) -> None:
+    """Start the installed server in the background, so a run's first search does not wait for it."""
+    if (settings.searxng_local and not settings.searxng_url and "searxng" in settings.search_providers
+            and installed(home(settings))):
+        threading.Thread(target=_warm, args=(settings,), daemon=True).start()
+
+
+def _warm(settings) -> None:
+    try:
+        local.url(settings)
+    except Exception as exc:  # the search reports it
+        logger.info("SearXNG did not start in the background: %s", exc)
 
 
 local = LocalSearxng()

@@ -258,9 +258,9 @@ class Settings(BaseSettings):
     jina_api_key: str = ""
     searxng_url: str = Field(default="", description="Base URL of a self-hosted SearXNG instance")
     searxng_local: bool = Field(
-        default=False, description="Run a SearXNG server on this computer (searxng.py): downloaded on first use "
-        "(about 120 MB, an environment of its own), started when a search needs it, stopped on exit. "
-        "searxng_url, when set, is used instead. The menu's engine row ticks it")
+        default=False, description="Run a SearXNG server on this computer (searxng.py), started with each "
+        "session and stopped on exit. Installed only from the menu's engine row, after asking (about 120 MB, an "
+        "environment of its own, with uv); a search never installs it. searxng_url, when set, is used instead")
     searxng_engines: list[str] = Field(
         default_factory=lambda: ["duckduckgo", "google", "brave", "mojeek", "yandex"],
         description="The engines the local SearXNG asks: duckduckgo, google, brave, bing, mojeek, yandex, "

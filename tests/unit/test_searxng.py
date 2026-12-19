@@ -58,7 +58,7 @@ def test_install_unpacks_the_source_and_installs_its_requirements_apart(monkeypa
             python.write_text("")
 
     monkeypatch.setattr(searxng, "_run", run)
-    monkeypatch.setattr(searxng.shutil, "which", lambda name: uv)
+    monkeypatch.setattr(searxng, "find_uv", lambda: uv)
     assert not searxng.installed(tmp_path)
     searxng.install(tmp_path, download=fake_source)
     assert (tmp_path / "src" / "searx" / "webapp.py").is_file() and searxng.installed(tmp_path)
@@ -157,19 +157,59 @@ async def test_a_local_searxng_search_records_each_engine_for_the_report(monkeyp
 
 
 @pytest.mark.asyncio
-async def test_the_first_search_says_searxng_is_being_installed_once(monkeypatch, settings, tmp_path):
+async def test_a_search_never_installs_searxng_it_says_how_to_once(monkeypatch, settings, tmp_path):
     from retriever import search
 
     settings.searxng_local, settings.search_providers, settings.searxng_dir = True, ["searxng"], str(tmp_path)
-    monkeypatch.setattr(searxng.local, "url", lambda s: "http://127.0.0.1:9124")
+
+    def must_not_install(*args, **kwargs):
+        raise AssertionError("a search installed SearXNG")
+
+    monkeypatch.setattr(searxng, "install", must_not_install)
     events = []
     ctx = RunContext(settings=settings, question="q", on_event=lambda kind, message: events.append((kind, message)))
-    with respx.mock:
-        respx.get("http://127.0.0.1:9124/search").mock(return_value=httpx.Response(200, json=ANSWER))
-        await search.web_search(ctx, "one")
-        await search.web_search(ctx, "two")
-    said = [m for k, m in events if "Installing SearXNG" in m]
-    assert len(said) == 1 and str(tmp_path) in said[0]
+    assert await search.web_search(ctx, "one") == []
+    assert await search.web_search(ctx, "two") == []
+    said = [m for k, m in events if "not installed" in m]
+    assert len(said) == 1 and "engine row" in said[0]
+    failed = [t for t in ctx.stats.timings if t["step"] == "search" and t["provider"] == "searxng"]
+    assert failed and "not installed" in failed[0]["error"]
+    assert not list(tmp_path.iterdir())  # nothing was downloaded
+
+
+def test_setup_installs_then_starts_saying_each_step(monkeypatch, tmp_path, settings):
+    said = []
+    monkeypatch.setattr(searxng, "_run", lambda cmd, log: (searxng.venv_python(tmp_path).parent.mkdir(
+        parents=True, exist_ok=True), searxng.venv_python(tmp_path).write_text("")) if "venv" in cmd else None)
+    monkeypatch.setattr(searxng, "find_uv", lambda: "/usr/bin/uv")
+
+    def start(self, folder, engines):
+        self.proc = FakeProc()
+        return "http://127.0.0.1:9555"
+
+    monkeypatch.setattr(searxng.LocalSearxng, "_start", start)
+    settings.searxng_dir, settings.searxng_local = str(tmp_path), True
+    searxng.local.broken = "SearXNG could not start: an earlier try"  # tried again after a yes
+    seconds = searxng.setup(settings, said.append, download=fake_source)
+    assert seconds >= 0 and searxng.installed(tmp_path) and searxng.local.base == "http://127.0.0.1:9555"
+    assert said[0] == "downloading SearXNG's source from GitHub" and said[1].startswith("downloaded ")
+    assert said[2] == "installing its packages with uv" and said[3].startswith("installed in ")
+    assert said[-1].startswith("started in ") and "9555" in said[-1]
+    searxng.local.stop()
+
+
+def test_warm_starts_an_installed_searxng_in_the_background_only_when_ticked(monkeypatch, settings, tmp_path):
+    import threading
+
+    started = threading.Event()
+    monkeypatch.setattr(searxng.local, "url", lambda s: started.set())
+    monkeypatch.setattr(searxng, "installed", lambda folder: True)
+    settings.searxng_local, settings.search_providers = False, ["searxng"]
+    searxng.warm(settings)
+    assert not started.wait(0.2)
+    settings.searxng_local = True
+    searxng.warm(settings)
+    assert started.wait(2)
 
 
 @pytest.mark.asyncio

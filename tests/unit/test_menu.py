@@ -321,9 +321,10 @@ def test_the_engine_row_needs_one_engine_and_esc_keeps_the_old_ones(clean_env):
     assert m.open is None and repl.settings.ddgs_backends == ["yandex"] and saved() == ""
 
 
-def test_ticking_searxng_alone_runs_it_here_and_leaves_ddgs_out(clean_env):
+def test_ticking_searxng_alone_runs_it_here_and_leaves_ddgs_out(clean_env, monkeypatch):
     from retriever.search import enabled_providers, fallback_providers
 
+    monkeypatch.setattr(Menu, "searxng_installed", lambda self: True)
     repl, _ = make()
     m = Menu(repl)
     go_to(m, "ddgs_backends")
@@ -366,3 +367,51 @@ def test_the_searxng_row_ticks_the_engines_searxng_asks(clean_env):
     m.press("enter")
     assert repl.settings.searxng_engines == ["duckduckgo", "google", "bing", "mojeek", "yandex"]
     assert make()[0].settings.searxng_engines == repl.settings.searxng_engines
+
+
+def test_ticking_searxng_when_it_is_not_installed_asks_first(clean_env, monkeypatch):
+    monkeypatch.setattr(Menu, "searxng_installed", lambda self: False)
+    repl, _ = make()
+    m = Menu(repl)
+    go_to(m, "ddgs_backends")
+    m.press("enter")
+    m.press("space")  # searxng on
+    m.press("enter")
+    view = drawn(m)
+    assert m.asking == "install_searxng" and "Install it now?" in view and "y install now" in view
+    m.press("down")  # not an answer: still asking, nothing moved or saved
+    assert m.asking and saved() == ""
+    m.press("n")
+    assert not m.asking and not m.done and not repl.settings.searxng_local and saved() == ""
+    assert "[ ] searxng" in drawn(m)  # left off
+    m.press("space")
+    m.press("enter")
+    m.press("y")
+    assert m.done and m.outcome == ("install_searxng", {"searxng", "yandex"}) and saved() == ""
+
+
+def test_a_yes_installs_searxng_at_the_prompt_then_keeps_the_ticks(clean_env, monkeypatch):
+    from retriever import searxng
+
+    calls = []
+    monkeypatch.setattr(searxng, "setup", lambda settings, say, download=None: (say("installed in 4.2 s"),
+                                                                                 calls.append(settings), 6.0)[-1])
+    repl, out = make()
+    assert repl.install_searxng({"searxng"})
+    s = repl.settings
+    assert calls and calls[0].searxng_local and s.searxng_local and "searxng" in s.search_providers
+    assert "ddgs" not in s.search_providers and "SEARXNG_LOCAL=true" in saved()
+    assert "installed in 4.2 s" in out.getvalue() and "SearXNG is ready" in out.getvalue()
+
+
+def test_a_failed_install_leaves_searxng_off(clean_env, monkeypatch):
+    from retriever import searxng
+
+    def fail(settings, say, download=None):
+        raise RuntimeError("uv failed (exit 2)")
+
+    monkeypatch.setattr(searxng, "setup", fail)
+    repl, out = make()
+    assert not repl.install_searxng({"searxng", "yandex"})
+    assert not repl.settings.searxng_local and saved() == ""
+    assert "SearXNG was not installed: uv failed (exit 2)" in out.getvalue() and "install.log" in out.getvalue()

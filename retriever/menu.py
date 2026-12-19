@@ -10,8 +10,9 @@ one, Esc closes them. A pick is saved to the config file at once, so there is no
 - model: mock (search only, no model call; the default with no model key set or model picked) and the
   models the model server lists for your key, each with its limits, to pick from.
 - engine: what web scraping searches with, each ticked on or off; all ticked ones are asked at once
-  and their results fused. First SearXNG (recommended): a server on this computer, downloaded on
-  first use (searxng.py), that asks the engines ticked in the searxng row just below it (shown while
+  and their results fused. First SearXNG (recommended): a server on this computer (searxng.py);
+  ticking it when it is not installed asks first, and yes installs it there and then (uv), each
+  step shown with its time. It asks the engines ticked in the searxng row just below it (shown while
   SearXNG is ticked). Then the free engines ddgs asks (ddgs_backends). Yandex alone is the default:
   from a cloud address the others were blocked (2026-12-17); from a home address they may answer.
 - cores: how many worker processes turn downloaded pages into text (extract_workers): auto, a
@@ -76,6 +77,7 @@ ENGINE_NOTES = {"yandex": "the default; answered every search from a cloud addre
                 "duckduckgo": "results from Bing; blocked there (HTTP 202)", "google": "blocked there (HTTP 403)",
                 "mojeek": "blocked there (HTTP 403)", "yahoo": "results from Bing; HTTP 500 there",
                 "startpage": "results from Google"}
+INSTALL_LINE = "About 120 MB, in its own environment, with uv; it then starts with each session."
 SEARXNG_NOTE = "recommended: SearXNG on this computer, asking the engines in the row below"
 SEARXNG_ENGINE_NOTES = {  # probe of 2026-12-19 through SearXNG, from a cloud address, 4 questions an engine
     "duckduckgo": "answered 4 of 4 from a cloud address", "yandex": "answered 4 of 4 there",
@@ -136,6 +138,7 @@ class Menu:
     done: bool = False
     outcome: tuple | None = None
     fetch_models: Callable[[Any], tuple[str, list[tuple[str, str]] | None]] | None = None
+    asking: str = ""  # a yes-or-no question waiting for y or n: "install_searxng"
 
     def __post_init__(self) -> None:
         self.fetch_models = self.fetch_models or fetch_models
@@ -213,6 +216,9 @@ class Menu:
     # --- keys ---
 
     def press(self, key: str) -> None:
+        if self.asking:
+            self.answer(key)
+            return
         self.status = []
         rows = self.rows
         row = rows[self.cursor]
@@ -316,6 +322,10 @@ class Menu:
                 return
             if row.kind == "searxng":
                 self.keep({"searxng_engines": [e for e in options if e in self.ticked]})
+            elif "searxng" in self.ticked and not self.settings.searxng_url and not self.searxng_installed():
+                self.asking = "install_searxng"
+                self.status = [(f"SearXNG is not installed. Install it now? {INSTALL_LINE}", "yellow"),
+                               ("y install now · n not now (SearXNG stays off)", "bold")]
             else:
                 self.keep_engines()
             return
@@ -348,25 +358,26 @@ class Menu:
         # web scraping auto: the free engines join only while fewer than 2 of these answer
         self.keep({"search_providers": chosen, "paid_search": True, "web_scraping": "auto"})
 
+    def answer(self, key: str) -> None:
+        """y or n to the question waiting (installing SearXNG); any other key asks again."""
+        if key in ("y", "Y"):
+            self.asking = ""
+            self.outcome = ("install_searxng", set(self.ticked))  # installed at the prompt, then the menu again
+            self.done = True
+        elif key in ("n", "N", "esc", "ctrl-c"):
+            self.asking = ""
+            self.ticked.discard("searxng")
+            self.status = [("SearXNG left off. Tick it again to install it.", "dim")]
+        else:
+            self.status = self.status[:2]
+
+    def searxng_installed(self) -> bool:
+        from .searxng import home, installed
+
+        return installed(home(self.settings))
+
     def keep_engines(self) -> None:
-        """SearXNG on or off (a server of our own unless searxng_url is set), and ddgs with the ticked
-        engines, or left out (of the fallback too) when none is ticked."""
-        s = self.settings
-        sx, free = "searxng" in self.ticked, [e for e in SCRAPER_ENGINES if e in self.ticked]
-        providers = [p for p in s.search_providers if p != "searxng" or sx]
-        providers = [p for p in providers if p != "ddgs" or free]
-        if sx and "searxng" not in providers:
-            providers.insert(providers.index("wikipedia") if "wikipedia" in providers else len(providers), "searxng")
-        if free and "ddgs" not in providers:
-            providers.append("ddgs")
-        fallback = [p for p in s.search_fallback if p != "ddgs" or free]
-        if free and "ddgs" not in fallback:
-            fallback.append("ddgs")
-        changes: dict[str, Any] = {"search_providers": providers, "search_fallback": fallback,
-                                   "searxng_local": sx and not s.searxng_url}
-        if free:
-            changes["ddgs_backends"] = free
-        self.keep(changes)
+        self.keep(engine_changes(self.settings, self.ticked))
 
     def keep(self, changes: dict[str, Any]) -> bool:
         """Save these settings to the config file now; False (and the reason shown) when refused."""
@@ -514,12 +525,14 @@ class Menu:
         s = self.settings
         if s.searxng_url:
             return f"your SearXNG server, {s.searxng_url}"
-        return SEARXNG_NOTE + ("; installed" if installed(home(s)) else f"; downloads once ({INSTALL_SIZE})")
+        return SEARXNG_NOTE + ("; installed" if installed(home(s)) else f"; asks to install ({INSTALL_SIZE})")
 
     def _chosen(self, j: int) -> str:
         return "reverse bold" if j == self.sub else ""
 
     def keys_line(self) -> str:
+        if self.asking:
+            return "  y yes · n no"
         if self.open in ("search_with", "ddgs_backends", "searxng_engines"):
             return "  ↑↓ move · Space tick · Enter keep · Esc cancel"
         if self.open == "tests":
@@ -527,6 +540,27 @@ class Menu:
         if self.open:
             return "  ↑↓ move · Enter choose and save · Esc close"
         return "  ↑↓ move · Enter open · Esc back to the prompt, where you type a question"
+
+
+def engine_changes(s, ticked: set[str]) -> dict[str, Any]:
+    """The settings for the engine row's ticks: SearXNG on or off (a server of our own unless
+    searxng_url is set), and ddgs with the ticked engines, or left out (of the fallback too) when
+    none is ticked."""
+    sx, free = "searxng" in ticked, [e for e in SCRAPER_ENGINES if e in ticked]
+    providers = [p for p in s.search_providers if p != "searxng" or sx]
+    providers = [p for p in providers if p != "ddgs" or free]
+    if sx and "searxng" not in providers:
+        providers.insert(providers.index("wikipedia") if "wikipedia" in providers else len(providers), "searxng")
+    if free and "ddgs" not in providers:
+        providers.append("ddgs")
+    fallback = [p for p in s.search_fallback if p != "ddgs" or free]
+    if free and "ddgs" not in fallback:
+        fallback.append("ddgs")
+    changes: dict[str, Any] = {"search_providers": providers, "search_fallback": fallback,
+                               "searxng_local": sx and not s.searxng_url}
+    if free:
+        changes["ddgs_backends"] = free
+    return changes
 
 
 def fetch_models(settings) -> tuple[str, list[tuple[str, str]] | None]:
