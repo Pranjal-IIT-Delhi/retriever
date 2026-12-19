@@ -8,7 +8,10 @@ Three levels, strongest first:
 * ``equivalent``: the same date or number written another way, compared as parsed values:
   "30 October 1997", "Oct. 30, 1997" and "1997-10-30" are one date; "299,792,458" and
   "299 792 458" one number. Over half of lexical-match failures are answers like these
-  (Kamalloo et al., ACL 2023).
+  (Kamalloo et al., ACL 2023). An answer of a month and year ("March 2012") is stated by any date
+  in that month and year ("entry into force on March 15, 2012", simpleqa-464, 2026-12-19).
+  A number in an age ("the ten year old Kunihiko", "aged 10") states no other quantity: it counts
+  only when the answer itself speaks of years or age (simpleqa-2876, 2026-12-19).
 * ``partial``: only part of the answer, for the trace only, never for grading: a date with the
   right day and month but no year, or a name with its last word and at least half its words.
 
@@ -73,11 +76,39 @@ def dates(text: str) -> list[Date]:
     return found
 
 
-def numbers(text: str) -> list[float]:
+_MONTH_YEAR = re.compile(rf"(?<![\w]){_MONTH}\s+{_YEAR}(?![\w])", re.IGNORECASE)
+# an answer that is only a month and a year ("March 2012", "2012-03"), with no day
+_MONTH_YEAR_ONLY = re.compile(rf"(?:{_MONTH}\s+{_YEAR}|\d{{4}}-[01]\d)", re.IGNORECASE)
+_ISO_MONTH = re.compile(r"(?<![\w])(?P<year>\d{4})-(?P<month>[01]\d)(?:-[0-3]\d)?(?![\w])")
+# "ten year old", "10-year-old", "10 years old", "aged 10", "age 10": the number is an age
+_AGE_AFTER = re.compile(r"^[\s-]*(?:years?[\s-]+old|year-old|yrs?[\s-]+old)\b", re.IGNORECASE)
+_AGE_BEFORE = re.compile(r"\b(?:aged?|at the age of)\s*$", re.IGNORECASE)
+
+
+def month_years(text: str) -> set[tuple[int, int]]:
+    """(month, year) of every date in the text that has both: "March 2012", "March 15, 2012",
+    "15 March 2012", "2012-03-15"."""
+    found = {(d.month, d.year) for d in dates(text) if d.year is not None}
+    for m in _MONTH_YEAR.finditer(text):
+        found.add((MONTHS[m.group("month").lower().rstrip(".")], int(m.group("year"))))
+    for m in _ISO_MONTH.finditer(text):
+        if 1 <= int(m.group("month")) <= 12:
+            found.add((int(m.group("month")), int(m.group("year"))))
+    return found
+
+
+def _is_age(text: str, start: int, end: int) -> bool:
+    return bool(_AGE_AFTER.match(text[end:end + 16]) or _AGE_BEFORE.search(text[max(0, start - 20):start]))
+
+
+def numbers(text: str, ages: bool = True) -> list[float]:
     """Every number in the text, thousands separators removed; numbers under 100 written as words
-    ("twenty-seven") count too."""
-    out = [float(NUMBER_WORDS[m.group(1).lower()]) for m in _NUMBER_WORD.finditer(text)]
+    ("twenty-seven") count too. ages=False leaves out numbers that are ages ("ten year old")."""
+    out = [float(NUMBER_WORDS[m.group(1).lower()]) for m in _NUMBER_WORD.finditer(text)
+           if ages or not _is_age(text, m.start(), m.end())]
     for m in _NUMBER.finditer(text):
+        if not ages and _is_age(text, m.start(), m.end()):
+            continue
         raw = re.sub(r"[,   ]", "", m.group())
         try:
             out.append(float(raw))
@@ -87,7 +118,12 @@ def numbers(text: str) -> list[float]:
 
 
 def _exact(text: str, value: str) -> bool:
-    return bool(value) and re.search(rf"(?<![\w]){re.escape(value)}(?![\w]|[.,]\d)", text, re.IGNORECASE) is not None
+    if not value:
+        return False
+    for m in re.finditer(rf"(?<![\w]){re.escape(value)}(?![\w]|[.,]\d)", text, re.IGNORECASE):
+        if not (re.fullmatch(r"\s*-?[\d,.   ]+\s*", value) and _is_age(text, m.start(), m.end())):
+            return True
+    return False
 
 
 def _words(text: str) -> list[str]:
@@ -103,6 +139,10 @@ def match(text: str, expected: list[str], aliases: list[str] | None = None) -> s
     text_numbers = None
     partial = False
     for value in values:
+        if _MONTH_YEAR_ONLY.fullmatch(value.strip()) and (wanted_my := month_years(value)):
+            if wanted_my & month_years(text):
+                return "equivalent"
+            continue
         wanted = dates(value)
         if wanted:
             text_dates = dates(text) if text_dates is None else text_dates
@@ -117,7 +157,7 @@ def match(text: str, expected: list[str], aliases: list[str] | None = None) -> s
         if re.fullmatch(r"\s*-?[\d,.   ]+\s*", value):
             want = numbers(value)
             if len(want) == 1:
-                text_numbers = numbers(text) if text_numbers is None else text_numbers
+                text_numbers = numbers(text, ages=False) if text_numbers is None else text_numbers
                 if want[0] in text_numbers:
                     return "equivalent"
             continue
