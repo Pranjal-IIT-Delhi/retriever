@@ -255,10 +255,36 @@ class Repl:
         if outcome[0] == "run":
             _, name, limit, llm = outcome
             self.run_set(name, limit, llm)
+        elif outcome[0] == "install_searxng":
+            if self.install_searxng(outcome[1]):
+                self.cmd_menu([], start="search_with")
         elif outcome[0] == "providers":
             self.cmd_providers([])
         elif outcome[0] == "doctor":
             self.cmd_doctor([])
+
+    def install_searxng(self, ticked: set[str]) -> bool:
+        """The menu's yes to installing SearXNG: install and start it, each step said with its time,
+        then keep the engine row's ticks. False (and why) when it failed: SearXNG stays off."""
+        from . import searxng
+        from .menu import provider_changes
+
+        self.say(f"Installing SearXNG in {searxng.home(self.settings)} ({searxng.INSTALL_SIZE})", "bold")
+        try:
+            with self.out.status("SearXNG", spinner="dots") as status:
+                def say(line: str) -> None:
+                    status.update(f"SearXNG: {line}")
+                    self.say(f"  {line}", "dim")
+
+                seconds = searxng.setup(self.settings.model_copy(update={"searxng_local": True}), say)
+        except Exception as exc:
+            self.say(f"SearXNG was not installed: {exc}", "red")
+            self.say(f"The steps it ran are in {searxng.home(self.settings) / 'install.log'}.", "dim")
+            return False
+        self.say(f"SearXNG is ready ({seconds:.0f} s).", "green")
+        for line, style in self.keep(provider_changes(self.settings, ticked)):
+            self.say(line, style)
+        return True
 
     def cmd_guide(self, rest: list[str]) -> None:
         self.cmd_menu(rest)
@@ -516,6 +542,8 @@ def _heading(text: str) -> Text:
 
 def no_web_line(settings: Settings) -> str:
     """What to type when the web is not searched (search.scraping_note says why)."""
+    if settings.web_scraping != "off":
+        return "Only Wikipedia is searched: tick SearXNG (free) or a search API in search with."
     if not settings.paid_search:
         return "Only Wikipedia is searched: type paid on, or scraping on."
     return "Only Wikipedia is searched: add a search API key, or type scraping on."
@@ -623,6 +651,9 @@ def run(out: Console, session: dict[str, Any], run_question: Callable[[Settings,
     if out.is_terminal:
         install_completion()
     out.print(welcome(repl.interactive))
+    from .searxng import warm
+
+    warm(repl.settings)  # the local SearXNG, if ticked, starts now: the first question does not wait for it
     while True:
         try:
             line = out.input("\n[bold green]›[/bold green] ")

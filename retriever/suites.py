@@ -12,7 +12,9 @@ evals/results/<set>-<time>.json after every question.
 
 Every run, whatever its set, ends in the same report: each question gets exactly one outcome,
 counted in the same rows in the same order (OUTCOMES, or SEARCH_OUTCOMES for a search-only run),
-then the averages per question. A set with no expected answers (the held-out set) counts its
+then the averages per question, then each search engine over the whole run (engine_table): how often
+it was asked, answered, came back empty or failed, and why it failed. A question's own box never
+shows these, nor its speed line: both stay in the results file. A set with no expected answers (the held-out set) counts its
 answers as "not graded"; a question with no true answer (the unanswerable set) is correct when the
 answer says so.
 """
@@ -25,6 +27,7 @@ import json
 import os
 import sys
 import time
+from collections import Counter
 from pathlib import Path
 from types import ModuleType
 from typing import Any
@@ -187,6 +190,81 @@ def averages_line(rows: list[dict]) -> str:
     return "per question: " + " · ".join(parts) if parts else ""
 
 
+def engine_counts(rows: list[dict]) -> dict[str, dict]:
+    """Each search engine over the run, from the rows' timings: searches, answered, empty, and the
+    failures by reason. A free engine is counted on its own (the search_engine steps); the ddgs
+    search that merges them is not counted again. Failures of one kind (one error type) count
+    together: messages that differ only in a number ("a pause of 23s", "of 17s") are one reason."""
+    counts: dict[str, dict] = {}
+    kinds: dict[str, dict[str, Counter]] = {}
+    for row in rows:
+        for t in row.get("timings") or []:
+            if t.get("step") == "search_engine":
+                name = t.get("engine") or "ddgs"
+            elif t.get("step") == "search" and t.get("provider") != "ddgs":
+                name = t.get("provider") or "search"
+            else:
+                continue
+            c = counts.setdefault(name, {"searches": 0, "results": 0, "empty": 0, "failed": Counter()})
+            c["searches"] += 1
+            if t.get("outcome") in ("results", "empty"):
+                c[t["outcome"]] += 1
+            else:
+                kind = str(t.get("outcome") or "failed")
+                kinds.setdefault(name, {}).setdefault(kind, Counter())[_message(name, t)] += 1
+    for name, by_kind in kinds.items():
+        for kind, messages in by_kind.items():
+            counts[name]["failed"][_reason(kind, messages)] += sum(messages.values())
+    return counts
+
+
+def _message(name: str, timing: dict) -> str:
+    """A failed search's error, without the engine's name in front ("brave: HTTP 429" → "HTTP 429")."""
+    error = " ".join(str(timing.get("error") or "").split())
+    if error.lower().startswith(f"{name.lower()}:"):
+        error = error[len(name) + 1:].strip()
+    return error
+
+
+def _reason(kind: str, messages: Counter) -> str:
+    """One label for failures of one kind: their message when they share one, else the words their
+    messages start with, then "…"; the error type when they share none."""
+    texts = [m for m in messages if m]
+    if len(texts) == 1 and len(messages) == 1:
+        label = texts[0]
+    else:
+        common = os.path.commonprefix(texts) if texts else ""
+        common = common[:common.rfind(" ") + 1].strip() if " " in common else ""
+        label = f"{common} …" if common else kind
+    return label if len(label) <= REASON_CHARS else label[:REASON_CHARS - 1] + "…"
+
+
+REASON_CHARS = 48
+REASONS_SHOWN = 2  # the commonest reasons an engine failed; the rest are counted as "other"
+
+
+def engine_table(rows: list[dict]) -> Table | None:
+    """One line per search engine over the whole run: searches, answered, empty, failed and why."""
+    counts = engine_counts(rows)
+    if not counts:
+        return None
+    table = Table.grid(padding=(0, 2))
+    for justify in ("left", "right", "right", "right", "right"):
+        table.add_column(justify=justify, no_wrap=True)
+    table.add_column(ratio=1, overflow="fold")  # the reasons wrap: the counts stay whole in a narrow console
+    for name, c in sorted(counts.items(), key=lambda kv: (-kv[1]["searches"], kv[0])):
+        failed = sum(c["failed"].values())
+        reasons = [f"{why} ×{k}" for why, k in c["failed"].most_common(REASONS_SHOWN)]
+        if other := failed - sum(k for _, k in c["failed"].most_common(REASONS_SHOWN)):
+            reasons.append(f"other ×{other}")
+        table.add_row(Text(name, style="red" if failed else ""), Text(f"{c['searches']} searches", style="dim"),
+                      Text(f"{c['results']} answered", style="green" if c["results"] else "dim"),
+                      Text(f"{c['empty']} empty", style="yellow" if c["empty"] else "dim"),
+                      Text(f"{failed} failed", style="red" if failed else "dim"),
+                      Text(", ".join(reasons), style="red"))
+    return table
+
+
 def report_view(rows: list[dict], *, title: str, total: int | None = None, saved: Path | None = None) -> Group:
     """The report: a heading, one row per outcome (always the same rows), the averages, the file."""
     search = any(r.get("search_only") for r in rows)
@@ -207,6 +285,8 @@ def report_view(rows: list[dict], *, title: str, total: int | None = None, saved
     parts: list = [Text(head, style="bold cyan"), table]
     if line := averages_line(rows):
         parts.append(Text(line, style="dim"))
+    if (engines := engine_table(rows)) is not None:
+        parts += [Text("search engines, over the whole run:", style="dim"), engines]
     if line := totals_line(rows):
         parts.append(Text(line, style="dim"))
     if saved is not None:
@@ -289,5 +369,5 @@ def no_sets_line() -> str:
             "that checkout, or set RETRIEVER_EVALS_DIR to its evals folder.")
 
 
-__all__ = ["OUTCOMES", "SEARCH_OUTCOMES", "evals_dir", "outcome", "outcome_counts", "question_sets",
+__all__ = ["OUTCOMES", "SEARCH_OUTCOMES", "engine_counts", "engine_table", "evals_dir", "outcome", "outcome_counts", "question_sets",
            "report_view", "run_set", "sets_table"]

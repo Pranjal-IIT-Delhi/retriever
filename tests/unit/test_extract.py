@@ -97,3 +97,65 @@ async def test_cancelled_pages_waiting_for_a_worker_are_not_extracted(tmp_path, 
     # a process pool has already handed its worker up to two calls past the running one, which can no
     # longer be taken back; the other five never run
     assert ran[0] == "0" and len(ran) <= 3
+
+
+def test_a_run_is_refused_while_a_worker_imports_the_main_script(monkeypatch):
+    import multiprocessing
+
+    monkeypatch.setattr(multiprocessing.current_process(), "_inheriting", True, raising=False)
+    with pytest.raises(extract.StartedWhileImporting):
+        extract.check_not_importing_main()
+    with pytest.raises(extract.StartedWhileImporting):
+        extract.warm(1)
+
+
+def test_workers_leave_ctrl_c_to_the_main_process():
+    import signal
+
+    pool = extract._get_pool(1)
+    assert pool.submit(signal.getsignal, signal.SIGINT).result(timeout=60) == signal.SIG_IGN
+
+
+UNGUARDED = """
+import asyncio, sys
+from retriever import extract
+from retriever.fetch import html_to_text
+
+PAGE = "<html><body><article><p>" + "The tower is 330 metres tall. " * 40 + "</p></article></body></html>"
+
+async def main():
+    text, _ = await extract.run(2, html_to_text, PAGE, "https://example.org/x")
+    with open(sys.argv[1], "a") as f:
+        f.write("ran\\n")
+
+asyncio.run(main())  # no `if __name__ == "__main__":` on purpose
+"""
+
+
+def test_a_script_without_a_main_guard_runs_its_main_code_once(tmp_path):
+    """Spawned workers import the main script again; without the check every worker started the run
+    too (one per worker, each extracting in its own process)."""
+    import subprocess
+    import sys
+
+    script, log = tmp_path / "unguarded.py", tmp_path / "ran.txt"
+    script.write_text(UNGUARDED, encoding="utf-8")
+    root = pathlib.Path(__file__).resolve().parents[2]
+    done = subprocess.run([sys.executable, str(script), str(log)], cwd=tmp_path, capture_output=True, text=True,
+                          timeout=120, check=False, env={**__import__("os").environ, "PYTHONPATH": str(root)})
+    assert done.returncode == 0, done.stderr[-2000:]
+    assert log.read_text().split() == ["ran"]
+
+
+@pytest.mark.asyncio
+async def test_a_worker_dying_while_warm_up_waits_does_not_freeze_extraction():
+    """A worker that dies breaks the pool; the warm-up's callback then gave up on the pool from the
+    pool's own manager thread, which waited for itself forever, and every page waited with it."""
+    pool = extract._get_pool(1)
+    await extract.run(1, _slow_square, 1)  # the worker is up
+    waiting = pool.submit(time.sleep, 5)
+    waiting.add_done_callback(extract._note_warm_failure)  # as warm-up futures have
+    for process in list(pool._processes.values()):
+        process.kill()
+    text, _ = await asyncio.wait_for(extract.run(1, html_to_text, PAGE, "https://example.org/eiffel"), timeout=30)
+    assert "330 metres" in text and extract._pool_failed

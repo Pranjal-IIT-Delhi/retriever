@@ -596,6 +596,8 @@ async def test_a_search_only_run_is_graded_on_its_passages_with_no_model_call(se
             "expected_any": ["March 2019"]}
     row = await run_evals.evaluate(item, settings)
     assert row["search_only"] and row["found"] is True and row["found_in"] and row["llm_calls"] == 0
+    # the speed line is kept in the results file (the screen's box does not show it)
+    assert "read " in row["speed"] and "passages " in row["speed"]  # the fake tools time no search
     assert run_evals.result_line(row).startswith("found (passage ")
     # the passages the console's result box shows: the ranker's first ones, with their sources
     top = row["top_passages"]
@@ -607,3 +609,5 @@ async def test_a_search_only_run_is_graded_on_its_passages_with_no_model_call(se
     assert ungraded["found"] is None
     summary = run_evals.summarize([row, missed, ungraded], settings)
     assert summary["outcomes"] == {"found": 1, "not found": 1, "no passages": 0, "not graded": 1, "failed": 0}
+    assert isinstance(summary["engines"], dict)  # each engine's counts, also in the results file
+    json.dumps(summary)

@@ -3,12 +3,20 @@
 Search results are tried best first, many at once. A page that is a bot wall, a duplicate of a page
 already read, too short or unreadable gives its slot to the next result. Reading stops when
 `pages_per_subquestion` good pages are in, or when `page_budget_seconds` has passed and at least one
-good page is in. A better-ranked result still loading then is not waited for: its page counts only if
-it has arrived by the time reading ends. Every good page that arrived goes to passage selection, so
-pages are chosen by their best passages, not by their snippets.
+good page is in. A better-ranked result still downloading then is not waited for: its page counts only
+if it has arrived by the time reading ends. A better-ranked result already downloaded and being turned
+into text is waited for, up to `page_rank_wait_seconds` more. Every good page that arrived goes to
+passage selection, so pages are chosen by their best passages, not by their snippets.
 
-Why not wait for the better-ranked ones: on one PC run of older48 (search only), the 5th good page was
-in a median 6.2 s before reading ended; the rest went on waiting for a few slow better-ranked pages.
+Why not wait for the better-ranked downloads: on one PC run of older48 (search only), the 5th good page
+was in a median 6.2 s before reading ended; the rest went on waiting for a few slow better-ranked pages.
+
+Why wait for the better-ranked pages being turned into text: small pages are read fastest, so the five
+that finished first were often small low-ranked ones. On the PC SearXNG run of older48 (6dd43750), 38
+pages that state the answer, in 32 questions, were cancelled while being turned into text, mostly
+Wikipedia articles of 1-2 MB (about 1 s each here). On simpleqa-295 the rank-1 result, Wikipedia's
+Black_hole, which names Robert H. Dicke, lost its slot to five "Marcia" name pages and missed the answer.
+That extraction is bounded work on a page already in hand; a download can hang on a slow server.
 
 Why: in the saved fixtures, 8 SimpleQA and 14 web30 pages were bot walls of 233-670 characters
 ("Just a moment...", "Access Denied") that passed the 200-character rule and took a slot; on
@@ -222,6 +230,10 @@ class PageBoard:
     def cards(self, grid: str) -> list[Card]:
         return list(self.grids.get(grid, {}).get("cards", []))
 
+    def state(self, url: str, grid: str) -> str:
+        """The state of `url`'s card in `grid` ("" when there is none)."""
+        return next((card.state for g, card in self._by_url.get(url, []) if g == grid), "")
+
     def _send(self, grid: str) -> None:
         if self._emit is None or grid not in self.grids:
             return
@@ -258,8 +270,10 @@ class Reading:
     states: dict[str, str] = field(default_factory=dict)
 
 
-async def read_pages(ctx, tools: Fetcher, hits: list[SearchHit], grid: str, title: str = "") -> Reading:
-    """Try `hits` (best first) until enough good, distinct pages are in; see the module docstring."""
+async def read_pages(ctx, tools: Fetcher, hits: list[SearchHit], grid: str, title: str = "",
+                     on_page: Callable[[Document], None] | None = None) -> Reading:
+    """Try `hits` (best first) until enough good, distinct pages are in; see the module docstring.
+    `on_page` is told of each good page as it arrives (evidence.PassageScores starts on it)."""
     from .context import domain_of
 
     s = ctx.settings
@@ -310,6 +324,8 @@ async def read_pages(ctx, tools: Fetcher, hits: list[SearchHit], grid: str, titl
                     for k in keys:
                         seen[k] = rank
                     kept[rank] = doc
+                    if on_page is not None:
+                        on_page(doc)
                     out.states[hit.url] = "read"
                     ctx.pages.update(hit.url, grid, state="read", chars=len(doc.text), preview=preview(doc.text),
                                      via=verdict.via if verdict else "")
@@ -320,17 +336,38 @@ async def read_pages(ctx, tools: Fetcher, hits: list[SearchHit], grid: str, titl
             for k in keys:
                 seen[k] = rank
             kept[rank] = doc
+            if on_page is not None:
+                on_page(doc)
             out.states[hit.url] = "read"
             ctx.pages.update(hit.url, grid, state="read", chars=len(doc.text), preview=preview(doc.text),
                              via=verdict.via if verdict else "")
 
+    def outranking() -> set[asyncio.Task]:
+        """Pending pages ranked above the last of the `want` best pages kept, already downloaded and
+        being turned into text (their card reads "reading")."""
+        if len(kept) < want:
+            return set()
+        cutoff = sorted(kept)[want - 1]
+        return {t for t in pending if tasks[t][0] < cutoff and ctx.pages.state(tasks[t][1].url, grid) == "reading"}
+
     pending = set(tasks)
-    while pending and len(kept) < want:
-        left = deadline - time.monotonic()
+    rank_wait_until: float | None = None
+    while pending:
+        now = time.monotonic()
+        left = deadline - now
         if left <= 0 and kept:
             break
-        done, pending = await asyncio.wait(pending, timeout=left if left > 0 else None,
-                                           return_when=asyncio.FIRST_COMPLETED)
+        wait_for = pending
+        if len(kept) >= want:
+            if rank_wait_until is None:
+                rank_wait_until = now + s.page_rank_wait_seconds
+            wait_for = outranking()
+            left = min(left, rank_wait_until - now)
+            if not wait_for or left <= 0:
+                break
+        done, _ = await asyncio.wait(wait_for, timeout=left if left > 0 else None,
+                                     return_when=asyncio.FIRST_COMPLETED)
+        pending -= done
         take(done)
     # better-ranked pages still loading are not waited for; one that has arrived by now still counts
     await asyncio.sleep(0)

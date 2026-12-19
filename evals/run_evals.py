@@ -104,7 +104,8 @@ from retriever.context import RunContext
 from retriever.endpoint import resolve_endpoint
 from retriever.grounding import support_marks
 from retriever.llm import OpenAICompatibleLLM
-from retriever.suites import outcome, outcome_counts, report_view, run_title, set_name
+from retriever.speed import speed_line
+from retriever.suites import engine_counts, outcome, outcome_counts, report_view, run_title, set_name
 from retriever.writer import NO_DIRECT_ANSWER
 
 HERE = Path(__file__).parent
@@ -266,7 +267,16 @@ def answer_quotes(report) -> list[dict]:
 
 
 async def evaluate(item: dict, settings, on_event=None) -> dict:
-    """Run one question and measure it. `on_event` gets the pipeline's events (the live board)."""
+    """Run one question and measure it. `on_event` gets the pipeline's events (the live board).
+    The row keeps its speed line (retriever/speed.py) for the results file; the screen does not show it."""
+    row = await measure(item, settings, on_event)
+    if "timings" in row:
+        row["speed"] = speed_line(row["timings"], settings.page_budget_seconds)
+    return row
+
+
+async def measure(item: dict, settings, on_event=None) -> dict:
+    """The row of one question, before its speed line is added."""
     started = time.monotonic()
     settings = settings_for(item, settings)
     pipeline = ResearchPipeline(settings, on_event=on_event)
@@ -440,13 +450,19 @@ TOKENS_ASSUME = ("The system assumes you cache the prompt and schema where you h
                  "input tokens leave them out; they are reported apart (instruction_tokens)")
 
 
+def engines_summary(rows: list[dict]) -> dict:
+    """Each search engine over the run (retriever.suites.engine_counts), its failures by reason."""
+    return {name: {**c, "failed": dict(c["failed"])} for name, c in engine_counts(rows).items()}
+
+
 def summarize(rows: list[dict], settings) -> dict:
     if settings.mock_llm:
         return {"mode": "search only (mock_llm)", "questions": len(rows),
                 "outcomes": outcome_counts(rows), "errors": sum(1 for r in rows if "error" in r),
                 "avg_passages": mean([r.get("passages") for r in rows]),
                 "avg_pages_read": mean([r.get("pages_read") for r in rows]),
-                "avg_seconds": mean([r.get("seconds") for r in rows])}
+                "avg_seconds": mean([r.get("seconds") for r in rows]),
+                "engines": engines_summary(rows)}
     return {
         "tokens_assume": TOKENS_ASSUME,
         "model": settings.llm_model,
@@ -486,6 +502,7 @@ def summarize(rows: list[dict], settings) -> dict:
         "avg_stage_reasoning_tokens": stage_means(rows, "stage_reasoning_tokens"),
         "avg_seconds": mean([r.get("seconds") for r in rows]),
         "eval_reader_tokens": sum(r.get("reader_tokens") or 0 for r in rows),
+        "engines": engines_summary(rows),
     }
 
 

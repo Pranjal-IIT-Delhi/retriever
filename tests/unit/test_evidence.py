@@ -571,3 +571,97 @@ def test_every_page_read_sends_its_best_passage_to_the_cross_encoder(settings):
     assert len({(p.url, p.start) for p in heard}) == len(heard)  # each passage once
     off = hybrid_rank("cycle life energy density lfp nmc", passages, s.model_copy(update={"rerank_every_page": False}))
     assert "https://c.org" not in {p.url for p in off} and len(off) == 3
+
+
+class _Embedder:
+    """A stand-in for the static embedding model: deterministic vectors from the words of a text."""
+
+    def encode(self, texts):
+        import numpy as np
+
+        rows = [[sum(w in t.lower() for w in ("cat", "sleep", "hour")), len(t) % 7 + 1, t.count(" ") % 5 + 1] for t in texts]
+        m = np.array(rows, dtype=np.float32)
+        return m / np.linalg.norm(m, axis=1, keepdims=True)
+
+
+class _CrossEncoder:
+    def __init__(self):
+        self.pairs = 0
+
+    def score(self, pairs):
+        self.pairs += len(pairs)
+        return [sum(t.lower().count(w) for w in ("cat", "sleep", "hour")) + len(t) / 1e4 for _, t in pairs]
+
+
+def _pages():
+    return [Document(url=f"https://{name}.org/x", title=name, text="\n".join(PARAS[i:] + PARAS[:i]) * 2)
+            for i, name in enumerate(["a", "b", "c", "d"])]
+
+
+@pytest.mark.parametrize("per_page", [0, 1, 3, 50])
+async def test_passages_scored_as_pages_arrive_are_the_ones_chosen_at_the_end(settings, monkeypatch, per_page):
+    """Scoring early changes how much is left for the end, never what is chosen."""
+    from retriever import evidence
+
+    model = _CrossEncoder()
+    monkeypatch.setattr(evidence, "load_cross_encoder", lambda *a: model)
+    monkeypatch.setattr(evidence, "load_embedder", lambda name: _Embedder())
+    settings.rerank, settings.embedding_model, settings.whole_page_words = "onnx", "fake", 0
+    settings.bm25_candidates = 4
+    docs = _pages()
+    query, question = "cats sleep hours domestic cats", "How long do cats sleep?"
+    today = await select_passages(query, docs, settings, rerank_query=question)
+    today_pairs, model.pairs = model.pairs, 0
+
+    settings.early_rerank_per_page = per_page
+    scores = evidence.PassageScores(query, question, settings)
+    for doc in docs:
+        scores.add(doc)
+    chosen = await select_passages(query, docs, settings, rerank_query=question, scores=scores)
+    assert [(p.url, p.start, p.score) for p in chosen] == [(p.url, p.start, p.score) for p in today]
+    assert scores.counts["late"] + scores.counts["early"] == model.pairs
+    assert scores.counts["early"] == (0 if per_page == 0 else model.pairs - scores.counts["late"])
+    if per_page == 0:
+        assert scores.counts["late"] == today_pairs
+    if per_page == 50:  # every passage scored early: nothing is left for the end
+        assert scores.counts["late"] == 0
+
+
+async def test_a_page_whose_early_scoring_failed_is_still_read_at_the_end(settings, monkeypatch):
+    from retriever import evidence
+
+    monkeypatch.setattr(evidence, "load_embedder", lambda name: _Embedder())
+    settings.embedding_model, settings.whole_page_words = "fake", 0
+    docs = _pages()
+    today = await select_passages("cats sleep", docs, settings)
+
+    real, calls = evidence.similarities, []
+
+    def broken_once(*args):  # the page's early work fails; the end works as before
+        calls.append(1)
+        if len(calls) == 1:
+            raise RuntimeError("no model here")
+        return real(*args)
+
+    monkeypatch.setattr(evidence, "similarities", broken_once)
+    scores = evidence.PassageScores("cats sleep", "", settings)
+    scores.add(docs[0])
+    chosen = await select_passages("cats sleep", docs, settings, scores=scores)
+    assert [(p.url, p.start) for p in chosen] == [(p.url, p.start) for p in today]
+
+
+async def test_passages_excluded_at_the_end_are_left_out(settings):
+    """Another unit can show passages while this one reads: what is excluded is decided at the end."""
+    from retriever import evidence
+
+    settings.whole_page_words = 0
+    docs = _pages()
+    scores = evidence.PassageScores("cats sleep", "", settings)
+    for doc in docs:
+        scores.add(doc)
+    first = await select_passages("cats sleep", docs, settings)
+    shown = {(first[0].url, first[0].start)}
+    chosen = await select_passages("cats sleep", docs, settings, exclude=shown, scores=scores)
+    assert shown.isdisjoint({(p.url, p.start) for p in chosen})
+    assert [(p.url, p.start) for p in chosen] == [(p.url, p.start) for p in
+                                                  await select_passages("cats sleep", docs, settings, exclude=shown)]

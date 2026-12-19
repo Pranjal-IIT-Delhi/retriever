@@ -152,3 +152,79 @@ def test_the_console_box_splits_tokens_the_same_way():
 
     stats = RunStats(prompt_tokens=2374, instruction_tokens=1348, completion_tokens=384, reasoning_tokens=324)
     assert token_split(*stats_tokens(stats)) == "1,026 in (+1,348 cached) · 60 out (+324 reasoning)"
+
+
+def test_a_box_shows_no_speed_line_it_stays_in_the_results_file():
+    timings = [{"step": "search", "start": 0.0, "seconds": 1.8},
+               {"step": "download", "start": 2.0, "seconds": 1.0, "url": "https://www.example.org/a"},
+               {"step": "passages", "start": 3.5, "seconds": 0.7}]
+    shown = draw(result_box(search_row(timings=timings, speed="search 1.8 s · read 1.5 s"), GRIDS, outcome="found"))
+    assert "Speed" not in shown and "search 1.8 s" not in shown
+
+
+def _engine_row(*timings: dict) -> dict:
+    return {"id": "q", "search_only": True, "passages": 1, "found": True, "timings": list(timings)}
+
+
+def test_the_report_ends_with_each_search_engine_over_the_whole_run():
+    from retriever.suites import engine_counts, report_view
+
+    rows = [_engine_row({"step": "search", "provider": "ddgs", "outcome": "results"},
+                        {"step": "search_engine", "engine": "brave", "outcome": "EngineBlocked",
+                         "error": "brave: HTTP 429"},
+                        {"step": "search_engine", "engine": "bing", "outcome": "empty", "results": 0},
+                        {"step": "search", "provider": "wikipedia", "outcome": "results", "results": 5}),
+            _engine_row({"step": "search_engine", "engine": "brave", "outcome": "results", "results": 20},
+                        {"step": "search_engine", "engine": "brave", "outcome": "EngineBlocked",
+                         "error": "brave: HTTP 429"},
+                        {"step": "search_engine", "engine": "bing", "outcome": "ReadTimeout", "error": ""},
+                        {"step": "download", "url": "https://a.org"})]
+    counts = engine_counts(rows)
+    assert set(counts) == {"brave", "bing", "wikipedia"}  # the merged ddgs search is not counted again
+    assert counts["brave"]["searches"] == 3 and counts["brave"]["results"] == 1
+    assert dict(counts["brave"]["failed"]) == {"HTTP 429": 2}
+    assert counts["bing"]["empty"] == 1 and dict(counts["bing"]["failed"]) == {"ReadTimeout": 1}
+    report = draw(report_view(rows, title="older48"), width=140)
+    lines = report.splitlines()
+    assert "search engines, over the whole run:" in report
+    brave = next(line for line in lines if line.startswith("brave"))
+    assert "3 searches" in brave and "1 answered" in brave and "2 failed" in brave and "HTTP 429 ×2" in brave
+    assert lines.index(brave) > next(i for i, line in enumerate(lines) if line.startswith("per question"))
+
+
+def test_an_engine_with_many_failure_reasons_shows_the_commonest_and_counts_the_rest():
+    from retriever.suites import report_view
+
+    fails = [{"step": "search_engine", "engine": "mojeek", "outcome": kind, "error": f"mojeek: {why}"}
+             for kind, why in [("Blocked", "HTTP 403")] * 3 + [("ServerError", "HTTP 500")] * 2
+             + [("ReadTimeout", "timed out"), ("ConnectError", "reset")]]
+    report = draw(report_view([_engine_row(*fails)], title="t"), width=140)
+    assert "HTTP 403 ×3, HTTP 500 ×2, other ×2" in report
+
+
+def test_failures_of_one_kind_that_differ_only_in_a_number_are_one_reason():
+    from retriever.suites import engine_counts
+
+    pauses = [{"step": "search", "provider": "wikipedia", "outcome": "WikimediaPaused",
+               "error": f"en.wikipedia.org asked for a pause of {s}s"} for s in (23, 17, 17, 4)]
+    odd = [{"step": "search", "provider": "wikipedia", "outcome": "ReadTimeout", "error": ""},
+           {"step": "search", "provider": "wikipedia", "outcome": "ReadTimeout", "error": ""}]
+    failed = engine_counts([_engine_row(*pauses, *odd)])["wikipedia"]["failed"]
+    assert dict(failed) == {"en.wikipedia.org asked for a pause of …": 4, "ReadTimeout": 2}
+
+
+def test_the_engine_lines_keep_their_counts_whole_in_a_narrow_console():
+    from retriever.suites import report_view
+
+    fails = [{"step": "search", "provider": "wikipedia", "outcome": "WikimediaPaused",
+              "error": f"en.wikipedia.org asked for a pause of {s}s"} for s in range(1, 90)]
+    report = draw(report_view([_engine_row(*fails)], title="t"), width=80)
+    line = next(line for line in report.splitlines() if line.startswith("wikipedia"))
+    assert "89 searches" in line and "0 answered" in line and "89 failed" in line
+    assert "×89" in report
+
+
+def test_a_report_with_no_searches_has_no_engine_lines():
+    from retriever.suites import report_view
+
+    assert "search engines" not in draw(report_view([_engine_row()], title="t"), width=140)

@@ -30,6 +30,8 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 # answers to the extractor at standard depth and 18 at quick (17 and 16 without it); MS MARCO MiniLM-L6
 # gained none and lost two others (2026-12-15: docs/history.md, working notes, Phase 6, step 3)
 RERANK_ONNX_MODEL = "jinaai/jina-reranker-v1-turbo-en"
+# ddgs is deprecated (2026-12-19): SearXNG (searxng.py) answered better on older48 (top 3 41 and 41 against
+# 38 and 38 for Yandex through ddgs); it runs only when search_providers lists it.
 # Free search engines asked by default (ddgs_backends). Probe of 2026-12-17 (evals/probe_ddgs_engines.py,
 # 10 SimpleQA questions per engine, from a cloud container): only Yandex answered every search (6 of 10
 # with the answer in its results). Brave answered HTTP 429 to 8 or 9 of 10 (and its links came back as
@@ -210,11 +212,15 @@ class Settings(BaseSettings):
 
     # --- Search ---
     search_providers: list[str] = Field(
-        default_factory=lambda: ["brave", "searxng", "exa", "tavily", "jina", "wikipedia", "ddgs"]
+        default_factory=lambda: ["brave", "searxng", "exa", "tavily", "jina", "wikipedia"],
+        description="The providers asked, all at once (each only with its key, or for searxng a server). ddgs "
+        "(free search) is deprecated: not listed by default, and left out by the menu's search with; it still "
+        "runs when listed here",
     )
     search_fallback: list[str] = Field(
-        default_factory=lambda: ["wikipedia", "ddgs"],
-        description="Free providers asked when every provider in search_providers found nothing or failed",
+        default_factory=lambda: ["wikipedia"],
+        description="Free providers asked when every provider in search_providers found nothing or failed "
+        "(wikipedia; ddgs, deprecated, only when listed)",
     )
     ddgs_primary: Literal["auto", "always"] = Field(
         default="auto",
@@ -238,7 +244,8 @@ class Settings(BaseSettings):
     )
     ddgs_backends: list[str] = Field(
         default_factory=lambda: list(DEFAULT_DDGS_BACKENDS),
-        description="The engines free search (ddgs) asks, each on its own and all at once, their results fused: "
+        description="Deprecated, with ddgs (used only when search_providers lists ddgs). The engines free search "
+        "(ddgs) asks, each on its own and all at once, their results fused: "
         "brave, duckduckgo, bing, google, mojeek, yahoo, yandex, startpage, wikipedia, grokipedia. An engine "
         "that fails or blocks does not stop the others. [\"auto\"]: ddgs picks (Wikipedia and Grokipedia first, "
         "then others, two at a time, until it has enough results)",
@@ -257,6 +264,16 @@ class Settings(BaseSettings):
     tavily_api_key: str = ""
     jina_api_key: str = ""
     searxng_url: str = Field(default="", description="Base URL of a self-hosted SearXNG instance")
+    searxng_local: bool = Field(
+        default=False, description="Run a SearXNG server on this computer (searxng.py), started with each "
+        "session and stopped on exit. Installed only from the menu's engine row, after asking (about 120 MB, an "
+        "environment of its own, with uv); a search never installs it. searxng_url, when set, is used instead")
+    searxng_engines: list[str] = Field(
+        default_factory=lambda: ["duckduckgo", "google", "brave", "mojeek", "yandex"],
+        description="The engines the local SearXNG asks: duckduckgo, google, brave, bing, mojeek, yandex, "
+        "startpage, qwant. One that blocks is suspended by SearXNG and does not stop the others. From a cloud "
+        "address (2026-12-19) DuckDuckGo, Yandex and Mojeek answered; Bing gave unrelated pages, so it is off")
+    searxng_dir: str = Field(default="", description="Folder of the local SearXNG; empty: retriever's data folder")
 
     # --- Your folders (searched before the web) ---
     folders: list[str] = Field(default_factory=list, description="Folders to search; managed by `retriever add`")
@@ -309,8 +326,14 @@ class Settings(BaseSettings):
         default=10.0, ge=1,
         description="Reading stops after this long once at least one good page is in, without waiting for slow pages",
     )
+    page_rank_wait_seconds: float = Field(
+        default=2.0, ge=0,
+        description="Once enough good pages are in, reading waits up to this long more for better-ranked pages "
+        "already downloaded and being turned into text (large pages take 1-2 s), so a fast low-ranked page does not "
+        "take the slot of the best one; pages still downloading are not waited for; 0 turns the wait off",
+    )
     extract_workers: int = Field(
-        default=-1, ge=-1, le=16,
+        default=-1, ge=-1, le=256,
         description="Worker processes that turn downloaded pages into text, so pages read at once do not slow each "
         "other down; -1 means one fewer than the CPUs, at most 4; 0 extracts in this process, one page at a time",
     )
@@ -390,6 +413,12 @@ class Settings(BaseSettings):
         description="How many of the BM25 and meaning candidates (up to 2 x bm25_candidates, plus each page's "
         "best) the cross-encoder scores, best first; 0: all. Fewer is faster (the time grows with the count) "
         "but drops what only one ranker listed: the fused order puts every passage both list first",
+    )
+    early_rerank_per_page: int = Field(
+        default=4, ge=0, le=100,
+        description="As each page arrives, while others are still read, the cross-encoder scores its best "
+        "passages: this many by meaning and this many by the page's own BM25 order. The passages chosen do "
+        "not change: a final candidate not scored yet is scored at the end. 0: all scoring at the end",
     )
     rerank_every_page: bool = Field(
         default=True,

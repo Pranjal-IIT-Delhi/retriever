@@ -94,11 +94,12 @@ def test_settings_lists_values_and_where_they_come_from(clean_env):
 
 
 def test_providers_show_what_runs_first_and_what_waits(clean_env):
-    s = load_settings(exa_api_key="k", web_scraping="on")
+    s = load_settings(exa_api_key="k", web_scraping="on", searxng_local=True)
     out = Console(file=io.StringIO(), width=200, color_system=None)
     out.print(providers_table(s))
     rows = {line.split()[0]: line for line in out.file.getvalue().splitlines()[1:] if line.strip()}
-    assert "first" in rows["ddgs"] and "first" in rows["wikipedia"] and "fallback" in rows["exa"]
+    assert "first" in rows["searxng"] and "first" in rows["wikipedia"] and "fallback" in rows["exa"]
+    assert "ddgs" not in rows  # deprecated: not listed by default
     assert "no key" in rows["brave"]
     out = Console(file=io.StringIO(), width=200, color_system=None)
     out.print(providers_table(load_settings(exa_api_key="k", web_scraping="off")))

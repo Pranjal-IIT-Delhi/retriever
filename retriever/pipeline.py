@@ -99,6 +99,12 @@ class ResearchPipeline:
                                            server_name=ep.source)
 
     async def run(self, question: str) -> Report:
+        from .extract import check_not_importing_main
+
+        check_not_importing_main()  # a script without a main guard, re-imported by an extraction worker
+        from .searxng import warm
+
+        warm(self.settings)  # the local SearXNG, if ticked and not up yet, starts while the run begins
         started = time.monotonic()
         ctx = RunContext(settings=self.settings, question=question.strip(), on_event=self.on_event)
         headers = {"User-Agent": self.settings.user_agent}
