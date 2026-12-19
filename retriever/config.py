@@ -391,6 +391,12 @@ class Settings(BaseSettings):
         "best) the cross-encoder scores, best first; 0: all. Fewer is faster (the time grows with the count) "
         "but drops what only one ranker listed: the fused order puts every passage both list first",
     )
+    early_rerank_per_page: int = Field(
+        default=4, ge=0, le=100,
+        description="As each page arrives, while others are still read, the cross-encoder scores its best "
+        "passages: this many by meaning and this many by the page's own BM25 order. The passages chosen do "
+        "not change: a final candidate not scored yet is scored at the end. 0: all scoring at the end",
+    )
     rerank_every_page: bool = Field(
         default=True,
         description="Each page read also sends its best passage by BM25 and by meaning to the cross-encoder, "

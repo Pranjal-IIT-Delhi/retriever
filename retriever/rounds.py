@@ -34,7 +34,16 @@ import logging
 from dataclasses import dataclass, field
 
 from .context import BudgetExceeded, RunContext
-from .evidence import passage_body, passage_key, select_passages, sentence_spans, shown_text, source_label, warm_soon
+from .evidence import (
+    PassageScores,
+    passage_body,
+    passage_key,
+    select_passages,
+    sentence_spans,
+    shown_text,
+    source_label,
+    warm_soon,
+)
 from .fetch import forget_failures
 from .grounding import quote_found, statements
 from .models import (
@@ -143,9 +152,20 @@ async def _passages(ctx, tools, unit: str, question: str, queries: list[str], sh
     if not hits and not earlier:
         finding.status, finding.note = "no_pages", "search returned nothing" if what == "pages" else "no matching files"
         return []
+    scores = PassageScores(focus, model_query, s, ctx=ctx)  # passages scored as each page arrives
+    try:
+        return await _read_and_select(ctx, tools, unit, question, focus, model_query, hits, earlier, shown, finding,
+                                      what, scores)
+    finally:
+        scores.close()
+
+
+async def _read_and_select(ctx, tools, unit: str, question: str, focus: str, model_query: str, hits, earlier: dict,
+                           shown: Shown, finding: Finding, what: str, scores: PassageScores) -> list[Passage]:
+    s = ctx.settings
     docs: dict[str, Document] = {}
     if hits:
-        reading = await read_pages(ctx, tools, hits, grid=unit, title=question)
+        reading = await read_pages(ctx, tools, hits, grid=unit, title=question, on_page=scores.add)
         docs = {d.url: d for d in reading.docs}
         if what == "pages":
             note_sites(shown, hits, reading.states, docs)
@@ -158,8 +178,10 @@ async def _passages(ctx, tools, unit: str, question: str, queries: list[str], sh
         return []
     ctx.checklist.update(unit, state="reading")
     with ctx.timed("passages", pages=len(pool), earlier_pages=len(pool) - len(docs)) as t:
-        passages = await select_passages(focus, list(pool.values()), s, exclude=shown.keys(), rerank_query=model_query)
+        passages = await select_passages(focus, list(pool.values()), s, exclude=shown.keys(), rerank_query=model_query,
+                                         scores=scores)
         t["passages"] = len(passages)
+        t["scored_early"], t["scored_late"] = scores.counts["early"], scores.counts["late"]
     if not passages:
         finding.status, finding.note = "no_evidence", f"{what} had no new relevant passages"
         return []

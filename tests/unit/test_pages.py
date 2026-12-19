@@ -741,3 +741,18 @@ def test_the_web_page_has_the_page_cards(settings):
     assert 'id="pages"' in body and "grid-template-columns:repeat(5" in body.replace(" ", "")
     assert "'pages'" in body or '"pages"' in body
     assert "function drawPages" in body and "function gridSummary" in body
+
+
+async def test_each_good_page_is_handed_on_as_it_arrives(settings):
+    """evidence.PassageScores starts on a page as soon as read_pages takes it, walls and copies excluded."""
+    settings.pages_per_subquestion = 3
+    text = doc("https://orig.org/x").text
+    fake = FakeFetcher({"https://wall.org/x": (0, None, PageVerdict(state="blocked")),
+                        "https://orig.org/x": (0.03, doc("https://orig.org/x"), None),
+                        "https://mirror.org/x": (0, Document(url="https://mirror.org/x", text=text), None),
+                        "https://b.org/x": (0.06, doc("https://b.org/x"), None)})
+    handed: list[str] = []
+    reading = await read_pages(RunContext(settings=settings, question="q"), fake, hits(*fake.pages), grid="S1",
+                               on_page=lambda d: handed.append(d.url))
+    assert handed == ["https://mirror.org/x", "https://orig.org/x", "https://b.org/x"]  # the copy, then its original
+    assert [d.url for d in reading.docs] == ["https://orig.org/x", "https://b.org/x"]

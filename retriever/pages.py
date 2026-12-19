@@ -258,8 +258,10 @@ class Reading:
     states: dict[str, str] = field(default_factory=dict)
 
 
-async def read_pages(ctx, tools: Fetcher, hits: list[SearchHit], grid: str, title: str = "") -> Reading:
-    """Try `hits` (best first) until enough good, distinct pages are in; see the module docstring."""
+async def read_pages(ctx, tools: Fetcher, hits: list[SearchHit], grid: str, title: str = "",
+                     on_page: Callable[[Document], None] | None = None) -> Reading:
+    """Try `hits` (best first) until enough good, distinct pages are in; see the module docstring.
+    `on_page` is told of each good page as it arrives (evidence.PassageScores starts on it)."""
     from .context import domain_of
 
     s = ctx.settings
@@ -310,6 +312,8 @@ async def read_pages(ctx, tools: Fetcher, hits: list[SearchHit], grid: str, titl
                     for k in keys:
                         seen[k] = rank
                     kept[rank] = doc
+                    if on_page is not None:
+                        on_page(doc)
                     out.states[hit.url] = "read"
                     ctx.pages.update(hit.url, grid, state="read", chars=len(doc.text), preview=preview(doc.text),
                                      via=verdict.via if verdict else "")
@@ -320,6 +324,8 @@ async def read_pages(ctx, tools: Fetcher, hits: list[SearchHit], grid: str, titl
             for k in keys:
                 seen[k] = rank
             kept[rank] = doc
+            if on_page is not None:
+                on_page(doc)
             out.states[hit.url] = "read"
             ctx.pages.update(hit.url, grid, state="read", chars=len(doc.text), preview=preview(doc.text),
                              via=verdict.via if verdict else "")
