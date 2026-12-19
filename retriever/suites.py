@@ -33,6 +33,8 @@ from rich.console import Console, Group
 from rich.table import Table
 from rich.text import Text
 
+from .boxes import row_tokens, token_split
+
 # One outcome per question: (name, mark, style, what it means).
 OUTCOMES = [
     ("correct", "✓", "green", "the answer states the expected value (or says no answer, when none exists)"),
@@ -54,7 +56,9 @@ ABOUT = {
     "questions": "web questions with expected answers",
     "simpleqa": "short facts from SimpleQA",
     "frames": "multi-hop questions from FRAMES",
-    "heldout": "held-out questions, no expected answers",
+    "heldout": "the 141 verified questions without their answers (not graded)",
+    "verified": "141 web questions, answers checked against their sources",
+    "older48": "the older 48: web questions and SimpleQA facts",
     "mode_comparison": "the plan-against-rounds comparison set",
     "folder": "a made-up company's files, and the web",
     "unanswerable": "no true answer: the right reply says so",
@@ -145,6 +149,22 @@ def _avg(rows: list[dict], key: str) -> float | None:
     return sum(values) / len(values) if values else None
 
 
+def _token_totals(rows: list[dict]) -> tuple[int, int, int, int, int] | None:
+    """token_split's four numbers summed over the rows that count them, and how many rows that is."""
+    counted = [t for r in rows if (t := row_tokens(r)) is not None]
+    if not counted:
+        return None
+    return (*(sum(t[i] for t in counted) for i in range(4)), len(counted))
+
+
+def totals_line(rows: list[dict]) -> str:
+    """The whole run's tokens, input and output apart, for its cost."""
+    t = _token_totals([r for r in rows if "error" not in r])
+    if t is None or any(r.get("search_only") for r in rows):
+        return ""
+    return f"total: {token_split(*t[:4])} ({t[4]} question{'s' * (t[4] != 1)}, every model call)"
+
+
 def averages_line(rows: list[dict]) -> str:
     """Per question: time, then tokens and model calls (or pages and passages for a search-only run)."""
     done = [r for r in rows if "error" not in r]
@@ -158,7 +178,9 @@ def averages_line(rows: list[dict]) -> str:
             parts.append(f"{p:.1f} passages")
         parts.append("0 model calls")
     else:
-        if (t := _avg(done, "tokens")) is not None:
+        if (t := _token_totals(done)) is not None:
+            parts.append(token_split(*(v / t[4] for v in t[:4])))
+        elif (t := _avg(done, "tokens")) is not None:
             parts.append(f"{t:,.0f} tokens")
         if (c := _avg(done, "llm_calls")) is not None:
             parts.append(f"{c:.1f} model calls")
@@ -184,6 +206,8 @@ def report_view(rows: list[dict], *, title: str, total: int | None = None, saved
                       Text(share, style="dim"), Text(meaning, style="dim"))
     parts: list = [Text(head, style="bold cyan"), table]
     if line := averages_line(rows):
+        parts.append(Text(line, style="dim"))
+    if line := totals_line(rows):
         parts.append(Text(line, style="dim"))
     if saved is not None:
         parts.append(Text(f"saved to {saved}", style="dim"))

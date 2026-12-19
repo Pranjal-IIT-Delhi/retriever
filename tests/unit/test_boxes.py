@@ -129,3 +129,26 @@ def test_a_single_search_only_question_shows_the_top_passage_and_the_rest_one_li
     assert "Top pick   passage 1 of 2 · history.html" in shown and "founded in Bergen in 2011" in shown
     assert "Next       2. b.org  Second passage" in shown and "search only, no model called" in shown
     assert all(len(line) <= 110 for line in shown.splitlines())
+
+
+def test_tokens_show_input_and_output_apart_in_the_box_and_the_report():
+    from retriever.suites import report_view
+
+    row = {"id": "q1", "question": "Who?", "expected": ["Ada"], "short_answer": "Ada.", "tokens": 1086,
+           "input_tokens": 1026, "instruction_tokens": 1348, "server_input_tokens": 2374, "output_tokens": 384,
+           "reasoning_tokens": 324, "cached_tokens": 1024, "llm_calls": 1, "seconds": 16.4, "outcome": "correct"}
+    shown = draw(result_box(row, GRIDS, outcome="correct"), width=140)
+    assert "1,026 in (+1,348 cached) · 60 out (+324 reasoning) · 1 model calls" in shown
+    other = {**row, "id": "q2", "input_tokens": 974, "output_tokens": 140, "reasoning_tokens": 0}
+    assert "974 in (+1,348 cached) · 140 out · 1 model calls" in draw(result_box(other, GRIDS), width=140)
+    report = draw(report_view([row, other], title="folder"), width=140)
+    assert "per question: 16 s · 1,000 in (+1,348 cached) · 100 out (+162 reasoning)" in report
+    assert "total: 2,000 in (+2,696 cached) · 200 out (+324 reasoning) (2 questions, every model call)" in report
+
+
+def test_the_console_box_splits_tokens_the_same_way():
+    from retriever.boxes import stats_tokens, token_split
+    from retriever.models import RunStats
+
+    stats = RunStats(prompt_tokens=2374, instruction_tokens=1348, completion_tokens=384, reasoning_tokens=324)
+    assert token_split(*stats_tokens(stats)) == "1,026 in (+1,348 cached) · 60 out (+324 reasoning)"

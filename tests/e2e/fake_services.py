@@ -9,6 +9,7 @@ draft carries two statements the quotes do not support, which the answer check m
 from __future__ import annotations
 
 import json
+import re
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Self
@@ -51,9 +52,12 @@ def model_reply(schema: str, user: str) -> dict:
                     {"term": "In feet", "text": "About {result} feet.", "claims": ["C1"], "calc": "330 m to ft"},
                     {"term": "Opening", "text": "It opened in 1889 for the World's Fair.", "claims": ["C1"]},
                     {"term": "Builder", "text": "Gustave Eiffel designed it alone in Lyon.", "claims": ["C1"]}]}
-    if schema == "RoundReply":  # rounds mode, the default: one reply a round
+    if schema in ("RoundReply", "RoundSentenceReply"):  # rounds mode, the default: one reply a round
         if "330 metres tall" in user:
-            return {"facts": [{"id": "F1", "passage_id": "P1", "quote": WEB_QUOTE}],
+            sentence = re.search(r"\{(\d+)\} [^{]*330 metres tall", user)
+            fact = ({"id": "F1", "sentences": [f"P1.{sentence.group(1)}"]} if schema == "RoundSentenceReply"
+                    else {"id": "F1", "passage_id": "P1", "quote": WEB_QUOTE})
+            return {"facts": [fact],
                     "answer": {"title": "Eiffel Tower height",
                                "tldr": {"text": "The Eiffel Tower is 330 metres tall.", "claims": ["F1"]}},
                     "follow_ups": []}

@@ -290,6 +290,34 @@ def _expected(row: dict, outcome: str, mark: str, style: str) -> Text:
     return shown
 
 
+def token_split(input_tokens: float, fixed: float, output_tokens: float, reasoning: float = 0) -> str:
+    """Tokens kept apart as they are billed: the question's own input, with the fixed system prompt
+    and schema (the same on every call, so servers can cache it) in brackets, and the answer's
+    output, with the hidden reasoning in brackets. Output costs several times more than input."""
+    text = f"{input_tokens:,.0f} in"
+    if fixed:
+        text += f" (+{fixed:,.0f} cached)"
+    text += f" · {output_tokens:,.0f} out"
+    if reasoning:
+        text += f" (+{reasoning:,.0f} reasoning)"
+    return text
+
+
+def stats_tokens(stats) -> tuple[int, int, int, int]:
+    """token_split's four numbers from a RunStats."""
+    reasoning = min(stats.reasoning_tokens, stats.completion_tokens)
+    return stats.input_used, stats.instruction_tokens, stats.completion_tokens - reasoning, reasoning
+
+
+def row_tokens(row: dict) -> tuple[int, int, int, int] | None:
+    """token_split's four numbers for a row of evals/run_evals.py, None when it has no count."""
+    output = row.get("output_tokens")
+    if output is None:
+        return None
+    reasoning = min(row.get("reasoning_tokens", 0) or 0, output)
+    return row.get("input_tokens", 0) or 0, row.get("instruction_tokens", 0) or 0, output - reasoning, reasoning
+
+
 def _count(n: int, word: str) -> str:
     return f"{n} {word}" + ("" if n == 1 else ("es" if word.endswith("h") else "s"))
 
@@ -301,7 +329,9 @@ def _stats(row: dict) -> str:
         return " · ".join(_count(row.get(key, 0), word) for key, word in
                           (("passages", "passage"), ("pages_read", "page"), ("searches", "search")))
     parts = []
-    if row.get("tokens") is not None:
+    if (split := row_tokens(row)) is not None:
+        parts.append(token_split(*split))
+    elif row.get("tokens") is not None:
         parts.append(f"{row['tokens']:,} tokens")
     if row.get("llm_calls") is not None:
         parts.append(f"{row['llm_calls']} model calls")

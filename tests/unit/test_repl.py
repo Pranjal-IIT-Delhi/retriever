@@ -301,3 +301,20 @@ def test_every_run_reports_the_same_outcome_rows():
                                           "failed", "correct"]
     assert list(outcome_counts(rows)) == [o[0] for o in OUTCOMES]
     assert list(outcome_counts(rows[:1])) == [o[0] for o in OUTCOMES]  # zeros included
+
+
+def test_the_console_lists_the_older_48_and_the_141_verified_questions_graded():
+    """2026-12-18: the Tests list had no 48-question set (web30 and SimpleQA with expected answers)
+    and the 141 checked questions only without their answers (heldout, not graded)."""
+    import json
+    from pathlib import Path
+
+    from retriever.suites import count_questions, question_sets
+
+    sets = question_sets(Path(__file__).resolve().parents[2] / "evals")
+    for name, size in (("older48", 48), ("verified", 141)):
+        assert count_questions(sets[name]) == size
+        rows = [json.loads(line) for line in sets[name].read_text(encoding="utf-8").splitlines() if line.strip()]
+        assert all(r.get("expected_any") or r.get("expect_no_answer") for r in rows)  # 9 have no true answer
+    held_out = {json.loads(line)["id"] for line in sets["heldout"].read_text(encoding="utf-8").splitlines() if line}
+    assert held_out == {json.loads(line)["id"] for line in sets["verified"].read_text(encoding="utf-8").splitlines()}

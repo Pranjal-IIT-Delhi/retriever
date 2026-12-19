@@ -6,10 +6,13 @@
              rounds read as well as its own (`rerank_earlier_pages`), and reading again a page that
              failed before if its search returns it (`retry_failed_pages`, fetch.forget_failures)
     each round: ONE model call gets the question, the new passages (P ids), and the answer so far
-             with the facts it cites (C ids). In one reply it copies the quotes it relies on
-             (facts: passage id and quote), writes or extends the answer citing them, states what
-             the question takes for granted, and asks follow-up questions
-    code:    keeps a fact only when its quote is in the passage it names (grounding.quote_found:
+             with the facts it cites (C ids). In one reply it cites the facts it relies on, writes
+             or extends the answer citing them, states what the question takes for granted, and
+             asks follow-up questions. With `round_citations` sentence (the default) each passage's
+             sentences are numbered ({3}) and a fact lists 1 to 3 of them (P2.3); with quote it copies the
+             words (passage id and quote), which costs more output tokens
+    code:    keeps a fact only when the sentences it cites were shown (the quote is then the page's
+             own sentences), or when its quote is in the passage it names (grounding.quote_found:
              whitespace, quote marks and layout markers normalised, nothing else), registers it as
              a verified fact, and drops answer items that cite no kept fact. Follow-ups go through
              discovery into the next round, until there are none, nothing new is found, or the
@@ -21,7 +24,7 @@ assumption is judged by HHEM against every passage shown (trust.check_assumption
 its row sentence). An assumption without enough independent sites still means no answer.
 
 The statement-to-passage benchmark (evals/statement_bench.py, 2026-12-15) fell short of its accept
-rule, so the model copies quotes instead of citing passage ids alone.
+rule, so a fact cites sentences or a quote, never a whole passage.
 """
 
 from __future__ import annotations
@@ -31,14 +34,25 @@ import logging
 from dataclasses import dataclass, field
 
 from .context import BudgetExceeded, RunContext
-from .evidence import passage_body, passage_key, select_passages, shown_text, source_label, warm_soon
+from .evidence import passage_body, passage_key, select_passages, sentence_spans, shown_text, source_label, warm_soon
 from .fetch import forget_failures
 from .grounding import quote_found, statements
-from .models import AnswerDraft, Document, Finding, Passage, RoundFact, RoundReply, VerifiedClaim
+from .models import (
+    AnswerDraft,
+    Document,
+    Finding,
+    Passage,
+    RoundFact,
+    RoundReply,
+    RoundSentenceFact,
+    RoundSentenceReply,
+    SiteRef,
+    VerifiedClaim,
+)
 from .pages import mark_used, read_pages
-from .prompts import ROUND_SYSTEM, ROUND_USER
+from .prompts import ROUND_QUOTE_FACTS, ROUND_SENTENCE_FACTS, ROUND_SYSTEM, ROUND_USER
 from .search import choose_pages, code_queries
-from .verify import _verified, locate_quote
+from .verify import _sentence_refs, _verified, locate_quote
 from .writer import sanitize
 
 logger = logging.getLogger("retriever.rounds")
@@ -57,6 +71,9 @@ class Shown:
     # this round's until the round ends (end_round), so parallel follow-ups see the same earlier set
     read: dict[str, dict[str, Document]] = field(default_factory=dict)
     reading: dict[str, dict[str, Document]] = field(default_factory=dict)
+    # the web pages the run tried to read, read or not: S id -> site; ids run on through the run
+    sites: dict[str, SiteRef] = field(default_factory=dict)
+    new_sites: list[str] = field(default_factory=list)  # S ids not listed to the model yet
 
     def end_round(self) -> None:
         for what, docs in self.reading.items():
@@ -74,6 +91,7 @@ class RoundsResult:
     shown: Shown
     dropped: int = 0  # items of the answer that cited no fact whose quote was found
     rounds: int = 0
+    more_sites: list[SiteRef] = field(default_factory=list)  # sites the last reply pointed the reader to
 
 
 # --- discovery: code only ------------------------------------------------------------------------
@@ -129,6 +147,8 @@ async def _passages(ctx, tools, unit: str, question: str, queries: list[str], sh
     if hits:
         reading = await read_pages(ctx, tools, hits, grid=unit, title=question)
         docs = {d.url: d for d in reading.docs}
+        if what == "pages":
+            note_sites(shown, hits, reading.states, docs)
         finding.pages_read += [u for u in docs if u not in finding.pages_read]
         shown.reading.setdefault(what, {}).update(docs)
         ctx.emit("read", f"{unit}: read {len(docs)} of {len(hits)} {what}")
@@ -152,23 +172,73 @@ async def _passages(ctx, tools, unit: str, question: str, queries: list[str], sh
     return passages
 
 
+UNREAD = ("blocked", "failed", "skipped")  # read_pages states of a page that could not be read
+
+
+def note_sites(shown: Shown, hits, states: dict[str, str], docs: dict[str, Document]) -> None:
+    """Give each page read, or that could not be read, an S id, once a run."""
+    listed = {site.url for site in shown.sites.values()}
+    for hit in hits:
+        state = states.get(hit.url, "")
+        if hit.url in listed or not (hit.url in docs or state in UNREAD):
+            continue
+        sid = f"S{len(shown.sites) + 1}"
+        title = docs[hit.url].title if hit.url in docs else hit.title
+        shown.sites[sid] = SiteRef(url=hit.url, title=" ".join((title or "").split()), blocked=hit.url not in docs)
+        shown.new_sites.append(sid)
+        listed.add(hit.url)
+
+
+def sites_text(shown: Shown) -> str:
+    """The sites not listed before, one short line each; marks them listed."""
+    from .context import domain_of
+
+    lines = []
+    for sid in shown.new_sites:
+        site = shown.sites[sid]
+        title = site.title if len(site.title) <= 60 else site.title[:57].rsplit(" ", 1)[0] + "..."
+        lines.append(f"{sid} {title} ({domain_of(site.url)})" + (" - could not be read" if site.blocked else ""))
+    shown.new_sites = []
+    return "\n".join(lines) or NOTHING_YET
+
+
+def more_sites(ids: list[str], shown: Shown) -> list[SiteRef]:
+    """The listed sites the reply points to, at most 2, in its order."""
+    out = []
+    for raw in ids:
+        site = shown.sites.get(raw.strip().strip("[]").upper())
+        if site is not None and site not in out:
+            out.append(site)
+    return out[:2]
+
+
 # --- the model's reply, checked by code ----------------------------------------------------------
 
 
-def keep_facts(ctx: RunContext, facts: list[RoundFact], shown: Shown, findings: dict[str, Finding]) -> dict[str, str]:
-    """Register each fact whose quote is in the passage it names; returns F id -> verified fact id
-    (C1, ...). A fact naming a passage not shown, or quoting words that are not in its passage, is
-    not kept. That is the only reason a fact fails."""
+def keep_facts(ctx: RunContext, facts: list[RoundFact] | list[RoundSentenceFact], shown: Shown,
+               findings: dict[str, Finding]) -> dict[str, str]:
+    """Register each fact whose quote is in the passage it names, or that cites sentences shown;
+    returns F id -> verified fact id (C1, ...). A fact naming a passage not shown, quoting words that
+    are not in its passage, or citing no sentence shown is not kept. That is the only reason a fact
+    fails."""
     kept: dict[str, str] = {}
     ctx.stats.claims_extracted += len(facts)
     for fact in facts:
-        pid = fact.passage_id.strip().strip("[]").upper()
-        passage = shown.passages.get(pid)
-        quote = " ".join(fact.quote.split()).strip().strip('"“”').strip()
-        if passage is None or not quote_found(quote, passage.text):
-            ctx.stats.claims_quote_not_found += 1
-            logger.info("fact %s: quote not in %s: %r", fact.id, pid, quote[:80])
-            continue
+        if isinstance(fact, RoundSentenceFact):
+            pid, quote = cited_sentences(fact, shown)
+            passage = shown.passages.get(pid)
+            if passage is None:
+                ctx.stats.claims_quote_not_found += 1
+                logger.info("fact %s: no shown sentence in %s", fact.id, fact.sentences)
+                continue
+        else:
+            pid = fact.passage_id.strip().strip("[]").upper()
+            passage = shown.passages.get(pid)
+            quote = " ".join(fact.quote.split()).strip().strip('"“”').strip()
+            if passage is None or not quote_found(quote, passage.text):
+                ctx.stats.claims_quote_not_found += 1
+                logger.info("fact %s: quote not in %s: %r", fact.id, pid, quote[:80])
+                continue
         claim = _claim(quote, passage, shown.docs.get(passage.url), shown.unit[pid])
         registered = ctx.add_claim(claim)
         kept[fact.id.strip().strip("[]").upper()] = registered.id
@@ -177,6 +247,37 @@ def keep_facts(ctx: RunContext, facts: list[RoundFact], shown: Shown, findings: 
             finding.claim_ids.append(registered.id)
     ctx.stats.claims_verified = len(ctx.claims)
     return kept
+
+
+def cited_sentences(fact: RoundSentenceFact, shown: Shown) -> tuple[str, str]:
+    """(P id, the passage's own words) for a fact citing sentence ids: the sentences of the first
+    passage it cites, as one run of up to 3 (a wider spread keeps its first sentence, as in plan mode,
+    verify.claims_from_sentences). ("", "") when it cites no sentence shown."""
+    refs = _sentence_refs(fact.sentences)
+    passage = shown.passages.get(refs[0][0]) if refs else None
+    if passage is None:
+        return "", ""
+    spans = sentence_spans(passage.text)
+    numbers = sorted({n for pid, n in refs if pid == passage.id and 1 <= n <= len(spans)})
+    if not numbers:
+        return "", ""
+    first, last = numbers[0], numbers[-1]
+    if last - first > 2:
+        last = first
+    return passage.id, passage.text[spans[first - 1][0]:spans[last - 1][1]]
+
+
+def numbered_text(p: Passage) -> str:
+    """The passage with each sentence's number before it ({3}, cited as P2.3), keeping its line breaks,
+    so a table keeps one row a line. Curly brackets, since square ones are often a page's own footnote
+    marks ([3]: in 30% of the saved round-1 passages, curly in 0.3%); the number alone, without the
+    passage id, adds about half the input tokens ([P2.3] added 463 a question on the 48 saved
+    round-1 prompts of evals/round_inputs/old, {3} 255, counted with gpt-oss's tokenizer)."""
+    out, at = [], 0
+    for i, (a, b) in enumerate(sentence_spans(p.text), 1):
+        out.append(p.text[at:a] + f"{{{i}}} " + p.text[a:b])
+        at = b
+    return "".join(out) + p.text[at:]
 
 
 def _claim(quote: str, passage: Passage, doc: Document | None, unit: str) -> VerifiedClaim:
@@ -236,14 +337,20 @@ def facts_text(ctx: RunContext) -> str:
     return "\n".join(f"{c.id} [{c.domain}]: “{c.quote}”" for c in ctx.claims.values())
 
 
-def passages_text(passages: list[Passage]) -> str:
-    return "\n\n".join(f"[{p.id}] {source_label(p)}\n{shown_text(p)}" for p in passages)
+def passages_text(passages: list[Passage], sentences: bool = False) -> str:
+    return "\n\n".join(f"[{p.id}] {source_label(p)}\n{shown_text(p, numbered_text(p) if sentences else '')}"
+                       for p in passages)
 
 
 async def run_rounds(ctx: RunContext, llm, tools, local=None) -> RoundsResult:
     s = ctx.settings
     shown = Shown()
     result = RoundsResult(draft=None, assumption="", shown=shown)
+    by_sentence = s.round_citations == "sentence"
+    system = ROUND_SYSTEM.format(
+        today=ctx.today, max_followups=s.max_followups_per_round,
+        sentence_note=", each sentence numbered {1}, {2}, ...: sentence 3 of P2 is P2.3" if by_sentence else "",
+        facts_step=ROUND_SENTENCE_FACTS if by_sentence else ROUND_QUOTE_FACTS)
     steps = [("R1", ctx.question)]
     for n in range(1, s.max_rounds + 1):
         for unit, question in steps:
@@ -262,10 +369,10 @@ async def run_rounds(ctx: RunContext, llm, tools, local=None) -> RoundsResult:
         try:
             reply = await llm.structured(
                 ctx,
-                system=ROUND_SYSTEM.format(today=ctx.today, max_followups=s.max_followups_per_round),
+                system=system,
                 user=ROUND_USER.format(question=ctx.question, draft=draft_text(result.draft), facts=facts_text(ctx),
-                                       passages=passages_text(new)),
-                schema=RoundReply,
+                                       sites=sites_text(shown), passages=passages_text(new, by_sentence)),
+                schema=RoundSentenceReply if by_sentence else RoundReply,
                 max_tokens=3000,
                 reserved=n == 1,  # the first round writes the answer; later ones stop at the research share
             )
@@ -283,12 +390,14 @@ async def run_rounds(ctx: RunContext, llm, tools, local=None) -> RoundsResult:
         result.rounds = n
         ctx.stats.review_rounds = n - 1
         kept = keep_facts(ctx, reply.facts, shown, findings)
-        ctx.emit("verified", f"Round {n}: {len(kept)} of {len(reply.facts)} quotes found in their passages")
+        how = "cite sentences shown" if by_sentence else "quotes found in their passages"
+        ctx.emit("verified", f"Round {n}: {len(kept)} of {len(reply.facts)} {how}")
         draft, dropped = cite_verified(reply.answer, kept, set(ctx.claims))
         if statements(draft):  # an answer that kept a statement replaces the last one
             result.draft, result.dropped = draft, dropped
         if reply.assumption.strip():
             result.assumption = reply.assumption.strip()
+        result.more_sites = more_sites(reply.more_sites, shown)
         _finish(ctx, findings)
         follow_ups = list(dict.fromkeys(q.strip() for q in reply.follow_ups if q.strip()))[: s.max_followups_per_round]
         if not follow_ups:
@@ -333,5 +442,5 @@ def passage_claims(shown: Shown) -> list[VerifiedClaim]:
     return out
 
 
-__all__ = ["RoundsResult", "Shown", "cite_verified", "discover", "keep_facts", "passage_claims", "run_rounds",
-           "search_only"]
+__all__ = ["RoundsResult", "Shown", "cite_verified", "discover", "keep_facts", "more_sites", "note_sites",
+           "passage_claims", "run_rounds", "search_only", "sites_text"]

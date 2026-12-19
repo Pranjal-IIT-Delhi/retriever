@@ -106,7 +106,7 @@ Budget = Literal["small", "standard", "large"]
 
 # Each budget is a set of limits on the model: calls, tokens, sub-questions, rounds. Settings given
 # explicitly always win over the preset. Discovery is not in it: it reads the same pages and
-# passages at any budget (pages_per_subquestion 5, page_candidates 15, passages_per_subquestion 8).
+# passages at any budget (pages_per_subquestion 5, page_candidates 12, passages_per_subquestion 8).
 # On the saved fixtures the smaller "quick" values lost answers and saved little (docs/history.md,
 # working notes, Phase 6).
 BUDGET_PRESETS: dict[str, dict[str, int]] = {
@@ -167,7 +167,9 @@ class Settings(BaseSettings):
         default=False,
         description="Search only: discovery and extraction run (code makes the queries, searches, reads the pages "
         "and selects the passages, as round 1 of rounds mode does), and the model is never called. The answer "
-        "lists the passages found with their sources instead of a written answer. No model server is needed",
+        "lists the passages found with their sources instead of a written answer. No model server is needed. "
+        "When set nowhere, it is on while no model key (llm_api_key) is set and no model is picked: the console's "
+        "model row then shows mock, and picking a model there turns it off",
     )
     reader_model: str = Field(
         default="onnx-community/roberta-base-squad2-ONNX",
@@ -242,7 +244,11 @@ class Settings(BaseSettings):
         "then others, two at a time, until it has enough results)",
     )
     wikipedia_language: str = Field(default="en", description="Wikipedia edition the wikipedia provider searches")
-    search_results_per_query: int = Field(default=6, ge=1, le=20)
+    search_results_per_query: int = Field(
+        default=6, ge=1, le=20,
+        description="Results each search API is asked for per query (a query keeps up to page_candidates, merged "
+        "from every provider; the free scrapers are asked for that many)",
+    )
     search_timeout: float = Field(default=15.0, ge=2)
     ddgs_retries: int = Field(default=2, ge=0, le=6, description="Retries with backoff when free search is rate-limited")
     ddgs_concurrency: int = Field(default=2, ge=1, le=8, description="Free searches in flight at once")
@@ -295,7 +301,7 @@ class Settings(BaseSettings):
         default="jina", description="Retry pages that fail locally through the Jina Reader service"
     )
     page_candidates: int = Field(
-        default=15, ge=1, le=50,
+        default=12, ge=1, le=50,
         description="Search results tried per sub-question, best first and many at once; a walled, duplicate or "
         "unreadable page gives its slot to the next",
     )
@@ -309,10 +315,10 @@ class Settings(BaseSettings):
         "other down; -1 means one fewer than the CPUs, at most 4; 0 extracts in this process, one page at a time",
     )
     page_fallbacks: list[Literal["provider", "doi", "browser", "reader", "archive"]] = Field(
-        default_factory=lambda: ["provider", "doi", "browser", "reader", "archive"],
+        default_factory=lambda: ["provider", "doi", "browser", "reader"],
         description="Other routes to a page that is walled, failed or too short, in order, for the best-ranked "
         "results only: the search provider's own copy, an open-access copy of a DOI, a headless browser, the "
-        "Jina Reader, an archived copy (Internet Archive)",
+        "Jina Reader, an archived copy (Internet Archive; off by default: slow and it recovered no pages in tests)",
     )
     blocked_site_limit: int = Field(
         default=2, ge=1, le=20, description="After this many walled pages from one site, its other results are skipped"
@@ -448,6 +454,12 @@ class Settings(BaseSettings):
         description="quote: the model copies the exact words; sentence: the model cites numbered sentences "
         "and code builds the quote (fewer output tokens)",
     )
+    round_citations: Literal["sentence", "quote"] = Field(
+        default="sentence",
+        description="Rounds mode. sentence: the passages' sentences are numbered and the model cites them "
+        "(P2.3), so code builds each quote from the page and the reply spends fewer output tokens; quote: "
+        "the model copies the exact words and code finds them in the passage",
+    )
     quote_match_threshold: float = Field(default=90.0, ge=50, le=100)
     min_quote_words: int = Field(default=4, ge=1)
     support_check: Literal["auto", "minicheck", "llm", "off"] = "auto"
@@ -520,9 +532,14 @@ def config_value(name: str) -> str | None:
 
 def load_settings(**overrides) -> Settings:
     """Settings from the user config file, `./.env`, `RETRIEVER_*` variables, then `overrides`;
-    CONSOLE_ONLY settings from the config file and `overrides` only."""
+    CONSOLE_ONLY settings from the config file and `overrides` only. mock_llm, when set nowhere, is on
+    while no model key is set and no model is picked."""
     overrides = {k: v for k, v in overrides.items() if v is not None}
     for name in CONSOLE_ONLY:
         if name not in overrides:
             overrides[name] = config_value(name) or Settings.model_fields[name].default
-    return Settings(_env_file=(config_file(), Path(".env")), **overrides)
+    settings = Settings(_env_file=(config_file(), Path(".env")), **overrides)
+    if not settings.model_fields_set & {"mock_llm", "llm_api_key"} and not settings.llm_model:
+        # no model key set and no model picked: search only (mock) until a model is picked in the console
+        settings = Settings(_env_file=(config_file(), Path(".env")), **overrides, mock_llm=True)
+    return settings

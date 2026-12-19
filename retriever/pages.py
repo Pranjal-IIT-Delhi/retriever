@@ -2,9 +2,13 @@
 
 Search results are tried best first, many at once. A page that is a bot wall, a duplicate of a page
 already read, too short or unreadable gives its slot to the next result. Reading stops when
-`pages_per_subquestion` good pages are in and every better-ranked result has finished, or when
-`page_budget_seconds` has passed and at least one good page is in. Every good page that arrived goes
-to passage selection, so pages are chosen by their best passages, not by their snippets.
+`pages_per_subquestion` good pages are in, or when `page_budget_seconds` has passed and at least one
+good page is in. A better-ranked result still loading then is not waited for: its page counts only if
+it has arrived by the time reading ends. Every good page that arrived goes to passage selection, so
+pages are chosen by their best passages, not by their snippets.
+
+Why not wait for the better-ranked ones: on one PC run of older48 (search only), the 5th good page was
+in a median 6.2 s before reading ended; the rest went on waiting for a few slow better-ranked pages.
 
 Why: in the saved fixtures, 8 SimpleQA and 14 web30 pages were bot walls of 233-670 characters
 ("Just a moment...", "Access Denied") that passed the 200-character rule and took a slot; on
@@ -276,25 +280,11 @@ async def read_pages(ctx, tools: Fetcher, hits: list[SearchHit], grid: str, titl
 
     kept: dict[int, Document] = {}  # rank -> page
     seen: dict[str, int] = {}  # address, canonical address or text fingerprint -> rank of the page kept with it
-    finished: set[int] = {r for r, h in enumerate(hits) if h.url in out.states}  # skipped ones
     deadline = time.monotonic() + s.page_budget_seconds
 
-    def enough() -> bool:
-        if len(kept) < want:
-            return False
-        worst_needed = sorted(kept)[want - 1]
-        return all(r in finished for r in range(worst_needed))
-
-    pending = set(tasks)
-    while pending and not enough():
-        left = deadline - time.monotonic()
-        if left <= 0 and kept:
-            break
-        done, pending = await asyncio.wait(pending, timeout=left if left > 0 else None,
-                                           return_when=asyncio.FIRST_COMPLETED)
+    def take(done) -> None:
         for task in sorted(done, key=lambda t: tasks[t][0]):
             rank, hit = tasks[task]
-            finished.add(rank)
             try:
                 doc = task.result()
             except Exception:  # a fetch must not end the step
@@ -333,6 +323,19 @@ async def read_pages(ctx, tools: Fetcher, hits: list[SearchHit], grid: str, titl
             out.states[hit.url] = "read"
             ctx.pages.update(hit.url, grid, state="read", chars=len(doc.text), preview=preview(doc.text),
                              via=verdict.via if verdict else "")
+
+    pending = set(tasks)
+    while pending and len(kept) < want:
+        left = deadline - time.monotonic()
+        if left <= 0 and kept:
+            break
+        done, pending = await asyncio.wait(pending, timeout=left if left > 0 else None,
+                                           return_when=asyncio.FIRST_COMPLETED)
+        take(done)
+    # better-ranked pages still loading are not waited for; one that has arrived by now still counts
+    await asyncio.sleep(0)
+    take({t for t in pending if t.done()})
+    pending = {t for t in pending if not t.done()}
 
     for task in pending:  # results not needed: stop waiting (WebTools lets a shared download finish)
         rank, hit = tasks[task]

@@ -358,7 +358,7 @@ async def test_when_a_copy_arrives_first_the_better_ranked_address_keeps_the_slo
     settings.pages_per_subquestion = 2
     text = doc("https://orig.org/x").text
     fake = FakeFetcher({"https://orig.org/x": (0.03, doc("https://orig.org/x"), None),
-                        "https://other.org/y": (0.01, doc("https://other.org/y"), None),
+                        "https://other.org/y": (0.1, doc("https://other.org/y"), None),
                         "https://mirror.org/x": (0, Document(url="https://mirror.org/x", text=text), None)})
     ctx = RunContext(settings=settings, question="q")
     sent = events(ctx)
@@ -369,13 +369,27 @@ async def test_when_a_copy_arrives_first_the_better_ranked_address_keeps_the_slo
     assert sent[-1]["cards"][2]["note"] == "same page as https://orig.org/x"
 
 
-async def test_a_better_ranked_page_still_loading_is_waited_for(settings):
-    """Enough pages in is not enough: a slower page ranked above them may be the better one."""
+async def test_a_better_ranked_page_still_loading_is_not_waited_for(settings):
+    """Once enough good pages are in, reading ends: a slower page ranked above them is left out."""
     settings.pages_per_subquestion = 1
-    fake = FakeFetcher({"https://slow.org/x": (0.05, doc("https://slow.org/x"), None),
+    fake = FakeFetcher({"https://slow.org/x": (0.5, doc("https://slow.org/x"), None),
                         "https://fast.org/x": (0, doc("https://fast.org/x"), None)})
+    started = time.monotonic()
     reading = await read_pages(RunContext(settings=settings, question="q"), fake, hits(*fake.pages), grid="S1")
-    assert [d.url for d in reading.docs] == ["https://slow.org/x", "https://fast.org/x"]  # all that arrived, by rank
+    assert time.monotonic() - started < 0.3
+    assert [d.url for d in reading.docs] == ["https://fast.org/x"]
+    assert reading.states["https://slow.org/x"] == "not needed"
+
+
+async def test_a_better_ranked_page_that_has_arrived_when_reading_ends_still_counts(settings):
+    """Pages that finished together are all taken, in rank order, even past the number wanted."""
+    settings.pages_per_subquestion = 1
+    fake = FakeFetcher({"https://top.org/x": (0, doc("https://top.org/x"), None),
+                        "https://next.org/x": (0, doc("https://next.org/x"), None),
+                        "https://slow.org/x": (0.5, doc("https://slow.org/x"), None)})
+    reading = await read_pages(RunContext(settings=settings, question="q"), fake, hits(*fake.pages), grid="S1")
+    assert [d.url for d in reading.docs] == ["https://top.org/x", "https://next.org/x"]
+    assert reading.states["https://slow.org/x"] == "not needed"
 
 
 async def test_the_time_budget_stops_waiting_once_a_good_page_is_in(settings):
@@ -487,6 +501,47 @@ async def test_a_shared_download_survives_one_reader_stopping(ctx):
     finally:
         fetch_module.fetch_document = original
     assert got is not None and got.url == "https://a.org/x"
+
+
+@pytest.mark.asyncio
+async def test_a_page_nobody_waits_for_any_more_is_stopped(ctx):
+    """When reading ends, a download left running would compete with the passage step for the CPU and
+    the connection: once its last reader stops waiting, it is cancelled, and asked again it starts anew."""
+    from retriever import executor
+
+    started, stopped, calls = asyncio.Event(), [], []
+
+    async def slow_fetch(c, url, title_hint=""):
+        calls.append(url)
+        started.set()
+        try:
+            await asyncio.sleep(5)
+        except asyncio.CancelledError:
+            stopped.append(url)
+            raise
+        return doc(url)
+
+    tools = executor.WebTools()
+    import retriever.fetch as fetch_module
+
+    original = fetch_module.fetch_document
+    fetch_module.fetch_document = slow_fetch
+    try:
+        first = asyncio.ensure_future(tools.fetch(ctx, "https://a.org/x"))
+        second = asyncio.ensure_future(tools.fetch(ctx, "https://a.org/x"))
+        await started.wait()
+        first.cancel()
+        await asyncio.sleep(0.01)
+        assert stopped == []  # the other reader still waits
+        second.cancel()
+        await asyncio.sleep(0.01)
+        assert stopped == ["https://a.org/x"] and "https://a.org/x" not in ctx.extras["inflight_fetches"]
+        third = asyncio.ensure_future(tools.fetch(ctx, "https://a.org/x"))
+        await asyncio.sleep(0.01)
+        assert calls == ["https://a.org/x", "https://a.org/x"]
+        third.cancel()
+    finally:
+        fetch_module.fetch_document = original
 
 
 def test_the_offline_replay_skips_walls_refusals_and_copies():

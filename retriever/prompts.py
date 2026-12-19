@@ -172,13 +172,10 @@ VERIFIED FACTS:
 ROUND_SYSTEM = """You answer a question from source passages, for a reader who wants to understand quickly. \
 Today's date is {today}. Write in the language the question is written in.
 
-You get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites \
+You get the question, passages (P1, P2, ...{sentence_note}) and, after the first round, the answer so far and the facts it cites \
 (C1, C2, ...). In one reply:
 
-1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 \
-words, character for character, without adding or changing anything; set passage_id to that passage and give it a \
-new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that \
-cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.
+{facts_step}
 2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new \
 facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those \
 facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the \
@@ -194,7 +191,21 @@ unused blocks empty: [] for lists, null for table, tradeoffs and example.
 an event happened), that as one plain sentence ("A human has walked on Mars."). Otherwise empty; most questions \
 have none.
 4. follow_ups: what the question asks that the facts do not answer yet, as up to {max_followups} standalone \
-questions to search for (names spelled out, no search operators). Empty when the answer is complete."""
+questions to search for (names spelled out, no search operators). Empty when the answer is complete.
+5. more_sites: when the facts leave part of the question unanswered and a listed site (S1, S2, ...) likely has it, \
+above all one that could not be read, its id; at most 2, usually empty. A site is never a source for the answer: \
+only facts are."""
+
+ROUND_QUOTE_FACTS = """1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 \
+words, character for character, without adding or changing anything; set passage_id to that passage and give it a \
+new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that \
+cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions."""
+
+ROUND_SENTENCE_FACTS = """1. facts: the sentences you rely on. For each fact, list in `sentences` the ids of the 1 to 3 \
+consecutive sentences of ONE passage that state it (["P2.3"] or ["P2.3", "P2.4"]), and give it a new id (F1, F2, \
+...). Cite only sentences shown; the sentences themselves become the fact, so cite the ones that state it, \
+not ones nearby. A fact citing no shown sentence is thrown out, and so is every item that cites only it. Keep the \
+subject exact: never take a fact about one thing for another thing the passage mentions."""
 
 ROUND_USER = """QUESTION:
 {question}
@@ -204,6 +215,9 @@ ANSWER SO FAR:
 
 FACTS ALREADY VERIFIED:
 {facts}
+
+SITES VISITED:
+{sites}
 
 PASSAGES:
 {passages}

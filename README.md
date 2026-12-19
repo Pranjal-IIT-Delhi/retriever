@@ -49,7 +49,7 @@ question
   └─ Render     code drops anything uncited and renders Markdown with highlight links
 ```
 
-That is plan mode (`RETRIEVER_MODE=plan`). The default is rounds mode: no planner, extraction or review call. Code searches the question as written and its keyword query, reads the pages and picks passages; one model call a round copies the quotes it relies on, writes or extends the answer and asks follow-up questions, which code researches for the next round. Quotes are checked and the answer is checked the same way in both modes.
+That is plan mode (`RETRIEVER_MODE=plan`). The default is rounds mode: no planner, extraction or review call. Code searches the question as written and its keyword query, reads the pages and picks passages; one model call a round cites the sentences it relies on (each passage's sentences are numbered; `round_citations=quote` makes it copy the words instead), writes or extends the answer and asks follow-up questions, which code researches for the next round. The model also sees a short numbered list of the sites visited, including those that could not be read, and can point the reader to one for what the answer lacks; the answer then lists it under "Read more", with a note when the site blocked us. Quotes are checked and the answer is checked the same way in both modes.
 
 There are no keyword rules deciding whether a question is "simple" or "deep". A plan with one sub-question *is* the fast path. Budgets (set by `--budget`) only stop runaway runs; search always reads the same amount.
 
@@ -124,7 +124,7 @@ Most people need none. The three that matter, via `retriever setup`; the address
 | model (picked in the console's menu) | the first chat model offered | `qwen/qwen-2.5-72b-instruct` |
 | `RETRIEVER_LLM_API_KEY` | none | your provider's key |
 
-`RETRIEVER_BUDGET` (`small`, `standard`, `large`) sets every model budget at once; search reads the same amount at any budget. `RETRIEVER_WEB_SCRAPING` (`auto`, `on`, `off`) decides whether search may scrape search engines' result pages: `off` uses only search APIs with a key and Wikipedia; `on` scrapes first and keeps the APIs as the fallback. `RETRIEVER_PAID_SEARCH=false` never asks the search APIs that charge (exa, tavily, jina, brave). `RETRIEVER_MOCK_LLM=true` runs search only: pages are searched and read, passages chosen, and the model is never called. Any setting can also be changed in the console (Enter opens the menu, where a pick is saved at once; typed changes are kept with `save`) or with `retriever config set`. Every other setting is listed in [docs/configuration.md](docs/configuration.md).
+`RETRIEVER_BUDGET` (`small`, `standard`, `large`) sets every model budget at once; search reads the same amount at any budget. `RETRIEVER_WEB_SCRAPING` (`auto`, `on`, `off`) decides whether search may scrape search engines' result pages: `off` uses only search APIs with a key and Wikipedia; `on` scrapes first and keeps the APIs as the fallback. `RETRIEVER_PAID_SEARCH=false` never asks the search APIs that charge (exa, tavily, jina, brave). `RETRIEVER_MOCK_LLM=true` runs search only (the default while no model key is set and no model is picked; picking a model in the console's menu turns it off): pages are searched and read, passages chosen, and the model is never called. Any setting can also be changed in the console (Enter opens the menu, where a pick is saved at once; typed changes are kept with `save`) or with `retriever config set`. Every other setting is listed in [docs/configuration.md](docs/configuration.md).
 
 ## Optional upgrades
 
@@ -176,7 +176,7 @@ For your-files search, `evals/folder` holds the notes of a made-up company and `
 uv run --extra evals python evals/run_evals.py --questions evals/folder_questions.jsonl --folder evals/folder --budget small --llm-concurrency 1
 ```
 
-Every run ends in the same report: each question gets one outcome (correct, incorrect, needs review, no answer, not graded, failed) and the counts come in that order, with the time, tokens and model calls per question; every other measure is in the results file. `--search-only` runs a set with no model call and reports whether a passage states the expected value (found, not found, no passages). The console runs the same sets: type `test` in `retriever`, then `test simpleqa`.
+Every run ends in the same report: each question gets one outcome (correct, incorrect, needs review, no answer, not graded, failed) and the counts come in that order, with the time, tokens and model calls per question; every other measure is in the results file. `--search-only` runs a set with no model call and reports whether a passage states the expected value (found, not found, no passages). The console runs the same sets: type `test` in `retriever`, then `test simpleqa`. `older48` is the older 48 questions with expected answers (the web set and the SimpleQA sample), and `verified` the 141 questions whose answers were checked against their sources (`heldout` is the same 141 without answers). Every set runs with the console's settings: model, mode, budget, search APIs and sources.
 
 ## Project layout
 

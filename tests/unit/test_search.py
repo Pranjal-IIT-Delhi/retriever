@@ -549,3 +549,32 @@ async def test_a_paid_provider_without_its_key_is_skipped_quietly(settings):
         hits = await web_search(ctx, "query")
     assert hits and events == []
     assert {t["provider"] for t in ctx.stats.timings if t["step"] == "search"} == {"wikipedia", "ddgs"}
+
+
+@pytest.mark.asyncio
+async def test_a_query_keeps_page_candidates_results_and_only_the_free_scrapers_are_asked_for_more(settings):
+    """Scraping gives links only, so a walled page needs a next one: the scrapers are asked for
+    page_candidates results; the search APIs for search_results_per_query, so they cost the same.
+    Either way the merged list keeps up to page_candidates, so both paths try as many pages."""
+    from retriever import search
+
+    asked = {}
+
+    def provider(name):
+        async def run(ctx, query, limit):
+            asked[name] = limit
+            return [SearchHit(title=f"{name}{i}", url=f"https://{name}.org/{i}", provider=name) for i in range(limit)]
+        return run
+
+    settings.search_providers = ["exa", "ddgs"]
+    settings.exa_api_key = "k"
+    settings.web_scraping = "on"
+    settings.search_results_per_query, settings.page_candidates = 6, 12
+    ctx = RunContext(settings=settings, question="q")
+    with patch.dict(search.PROVIDERS, {"exa": provider("exa"), "ddgs": provider("ddgs")}):
+        free = await web_search(ctx, "scraped")
+        assert asked == {"ddgs": 12} and len(free) == 12
+        settings.web_scraping = "off"
+        asked.clear()
+        paid = await web_search(ctx, "paid")
+    assert asked == {"exa": 6} and len(paid) == 6  # one API's six results: all it gave

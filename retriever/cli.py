@@ -38,7 +38,9 @@ from .boxes import (
     passages_box,
     result_box,
     sources_part,
+    stats_tokens,
     step_line,
+    token_split,
 )
 from .checklist import describe
 from .config import config_file, load_settings
@@ -371,12 +373,15 @@ async def _run_once(pipeline: ResearchPipeline, question: str, args: argparse.Na
         else:
             terminal_md = report.markdown if pipeline.settings.mock_llm else render_markdown(
                 report.question, report.draft, claims, report.findings, report.stats, collapsible=False,
-                link_files=False, notices=report.notices,
+                link_files=False, notices=report.notices, more_sites=report.more_sites,
             )
             answer = Markdown(terminal_md, hyperlinks=True)
             if boxed:
                 parts = [*sources_part(progress.final_grids), Text("")] if progress.final_grids else []
-                console.print(question_box(question, [*parts, answer], style="green", width=width))
+                stats = report.stats
+                note = (f"{token_split(*stats_tokens(stats))} · "
+                        f"{stats.llm_calls} model calls · {stats.seconds:.0f} s")
+                console.print(question_box(question, [*parts, answer], note=note, style="green", width=width))
             else:
                 console.print()
                 console.print(answer)
