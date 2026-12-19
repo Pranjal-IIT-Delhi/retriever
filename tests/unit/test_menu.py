@@ -281,34 +281,88 @@ def test_the_cores_row_picks_and_saves_the_extraction_workers(clean_env, monkeyp
     assert make()[0].settings.extract_workers == 0  # read back from the config file
 
 
-def test_the_scraper_row_ticks_the_free_search_engines_and_saves_them(clean_env):
+def row_line(m, label: str) -> str:
+    return next(line for line in drawn(m).splitlines() if line[3:16].strip() == label)
+
+
+def test_the_engine_row_ticks_the_free_search_engines_and_saves_them(clean_env):
     repl, _ = make()
     m = Menu(repl)
-    line = next(line for line in drawn(m).splitlines() if line[3:16].strip() == "scraper")
-    assert "yandex" in line  # the default
+    assert "yandex" in row_line(m, "engine")  # the default
     go_to(m, "ddgs_backends")
     m.press("enter")
     view = drawn(m)
+    assert "[ ] searxng" in view and "recommended" in view  # first, not ticked by default
     assert "[x] yandex" in view and "[ ] brave" in view and "[ ] bing" in view and "[ ] duckduckgo" in view
     assert "wikipedia" not in [ln[5:20].strip() for ln in view.splitlines()]  # covered by the wikipedia provider
-    m.press("down")  # brave
+    for _ in range(2):
+        m.press("down")  # yandex, then brave
     m.press("space")
     m.press("down")  # bing
     m.press("space")
     m.press("enter")
     assert repl.settings.ddgs_backends == ["yandex", "brave", "bing"] and "ddgs_backends" in saved().lower()
-    assert m.open is None
-    assert "yandex, brave, bing" in next(ln for ln in drawn(m).splitlines() if ln[3:16].strip() == "scraper")
+    assert m.open is None and not repl.settings.searxng_local
+    assert "yandex, brave, bing" in row_line(m, "engine")
+    assert "searxng" not in [ln[3:16].strip() for ln in drawn(m).splitlines()]  # its row: only with SearXNG on
     assert make()[0].settings.ddgs_backends == ["yandex", "brave", "bing"]  # read back from the config file
 
 
-def test_the_scraper_row_needs_one_engine_and_esc_keeps_the_old_ones(clean_env):
+def test_the_engine_row_needs_one_engine_and_esc_keeps_the_old_ones(clean_env):
     repl, _ = make()
     m = Menu(repl)
     go_to(m, "ddgs_backends")
     m.press("enter")
+    m.press("down")
     m.press("space")  # yandex off: none ticked
     m.press("enter")
     assert m.open == "ddgs_backends" and "at least one engine" in drawn(m)
     m.press("esc")
     assert m.open is None and repl.settings.ddgs_backends == ["yandex"] and saved() == ""
+
+
+def test_ticking_searxng_alone_runs_it_here_and_leaves_ddgs_out(clean_env):
+    from retriever.search import enabled_providers, fallback_providers
+
+    repl, _ = make()
+    m = Menu(repl)
+    go_to(m, "ddgs_backends")
+    m.press("enter")
+    m.press("space")  # searxng on
+    m.press("down")
+    m.press("space")  # yandex off
+    m.press("enter")
+    s = repl.settings
+    assert s.searxng_local and "searxng" in s.search_providers and "ddgs" not in s.search_providers
+    assert "ddgs" not in s.search_fallback and "searxng" in enabled_providers(s)
+    assert "ddgs" not in enabled_providers(s) and "ddgs" not in fallback_providers(s)
+    assert row_line(m, "engine").split("engine", 1)[1].split() == ["searxng", "what", "web", "scraping", "searches", "with,", "all", "at", "once"]
+    assert "duckduckgo, google, brave, mojeek, yandex" in row_line(m, "searxng")  # its engines' row, now shown
+    go_to(m, "ddgs_backends")  # and back: yandex again, SearXNG off
+    m.press("enter")
+    m.press("space")
+    m.press("down")
+    m.press("space")
+    m.press("enter")
+    s = repl.settings
+    assert not s.searxng_local and "searxng" not in s.search_providers
+    assert "ddgs" in s.search_providers and "ddgs" in s.search_fallback and s.ddgs_backends == ["yandex"]
+
+
+def test_the_searxng_row_ticks_the_engines_searxng_asks(clean_env):
+    repl, _ = make()
+    repl.keep({"searxng_local": True})
+    m = Menu(repl)
+    go_to(m, "searxng_engines")
+    m.press("enter")
+    view = drawn(m)
+    assert "[x] duckduckgo" in view and "[ ] bing" in view and "unrelated pages" in view
+    names = m.choices(m.rows[m.cursor])
+    for _ in range(names.index("bing")):
+        m.press("down")
+    m.press("space")  # bing on
+    m.press("up")
+    m.press("space")  # brave off
+    m.press("enter")
+    assert repl.settings.searxng_engines == ["duckduckgo", "google", "bing", "mojeek", "yandex"]
+    assert make()[0].settings.searxng_engines == repl.settings.searxng_engines

@@ -26,6 +26,8 @@ import re
 import threading
 from urllib.parse import quote, urlsplit
 
+import httpx
+
 from .config import Settings
 from .context import RunContext, domain_of
 from .cross_encoder import load_cross_encoder
@@ -215,13 +217,65 @@ SEARXNG_RETRIES = 2  # an engine that timed out or showed a CAPTCHA often answer
 
 
 async def _searxng(ctx: RunContext, query: str, limit: int) -> list[SearchHit]:
-    """A self-hosted SearXNG. No results while it reports unresponsive engines (a timeout, a CAPTCHA)
-    is a failed search, not an empty one, so it is asked again after a short wait."""
+    """SearXNG: the server at searxng_url, else the local one (searxng.py, started on first use). No
+    results while it reports unresponsive engines (a timeout, a CAPTCHA) is a failed search, not an
+    empty one, so it is asked again after a short wait. Each engine's answer is recorded on its own
+    (searxng/<engine>) for the run's report."""
     s = ctx.settings
+    if s.searxng_url:
+        base, http, own = s.searxng_url.rstrip("/"), ctx.http, None
+    else:
+        from .searxng import INSTALL_SIZE, home, installed, local
+
+        if not installed(home(s)) and not ctx.extras.get("searxng_install_said"):
+            ctx.extras["searxng_install_said"] = True
+            ctx.emit("warning", f"Installing SearXNG on this computer, once ({INSTALL_SIZE}, in {home(s)}).")
+        base = await asyncio.to_thread(local.url, s)
+        http = own = httpx.AsyncClient(trust_env=False)  # this computer: never through a proxy
+    try:
+        data = await _searxng_ask(ctx, http, base, query, own is not None)
+    finally:
+        if own is not None:
+            await own.aclose()
+    record_searxng_engines(ctx, query, data)
+    for corrected in data.get("corrections") or []:
+        record_correction(ctx, query, str(corrected))
+        break
+    return [
+        SearchHit(title=r.get("title") or "", url=r.get("url") or "", snippet=r.get("content") or "", provider="searxng")
+        # a link with no site in it ("http:///go/v1/...", Brave's redirects) cannot be read
+        for r in [r for r in data.get("results", []) if urlsplit(r.get("url") or "").netloc][:limit]
+    ]
+
+
+def record_searxng_engines(ctx: RunContext, query: str, data: dict) -> None:
+    """One search_engine step per SearXNG engine that answered or failed: results, empty, or why it
+    failed ("Suspended: access denied" counts with "access denied")."""
+    from collections import Counter
+
+    found = Counter(e for r in data.get("results", []) for e in (r.get("engines") or [r.get("engine")]) if e)
+    failed = {str(e[0]): str(e[1]) for e in data.get("unresponsive_engines") or [] if len(e) >= 2}
+    from .searxng import engines_of
+
+    asked = engines_of(ctx.settings) if not ctx.settings.searxng_url else []
+    for name in dict.fromkeys([*asked, *found, *failed]):
+        with ctx.timed("search_engine", provider="searxng", engine=f"searxng/{name}", query=query) as t:
+            if name in failed:
+                why = failed[name]
+                t["outcome"], t["error"] = why.removeprefix("Suspended: ").strip() or "failed", why
+            else:
+                t["outcome"], t["results"] = ("results" if found[name] else "empty"), found[name]
+
+
+async def _searxng_ask(ctx: RunContext, http, base: str, query: str, ours: bool) -> dict:
+    s = ctx.settings
+    params = {"q": query, "format": "json"}
+    if ours:  # SearXNG ships some engines switched off (Yandex, Mojeek): naming them asks them anyway
+        from .searxng import engines_of
+
+        params["engines"] = ",".join(engines_of(s))
     for attempt in range(SEARXNG_RETRIES + 1):
-        resp = await ctx.http.get(
-            s.searxng_url.rstrip("/") + "/search", params={"q": query, "format": "json"}, timeout=s.search_timeout
-        )
+        resp = await http.get(base + "/search", params=params, timeout=s.search_timeout)
         if resp.status_code == 403:
             raise RuntimeError("SearXNG refused JSON output: enable `json` under search.formats in its settings.yml")
         resp.raise_for_status()
@@ -231,13 +285,7 @@ async def _searxng(ctx: RunContext, query: str, limit: int) -> list[SearchHit]:
             break
         logger.info("SearXNG engines did not answer for %r (%s); retrying", query, data["unresponsive_engines"])
         await asyncio.sleep(2 * (attempt + 1))
-    for corrected in data.get("corrections") or []:
-        record_correction(ctx, query, str(corrected))
-        break
-    return [
-        SearchHit(title=r.get("title") or "", url=r.get("url") or "", snippet=r.get("content") or "", provider="searxng")
-        for r in results[:limit]
-    ]
+    return data
 
 
 _ddgs_slots: threading.BoundedSemaphore | None = None
@@ -491,7 +539,7 @@ def enabled_providers(s: Settings) -> list[str]:
     `web_scraping` off none that scrapes, and with `paid_search` off none that takes a paid key."""
     available = {
         "brave": bool(s.brave_api_key),
-        "searxng": bool(s.searxng_url),
+        "searxng": bool(s.searxng_url) or s.searxng_local,
         "exa": bool(s.exa_api_key),
         "tavily": bool(s.tavily_api_key),
         "jina": bool(s.jina_api_key),
