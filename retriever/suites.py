@@ -59,13 +59,16 @@ ABOUT = {
     "questions": "web questions with expected answers",
     "simpleqa": "short facts from SimpleQA",
     "frames": "multi-hop questions from FRAMES",
-    "heldout": "the 141 verified questions without their answers (not graded)",
     "verified": "141 web questions, answers checked against their sources",
     "older48": "the older 48: web questions and SimpleQA facts",
     "mode_comparison": "the plan-against-rounds comparison set",
     "folder": "a made-up company's files, and the web",
     "unanswerable": "no true answer: the right reply says so",
 }
+# Files in evals/ that hold questions but are not tests: heldout is the 141 verified questions with
+# their answers taken out, the input evals/dump_round_inputs.py sends; listed, it was picked for the
+# verified set and graded nothing (2026-12-19).
+HIDDEN_SETS = {"heldout"}
 FOLDERS = {"folder": "folder"}  # a set whose questions read a folder of evals/ before the web
 
 
@@ -95,7 +98,7 @@ def question_sets(folder: Path | None = None) -> dict[str, Path]:
             row = json.loads(first)
         except (StopIteration, ValueError, OSError):
             continue
-        if isinstance(row, dict) and "id" in row and "question" in row:
+        if isinstance(row, dict) and "id" in row and "question" in row and set_name(path) not in HIDDEN_SETS:
             sets[set_name(path)] = path
     return sets
 

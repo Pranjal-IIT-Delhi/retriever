@@ -317,5 +317,26 @@ def test_the_console_lists_the_older_48_and_the_141_verified_questions_graded():
         assert count_questions(sets[name]) == size
         rows = [json.loads(line) for line in sets[name].read_text(encoding="utf-8").splitlines() if line.strip()]
         assert all(r.get("expected_any") or r.get("expect_no_answer") for r in rows)  # 9 have no true answer
-    held_out = {json.loads(line)["id"] for line in sets["heldout"].read_text(encoding="utf-8").splitlines() if line}
+    held_out_file = Path(__file__).resolve().parents[2] / "evals" / "heldout_questions.jsonl"
+    held_out = {json.loads(line)["id"] for line in held_out_file.read_text(encoding="utf-8").splitlines() if line}
     assert held_out == {json.loads(line)["id"] for line in sets["verified"].read_text(encoding="utf-8").splitlines()}
+
+
+def test_every_set_in_the_tests_list_carries_its_answers():
+    """2026-12-19: the 141 questions without their answers (heldout) were in the Tests list beside the
+    verified set and graded nothing. Every listed set gives each question an expected answer, unless the
+    question has no true answer (expect_no_answer) or is open-ended (kind open)."""
+    import json
+    from pathlib import Path
+
+    from retriever.suites import question_sets
+
+    sets = question_sets(Path(__file__).resolve().parents[2] / "evals")
+    assert "heldout" not in sets and "verified" in sets
+    for name, path in sets.items():
+        rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+        bare = [r["id"] for r in rows if not (r.get("expected_any") or r.get("expected_all") or r.get("expect_no_answer")
+                                             or r.get("kind") == "open")]
+        assert not bare, f"{name}: no expected answer for {bare[:5]}"
+    gen_041 = next(json.loads(line) for line in sets["verified"].read_text(encoding="utf-8").splitlines() if '"gen-041"' in line)
+    assert gen_041["expected_any"] == ["111-129 mph"]
