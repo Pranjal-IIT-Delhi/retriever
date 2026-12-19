@@ -279,3 +279,36 @@ def test_the_cores_row_picks_and_saves_the_extraction_workers(clean_env, monkeyp
     m.press("enter")
     assert repl.settings.extract_workers == 0
     assert make()[0].settings.extract_workers == 0  # read back from the config file
+
+
+def test_the_scraper_row_ticks_the_free_search_engines_and_saves_them(clean_env):
+    repl, _ = make()
+    m = Menu(repl)
+    line = next(line for line in drawn(m).splitlines() if line[3:16].strip() == "scraper")
+    assert "yandex" in line  # the default
+    go_to(m, "ddgs_backends")
+    m.press("enter")
+    view = drawn(m)
+    assert "[x] yandex" in view and "[ ] brave" in view and "[ ] bing" in view and "[ ] duckduckgo" in view
+    assert "wikipedia" not in [ln[5:20].strip() for ln in view.splitlines()]  # covered by the wikipedia provider
+    m.press("down")  # brave
+    m.press("space")
+    m.press("down")  # bing
+    m.press("space")
+    m.press("enter")
+    assert repl.settings.ddgs_backends == ["yandex", "brave", "bing"] and "ddgs_backends" in saved().lower()
+    assert m.open is None
+    assert "yandex, brave, bing" in next(ln for ln in drawn(m).splitlines() if ln[3:16].strip() == "scraper")
+    assert make()[0].settings.ddgs_backends == ["yandex", "brave", "bing"]  # read back from the config file
+
+
+def test_the_scraper_row_needs_one_engine_and_esc_keeps_the_old_ones(clean_env):
+    repl, _ = make()
+    m = Menu(repl)
+    go_to(m, "ddgs_backends")
+    m.press("enter")
+    m.press("space")  # yandex off: none ticked
+    m.press("enter")
+    assert m.open == "ddgs_backends" and "at least one engine" in drawn(m)
+    m.press("esc")
+    assert m.open is None and repl.settings.ddgs_backends == ["yandex"] and saved() == ""

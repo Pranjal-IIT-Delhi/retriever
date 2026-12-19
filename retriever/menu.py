@@ -9,13 +9,16 @@ one, Esc closes them. A pick is saved to the config file at once, so there is no
   set), web scraping does the search: free search engines, no API that charges.
 - model: mock (search only, no model call; the default with no model key set or model picked) and the
   models the model server lists for your key, each with its limits, to pick from.
+- scraper: the free search engines web scraping asks (ddgs_backends), each ticked on or off; all
+  ticked ones are asked at once and their results fused. Yandex is the default: from a cloud
+  address the others were blocked (2026-12-17); from a home address they may answer.
 - cores: how many worker processes turn downloaded pages into text (extract_workers): auto, a
   number up to this computer's logical CPUs, or off (in the program's own process, one page at a time).
 - Tests: the question sets and how many questions; a run follows the settings above.
 
 Esc leaves the menu for the prompt, where any line is still a question to research and every typed
-command still works. The reranker and the free search engines are not in the menu: they keep their
-saved values (`set rerank ...`, `set ddgs_backends ...` still change them).
+command still works. The reranker is not in the menu: it keeps its saved value (`set rerank ...` still
+changes it).
 
 Keys are read without a dependency: msvcrt on Windows (PowerShell, Windows Terminal, the old
 console), termios on Linux and macOS. The menu is drawn with rich's Live display, so it redraws in
@@ -51,6 +54,7 @@ ROWS = [
     ("mode", "mode", "setting"),
     ("budget", "budget", "setting"),
     ("sources", "sources", "setting"),
+    ("scraper", "ddgs_backends", "engines"),
     ("cores", "extract_workers", "cores"),
     ("Tests", "tests", "tests"),
 ]
@@ -61,6 +65,14 @@ NOTES = {
 }
 
 
+# the free engines the scraper row offers; ddgs's wikipedia engine is left out (the wikipedia provider
+# covers it), and so is grokipedia (its pages are in skip_domains)
+SCRAPER_ENGINES = ("yandex", "brave", "bing", "duckduckgo", "google", "mojeek", "yahoo", "startpage")
+ENGINE_NOTES = {"yandex": "the default; answered every search from a cloud address",
+                "brave": "blocked from a cloud address (HTTP 429)", "bing": "searched one word of each query there",
+                "duckduckgo": "results from Bing; blocked there (HTTP 202)", "google": "blocked there (HTTP 403)",
+                "mojeek": "blocked there (HTTP 403)", "yahoo": "results from Bing; HTTP 500 there",
+                "startpage": "results from Google"}
 CORES_HINT = ("logical CPUs, which can be more than the physical cores; each worker uses about 100 MB of "
               "memory")
 
@@ -107,7 +119,7 @@ class Menu:
     open: str | None = None  # the key of the row whose choices are shown
     cursor: int = 0
     sub: int = 0
-    ticked: set[str] = field(default_factory=set)  # search APIs being picked
+    ticked: set[str] = field(default_factory=set)  # search APIs, or scraper engines, being picked
     models: list[tuple[str, str]] | None = None  # (id, limits) from the model server
     models_from: str = ""  # the server they came from
     count: int = 0  # Tests: index in QUESTION_COUNTS
@@ -138,7 +150,16 @@ class Menu:
             return ["how many", *self.sets()]
         if row.kind == "cores":
             return core_choices(self.cpus())
+        if row.kind == "engines":
+            return list(SCRAPER_ENGINES)
         return []
+
+    def engines(self) -> list[str]:
+        """The scraper engines asked now, in the row's order."""
+        from .search import ddgs_engines
+
+        asked = ddgs_engines(self.settings)
+        return [e for e in SCRAPER_ENGINES if e in asked] if asked != ["auto"] else ["auto"]
 
     def cpus(self) -> int:
         from .extract import cpu_count
@@ -190,6 +211,8 @@ class Menu:
             self.cycle(1 if key == "right" else -1)
         elif key == "space" and row.kind == "providers":
             self.tick(options[self.sub])
+        elif key == "space" and row.kind == "engines":
+            self.ticked ^= {options[self.sub]}
         elif key in ("enter", "space") or (key == "right" and row.kind != "tests"):
             self.pick(row, options)
 
@@ -203,6 +226,11 @@ class Menu:
     def choose_row(self, row: Row) -> None:
         if row.kind == "providers":
             self.open_providers()
+            return
+        if row.kind == "engines":
+            self.open = row.key
+            self.ticked = set(self.engines()) - {"auto"}
+            self.sub = 0
             return
         if row.kind == "models":
             self.models_from, self.models = self.fetch_models(self.settings)
@@ -255,6 +283,13 @@ class Menu:
             return
         if row.kind == "providers":  # Enter keeps the ticks
             self.keep_providers()
+            return
+        if row.kind == "engines":  # Enter keeps the ticks
+            engines = [e for e in SCRAPER_ENGINES if e in self.ticked]
+            if not engines:
+                self.status = [("Tick at least one engine (Space), or Esc to keep the ones you had.", "yellow")]
+                return
+            self.keep({"ddgs_backends": engines})
             return
         if row.kind == "models":
             if self.sub == 0:
@@ -320,6 +355,12 @@ class Menu:
         if row.kind == "cores":
             value = core_value(s.extract_workers)
             return value, core_note(value, self.cpus())
+        if row.kind == "engines":
+            engines = self.engines()
+            note = "the free search engines web scraping asks, all at once"
+            if s.web_scraping != "on" and self.searched_apis():
+                note = "asked only when under 2 search APIs answer"
+            return ", ".join(engines), note
         value = self.value(row.key)
         notes = NOTES.get(row.key, {})
         if row.key == "mode":
@@ -375,6 +416,10 @@ class Menu:
                 note = "always searched" if name == "wikipedia" else "key set" if name in keyed else "no key set"
                 style = self._chosen(j) or ("" if name in keyed or name == "wikipedia" else "dim")
                 lines.append(("", Text(f"{box} {name}", style=style), note))
+        elif row.kind == "engines":
+            for j, name in enumerate(options):
+                box = "[x]" if name in self.ticked else "[ ]"
+                lines.append(("", Text(f"{box} {name}", style=self._chosen(j)), ENGINE_NOTES.get(name, "")))
         elif row.kind == "cores":
             cpus, current = self.cpus(), core_value(self.settings.extract_workers)
             for j, option in enumerate(options):
@@ -413,7 +458,7 @@ class Menu:
         return "reverse bold" if j == self.sub else ""
 
     def keys_line(self) -> str:
-        if self.open == "search_with":
+        if self.open in ("search_with", "ddgs_backends"):
             return "  ↑↓ move · Space tick · Enter keep · Esc cancel"
         if self.open == "tests":
             return "  ↑↓ move · ←→ change how many · Enter run a set · Esc close"
