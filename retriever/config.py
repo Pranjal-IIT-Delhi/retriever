@@ -498,7 +498,7 @@ class Settings(BaseSettings):
     reference_lists: Literal["keep", "below3", "drop"] = Field(
         default="below3",
         description="Passages that are reference or external-link lists (most lines citations): keep, as ranked; "
-        "below3, never in the first 3 places; drop, never shown unless nothing else is left",
+        "below3, chosen as ranked but never shown in the first 3 places; drop, never shown unless nothing else is left",
     )
     second_rerank: Literal["off", "onnx"] = Field(
         default="off",

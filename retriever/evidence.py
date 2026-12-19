@@ -723,7 +723,8 @@ REFERENCE_LIST_PLACE = 3  # below3: a reference list never takes the first place
 def place_reference_lists(ranked: list[Passage], mode: str) -> list[Passage]:
     """keep: as ranked; below3: no reference list in the first REFERENCE_LIST_PLACE places (one ranked
     higher waits until that many other passages are placed, then follows them; a lower one keeps its
-    place); drop: none at all (unless nothing else is left)."""
+    place; select_passages applies it to the passages chosen, so it only reorders them); drop: none at
+    all (unless nothing else is left)."""
     if mode == "keep" or not any(is_reference_list(p) for p in ranked):
         return ranked
     if mode == "drop":
@@ -800,8 +801,13 @@ async def select_passages(
     ranked = await rerank(rerank_query or query, candidates, settings, scores.cross if scores is not None else None,
                           scores.counts if scores is not None else None)
     ranked = await second_rerank(rerank_query or query, ranked, settings)
-    ranked = place_reference_lists(ranked, settings.reference_lists)
+    if settings.reference_lists == "drop":
+        ranked = place_reference_lists(ranked, "drop")
     selected = diversify(ranked, settings.passages_per_subquestion, settings.max_passages_per_source)
+    if settings.reference_lists == "below3":
+        # after the cut, so a list moved down keeps its slot: moved first, the per-page cap could
+        # drop it (simpleqa-3849, 2026-12-19: the answer was in a References line of the one page)
+        selected = place_reference_lists(selected, "below3")
     for i, p in enumerate(selected, 1):
         p.id = f"P{i}"
     return selected

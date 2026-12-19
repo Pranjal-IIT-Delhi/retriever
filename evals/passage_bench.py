@@ -8,7 +8,7 @@ Build a pool once (network), then measure (offline):
     uv run python evals/passage_bench.py build-pages --dumps evals/round_inputs/heldout evals/round_inputs/old \\
         --out evals/fixtures/passage/wiki.jsonl --only-host en.wikipedia.org
     uv run python evals/passage_bench.py build-pages --dumps evals/round_inputs/old --out evals/fixtures/passage/older48.jsonl
-    uv run python evals/passage_bench.py run evals/fixtures/passage/crag.jsonl --variants today minilm-q
+    uv run python evals/passage_bench.py run evals/fixtures/passage/crag.jsonl --variants before defaults
 
 Pools (JSON lines: question, expected_any, aliases, pages with their text; kept in evals/fixtures, outside git):
 
@@ -51,10 +51,13 @@ MINILM = {"rerank_onnx_model": "cross-encoder/ms-marco-MiniLM-L6-v2", "rerank_on
 JINA = {"rerank_onnx_model": "jinaai/jina-reranker-v1-turbo-en", "rerank_onnx_file": "onnx/model_int8.onnx"}
 GTE = "Alibaba-NLP/gte-reranker-modernbert-base"
 VARIANTS: dict[str, dict] = {
-    "today": {**JINA, "rerank_query": "joined"},
-    "jina-q": {**JINA, "rerank_query": "question"},
-    "minilm-q": {**MINILM, "rerank_query": "question"},
-    "minilm-joined": {**MINILM, "rerank_query": "joined"},
+    "defaults": {},  # the settings as they are
+    # the defaults before 2026-12-19: jina turbo against the joined query, no titles, reference lists as ranked
+    "before": {**JINA, "rerank_query": "joined", "passage_titles": False, "reference_lists": "keep"},
+    "today": {**JINA, "rerank_query": "joined", "passage_titles": False, "reference_lists": "keep"},
+    "jina-q": {**JINA, "rerank_query": "question", "passage_titles": False, "reference_lists": "keep"},
+    "minilm-q": {**MINILM, "rerank_query": "question", "passage_titles": False, "reference_lists": "keep"},
+    "minilm-joined": {**MINILM, "rerank_query": "joined", "passage_titles": False, "reference_lists": "keep"},
     "minilm12-q": {"rerank_onnx_model": "cross-encoder/ms-marco-MiniLM-L12-v2", "rerank_onnx_file": "onnx/model_quint8_avx2.onnx",
                    "rerank_query": "question"},
     "gte-q": {"rerank_onnx_model": GTE, "rerank_onnx_file": "onnx/model.onnx", "rerank_query": "question"},
@@ -68,6 +71,12 @@ VARIANTS: dict[str, dict] = {
                        "reference_lists": "below3"},
     "bm25": {"rerank": "off"},
 }
+# every variant but "defaults" starts from the settings before 2026-12-19 for what it does not name, so
+# each changes one thing against that: no page titles for the cross-encoder, reference lists as ranked
+for _name, _changes in VARIANTS.items():
+    if _name != "defaults":
+        _changes.setdefault("passage_titles", False)
+        _changes.setdefault("reference_lists", "keep")
 YES_NO = {"yes", "no", "true", "false"}
 
 
@@ -320,7 +329,7 @@ def main() -> None:
     p.add_argument("--gap", type=float, default=0.4, help="seconds between page downloads")
     r = sub.add_parser("run")
     r.add_argument("pool", type=Path)
-    r.add_argument("--variants", nargs="+", default=["today", "minilm-q"])
+    r.add_argument("--variants", nargs="+", default=["before", "defaults"])
     r.add_argument("--out", type=Path, help="folder for each variant's per-question rows")
     r.add_argument("--threads", type=int, default=0)
     a = ap.parse_args()
