@@ -66,9 +66,20 @@ def rounds(settings):
     return settings
 
 
+class WalledTools(FakeTools):
+    """Pages under walled.com refuse us, as a site that blocks readers would."""
+
+    async def fetch(self, ctx, url, title_hint=""):
+        from retriever.pages import PageVerdict
+
+        if "walled.com" in url:
+            ctx.page_verdicts[url] = PageVerdict(state="blocked", reason="HTTP 403")
+        return await super().fetch(ctx, url, title_hint)
+
+
 async def run(settings, handler, results, question, default=None):
     llm = FakeLLM({"RoundReply": handler})
-    tools = FakeTools(results, PAGES, default=default)
+    tools = WalledTools(results, PAGES, default=default)
     events = []
     report = await ResearchPipeline(settings, llm=llm, tools=tools, on_event=lambda k, m: events.append((k, m))).run(
         question)
@@ -456,15 +467,16 @@ def test_the_round_prompt_asks_for_quotes_or_sentence_ids():
 
 
 @pytest.mark.asyncio
-async def test_sites_visited_are_listed_and_the_model_can_point_the_reader_to_one(rounds):
+async def test_blocked_sites_are_listed_and_the_model_can_point_the_reader_to_one(rounds):
     question = "When was the Alpha Engine released?"
     blocked = SearchHit(url="https://walled.com/alpha", title="Alpha Engine news")
 
     def handler(user):
-        assert "SITES VISITED:\nS1 Alpha (a.org)\nS2 Alpha Engine news (walled.com) - could not be read\n" in user
+        assert "SITES THAT BLOCKED US (could not be read):\nS1 Alpha Engine news (walled.com)\n\nPASSAGES:" in user
+        assert "a.org" not in user.split("PASSAGES:")[0]  # a site that was read is not listed
         return {**reply(facts=[("F1", pid(user, "March 2019"), "first released in March 2019 by the Northwind group")],
                         tldr="The Alpha Engine was released in March 2019.", tldr_claims=["F1"]),
-                "more_sites": ["S2", "S9"]}  # S9 was never listed
+                "more_sites": ["S1", "S9"]}  # S9 was never listed
 
     report, *_ = await run(rounds, handler, {question: [*hits("https://a.org/alpha"), blocked]}, question)
     assert [(s.url, s.blocked) for s in report.more_sites] == [("https://walled.com/alpha", True)]
@@ -472,15 +484,28 @@ async def test_sites_visited_are_listed_and_the_model_can_point_the_reader_to_on
             "it to read about it)") in report.markdown
 
 
-def test_sites_are_numbered_once_and_listed_once():
+def test_only_blocked_sites_are_numbered_and_every_round_lists_them():
     from retriever.rounds import note_sites, sites_text
 
     shown = Shown()
     doc = PAGES["https://a.org/alpha"]
     found = [SearchHit(url=doc.url, title="x"), SearchHit(url="https://b.org/gone", title="Gone"),
-             SearchHit(url="https://c.org/unused", title="Unused")]
-    note_sites(shown, found, {doc.url: "read", "https://b.org/gone": "blocked", "https://c.org/unused": "not needed"},
-               {doc.url: doc})
-    assert sites_text(shown) == "S1 Alpha (a.org)\nS2 Gone (b.org) - could not be read"
-    note_sites(shown, found[:1], {doc.url: "read"}, {doc.url: doc})  # read again in a later round
-    assert sites_text(shown) == "(none yet)" and list(shown.sites) == ["S1", "S2"]
+             SearchHit(url="https://c.org/unused", title="Unused"), SearchHit(url="https://d.org/down", title="Down"),
+             SearchHit(url="https://b.org/more", title="More")]
+    note_sites(shown, found, {doc.url: "read", "https://b.org/gone": "blocked", "https://c.org/unused": "not needed",
+                              "https://d.org/down": "failed", "https://b.org/more": "skipped"}, {doc.url: doc})
+    assert sites_text(shown) == "S1 Gone (b.org)\nS2 More (b.org)"  # read, not needed and failed pages stay out
+    note_sites(shown, found[:2], {doc.url: "read", "https://b.org/gone": "blocked"}, {doc.url: doc})  # a later round
+    assert sites_text(shown) == "S1 Gone (b.org)\nS2 More (b.org)" and list(shown.sites) == ["S1", "S2"]
+    gone = Document(url="https://b.org/gone", title="Gone", text="Now readable.")
+    note_sites(shown, found[1:2] + [SearchHit(url="https://e.org/x", title="X")],
+               {gone.url: "read", "https://e.org/x": "blocked"}, {gone.url: gone})  # read after all: leaves the list
+    assert sites_text(shown) == "S2 More (b.org)\nS3 X (e.org)"
+
+
+def test_no_blocked_site_means_no_sites_section():
+    from retriever.rounds import round_user
+
+    assert "BLOCKED" not in round_user("Q?", "(none yet)", "(none yet)", "", "[P1] a\ntext")
+    assert "SITES THAT BLOCKED US (could not be read):\nS1 X (e.org)\n\nPASSAGES:" in round_user(
+        "Q?", "(none yet)", "(none yet)", "S1 X (e.org)", "[P1] a\ntext")

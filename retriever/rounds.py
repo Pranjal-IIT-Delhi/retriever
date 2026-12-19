@@ -50,7 +50,7 @@ from .models import (
     VerifiedClaim,
 )
 from .pages import mark_used, read_pages
-from .prompts import ROUND_QUOTE_FACTS, ROUND_SENTENCE_FACTS, ROUND_SYSTEM, ROUND_USER
+from .prompts import BLOCKED_SITES, ROUND_QUOTE_FACTS, ROUND_SENTENCE_FACTS, ROUND_SYSTEM, ROUND_USER
 from .search import choose_pages, code_queries
 from .verify import _sentence_refs, _verified, locate_quote
 from .writer import sanitize
@@ -71,9 +71,10 @@ class Shown:
     # this round's until the round ends (end_round), so parallel follow-ups see the same earlier set
     read: dict[str, dict[str, Document]] = field(default_factory=dict)
     reading: dict[str, dict[str, Document]] = field(default_factory=dict)
-    # the web pages the run tried to read, read or not: S id -> site; ids run on through the run
+    # the web pages that blocked us (blocked, or skipped because their site blocked earlier pages):
+    # S id -> site; ids run on through the run, and every round lists them all again
     sites: dict[str, SiteRef] = field(default_factory=dict)
-    new_sites: list[str] = field(default_factory=list)  # S ids not listed to the model yet
+    site_ids: int = 0  # S ids given out so far (a site read in a later round leaves the list, not its id)
 
     def end_round(self) -> None:
         for what, docs in self.reading.items():
@@ -172,34 +173,39 @@ async def _passages(ctx, tools, unit: str, question: str, queries: list[str], sh
     return passages
 
 
-UNREAD = ("blocked", "failed", "skipped")  # read_pages states of a page that could not be read
+BLOCKED = ("blocked", "skipped")  # read_pages states of a page that blocked us ("skipped": its site did earlier)
 
 
 def note_sites(shown: Shown, hits, states: dict[str, str], docs: dict[str, Document]) -> None:
-    """Give each page read, or that could not be read, an S id, once a run."""
-    listed = {site.url for site in shown.sites.values()}
+    """Give each page that blocked us an S id, once a run; one read after all leaves the list."""
+    listed = {site.url: sid for sid, site in shown.sites.items()}
     for hit in hits:
-        state = states.get(hit.url, "")
-        if hit.url in listed or not (hit.url in docs or state in UNREAD):
+        if hit.url in docs:
+            shown.sites.pop(listed.pop(hit.url, ""), None)
             continue
-        sid = f"S{len(shown.sites) + 1}"
-        title = docs[hit.url].title if hit.url in docs else hit.title
-        shown.sites[sid] = SiteRef(url=hit.url, title=" ".join((title or "").split()), blocked=hit.url not in docs)
-        shown.new_sites.append(sid)
-        listed.add(hit.url)
+        if hit.url in listed or states.get(hit.url, "") not in BLOCKED:
+            continue
+        shown.site_ids += 1
+        sid = f"S{shown.site_ids}"
+        shown.sites[sid] = SiteRef(url=hit.url, title=" ".join((hit.title or "").split()), blocked=True)
+        listed[hit.url] = sid
 
 
 def sites_text(shown: Shown) -> str:
-    """The sites not listed before, one short line each; marks them listed."""
+    """The sites that blocked us so far, one short line each; "" when none did."""
     from .context import domain_of
 
     lines = []
-    for sid in shown.new_sites:
-        site = shown.sites[sid]
+    for sid, site in shown.sites.items():
         title = site.title if len(site.title) <= 60 else site.title[:57].rsplit(" ", 1)[0] + "..."
-        lines.append(f"{sid} {title} ({domain_of(site.url)})" + (" - could not be read" if site.blocked else ""))
-    shown.new_sites = []
-    return "\n".join(lines) or NOTHING_YET
+        lines.append(f"{sid} {title} ({domain_of(site.url)})")
+    return "\n".join(lines)
+
+
+def round_user(question: str, draft: str, facts: str, sites: str, passages: str) -> str:
+    """One round's user message; the blocked-sites section only when a site blocked us."""
+    blocked = BLOCKED_SITES.format(sites=sites) if sites else ""
+    return ROUND_USER.format(question=question, draft=draft, facts=facts, blocked_sites=blocked, passages=passages)
 
 
 def more_sites(ids: list[str], shown: Shown) -> list[SiteRef]:
@@ -370,8 +376,8 @@ async def run_rounds(ctx: RunContext, llm, tools, local=None) -> RoundsResult:
             reply = await llm.structured(
                 ctx,
                 system=system,
-                user=ROUND_USER.format(question=ctx.question, draft=draft_text(result.draft), facts=facts_text(ctx),
-                                       sites=sites_text(shown), passages=passages_text(new, by_sentence)),
+                user=round_user(ctx.question, draft_text(result.draft), facts_text(ctx), sites_text(shown),
+                                passages_text(new, by_sentence)),
                 schema=RoundSentenceReply if by_sentence else RoundReply,
                 max_tokens=3000,
                 reserved=n == 1,  # the first round writes the answer; later ones stop at the research share
@@ -443,4 +449,4 @@ def passage_claims(shown: Shown) -> list[VerifiedClaim]:
 
 
 __all__ = ["RoundsResult", "Shown", "cite_verified", "discover", "keep_facts", "more_sites", "note_sites",
-           "passage_claims", "run_rounds", "search_only", "sites_text"]
+           "passage_claims", "round_user", "run_rounds", "search_only", "sites_text"]

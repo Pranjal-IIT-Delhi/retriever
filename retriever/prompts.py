@@ -192,9 +192,9 @@ an event happened), that as one plain sentence ("A human has walked on Mars."). 
 have none.
 4. follow_ups: what the question asks that the facts do not answer yet, as up to {max_followups} standalone \
 questions to search for (names spelled out, no search operators). Empty when the answer is complete.
-5. more_sites: when the facts leave part of the question unanswered and a listed site (S1, S2, ...) likely has it, \
-above all one that could not be read, its id; at most 2, usually empty. A site is never a source for the answer: \
-only facts are."""
+5. more_sites: when the facts leave part of the question unanswered and a site listed under SITES THAT BLOCKED US \
+(S1, S2, ...) likely has it, its id, so the reader can open it; at most 2, usually empty, and empty when no site is \
+listed. A site is never a source for the answer: only facts are."""
 
 ROUND_QUOTE_FACTS = """1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 \
 words, character for character, without adding or changing anything; set passage_id to that passage and give it a \
@@ -207,6 +207,12 @@ consecutive sentences of ONE passage that state it (["P2.3"] or ["P2.3", "P2.4"]
 not ones nearby. A fact citing no shown sentence is thrown out, and so is every item that cites only it. Keep the \
 subject exact: never take a fact about one thing for another thing the passage mentions."""
 
+# only when a page blocked us; the model can point the reader to one (more_sites)
+BLOCKED_SITES = """SITES THAT BLOCKED US (could not be read):
+{sites}
+
+"""
+
 ROUND_USER = """QUESTION:
 {question}
 
@@ -216,9 +222,6 @@ ANSWER SO FAR:
 FACTS ALREADY VERIFIED:
 {facts}
 
-SITES VISITED:
-{sites}
-
-PASSAGES:
+{blocked_sites}PASSAGES:
 {passages}
 """

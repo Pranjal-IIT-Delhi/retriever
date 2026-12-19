@@ -41,8 +41,8 @@ from retriever.config import load_settings
 from retriever.context import RunContext
 from retriever.llm import OpenAICompatibleLLM
 from retriever.models import Passage, RoundReply, RoundSentenceReply
-from retriever.prompts import ROUND_QUOTE_FACTS, ROUND_SENTENCE_FACTS, ROUND_SYSTEM, ROUND_USER
-from retriever.rounds import NOTHING_YET, Shown, cite_verified, keep_facts, passages_text
+from retriever.prompts import ROUND_QUOTE_FACTS, ROUND_SENTENCE_FACTS, ROUND_SYSTEM
+from retriever.rounds import NOTHING_YET, Shown, cite_verified, keep_facts, passages_text, round_user
 
 FORMS = ("quote", "sentence")
 
@@ -78,8 +78,7 @@ async def run_form(llm, settings, dump: dict, item: dict, form: str) -> dict:
         today=ctx.today, max_followups=s.max_followups_per_round,
         sentence_note=", each sentence numbered {1}, {2}, ...: sentence 3 of P2 is P2.3" if sentence else "",
         facts_step=ROUND_SENTENCE_FACTS if sentence else ROUND_QUOTE_FACTS)
-    user = ROUND_USER.format(question=dump["question"], draft=NOTHING_YET, facts=NOTHING_YET, sites=NOTHING_YET,
-                             passages=passages_text(passages, sentence))
+    user = round_user(dump["question"], NOTHING_YET, NOTHING_YET, "", passages_text(passages, sentence))
     row = {"id": dump["id"], "form": form}
     started = time.monotonic()
     try:
