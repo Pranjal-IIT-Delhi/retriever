@@ -1,8 +1,7 @@
 """Rounds mode: discovery is code, and the model is called once a round (ROADMAP, Design and Phase 7).
 
-    round 1: code searches the question as written (once: a second, keyword query cost about one
-             top-3 answer in 48 on older48 but doubled every engine's requests; Wikipedia gets the
-             question's keywords anyway), picks pages, reads them and selects passages
+    round 1: code searches the question as written, and the free engines its keyword query too
+             (keyword_query), picks pages, reads them and selects passages
     later rounds: each follow-up the same way, but choosing its passages from the pages earlier
              rounds read as well as its own (`rerank_earlier_pages`), and reading again a page that
              failed before if its search returns it (`retry_failed_pages`, fetch.forget_failures)
@@ -61,7 +60,7 @@ from .models import (
 )
 from .pages import mark_used, read_pages
 from .prompts import BLOCKED_SITES, ROUND_QUOTE_FACTS, ROUND_SENTENCE_FACTS, ROUND_SYSTEM, ROUND_USER
-from .search import choose_pages
+from .search import choose_pages, code_queries, query_key
 from .verify import _sentence_refs, _verified, locate_quote
 from .writer import sanitize
 
@@ -108,6 +107,18 @@ class RoundsResult:
 # --- discovery: code only ------------------------------------------------------------------------
 
 
+def keyword_queries(ctx: RunContext, question: str) -> list[str]:
+    """The question without its question words, as a second search (`keyword_query`). With "scraping"
+    only the free engines are sent it: on 172 held-out questions (Yandex, 2026-12-19) the two queries
+    found a page known to hold the answer for 8 questions the question alone missed, 1 the other way;
+    the search APIs, which charge a search, find it with the question alone almost every time."""
+    mode = ctx.settings.keyword_query
+    extra = code_queries(question) if mode != "off" else []
+    if extra and mode == "scraping":
+        ctx.extras.setdefault("scraping_only_queries", set()).update(query_key(q) for q in extra)
+    return extra
+
+
 async def discover(ctx: RunContext, tools, unit: str, question: str, shown: Shown, local=None,
                    follow_up: bool = False) -> tuple[Finding, list[Passage]]:
     """Search the question as written, read the best pages and select the
@@ -117,7 +128,7 @@ async def discover(ctx: RunContext, tools, unit: str, question: str, shown: Show
     cannot tell whether the files' new passages do (plan mode searches the web for what its
     extraction found missing). Never with the sources set to local only; with `file_privacy`
     strict, web searches carry no word seen in the files (privacy.py)."""
-    queries = [question]
+    queries = [question, *keyword_queries(ctx, question)]
     finding = Finding(subquestion_id=unit, question=question, queries=queries)
     ctx.checklist.update(unit, state="searching", searches=list(queries))
     files: list[Passage] = []
