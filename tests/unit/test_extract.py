@@ -1,6 +1,7 @@
 """Page extraction in worker processes (retriever.extract), and its fallback in this process."""
 
 import asyncio
+import pathlib
 import threading
 import time
 
@@ -71,3 +72,28 @@ async def test_a_pool_that_cannot_start_falls_back(monkeypatch):
     monkeypatch.setattr(extract, "ProcessPoolExecutor", broken)
     text, _ = await extract.run(2, html_to_text, PAGE, "https://example.org/eiffel")
     assert "330 metres" in text and extract._pool_failed
+
+
+def _record(path: str, x: int) -> int:
+    time.sleep(0.3)
+    with open(path, "a") as f:
+        f.write(f"{x}\n")
+    return x
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("workers", [0, 1])
+async def test_cancelled_pages_waiting_for_a_worker_are_not_extracted(tmp_path, workers):
+    """When reading ends, pages still queued for extraction are dropped, so the passage step gets the CPU."""
+    log = str(tmp_path / "ran.txt")
+    await extract.run(workers, _slow_square, 1)  # the worker is up
+    jobs = [asyncio.ensure_future(extract.run(workers, _record, log, i)) for i in range(8)]
+    await asyncio.sleep(0.1)
+    for job in jobs[1:]:
+        job.cancel()
+    assert await jobs[0] == 0
+    await asyncio.sleep(1.5)
+    ran = pathlib.Path(log).read_text().split()
+    # a process pool has already handed its worker up to two calls past the running one, which can no
+    # longer be taken back; the other five never run
+    assert ran[0] == "0" and len(ran) <= 3

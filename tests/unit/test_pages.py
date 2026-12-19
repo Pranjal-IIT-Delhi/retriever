@@ -503,6 +503,47 @@ async def test_a_shared_download_survives_one_reader_stopping(ctx):
     assert got is not None and got.url == "https://a.org/x"
 
 
+@pytest.mark.asyncio
+async def test_a_page_nobody_waits_for_any_more_is_stopped(ctx):
+    """When reading ends, a download left running would compete with the passage step for the CPU and
+    the connection: once its last reader stops waiting, it is cancelled, and asked again it starts anew."""
+    from retriever import executor
+
+    started, stopped, calls = asyncio.Event(), [], []
+
+    async def slow_fetch(c, url, title_hint=""):
+        calls.append(url)
+        started.set()
+        try:
+            await asyncio.sleep(5)
+        except asyncio.CancelledError:
+            stopped.append(url)
+            raise
+        return doc(url)
+
+    tools = executor.WebTools()
+    import retriever.fetch as fetch_module
+
+    original = fetch_module.fetch_document
+    fetch_module.fetch_document = slow_fetch
+    try:
+        first = asyncio.ensure_future(tools.fetch(ctx, "https://a.org/x"))
+        second = asyncio.ensure_future(tools.fetch(ctx, "https://a.org/x"))
+        await started.wait()
+        first.cancel()
+        await asyncio.sleep(0.01)
+        assert stopped == []  # the other reader still waits
+        second.cancel()
+        await asyncio.sleep(0.01)
+        assert stopped == ["https://a.org/x"] and "https://a.org/x" not in ctx.extras["inflight_fetches"]
+        third = asyncio.ensure_future(tools.fetch(ctx, "https://a.org/x"))
+        await asyncio.sleep(0.01)
+        assert calls == ["https://a.org/x", "https://a.org/x"]
+        third.cancel()
+    finally:
+        fetch_module.fetch_document = original
+
+
 def test_the_offline_replay_skips_walls_refusals_and_copies():
     pages = {
         "https://wall.org/x": Document(url="https://wall.org/x", title="Just a moment...", text="Checking your browser"),

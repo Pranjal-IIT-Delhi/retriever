@@ -94,14 +94,17 @@ def warm(setting: int) -> None:
         _give_up(exc)
 
 
-def _in_turn[T](fn: Callable[..., T], *args: Any) -> T:
+def _in_turn[T](stopped: threading.Event, fn: Callable[..., T], *args: Any) -> T | None:
     with _one_at_a_time:
+        if stopped.is_set():  # nobody waits for this page any more: let the next one have the turn
+            return None
         return fn(*args)
 
 
 async def run[T](setting: int, fn: Callable[..., T], *args: Any) -> T:
     """`fn(*args)` in an extraction process, or in a thread of this process one call at a time.
-    `fn` must be a module-level function and `args` picklable."""
+    `fn` must be a module-level function and `args` picklable. Cancelled, a call still waiting for a
+    worker (or for its turn) is dropped; one already running finishes, unseen."""
     try:
         pool = _get_pool(worker_count(setting))
     except Exception as exc:
@@ -117,7 +120,12 @@ async def run[T](setting: int, fn: Callable[..., T], *args: Any) -> T:
                 return await asyncio.wrap_future(future)
             except BrokenProcessPool as exc:  # a worker died: this page is extracted here instead
                 _give_up(exc)
-    return await asyncio.to_thread(_in_turn, fn, *args)
+    stopped = threading.Event()
+    try:
+        return await asyncio.to_thread(_in_turn, stopped, fn, *args)  # type: ignore[return-value]
+    except asyncio.CancelledError:
+        stopped.set()
+        raise
 
 
 def shutdown() -> None:

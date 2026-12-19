@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+from collections import Counter
 from typing import Protocol
 
 from rapidfuzz import fuzz
@@ -59,11 +60,23 @@ class WebTools:
         from .fetch import fetch_document
 
         inflight: dict[str, asyncio.Task] = ctx.extras.setdefault("inflight_fetches", {})
-        if url not in inflight:
-            inflight[url] = asyncio.ensure_future(fetch_document(ctx, url, title_hint))
-        # shielded: a sub-question that stops waiting (pages.read_pages) does not cancel a download
-        # another one may still need; the pipeline cancels what is left when the run ends
-        return await asyncio.shield(inflight[url])
+        waiting: Counter = ctx.extras.setdefault("fetch_waiters", Counter())
+        task = inflight.get(url)
+        if task is None:
+            task = inflight[url] = asyncio.ensure_future(fetch_document(ctx, url, title_hint))
+        waiting[url] += 1
+        try:
+            # shielded: a sub-question that stops waiting (pages.read_pages) does not cancel a page
+            # another one is still waiting for
+            return await asyncio.shield(task)
+        finally:
+            waiting[url] -= 1
+            if waiting[url] <= 0 and not task.done():
+                # nobody waits for this page any more: stop its download, its other routes and its
+                # queued extraction, so the passage step gets the CPU and the connection
+                task.cancel()
+                if inflight.get(url) is task:
+                    del inflight[url]
 
 
 def facts_for(ctx: RunContext, subquestion_ids: list[str]) -> str:
