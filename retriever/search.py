@@ -614,6 +614,9 @@ def scraping_note(s: Settings) -> str:
     if s.web_scraping == "off" and not enabled_providers(s):
         return ("Web scraping is off and no search API key is set, so the web is not searched. Add a key, or "
                 "turn web scraping on (RETRIEVER_WEB_SCRAPING=on).")
+    if enabled_providers(s) == ["wikipedia"]:
+        return ("Only Wikipedia is searched: tick SearXNG (free) or a search API in the menu's search with "
+                "(Enter at the prompt).")
     return ""
 
 

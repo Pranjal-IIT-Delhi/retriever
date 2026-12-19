@@ -30,6 +30,8 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 # answers to the extractor at standard depth and 18 at quick (17 and 16 without it); MS MARCO MiniLM-L6
 # gained none and lost two others (2026-12-15: docs/history.md, working notes, Phase 6, step 3)
 RERANK_ONNX_MODEL = "jinaai/jina-reranker-v1-turbo-en"
+# ddgs is deprecated (2026-12-19): SearXNG (searxng.py) answered better on older48 (top 3 41 and 41 against
+# 38 and 38 for Yandex through ddgs); it runs only when search_providers lists it.
 # Free search engines asked by default (ddgs_backends). Probe of 2026-12-17 (evals/probe_ddgs_engines.py,
 # 10 SimpleQA questions per engine, from a cloud container): only Yandex answered every search (6 of 10
 # with the answer in its results). Brave answered HTTP 429 to 8 or 9 of 10 (and its links came back as
@@ -210,11 +212,15 @@ class Settings(BaseSettings):
 
     # --- Search ---
     search_providers: list[str] = Field(
-        default_factory=lambda: ["brave", "searxng", "exa", "tavily", "jina", "wikipedia", "ddgs"]
+        default_factory=lambda: ["brave", "searxng", "exa", "tavily", "jina", "wikipedia"],
+        description="The providers asked, all at once (each only with its key, or for searxng a server). ddgs "
+        "(free search) is deprecated: not listed by default, and left out by the menu's search with; it still "
+        "runs when listed here",
     )
     search_fallback: list[str] = Field(
-        default_factory=lambda: ["wikipedia", "ddgs"],
-        description="Free providers asked when every provider in search_providers found nothing or failed",
+        default_factory=lambda: ["wikipedia"],
+        description="Free providers asked when every provider in search_providers found nothing or failed "
+        "(wikipedia; ddgs, deprecated, only when listed)",
     )
     ddgs_primary: Literal["auto", "always"] = Field(
         default="auto",
@@ -238,7 +244,8 @@ class Settings(BaseSettings):
     )
     ddgs_backends: list[str] = Field(
         default_factory=lambda: list(DEFAULT_DDGS_BACKENDS),
-        description="The engines free search (ddgs) asks, each on its own and all at once, their results fused: "
+        description="Deprecated, with ddgs (used only when search_providers lists ddgs). The engines free search "
+        "(ddgs) asks, each on its own and all at once, their results fused: "
         "brave, duckduckgo, bing, google, mojeek, yahoo, yandex, startpage, wikipedia, grokipedia. An engine "
         "that fails or blocks does not stop the others. [\"auto\"]: ddgs picks (Wikipedia and Grokipedia first, "
         "then others, two at a time, until it has enough results)",

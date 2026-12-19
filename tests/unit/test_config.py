@@ -17,7 +17,7 @@ def test_defaults_need_no_configuration(clean_env):
     s = load_settings()
     assert s.budget == "standard"
     assert s.llm_base_url == "" and s.llm_model == ""  # detected at run time
-    assert s.search_providers[-1] == "ddgs"
+    assert "ddgs" not in s.search_providers and s.search_fallback == ["wikipedia"]  # ddgs is deprecated
 
 
 def test_the_archive_is_not_a_default_page_fallback(clean_env, monkeypatch):
