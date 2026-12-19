@@ -141,7 +141,7 @@ def test_trace_scores_against_the_query_the_run_uses(settings, monkeypatch):
     asyncio.run(why.trace(FIXTURE, s, Recording()))
     assert set(seen) == {QUESTION}
     seen.clear()
-    asyncio.run(why.trace(FIXTURE, settings, Recording()))  # joined: the question and its queries
+    asyncio.run(why.trace(FIXTURE, settings.model_copy(update={"rerank_query": "joined"}), Recording()))  # the question and its queries
     assert set(seen) == {f"{QUESTION} 13th chief minister {QUESTION}"}
 
 

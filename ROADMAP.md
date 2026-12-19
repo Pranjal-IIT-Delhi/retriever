@@ -185,11 +185,14 @@ was among the verified facts), and 1 right but graded wrong (1721).
 
 Built, each with tests:
 - **Search.** The question as written is always searched, plus a code-made keyword query
-  (`search.code_queries`). Wikipedia's search is a provider. ddgs is a fallback beside enough
-  keyed providers.
-- **Ranking.** Pages and passages are ranked by jina-reranker-v1-turbo (int8 ONNX, 38 MB),
-  scoring the best 20 candidates. It was chosen over MiniLM-L6 on the fixtures: 19 against 17
-  of 20 SimpleQA answers reaching the extractor.
+  (`search.code_queries`) sent to the free engines only (`keyword_query`). Wikipedia's search is a
+  provider. ddgs is a fallback beside enough keyed providers.
+- **Ranking.** Pages and passages are ranked by MS MARCO MiniLM-L6 (int8 ONNX, 23 MB, pinned),
+  scored against the question alone, with each prose passage's page title and section heading in
+  front, and reference lists kept out of the first 3 places. On 2026-12-19 (evals/passage_bench.py,
+  198 CRAG web questions and 152 of ours on Wikipedia) this put the answer in passage 1 for 60% of
+  web questions against 50% before and in the 8 for 88% against 83%, at the same speed. It replaced
+  jina-reranker-v1-turbo, chosen on 20 SimpleQA questions (2026-12-15).
 - **Bad pages.** Bot walls and copies of one page are detected by facts (status, headers, known
   interstitials, keys and fingerprints), and their slots go to the next result. A refused page
   is read by another route (the provider's copy, open access, a browser, the archive).
