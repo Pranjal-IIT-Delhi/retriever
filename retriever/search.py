@@ -440,7 +440,8 @@ def keyword_query(query: str) -> str:
 
 
 def code_queries(question: str) -> list[str]:
-    """Search queries made by code from the question as written, for discovery without a planner:
+    """Search queries made by code from the question as written (the offline fixtures' query set;
+    a run no longer searches them, rounds.discover):
     the question without the words it is framed with (keyword_query), when that differs. Word
     removal only, never a judgement of what the question means."""
     keywords = keyword_query(question)

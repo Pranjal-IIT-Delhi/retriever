@@ -1,7 +1,8 @@
 """Rounds mode: discovery is code, and the model is called once a round (ROADMAP, Design and Phase 7).
 
-    round 1: code searches the question as written and its keyword query (search.code_queries),
-             picks pages, reads them and selects passages
+    round 1: code searches the question as written (once: a second, keyword query cost about one
+             top-3 answer in 48 on older48 but doubled every engine's requests; Wikipedia gets the
+             question's keywords anyway), picks pages, reads them and selects passages
     later rounds: each follow-up the same way, but choosing its passages from the pages earlier
              rounds read as well as its own (`rerank_earlier_pages`), and reading again a page that
              failed before if its search returns it (`retry_failed_pages`, fetch.forget_failures)
@@ -60,7 +61,7 @@ from .models import (
 )
 from .pages import mark_used, read_pages
 from .prompts import ROUND_QUOTE_FACTS, ROUND_SENTENCE_FACTS, ROUND_SYSTEM, ROUND_USER
-from .search import choose_pages, code_queries
+from .search import choose_pages
 from .verify import _sentence_refs, _verified, locate_quote
 from .writer import sanitize
 
@@ -108,14 +109,14 @@ class RoundsResult:
 
 async def discover(ctx: RunContext, tools, unit: str, question: str, shown: Shown, local=None,
                    follow_up: bool = False) -> tuple[Finding, list[Passage]]:
-    """Search the question as written and its keyword query, read the best pages and select the
+    """Search the question as written, read the best pages and select the
     passages not shown before. With the user's folders, they are read first. The question itself
     goes to the web only when the files give nothing; a follow-up question goes to the web as
     well, after the files: the model asked it because what it was shown did not answer, and code
     cannot tell whether the files' new passages do (plan mode searches the web for what its
     extraction found missing). Never with the sources set to local only; with `file_privacy`
     strict, web searches carry no word seen in the files (privacy.py)."""
-    queries = [question, *code_queries(question)]
+    queries = [question]
     finding = Finding(subquestion_id=unit, question=question, queries=queries)
     ctx.checklist.update(unit, state="searching", searches=list(queries))
     files: list[Passage] = []

@@ -85,7 +85,7 @@ async def test_a_one_round_answer_takes_one_model_call_and_nothing_else(rounds):
 
     report, llm, tools, _ = await run(rounds, handler, {question: hits("https://a.org/alpha")}, question)
     assert [name for name, _ in llm.calls] == ["RoundReply"]  # no plan, extraction, review or writing call
-    assert tools.searched == [question, "Alpha Engine released"]  # the question as written and its keyword query
+    assert tools.searched == [question]  # the question as written, once: no keyword query
     first = llm.calls[0][1]
     assert "ANSWER SO FAR:\n(none yet)" in first and "[P1] (from Alpha)" in first
     assert report.draft.tldr.text == "Only one source says this (a.org): The Alpha Engine was released in March 2019."
@@ -115,7 +115,7 @@ async def test_a_two_round_multi_hop_question_researches_the_follow_up_and_exten
     results = {question: hits("https://a.org/alpha"), follow_up: hits("https://n.org/northwind", "https://a.org/alpha")}
     report, llm, tools, _ = await run(rounds, handler, results, question)
     assert [name for name, _ in llm.calls] == ["RoundReply", "RoundReply"]
-    assert follow_up in tools.searched and "founded Northwind group" in tools.searched
+    assert follow_up in tools.searched and "founded Northwind group" not in tools.searched
     second = llm.calls[1][1]
     assert "C1 [a.org]: “first released in March 2019 by the Northwind group”" in second
     assert '"text":"The Alpha Engine was released by the Northwind group."' in second  # the answer so far
