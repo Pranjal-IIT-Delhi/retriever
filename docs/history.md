@@ -848,6 +848,25 @@ reader-check crash on `cmp-http3` (fixed since) and 6 of 198 statements with unq
 - [ ] Phase 6: `retriever check`, MCP server
 - [ ] Phase 7: teaching mode
 
+## 2026-12-20: Phase 6 closed
+
+The final discovery architecture and the numbers behind each choice are in ROADMAP.md, Phase 6.
+Two measurements not recorded elsewhere:
+
+- **Rankers on the pages of three PC runs** (6dd43750, 7e63e25d, ac2b7529: 774 of 1,025 candidate
+  pages read again in the container, split by retriever, cut as retriever cuts; 133 of 144
+  question-runs have the answer in some passage of the pages read). Answer in the first 3: today's
+  ranking then (jina turbo) 121; the same model on every passage, no prefilter, 122; MiniLM-L12 121;
+  mxbai-rerank-base-v1 120; bge-reranker-v2-m3 124 (1.3 pairs a second, torch); gte-reranker-
+  modernbert-base 128 (fp32 ONNX, 6.5 pairs a second; int8 127, 12 pairs a second, its 8 fall from
+  132 to 128); extractive readers roberta-base-squad2 122 and deberta-v3-base-squad2 121 (their 8:
+  130 and 132); gte fused with deberta 125. gte on the first ranker's top 15 equals gte on its top
+  30. The first ranker's top 20 held the answer for all 133.
+- **Why older48 did not move on the PC** (6b3ffc8f against 6dd43750, grader of 2026-12-20: 40
+  against 41): the same question's candidate pages repeat only 54% (median) from one run to the
+  next, two runs of identical settings here gave 42 and 40, and the answer was on a page read for at
+  most 44 of 48. A gain of 1 to 4 points on 350 questions is about 1 question on 48.
+
 ## 2026-12-19: passage ranking measured on 350 questions (evals/passage_bench.py)
 
 The reranker chosen on 2026-12-15 (jina-reranker-v1-turbo, 19 against 17 of 20 SimpleQA answers) was

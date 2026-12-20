@@ -70,11 +70,11 @@ PROVIDER_CHOICES = ("wikipedia", "searxng", *API_KEYS)
 PROVIDER_ORDER = ("brave", "searxng", "exa", "tavily", "jina", "wikipedia")
 INSTALL_LINE = "About 120 MB, in its own environment, with uv; it then starts with each session."
 SEARXNG_NOTE = "free: SearXNG on this computer, asking the engines in the row below"
-SEARXNG_ENGINE_NOTES = {  # probe of 2026-12-19 through SearXNG, from a cloud address, 4 questions an engine
-    "duckduckgo": "answered 4 of 4 from a cloud address", "yandex": "answered 4 of 4 there",
-    "mojeek": "answered 3 of 4 there, then a CAPTCHA", "google": "refused there (access denied)",
-    "brave": "refused there (too many requests)", "bing": "answered with unrelated pages there",
-    "startpage": "a CAPTCHA there", "qwant": "refused there (access denied)"}
+SEARXNG_ENGINE_NOTES = {  # PC run of 2026-12-19 through SearXNG, older48 (48 searches an engine)
+    "bing": "answered 48 of 48 on a home PC", "yandex": "answered 48 of 48 on a home PC",
+    "duckduckgo": "a CAPTCHA 45 times of 48 there", "brave": "too many requests 38 times of 48 there",
+    "google": "refused there (access denied)", "qwant": "refused there (access denied)",
+    "mojeek": "no results there", "startpage": "no results there"}
 CORES_HINT = ("logical CPUs, which can be more than the physical cores; each worker uses about 100 MB of "
               "memory")
 

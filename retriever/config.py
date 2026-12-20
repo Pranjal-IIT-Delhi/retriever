@@ -275,10 +275,12 @@ class Settings(BaseSettings):
         "session and stopped on exit. Installed only from the menu's engine row, after asking (about 120 MB, an "
         "environment of its own, with uv); a search never installs it. searxng_url, when set, is used instead")
     searxng_engines: list[str] = Field(
-        default_factory=lambda: ["duckduckgo", "google", "brave", "mojeek", "yandex"],
+        default_factory=lambda: ["bing", "yandex"],
         description="The engines the local SearXNG asks: duckduckgo, google, brave, bing, mojeek, yandex, "
-        "startpage, qwant. One that blocks is suspended by SearXNG and does not stop the others. From a cloud "
-        "address (2026-12-19) DuckDuckGo, Yandex and Mojeek answered; Bing gave unrelated pages, so it is off")
+        "startpage, qwant. One that blocks is suspended by SearXNG and does not stop the others. On a home PC "
+        "(2026-12-19, older48, all 8 asked) only Bing and Yandex answered all 48 searches (DuckDuckGo a CAPTCHA 45 "
+        "times, Brave too many requests 38, Google and Qwant access denied, Mojeek and Startpage empty); with "
+        "these two the answer was in the first 3 passages for 42 of 48, against 37 with all 8")
     searxng_dir: str = Field(default="", description="Folder of the local SearXNG; empty: retriever's data folder")
     searxng_safesearch: int = Field(
         default=1, ge=0, le=2,

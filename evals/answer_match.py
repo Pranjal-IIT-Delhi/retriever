@@ -120,7 +120,11 @@ def numbers(text: str, ages: bool = True) -> list[float]:
 def _exact(text: str, value: str) -> bool:
     if not value:
         return False
-    for m in re.finditer(rf"(?<![\w]){re.escape(value)}(?![\w]|[.,]\d)", text, re.IGNORECASE):
+    # a boundary only where the value has a word character at that end: "+5:45" is in "UTC+5:45"
+    # (gen-072, 2026-12-20: all three top passages said "UTC+5:45" and were graded as missing it)
+    left = r"(?<![\w])" if re.match(r"\w", value) else ""
+    right = r"(?![\w]|[.,]\d)" if re.search(r"\w$", value) else ""
+    for m in re.finditer(rf"{left}{re.escape(value)}{right}", text, re.IGNORECASE):
         if not (re.fullmatch(r"\s*-?[\d,.   ]+\s*", value) and _is_age(text, m.start(), m.end())):
             return True
     return False

@@ -173,7 +173,56 @@ check is validated with offline tests (`tests/unit/test_trust.py`).
 
 Known limit: a made-up subject that shares a real name ("Westlandia") passes the subject check.
 
-### 6. Discovery: find the page and the passage that answer (offline part done)
+### 6. Discovery: find the page and the passage that answer (done, 2026-12-20)
+
+**Final architecture (2026-12-20).** Chosen on the measurements below; nothing was run again to
+choose it. Per sub-question:
+
+1. **Search.** The question as written goes once to every provider ticked in the menu's `search
+   with`: Wikipedia's API always; a local SearXNG (free, Bing and Yandex, moderate safe search);
+   Brave, Exa, Tavily and Jina with their keys. The free engines also get the code-made keyword
+   query. A search is sent once per provider and words, and shared. ddgs is deprecated.
+2. **Pages.** Up to 12 candidates, ranked by MS MARCO MiniLM-L6 on title and snippet, read many at
+   once. Reading stops at 5 good pages (or after 10 s with one in), then waits up to 2 s more for
+   better-ranked pages already downloaded and being turned into text; downloads are not waited for.
+   Bot walls and copies give their slots to the next result.
+3. **Passages.** Every passage of every page read is ranked in one pool: BM25 and Model2Vec
+   candidates, then MiniLM-L6 (int8) against the question alone, with the page title and section
+   heading in front. 8 are kept, at most 3 a page, no copies; reference lists never in the first 3.
+
+| Decision | Measured |
+|---|---|
+| Keyword query to the free engines only | 172 held-out questions (Yandex): a page with the answer in the top 10 for 8 the question alone missed, 1 the other way (p = 0.04) |
+| SearXNG as the free search, ddgs deprecated | Container, older48: top 3 41 and 41 against 38 and 38 for Yandex through ddgs |
+| SearXNG engines Bing and Yandex | PC, older48, all 8 asked: only these two answered 48 of 48; top 3 42 with the two (6dd43750) against 37 with all 8 (7e1d2500) |
+| Safe search moderate | Adult sites among the candidates of 4 of 48 questions (6dd43750) |
+| Rank-order wait, 2 s | Container A/B, older48, two pairs: top 3 42 to 44 and 40 to 42, median +0.25 s. PC (7e63e25d): 2 questions answered only by pages it waited for; read median 2.05 to 2.9 s |
+| MiniLM-L6, titles and headings, reference lists below place 3 | passage_bench, 350 questions: CRAG answer at place 1 50% to 60% (34 better, 14 worse, p = 0.006), in the 8 83% to 88%; Wikipedia top 3 77.6% to 82.2% |
+| Second reranker (gte-reranker-modernbert-base) off, kept as `second_rerank` | passage_bench: int8 on the top 10, +1.5 points at place 1 (CRAG), +1.4 top 3 (Wikipedia), +0.75 s. PC pages of three runs: fp32 on the top 15, top 3 121 to 128 of 133, but 1.5 to 2.3 s more a question on 4 cores; int8 127, and the 8 fall to 128 |
+| No extractive reader | PC pages of three runs: roberta- and deberta-squad2 as rankers, top 3 122 and 121 against 121; fused with gte, top 3 128 to 125 |
+| The BM25 and meaning prefilter kept | The cross-encoder on every passage instead: top 3 122 against 121 |
+
+Where it stands (PC, search only, no model, grader of 2026-12-20):
+
+| Run | Answer in the first 3 passages | In the 8 | Median seconds |
+|---|---|---|---|
+| older48, SearXNG and Wikipedia (6b3ffc8f) | 40 of 48 | 42 | 6.4 |
+| older48, Exa, Tavily, Jina and Wikipedia (ac2b7529) | 46 of 48 | 48 | 6.1 |
+| verified, SearXNG and Wikipedia (9a870908) | 105 of 132 graded | 117 | 10.2 |
+
+The 35 questions of the last two runs without the answer in the first 3, by cause (pages read
+again and the passage choice replayed on them):
+- **search, 10:** no candidate states it. Three are multi-hop second hops, which round 2 asks with
+  a model (Phase 7). simpleqa-1715, 2904 and 941 were never returned by Bing or Yandex in any PC
+  run; the paid run found all three. Free search stays behind paid here.
+- **reading, 4:** the answer page was cancelled. For gen-050 and gen-107 it was a late Wikipedia
+  result: the Wikipedia search's own results start a median 2.5 to 3.1 s after the others and 1 in
+  5 is read, but only these 2 of 189 questions had the answer nowhere else, so it stays.
+- **passage choice, 21:** 3 graded wrong (gen-072 "UTC+5:45", now graded right; gen-122 "60o South
+  Latitude"; gen-093 in other words), 3 in the first 3 when replayed (run to run), 5 one table row
+  among many, 2 multi-hop (the question names the unit, not the person), 2 the wrong year or event,
+  2 long legal texts, 1 explanation.
+
 
 Every fix was measured on saved fixtures. `evals/discovery_fixtures.py` captures the search
 results and pages once (network, no model) and replays discovery offline. The dated notes, with
@@ -186,7 +235,8 @@ was among the verified facts), and 1 right but graded wrong (1721).
 Built, each with tests:
 - **Search.** The question as written is always searched, plus a code-made keyword query
   (`search.code_queries`) sent to the free engines only (`keyword_query`). Wikipedia's search is a
-  provider. ddgs is a fallback beside enough keyed providers.
+  provider. The menu's `search with` lists the providers searched, SearXNG first among the free;
+  ddgs is deprecated (2026-12-19).
 - **Ranking.** Pages and passages are ranked by MS MARCO MiniLM-L6 (int8 ONNX, 23 MB, pinned),
   scored against the question alone, with each prose passage's page title and section heading in
   front, and reference lists kept out of the first 3 places. On 2026-12-19 (evals/passage_bench.py,
@@ -348,11 +398,15 @@ Built, each with tests:
 
 These are discovery numbers only. Whether the model then answers is Phase 8's to measure.
 
-Open, each to be measured on the fixtures:
-- read further when no passage answers (the extractive reader as a fallback ranker: its top 8
-  held the answer on 18 of 19 answered questions, but at about 0.17 s a passage);
-- re-measure `max_passages_per_source` (3; on 2904 it passed over the answer at rank 8);
-- a per-site page cap and a wait limit for slow sites.
+Open items, closed on 2026-12-20:
+- the extractive reader as a fallback ranker: measured, not built (table above: no better in the
+  first 3, and it lowers the first 3 when fused);
+- `max_passages_per_source` stays 3: 2904's loss was the table cut (fixed by table sections), and
+  3849's, a reference line its page's other passages crowded out, is fixed by moving reference
+  lists only among the passages chosen;
+- a per-site page cap: not built, it would have lost 7 free-run answers found only on a site's
+  third page; slow sites: `page_budget_seconds` (10 s) and the rank-order wait, which never waits
+  for a download.
 
 Not done, each with its reason:
 - a code check that a quote holds the kind of value asked (a date, a number): it would guess
@@ -362,8 +416,8 @@ Not done, each with its reason:
 - a query of the question's rare words in quotes: an extra live search, kept until the fixtures
   show it finds pages the other queries miss.
 
-Done when: every lost answer in the baseline has a named cause, and each cause has a fix proved
-on the fixtures or a written reason why it stays. The causes are named. The discovery losses
+Done when (met, 2026-12-20): every lost answer in the baseline has a named cause, and each cause
+has a fix proved on the fixtures or a written reason why it stays. The causes are named. The discovery losses
 reach the extractor on the fixtures. The writer's loss (411) can only be judged with the model
 (Phase 8).
 
@@ -629,10 +683,9 @@ link to their source sentence.
 
 1. **Validate rounds mode** with the main model on a few questions, against plan mode: the
    first part of Phase 8.
-2. **Phase 6's open items**, measured offline on the fixtures.
-3. **Phase 7's still-to-do items**: remarks, the matcher, near misses.
-4. **Phase 8's full run**, both modes. Rounds mode is already the default (2026-12-18); if it does not hold, plan mode goes back to being the default.
-5. **Phases 9 to 14**, in order.
+2. **Phase 7's still-to-do items**: remarks, the matcher, near misses.
+3. **Phase 8's full run**, both modes. Rounds mode is already the default (2026-12-18); if it does not hold, plan mode goes back to being the default.
+4. **Phases 9 to 14**, in order.
 
 ## Status
 
@@ -641,7 +694,7 @@ link to their source sentence.
 - [x] 3. Answer check against quotes
 - [x] 4. Live plan checklist
 - [x] 5. Say what was answered instead
-- [ ] 6. Discovery: find the page and the passage that answer (offline part done; open items above)
+- [x] 6. Discovery: find the page and the passage that answer (done 2026-12-20)
 - [ ] 7. The round loop and statement checking (built behind `RETRIEVER_MODE=rounds`; **next**: validation)
 - [ ] 8. Full validation run (the only main-model run; starts with the rounds-mode check)
 - [ ] 9. Your folders

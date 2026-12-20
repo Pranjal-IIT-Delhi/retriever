@@ -7,7 +7,8 @@ their results. It is no other address: an engine that blocks this computer's add
 through SearXNG too. Probe of 2026-12-19 from a cloud container, 4 questions an engine: DuckDuckGo,
 Yandex and Mojeek answered (DuckDuckGo and Mojeek were blocked there through ddgs); Google, Brave,
 Qwant and Startpage were refused; Bing answered with unrelated pages (a months calendar for a wedding
-date), as it does through ddgs.
+date), as it does through ddgs. On a home PC the same day (older48, all 8 asked) only Bing and Yandex
+answered all 48 searches, so they are the default (config.py, searxng_engines).
 
 - install (setup, from the menu when SearXNG is ticked, after asking; never by a search): SearXNG's
   source from GitHub (its newest, as its engines' parsers are fixed there; it is

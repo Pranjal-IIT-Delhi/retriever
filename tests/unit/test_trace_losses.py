@@ -123,3 +123,11 @@ def test_a_full_date_answer_still_needs_its_day(am):
     """gen-056: "2. April 2007" (written the German way) is a day, not a month-year answer."""
     assert not am.states("construction began in April 2007", ["2. April 2007"])
     assert not am.states("in December 1967 the surgeons", ["third of December 1967"])
+
+
+def test_a_value_starting_with_a_symbol_matches_after_a_word(am):
+    """gen-072 (2026-12-20): "UTC+5:45" states "+5:45"; words still need their boundaries."""
+    assert am.states("It stays on UTC+5:45 all year.", ["+5:45"])
+    assert am.states("Standard time | UTC+5:45 |", ["+5:45"])
+    assert not am.states("It stays on UTC+5:450 all year.", ["+5:45"])
+    assert not am.states("Scotland", ["Scot"])

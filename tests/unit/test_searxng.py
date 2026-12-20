@@ -97,7 +97,7 @@ def test_the_server_starts_once_restarts_for_new_engines_and_a_failure_is_not_re
     assert local.url(settings) == local.url(settings) == "http://127.0.0.1:9001"
     settings.searxng_engines = ["duckduckgo"]
     assert local.url(settings) == "http://127.0.0.1:9002" and started == [searxng.engines_of(settings.model_copy(
-        update={"searxng_engines": ["duckduckgo", "google", "brave", "mojeek", "yandex"]})), ["duckduckgo"]]
+        update={"searxng_engines": ["bing", "yandex"]})), ["duckduckgo"]]
     local.stop()
 
     broken = searxng.LocalSearxng()
