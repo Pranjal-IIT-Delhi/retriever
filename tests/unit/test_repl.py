@@ -206,6 +206,28 @@ def test_the_console_reads_lines_until_quit(clean_env, monkeypatch):
     assert "web_scraping → on" in buffer.getvalue() and "type guide" in buffer.getvalue()
 
 
+@pytest.mark.parametrize("key", [KeyboardInterrupt, EOFError])
+def test_ctrl_c_leaves_the_console_and_the_top_line_says_so(clean_env, monkeypatch, key):
+    """2026-12-20: leaving took typing exit. Ctrl+C at the prompt leaves on Windows, macOS and Linux
+    (Ctrl+D too, where the terminal sends it as the end of input), and the opening line names it."""
+    from retriever import repl as repl_module
+
+    asked = []
+
+    def press(prompt=""):
+        if asked:
+            raise key
+        asked.append(prompt)
+        return "set web_scraping on"
+
+    buffer = io.StringIO()
+    out = Console(file=buffer, width=200, color_system=None)
+    monkeypatch.setattr(out, "input", press)
+    repl_module.run(out, {}, lambda settings, question: None)
+    assert "Ctrl+C to leave" in buffer.getvalue() and buffer.getvalue().endswith("\n")
+    assert "Ctrl+C" in repl_module.welcome(interactive=True).renderables[1].plain
+
+
 def test_paid_search_and_mock_llm_from_the_console(clean_env):
     repl, out = make()
     repl.handle("paid off")

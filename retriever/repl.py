@@ -62,7 +62,7 @@ MORE = [
     ("doctor", "check the model, search and page reading"),
     ("write FILE", "save the last answer as Markdown"),
     ("config", "where your settings are saved"),
-    ("quit", "leave (or Ctrl+D)"),
+    ("quit", "leave (or Ctrl+C)"),
 ]
 SCRAPING_SHORT = {
     "auto": "free engines join under 2 working API keys",
@@ -637,8 +637,10 @@ def welcome(interactive: bool = False) -> Group:
     """What the console says when it opens: two short lines."""
     return Group(
         Text.assemble(("retriever", "bold cyan"), ("  every sentence linked to its source", "dim")),
-        Text.assemble("Ask a question, or press ", ("Enter", "bold"), " for your settings and tests.") if interactive
-        else Text.assemble("Ask a question, or type ", ("guide", "bold"), " to see and change your settings."),
+        Text.assemble("Ask a question, press ", ("Enter", "bold"), " for your settings and tests, or ", ("Ctrl+C", "bold"),
+                      " to leave.") if interactive
+        else Text.assemble("Ask a question, type ", ("guide", "bold"), " to see and change your settings, or ",
+                           ("Ctrl+C", "bold"), " to leave."),
     )
 
 
@@ -657,7 +659,8 @@ def run(out: Console, session: dict[str, Any], run_question: Callable[[Settings,
     while True:
         try:
             line = out.input("\n[bold green]›[/bold green] ")
-        except (EOFError, KeyboardInterrupt):
+        except (EOFError, KeyboardInterrupt):  # Ctrl+C on every system, Ctrl+D on Linux and macOS
+            out.print()  # the shell's prompt starts on a line of its own, not after "› ^C"
             break
         if not repl.handle(line):
             break
