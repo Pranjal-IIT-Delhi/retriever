@@ -334,6 +334,8 @@ def add_sources(out: Console, targets: list[str], settings: Any) -> bool:
     out.print(f"[green]Added[/green] {escape(', '.join(targets))}: {report.summary()}", highlight=False)
     for failure in report.failed[:10]:
         out.print(f"[yellow]  could not read {escape(failure)}[/yellow]", highlight=False)
+    for path in report.empty[:10]:
+        out.print(f"[yellow]  no text in {escape(path)}[/yellow]", highlight=False)
     return True
 
 

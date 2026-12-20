@@ -161,6 +161,22 @@ def docx_to_text(data: bytes) -> tuple[str, str]:
     return "\n".join(paragraphs).strip("\n"), title
 
 
+def html_plain_text(html: str) -> str:
+    """Every piece of visible text in an HTML file, one block per line, for the files trafilatura
+    returns nothing for (a fragment such as `<p>...</p>`, a page that is mostly script)."""
+    import lxml.html
+    from lxml.etree import ParserError
+
+    try:
+        root = lxml.html.fromstring(html)
+    except (ParserError, ValueError):
+        return ""
+    for node in root.xpath("//script|//style|//noscript|//template"):
+        node.drop_tree()
+    lines = (" ".join(line.split()) for line in root.text_content().splitlines())
+    return "\n".join(line for line in lines if line)
+
+
 def read_file(path: Path, data: bytes, max_pdf_pages: int) -> FileText:
     from .fetch import html_to_text, pdf_to_text
 
@@ -172,7 +188,10 @@ def read_file(path: Path, data: bytes, max_pdf_pages: int) -> FileText:
         text, title = docx_to_text(data)
         return FileText("docx", title or path.name, text)
     if suffix in HTML_SUFFIXES:
-        text, title = html_to_text(_decode(data), file_url(str(path)))
+        html = _decode(data)
+        text, title = html_to_text(html, file_url(str(path)))
+        if not text.strip():  # a fragment, or a page trafilatura cannot parse: its plain text, not nothing
+            text = html_plain_text(html)
         return FileText("html", title or path.name, text)
     text = _normalize_lines(_decode(data))
     heading = re.search(r"^#\s+(.+)$", text, re.MULTILINE) if suffix in (".md", ".markdown") else None
@@ -195,6 +214,7 @@ class IndexReport:
     updated: int = 0
     removed: int = 0
     failed: list[str] = field(default_factory=list)
+    empty: list[str] = field(default_factory=list)  # read, but no text in them (a scanned PDF has none)
 
     @property
     def changed(self) -> int:
@@ -206,6 +226,8 @@ class IndexReport:
             parts.append(f"{self.added} new, {self.updated} changed, {self.removed} removed")
         if self.failed:
             parts.append(f"{len(self.failed)} could not be read")
+        if self.empty:
+            parts.append(f"{len(self.empty)} with no text (a scanned PDF needs OCR, which is not built yet)")
         return ", ".join(parts)
 
 
@@ -285,11 +307,13 @@ class LocalIndex:
                 seen.add(key)
                 report.files += 1
                 try:
-                    outcome = self._update_file(path, folder)
+                    outcome, empty = self._update_file(path, folder)
                 except Exception as exc:  # one unreadable file must not stop indexing
                     logger.info("could not index %s: %s", path, exc)
                     report.failed.append(f"{path} ({type(exc).__name__})")
                     continue
+                if empty:
+                    report.empty.append(key)
                 if outcome == "added":
                     report.added += 1
                 elif outcome == "updated":
@@ -322,19 +346,20 @@ class LocalIndex:
             with self._lock, self.db:
                 self._store_vectors(doc_id, vectors)
 
-    def _update_file(self, path: Path, folder: str) -> str | None:
+    def _update_file(self, path: Path, folder: str) -> tuple[str | None, bool]:
+        """("added", "updated" or None when unchanged; whether the file was read and had no text)."""
         stat = path.stat()
         key = str(path)
         with self._lock:
             row = self.db.execute("SELECT mtime, size, sha1 FROM files WHERE path = ?", (key,)).fetchone()
         if row and row[0] == stat.st_mtime and row[1] == stat.st_size:
-            return None
+            return None, False
         data = path.read_bytes()
         digest = hashlib.sha1(data).hexdigest()
         if row and row[2] == digest:  # touched but not changed
             with self._lock, self.db:
                 self.db.execute("UPDATE files SET mtime = ?, size = ? WHERE path = ?", (stat.st_mtime, stat.st_size, key))
-            return None
+            return None, False
         content = read_file(path, data, self.settings.local_max_pdf_pages)
         vectors = self._embed(content.title, content.text)  # outside the lock: searches go on meanwhile
         with self._lock, self.db:
@@ -347,7 +372,7 @@ class LocalIndex:
                 (key, folder, stat.st_mtime, stat.st_size, digest, content.kind, json.dumps(content.page_offsets),
                  cursor.lastrowid, time.time()),
             )
-        return "updated" if row else "added"
+        return ("updated" if row else "added"), not content.text.strip()
 
     def _delete(self, key: str) -> None:
         with self._lock, self.db:

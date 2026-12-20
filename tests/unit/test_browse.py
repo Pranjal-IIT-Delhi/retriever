@@ -249,3 +249,24 @@ def test_retriever_add_alone_is_a_command_and_takes_files(tree, clean_env):
 
     assert is_command(["add"]) and is_command(["add", str(tree / "budget.txt")])
     assert not is_command(["add", "salt", "to", "soup"])
+
+
+def test_html_files_trafilatura_cannot_parse_are_indexed_by_their_text_and_log_nothing(clean_env, tmp_path, caplog):
+    import logging
+
+    from retriever.local import read_file
+
+    caplog.set_level(logging.DEBUG)
+    folder = tmp_path / "saved"
+    folder.mkdir()
+    (folder / "note.html").write_text("<p>Short note about the 2026 budget.</p>", encoding="utf-8")
+    (folder / "shell.htm").write_text("<script>var a = 1;</script>", encoding="utf-8")
+    (folder / "page.html").write_text("<html><body><div>Hi</div></body></html>", encoding="utf-8")
+    note = read_file(folder / "note.html", (folder / "note.html").read_bytes(), 10)
+    assert note.text == "Short note about the 2026 budget."  # trafilatura alone returned nothing for it
+    assert read_file(folder / "page.html", (folder / "page.html").read_bytes(), 10).text == "Hi"
+    repl, out = make()
+    assert add_sources(repl.out, [str(folder)], repl.settings)
+    assert not [r for r in caplog.records if r.name.startswith("trafilatura") and r.levelno >= logging.WARNING]
+    text = " ".join(out.getvalue().split())  # lines wrap at the console's width
+    assert "1 with no text (a scanned PDF needs OCR" in text and "no text in" in text and "shell.htm" in text

@@ -37,6 +37,10 @@ from .pages import PageVerdict, needs_javascript, preview, url_key, wall_reason
 from .search import is_skipped
 
 logger = logging.getLogger("retriever.fetch")
+# trafilatura logs at ERROR for every page or file it cannot parse ("parsed tree length: 1, wrong data
+# type or not valid HTML", "empty HTML tree"), which the console printed over its own lines. An empty
+# extraction is handled where it is used: a web page counts as failed, a file falls back to its plain text.
+logging.getLogger("trafilatura").setLevel(logging.CRITICAL)
 
 
 def _clean(text: str) -> str:
