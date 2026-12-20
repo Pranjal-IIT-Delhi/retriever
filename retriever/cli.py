@@ -345,14 +345,14 @@ async def _ask_user(question: str) -> str:
     return await asyncio.to_thread(console.input, "[yellow]Your answer (Enter to skip): [/yellow]")
 
 
-async def _run_once(pipeline: ResearchPipeline, question: str, args: argparse.Namespace):
+async def _run_once(pipeline: ResearchPipeline, question: str, args: argparse.Namespace, conversation=None):
     progress = getattr(pipeline.on_event, "__self__", None)
     progress = progress if isinstance(progress, Progress) else None
     boxed = progress is not None and console.is_terminal
     if progress is not None:
         progress.question = question if boxed else ""
     try:
-        report = await pipeline.run(question)
+        report = await pipeline.run(question, conversation)
     except BaseException:
         if progress is not None:
             progress.stop()
@@ -377,6 +377,9 @@ async def _run_once(pipeline: ResearchPipeline, question: str, args: argparse.Na
                 conflicts=report.conflicts, external=report.external,
             )
             answer = Markdown(terminal_md, hyperlinks=True)
+            earlier = earlier_turns(conversation, report)
+            if earlier is not None:
+                console.print(earlier)
             if boxed:
                 parts = [*sources_part(progress.final_grids), Text("")] if progress.final_grids else []
                 stats = report.stats
@@ -390,6 +393,28 @@ async def _run_once(pipeline: ResearchPipeline, question: str, args: argparse.Na
         await asyncio.to_thread(_write, args.output, report.markdown)
         console.print(f"\n[green]Saved to {args.output}[/green]")
     return report
+
+
+EARLIER_SHOWN = 5  # earlier turns listed above a follow-up's answer
+
+
+def earlier_turns(conversation, report) -> Text | None:
+    """The conversation's earlier turns, one dim line each (question, then its answer in short),
+    above a follow-up's answer; their full answers are higher up in the terminal. None for a first question."""
+    turns = conversation.turns if conversation is not None else []
+    if turns and turns[-1].report is report:
+        turns = turns[:-1]
+    if not turns:
+        return None
+    from .conversation import cut
+
+    text = Text("Earlier in this conversation", style="dim bold")
+    if len(turns) > EARLIER_SHOWN:
+        text.append(f" ({len(turns) - EARLIER_SHOWN} more above)", style="dim")
+    for n, turn in enumerate(turns[-EARLIER_SHOWN:], len(turns) - min(EARLIER_SHOWN, len(turns)) + 1):
+        text.append(f"\n {n}. {cut(turn.question, 14)}", style="dim")
+        text.append(f"  → {cut(turn.answer, 18)}", style="dim italic")
+    return text
 
 
 def _write(path: str, text: str) -> None:
@@ -457,13 +482,13 @@ def _ask(argv: list[str]) -> None:
 
     held: dict = {"key": None, "pipeline": None}
 
-    def run_question(settings, question: str):
+    def run_question(settings, question: str, conversation=None):
         """One question in the console. The pipeline (and the model it found) is kept until a setting changes."""
         key = settings.model_dump_json()
         if held["key"] != key:
             held["key"], held["pipeline"] = key, make_pipeline(settings)
         try:
-            return asyncio.run(_run_once(held["pipeline"], question, args))
+            return asyncio.run(_run_once(held["pipeline"], question, args, conversation))
         except (NoModelServer, NoFolders) as exc:
             console.print(f"[red]{exc}[/red]", highlight=False)
         except KeyboardInterrupt:

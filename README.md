@@ -110,6 +110,15 @@ RETRIEVER_FALLBACK_LLM_API_KEY=...
 
 Turn it on or off with the menu's "model fallback" row (or `RETRIEVER_MODEL_FALLBACK=false`) without removing those lines.
 
+## Follow-up questions
+
+In the console (`retriever`) and the web page (`retriever web`), ask a follow-up the way you would
+in a chat: "when was it built?", "shorter please", "and the other one?". One small model call
+rewrites it to stand alone and decides whether it needs a new search; a shorter or reworded answer
+comes from the facts already verified, with no search. Every statement is still cited from a source.
+The model's input stays the same size however long the conversation runs. Type `new` (or press
+"New conversation") to start over; `RETRIEVER_FOLLOW_UPS=false` makes every question stand alone.
+
 ## Your own files
 
 ```bash

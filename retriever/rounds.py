@@ -63,6 +63,7 @@ from .models import (
 from .pages import mark_used, read_pages
 from .prompts import (
     BLOCKED_SITES,
+    ROUND_CARRIED,
     ROUND_CONFLICTS_STEP,
     ROUND_FILES_ONLY,
     ROUND_QUOTE_FACTS,
@@ -94,10 +95,13 @@ class Shown:
     # S id -> site; ids run on through the run, and every round lists them all again
     sites: dict[str, SiteRef] = field(default_factory=dict)
     site_ids: int = 0  # S ids given out so far (a site read in a later round leaves the list, not its id)
+    earlier_turns: bool = False  # `read` starts with the pages earlier turns of a conversation read
+    fresh: dict[str, dict[str, Document]] = field(default_factory=dict)  # the pages this run read, by kind
 
     def end_round(self) -> None:
         for what, docs in self.reading.items():
             self.read.setdefault(what, {}).update(docs)
+            self.fresh.setdefault(what, {}).update(docs)
         self.reading = {}
 
     def keys(self) -> set[tuple[str, int]]:
@@ -176,7 +180,8 @@ async def _passages(ctx, tools, unit: str, question: str, queries: list[str], sh
     focus = " ".join([question, *queries])
     model_query = question if s.rerank_query == "question" else focus
     hits = await choose_pages(ctx, model_query, list(hit_lists))
-    earlier = dict(shown.read.get(what, {})) if follow_up and s.rerank_earlier_pages else {}
+    earlier = (dict(shown.read.get(what, {})) if (follow_up or shown.earlier_turns) and s.rerank_earlier_pages
+               else {})
     if not hits and not earlier:
         finding.status, finding.note = "no_pages", "search returned nothing" if what == "pages" else "no matching files"
         return []
@@ -300,7 +305,7 @@ def keep_facts(ctx: RunContext, facts: list[RoundFact] | list[RoundSentenceFact]
         finding = findings.get(shown.unit[pid])
         if finding is not None and registered.id not in finding.claim_ids:
             finding.claim_ids.append(registered.id)
-    ctx.stats.claims_verified = len(ctx.claims)
+    ctx.stats.claims_verified = len(ctx.claims) - ctx.stats.facts_carried
     return kept
 
 
@@ -418,9 +423,15 @@ def passages_text(passages: list[Passage], sentences: bool = False) -> str:
                        for p in passages)
 
 
-async def run_rounds(ctx: RunContext, llm, tools, local=None) -> RoundsResult:
+async def run_rounds(ctx: RunContext, llm, tools, local=None,
+                     earlier_pages: dict[str, dict[str, Document]] | None = None) -> RoundsResult:
+    """`earlier_pages`, in a follow-up question of a conversation: the pages its earlier turns read
+    (conversation.py), by kind; round 1 chooses passages from them as well as from its own pages."""
     s = ctx.settings
     shown = Shown()
+    if earlier_pages:
+        shown.read = {kind: dict(docs) for kind, docs in earlier_pages.items()}
+        shown.earlier_turns = True
     result = RoundsResult(draft=None, assumption="", shown=shown)
     by_sentence = s.round_citations == "sentence"
     system = ROUND_SYSTEM.format(
@@ -431,6 +442,8 @@ async def run_rounds(ctx: RunContext, llm, tools, local=None) -> RoundsResult:
     files_only = local is not None and s.sources == "local"
     if checking:
         system += ROUND_CONFLICTS_STEP + (ROUND_FILES_ONLY if files_only else "")
+    if ctx.stats.facts_carried:
+        system += ROUND_CARRIED
     steps = [("R1", ctx.question)]
     for n in range(1, s.max_rounds + 1):
         for unit, question in steps:

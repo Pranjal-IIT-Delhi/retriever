@@ -53,7 +53,7 @@ def drawn(b: Browser) -> str:
 
 def make() -> tuple[Repl, io.StringIO]:
     buffer = io.StringIO()
-    return Repl(Console(file=buffer, width=120, color_system=None), run_question=lambda s, q: None), buffer
+    return Repl(Console(file=buffer, width=120, color_system=None), run_question=lambda s, q, c=None: None), buffer
 
 
 def test_a_folder_lists_folders_first_then_readable_files_and_hides_the_rest(tree):

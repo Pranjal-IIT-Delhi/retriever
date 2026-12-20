@@ -133,7 +133,7 @@ def test_the_menu_shows_cross_check_under_sources_only_while_files_are_searched(
         if key.startswith("RETRIEVER_"):
             monkeypatch.delenv(key)
     monkeypatch.setenv("RETRIEVER_CONFIG_DIR", str(tmp_path / "cfg"))
-    repl = Repl(Console(file=io.StringIO(), width=120, color_system=None), run_question=lambda s, q: None)
+    repl = Repl(Console(file=io.StringIO(), width=120, color_system=None), run_question=lambda s, q, c=None: None)
     m = Menu(repl)
     keys = [row.key for row in m.rows]
     assert keys[keys.index("sources") + 1] == "cross_check"

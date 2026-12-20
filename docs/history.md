@@ -1778,3 +1778,11 @@ Phase 9 was marked done by the owner's decision, its measurements (planted contr
 cited from files) left for a main-model run. Phase 10: the fallback model, set in .env and switched
 from the menu; one plain call per unanswered part, shown apart as "From an external model, not
 checked against a source", never cited or counted as verified. No model was run for either.
+
+## 2026-12-20: Phase 12 built
+
+Follow-up questions as agreed: a memory of fixed size (3 turns of question and 25-word answer, a
+100-word summary of the rest), one small call that rewrites the follow-up and decides search,
+rework or answered, the top 8 verified facts carried by the cross-encoder's rank, and the pages of
+the last 3 turns cached for the passage choice. Citation numbers restart each answer; the memory
+lasts one session. Tested offline with a mocked model only: no model was run for it.

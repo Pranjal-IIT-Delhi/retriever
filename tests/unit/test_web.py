@@ -63,7 +63,7 @@ def test_ask_streams_a_failure_event_when_no_model(server, monkeypatch):
         def __init__(self, *args, **kwargs):
             pass
 
-        async def run(self, question):
+        async def run(self, question, conversation=None):
             raise NoModelServer("No language model found.")
 
     monkeypatch.setattr(web, "ResearchPipeline", Broken)

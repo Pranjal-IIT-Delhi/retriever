@@ -164,7 +164,7 @@ def test_the_menu_row_turns_it_on_and_off_and_says_when_no_model_is_set(tmp_path
         if key.startswith("RETRIEVER_"):
             monkeypatch.delenv(key)
     monkeypatch.setenv("RETRIEVER_CONFIG_DIR", str(tmp_path / "cfg"))
-    repl = Repl(Console(file=io.StringIO(), width=120, color_system=None), run_question=lambda s, q: None)
+    repl = Repl(Console(file=io.StringIO(), width=120, color_system=None), run_question=lambda s, q, c=None: None)
     m = Menu(repl)
     keys = [row.key for row in m.rows]
     assert keys[keys.index("llm_model") + 1] == "model_fallback"

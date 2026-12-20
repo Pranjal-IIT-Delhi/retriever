@@ -268,6 +268,21 @@ class RoundReply(ModelReply):
         "and a fact from a web page that cannot both be true; usually empty")
 
 
+class FollowUpReply(ModelReply):
+    """A follow-up question (conversation.py): rewritten to stand alone, and what it needs."""
+
+    question: str = Field(description="The new question rewritten to stand alone: every 'it', 'that one', 'they' "
+                          "replaced by what it means in the conversation, names spelled out")
+    action: Literal["search", "rework", "answered"] = Field(
+        description="rework: change the last answer itself (shorter, another form, explain a point) and ask nothing "
+        "new; answered: the facts listed fully answer the new question; search: anything else")
+    answer: AnswerDraft | None = Field(
+        default=None, description="For rework and answered only: the answer, each item citing in `claims` the C ids "
+        "of the facts it relies on; null for search")
+    summary: str = Field(default="", description="Only when asked: the summary of older turns, rewritten to cover "
+                         "the turn marked (leaving), at most 100 words; otherwise empty")
+
+
 class RoundConflict(BaseModel):
     """Rounds mode with cross_check: a fact from the user's files and a fact from a web page that
     cannot both be true, as the model names them; code keeps the pair only when both quotes were found."""
@@ -448,6 +463,8 @@ class RunStats(BaseModel):
     stages: dict[str, StageTokens] = Field(default_factory=dict, description="Model use per stage")
     llm_calls: int = 0
     fallback_calls: int = Field(default=0, description="Plain calls to the fallback model (not in llm_calls)")
+    facts_carried: int = Field(default=0, description="Facts verified earlier in the conversation and carried into "
+                               "this follow-up (not in claims_verified)")
     prompt_tokens: int = Field(default=0, description="Input tokens of every model call")
     completion_tokens: int = Field(
         default=0, description="Output tokens of every model call, hidden reasoning included; kept apart from input "
@@ -539,3 +556,6 @@ class Report(BaseModel):
         default_factory=list, description="The fallback model's answers to parts no source answered; never "
         "citations, never verified"
     )
+    asked: str = Field(default="", description="The question as researched: a follow-up rewritten to stand alone")
+    follow_up: str = Field(default="", description="A follow-up's note under the heading: how it was read and "
+                           "whether it was searched")

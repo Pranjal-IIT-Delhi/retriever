@@ -164,6 +164,25 @@ class Settings(BaseSettings):
     fallback_llm_model: str = Field(default="", description="The fallback model's name at that server")
     fallback_llm_api_key: str = Field(default="", description="The fallback model's key; keep it in .env, never in git")
     fallback_max_calls: int = Field(default=3, ge=1, description="At most this many fallback calls a question")
+    # --- Follow-up questions (Phase 12): a conversation in the console and `retriever web` ---
+    follow_ups: bool = Field(
+        default=True,
+        description="yes: a question asked after an answer is a follow-up: one small model call rewrites it to "
+        "stand alone and decides whether it needs a search, reworks the last answer, or is answered by facts the "
+        "conversation already verified; no: every question stands alone",
+    )
+    carried_facts: int = Field(
+        default=8, ge=0, le=30,
+        description="A follow-up carries at most this many facts verified earlier in the conversation, the ones the "
+        "cross-encoder ranks highest against it",
+    )
+    page_cache_turns: int = Field(
+        default=3, ge=0, le=20,
+        description="Pages read in the last this many turns stay in memory; a follow-up chooses its passages from "
+        "them as well as from its own search's pages",
+    )
+    page_cache_pages: int = Field(default=60, ge=0, le=1000,
+                                  description="At most this many pages in that cache, oldest dropped first")
     llm_model: str = Field(default="", description="Empty: use the first chat model the server offers. Picked in "
                            "the console's menu (or `retriever config set llm_model NAME`) and read from the config "
                            "file only: RETRIEVER_LLM_MODEL in ./.env or the environment is ignored")

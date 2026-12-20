@@ -32,7 +32,7 @@ def clean_env(tmp_path, monkeypatch):
 
 def make() -> tuple[Repl, io.StringIO]:
     buffer = io.StringIO()
-    return Repl(Console(file=buffer, width=120, color_system=None), run_question=lambda s, q: None), buffer
+    return Repl(Console(file=buffer, width=120, color_system=None), run_question=lambda s, q, c=None: None), buffer
 
 
 LABEL_END = 3 + max(len(label) for label, _, _ in menu.ROWS)  # the label column: the pointer, then the longest label

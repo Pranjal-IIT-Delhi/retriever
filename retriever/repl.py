@@ -10,6 +10,10 @@ A line is a command only when its first word is a command and the rest has that 
 file name...), and it does not end with "?". Anything else is a question: "set theory in one
 paragraph" and "mode of transport in Delhi?" are researched. `ask` in front forces a question.
 
+A question asked after an answer is a follow-up in one conversation (conversation.py): "when was it
+built?" is read with the questions before it. `new` starts a new conversation; the conversation
+lasts for the session only.
+
 `test` lists the question sets in evals/ and `test NAME` runs one with the live board and the one
 report every run ends in (suites.py).
 
@@ -50,6 +54,7 @@ CHANGE = [
 ]
 MORE = [
     ("guide", "the menu: pick settings and tests with the arrow keys"),
+    ("new", "start a new conversation: the questions before are forgotten"),
     ("commands", "this list"),
     ("test [SET] [N]", "run a question set with the live grid, then its report"),
     ("settings [WORD]", "every setting (or those whose name holds WORD)"),
@@ -71,7 +76,7 @@ SCRAPING_SHORT = {
     "on": "free engines first, API keys as the fallback",
     "off": "API keys and Wikipedia only, no scraping",
 }
-ALONE = {"guide", "help", "menu", "commands", "save", "providers", "folders", "doctor", "config", "quit", "exit", "q", "?"}
+ALONE = {"guide", "help", "menu", "commands", "new", "save", "providers", "folders", "doctor", "config", "quit", "exit", "q", "?"}
 WORDS = sorted(ALONE | set(SHORTCUTS) | {"settings", "show", "get", "set", "reset", "unset", "write", "ask", "test", "tests",
                                        "mock", "paid_search", "add", "remove"})
 COMMANDS = WORDS  # Tab completion
@@ -170,8 +175,11 @@ class Repl:
     """One console session: the settings changed in it, the last answer, and the commands."""
 
     def __init__(self, out: Console, session: dict[str, Any] | None = None,
-                 run_question: Callable[[Settings, str], Any] | None = None) -> None:
+                 run_question: Callable[[Settings, str, Any], Any] | None = None) -> None:
+        from .conversation import Conversation
+
         self.out = out
+        self.conversation = Conversation()  # this session's questions and answers, for follow-ups
         self.session: dict[str, Any] = dict(session or {})
         self.run_question = run_question
         self.last_report = None
@@ -211,7 +219,7 @@ class Repl:
         if self.run_question is None:
             self.say("Questions cannot be run here.", "yellow")
             return
-        report = self.run_question(self.settings, question)
+        report = self.run_question(self.settings, question, self.conversation)
         if report is not None:
             self.last_report = report
 
@@ -322,6 +330,12 @@ class Repl:
 
     def cmd_guide(self, rest: list[str]) -> None:
         self.cmd_menu(rest)
+
+    def cmd_new(self, rest: list[str]) -> None:
+        had = len(self.conversation.turns)
+        self.conversation.clear()
+        self.say("New conversation: the next question starts fresh." if had else "Nothing to forget yet: no question "
+                 "asked.", "green" if had else "")
 
     def cmd_commands(self, rest: list[str]) -> None:
         self.out.print(guide_view(self.settings, self.session))
@@ -727,7 +741,7 @@ def welcome(interactive: bool = False) -> Group:
     )
 
 
-def run(out: Console, session: dict[str, Any], run_question: Callable[[Settings, str], Any]) -> None:
+def run(out: Console, session: dict[str, Any], run_question: Callable[[Settings, str, Any], Any]) -> None:
     """The console loop, until quit, Ctrl+D or Ctrl+C."""
     from .menu import can_open
 

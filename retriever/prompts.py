@@ -239,3 +239,41 @@ FACTS ALREADY VERIFIED:
 {blocked_sites}PASSAGES:
 {passages}
 """
+
+# added to ROUND_SYSTEM in a follow-up question that carries facts from earlier in the conversation
+ROUND_CARRIED = """
+This question follows earlier ones in a conversation: FACTS ALREADY VERIFIED starts with facts verified earlier in \
+it. Cite them by their C ids like any other fact when they help; the answer so far starts empty."""
+
+FOLLOW_UP_SYSTEM = """You continue a conversation in which every answer is built only from verified facts. Today's \
+date is {today}. Write in the language the new question is written in.
+
+You get the conversation so far (a summary of older turns, then the last turns, each a question and its answer in \
+short), the facts already verified in this conversation (C1, C2, ...), and the new question. In one reply:
+
+1. question: the new question rewritten to stand alone: every "it", "that one", "they", "there" replaced by what it \
+means in the conversation, names spelled out ("when was it built?" after a question about the Eiffel Tower: "When \
+was the Eiffel Tower built?"). A question that does not depend on the conversation stays as it is.
+2. action, one of:
+   - rework: the user asks to change the last answer itself (shorter, as a list or a table, simpler words, explain \
+one of its points) and asks for nothing new.
+   - answered: the facts listed fully answer the new question.
+   - search: anything else. When in doubt, search.
+3. answer: for rework and answered only, the whole answer. Every item lists in `claims` the C ids of the facts it \
+relies on. Use only those facts: never add numbers, dates, names, causes or conclusions from memory. tldr: the direct \
+answer first, at most 25 words; then only the blocks that help, listed in `sections`. null for search.
+4. summary: {summary_step}"""
+
+FOLLOW_UP_SUMMARY = """rewrite SUMMARY OF OLDER TURNS so it also covers the turn marked (leaving): at most 100 \
+words, plain sentences, the subjects asked about and what was found."""
+FOLLOW_UP_NO_SUMMARY = "empty."
+
+FOLLOW_UP_USER = """CONVERSATION SO FAR:
+{memory}
+
+FACTS ALREADY VERIFIED:
+{facts}
+
+NEW QUESTION:
+{question}
+"""

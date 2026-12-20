@@ -29,7 +29,7 @@ def make(questions: list | None = None) -> tuple[Repl, io.StringIO]:
     buffer = io.StringIO()
     out = Console(file=buffer, width=200, color_system=None)
 
-    def run_question(settings, question):
+    def run_question(settings, question, conversation=None):
         questions.append((settings, question))
         return SimpleNamespace(markdown=f"# {question}\n\nAn answer.\n")
 

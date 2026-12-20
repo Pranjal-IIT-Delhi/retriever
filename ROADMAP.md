@@ -720,11 +720,41 @@ A blind side-by-side on 100 questions against saved Google AI Overviews, judged 
 judge model from another family; the same citation check on both. Done when the numbers are good
 enough to publish.
 
-### 12. Follow-up questions (not done)
+### 12. Follow-up questions (built, 2026-12-20; not run with a model yet)
 
 A conversation's memory is its verified facts and a short summary. A follow-up is rewritten as a
 standalone question, answered from known facts where they suffice, and researched only for the
-gap.
+gap. The model's input stays the same size however long the conversation runs; a new statement is
+still cited from a source, or shown under the fallback's "not checked" label.
+
+Built (`retriever/conversation.py`, tests in `tests/unit/test_conversation.py`):
+- **Memory, fixed in size**: the last 3 turns as the question and the answer cut to 25 words; the
+  older turns in one summary of at most 100 words, rewritten by the follow-up call as a turn leaves
+  the window (cut by code if longer; without a reply, the leaving turn's words are added and the
+  oldest cut). Full answers are shown to the user, never sent to the model again.
+- **One small call first** (`FollowUpReply`, stage "follow-up"): the memory, the facts shown and the
+  new question; it returns the question rewritten to stand alone and `search`, `rework` or
+  `answered`. Rework and answered write their answer in the same reply, citing the facts shown;
+  that answer is checked as any answer, and one that cites none of them searches after all. A
+  failed call searches the last question and the new one together. Not a regex or word rule.
+- **Carried facts**: every verified fact stays in memory; the cross-encoder ranks them against the
+  rewritten question and the top `carried_facts` (8) go into FACTS ALREADY VERIFIED, as this
+  turn's C ids. The answer so far starts empty. A rework is shown the last answer's own facts first.
+- **Page cache**: the pages read in the last `page_cache_turns` (3) turns, at most
+  `page_cache_pages` (60), oldest dropped first; never in a prompt. Round 1 of a follow-up chooses
+  its passages from them as well as from its own search's pages (`rerank_earlier_pages` across the
+  conversation).
+- **Cost**: one small call a follow-up, plus a normal run when it searches. The test of 20 turns:
+  the follow-up call's input grows while the facts fill their 8 slots (to turn 9), then stays within
+  40 characters to turn 20, under 1,700 characters; round 1's carried facts never pass 8.
+- **The user's side**: the console lists the earlier turns (question and short answer) above a
+  follow-up's answer and stays open; `new` starts over. `retriever web` keeps one conversation per
+  open page, folds earlier answers above the new one, keeps the input open and has a "New
+  conversation" button. A follow-up's answer says how it was read ("searched as: ...") or that it
+  came from facts verified earlier, with no new search. `follow_ups` no: every question stands alone.
+- **Decided**: citation numbers restart with each answer (each answer lists its own sources); the
+  memory lasts one session; no streaming of the answer yet. Plan mode gets the rewritten question
+  and rework/answered, not the carried facts or the page cache.
 
 ### 13. Reach (not done)
 
@@ -756,7 +786,7 @@ link to their source sentence.
 - [x] 9. Your folders (done 2026-12-20; measurements later)
 - [x] 10. Fallback model (done 2026-12-20)
 - [ ] 11. Proof against Google
-- [ ] 12. Follow-up questions
+- [ ] 12. Follow-up questions (built 2026-12-20; waits for a model run)
 - [ ] 13. Reach
 - [ ] 14. Teaching mode
 

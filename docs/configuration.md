@@ -103,6 +103,10 @@ A sub-question here is, in plan mode, each item of the plan; in rounds mode, the
 | `fallback_llm_model` | empty | The fallback model's name there |
 | `fallback_llm_api_key` | empty | Its key: keep it in `.env`, which git ignores |
 | `fallback_max_calls` | 3 | At most this many fallback calls a question |
+| `follow_ups` | `true` | In the console and `retriever web`, a question asked after an answer is a follow-up: one small model call rewrites it to stand alone ("when was it built?" becomes "When was the Eiffel Tower built?") and decides whether it needs a search, reworks the last answer, or is answered by facts the conversation already verified. `new` in the console, or "New conversation" on the page, starts over. `false`: every question stands alone |
+| `carried_facts` | 8 | A follow-up carries at most this many facts verified earlier in the conversation, those the cross-encoder ranks highest against it (with the reranker off, the newest) |
+| `page_cache_turns` | 3 | Pages read in the last this many turns stay in memory, never in a prompt; a follow-up chooses its passages from them as well as from its own search's pages |
+| `page_cache_pages` | 60 | At most this many pages in that cache, the oldest dropped first |
 | `llm_concurrency` | 4 | Model calls in flight at once (raise it for vLLM; Ollama serves `OLLAMA_NUM_PARALLEL` at a time) |
 | `llm_timeout` | 180 | Seconds per model call |
 | `llm_rate_limit_wait` | 300 | When the provider rate-limits (HTTP 429), all calls to it wait as long as it asks; this is the most one call will wait in total before giving up (for example when a daily quota is used up) |

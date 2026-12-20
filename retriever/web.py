@@ -4,20 +4,27 @@ Uses only the Python standard library. The server listens on 127.0.0.1, checks t
 header (so other websites cannot reach it through DNS tricks) and requires a random token
 that is embedded in the page it serves, so only that page can start research.
 Progress is streamed with server-sent events; the answer is rendered server-side.
+
+Each open page is one conversation (conversation.py): a question asked after an answer is a
+follow-up, earlier answers fold up above the new one, and "New conversation" starts over. The
+conversations live in the server's memory only.
 """
 
 from __future__ import annotations
 
 import asyncio
 import json
+import re
 import secrets
 import threading
 import webbrowser
+from collections import OrderedDict
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlsplit
 
 from .checklist import summary as checklist_summary
 from .config import load_settings
+from .conversation import Conversation
 from .endpoint import NoModelServer
 from .pipeline import ResearchPipeline
 from .render import render_html, render_passages_html
@@ -63,14 +70,16 @@ details{margin:16px 0;border:1px solid var(--line);border-radius:10px;padding:8p
 .card.read .st,.card.used .st{color:#15803d}.card.blocked{border-color:#c2412d}.card.blocked .st{color:#c2412d}
 .card.duplicate,.card.short,.card.failed,.card.skipped,.card.not-needed{opacity:.6}
 [hidden]{display:none!important}.tools{display:flex;gap:8px;margin-top:16px}.tools button{background:var(--card);color:var(--fg);border-color:var(--line);font-size:14px;padding:6px 12px}
-.error{color:#c2412d}
+.error{color:#c2412d}#history details{margin:8px 0}#history summary{font-weight:500}
+#history summary .short{color:var(--muted);font-weight:400}.tools .new{margin-left:auto}
 </style></head><body><main>
 <div class="brand">retriever <span>&middot; answers backed by verified quotes</span></div>
 <form id="f"><input type="text" id="q" placeholder="Ask a question" autofocus required>
 <select id="budget" title="How much the model may do"><option value="small">Small</option><option value="standard" selected>Standard</option><option value="large">Large</option></select>
 <button id="go">Ask</button></form>
-<div id="plan"></div><div id="pages"></div><div id="progress"></div><div id="answer"></div>
-<div class="tools" id="tools" hidden><button id="copy">Copy Markdown</button><button id="save">Save .md</button></div>
+<div id="history"></div><div id="plan"></div><div id="pages"></div><div id="progress"></div><div id="answer"></div>
+<div class="tools" id="tools" hidden><button id="copy">Copy Markdown</button><button id="save">Save .md</button>
+<button id="new" class="new" title="Forget the questions before: the next one starts fresh">New conversation</button></div>
 </main><script>
 const TOKEN = "__TOKEN__";
 const f = document.getElementById('f'), q = document.getElementById('q'), go = document.getElementById('go');
@@ -132,13 +141,23 @@ function drawPages(folded) {
   const det = document.createElement('details'), sum = document.createElement('summary');
   sum.textContent = 'Pages: ' + gridSummary(all); det.append(sum, ...boxes); pagesBox.replaceChildren(det);
 }
-let markdown = '';
+let markdown = '', asked = '', short = '';
+const history = document.getElementById('history');
+const newId = () => Math.random().toString(36).slice(2) + Date.now().toString(36);
+let conv = newId();
+function fold() {  // the last answer folds up above the next one; it is not sent to the model again
+  if (!answer.innerHTML.trim() || !asked) return;
+  const box = document.createElement('details'), sum = document.createElement('summary'), body = document.createElement('div');
+  sum.textContent = asked; if (short) { const s = document.createElement('span'); s.className = 'short'; s.textContent = ' — ' + short; sum.append(s); }
+  body.innerHTML = answer.innerHTML; box.append(sum, body); history.append(box);
+}
 f.addEventListener('submit', (e) => {
   e.preventDefault();
   const question = q.value.trim(); if (!question) return;
+  fold(); asked = question; short = '';
   go.disabled = true; answer.innerHTML = ''; tools.hidden = true; plan.replaceChildren(); progress.textContent = 'Starting...';
   grids = {}; pagesBox.replaceChildren();
-  const params = new URLSearchParams({q: question, budget: document.getElementById('budget').value, token: TOKEN});
+  const params = new URLSearchParams({q: question, budget: document.getElementById('budget').value, token: TOKEN, c: conv});
   const es = new EventSource('/api/ask?' + params);
   es.addEventListener('progress', (ev) => {
     const data = JSON.parse(ev.data);
@@ -147,7 +166,8 @@ f.addEventListener('submit', (e) => {
     else if (data.kind !== 'plan') progress.textContent = data.message;
   });
   es.addEventListener('answer', (ev) => {
-    const data = JSON.parse(ev.data); answer.innerHTML = data.html; markdown = data.markdown;
+    const data = JSON.parse(ev.data); answer.innerHTML = data.html; markdown = data.markdown; short = data.short || '';
+    q.value = ''; q.placeholder = 'Ask a follow-up, or anything else'; q.focus();
     if (data.checklist.length) {  // collapse the checklist to one line once the answer is shown
       const box = document.createElement('details'), sum = document.createElement('summary');
       sum.textContent = data.checklist_summary; box.append(sum, checklist(data.checklist)); plan.replaceChildren(box);
@@ -161,6 +181,10 @@ f.addEventListener('submit', (e) => {
   });
   es.onerror = () => { if (go.disabled) { progress.textContent = 'Connection lost.'; go.disabled = false; } es.close(); };
 });
+document.getElementById('new').onclick = () => {
+  conv = newId(); history.replaceChildren(); answer.innerHTML = ''; plan.replaceChildren(); pagesBox.replaceChildren();
+  tools.hidden = true; asked = ''; q.placeholder = 'Ask a question'; q.focus();
+};
 document.getElementById('copy').onclick = () => navigator.clipboard.writeText(markdown);
 document.getElementById('save').onclick = () => {
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([markdown], {type: 'text/markdown'}));
@@ -204,10 +228,11 @@ class _Handler(BaseHTTPRequestHandler):
                 return
             question = params.get("q", "").strip()[:2000]
             budget = params.get("budget", "")
-            if not question or budget not in ("", "small", "standard", "large"):
+            conv = params.get("c", "")
+            if not question or budget not in ("", "small", "standard", "large") or not CONVERSATION_ID.fullmatch(conv):
                 self._send(400, "bad request")
                 return
-            self._stream_answer(question, budget or None)
+            self._stream_answer(question, budget or None, self.server.conversation(conv) if conv else None)
         else:
             self._send(404, "not found")
 
@@ -215,7 +240,7 @@ class _Handler(BaseHTTPRequestHandler):
         self.wfile.write(f"event: {name}\ndata: {json.dumps(payload)}\n\n".encode())
         self.wfile.flush()
 
-    def _stream_answer(self, question: str, budget: str | None) -> None:
+    def _stream_answer(self, question: str, budget: str | None, conversation: Conversation | None = None) -> None:
         self.send_response(200)
         self.send_header("Content-Type", "text/event-stream")
         self.send_header("Cache-Control", "no-cache")
@@ -229,22 +254,28 @@ class _Handler(BaseHTTPRequestHandler):
 
         try:
             settings = self.server.settings_factory(budget)
-            report = asyncio.run(ResearchPipeline(settings, on_event=on_event).run(question))
+            report = asyncio.run(ResearchPipeline(settings, on_event=on_event).run(question, conversation))
             if settings.mock_llm:
                 body = render_passages_html(report.question, report.passages, report.stats)
             else:
                 body = render_html(report.question, report.draft, {c.id: c for c in report.claims},
                                    report.findings, report.stats, report.notices, report.remarks,
-                                   report.conflicts, report.external)
+                                   report.conflicts, report.external, report.follow_up)
             items = [i.model_dump() for i in report.checklist]
+            turns = conversation.turns if conversation is not None else []
+            short = turns[-1].answer if turns and turns[-1].report is report else ""
             self._event("answer", {"html": body, "markdown": report.markdown, "checklist": items,
-                                   "checklist_summary": checklist_summary(report.checklist)})
+                                   "checklist_summary": checklist_summary(report.checklist), "short": short})
         except NoModelServer as exc:
             self._event("failure", {"message": str(exc)})
         except OSError:
             pass
         except Exception as exc:  # report, do not crash the server
             self._event("failure", {"message": f"{type(exc).__name__}: {exc}"})
+
+
+CONVERSATION_ID = re.compile(r"[A-Za-z0-9]{0,40}")
+CONVERSATIONS_KEPT = 20  # open pages remembered; the oldest conversation is forgotten past this
 
 
 class ResearchServer(ThreadingHTTPServer):
@@ -254,6 +285,17 @@ class ResearchServer(ThreadingHTTPServer):
         super().__init__(("127.0.0.1", port), _Handler)
         self.token = secrets.token_urlsafe(24)
         self.settings_factory = settings_factory or (lambda budget: load_settings(budget=budget))
+        self.conversations: OrderedDict[str, Conversation] = OrderedDict()
+        self._lock = threading.Lock()
+
+    def conversation(self, key: str) -> Conversation:
+        """The page's conversation, made on its first question; in memory only."""
+        with self._lock:
+            found = self.conversations.pop(key, None) or Conversation()
+            self.conversations[key] = found
+            while len(self.conversations) > CONVERSATIONS_KEPT:
+                self.conversations.popitem(last=False)
+            return found
 
 
 def serve(port: int = 8765, open_browser: bool = True) -> None:
