@@ -25,7 +25,9 @@ import logging
 import re
 import time
 from collections import Counter
+from collections.abc import Callable
 from dataclasses import dataclass, field
+from typing import Any
 from urllib.parse import quote
 
 import httpx
@@ -104,7 +106,9 @@ def page_genre(html: str) -> str:
     return ""
 
 
-def pdf_to_text(data: bytes, max_pages: int) -> tuple[str, list[int]]:
+def pdf_to_text(data: bytes, max_pages: int, ocr: Callable[[Any], str] | None = None) -> tuple[str, list[int]]:
+    """The text layer of each page, pages joined by a blank line, and where each page starts. With
+    `ocr` (your files only, local.ocr_image), a page with no text layer, a scan, is rendered and read by it."""
     import pypdfium2 as pdfium
 
     pdf = pdfium.PdfDocument(data)
@@ -117,6 +121,8 @@ def pdf_to_text(data: bytes, max_pages: int) -> tuple[str, list[int]]:
             textpage = page.get_textpage()
             try:
                 page_text = _clean(textpage.get_text_range())
+                if ocr is not None and not page_text.strip():
+                    page_text = _clean(ocr(page.render(scale=2).to_numpy()))  # BGR, as OCR takes it
             finally:
                 textpage.close()
                 page.close()

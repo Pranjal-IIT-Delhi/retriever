@@ -34,6 +34,7 @@ from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
 from functools import cached_property
 from pathlib import Path
+from typing import Any
 from urllib.parse import urlsplit
 from urllib.request import url2pathname
 
@@ -46,9 +47,27 @@ from .semantic import RRF_K, Embedder, chunks, load_embedder
 
 logger = logging.getLogger("retriever.local")
 
-TEXT_SUFFIXES = {".txt", ".text", ".md", ".markdown", ".rst", ".org", ".tex"}
+TEXT_SUFFIXES = {".txt", ".text", ".md", ".markdown", ".rst", ".org", ".tex", ".csv", ".tsv"}
 HTML_SUFFIXES = {".html", ".htm"}
-SUPPORTED = TEXT_SUFFIXES | HTML_SUFFIXES | {".pdf", ".docx"}
+OFFICE_SUFFIXES = {".pptx", ".xlsx", ".xls", ".epub"}  # through MarkItDown (the formats extra)
+IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".tif", ".tiff", ".bmp", ".webp"}  # through RapidOCR (the ocr extra)
+
+
+def installed(module: str) -> bool:
+    import importlib.util
+
+    return importlib.util.find_spec(module) is not None
+
+
+def supported_suffixes(office: bool | None = None, ocr: bool | None = None) -> set[str]:
+    """The kinds of file read: the base ones, office files with MarkItDown installed, pictures with RapidOCR."""
+    office = installed("markitdown") if office is None else office
+    ocr = installed("rapidocr") if ocr is None else ocr
+    return TEXT_SUFFIXES | HTML_SUFFIXES | {".pdf", ".docx"} | (OFFICE_SUFFIXES if office else set()) | (
+        IMAGE_SUFFIXES if ocr else set())
+
+
+SUPPORTED = supported_suffixes()
 SKIP_DIRS = {"node_modules", "__pycache__", "site-packages", "venv", "env", "dist", "build", "target"}
 
 
@@ -113,7 +132,7 @@ def iter_files(folder: str, max_bytes: int) -> Iterator[Path]:
 
 @dataclass
 class FileText:
-    kind: str  # "text", "html", "pdf" or "docx"
+    kind: str  # "text", "html", "pdf", "docx", "office" or "image"
     title: str
     text: str
     page_offsets: list[int] = field(default_factory=list)
@@ -177,13 +196,49 @@ def html_plain_text(html: str) -> str:
     return "\n".join(line for line in lines if line)
 
 
-def read_file(path: Path, data: bytes, max_pdf_pages: int) -> FileText:
+_OCR: dict[str, Any] = {}
+_OCR_LOCK = threading.Lock()
+
+
+def ocr_image(image: Any) -> str:
+    """The text RapidOCR reads in a picture (a rendered page as a numpy array, or a file's bytes), one line per text box;
+    "" when RapidOCR is not installed. One engine, loaded once, used by one thread at a time."""
+    if not installed("rapidocr"):
+        return ""
+    with _OCR_LOCK:
+        if "engine" not in _OCR:
+            import logging as _logging
+
+            from rapidocr import RapidOCR
+
+            _logging.getLogger("RapidOCR").setLevel(_logging.WARNING)
+            _OCR["engine"] = RapidOCR()
+        result = _OCR["engine"](image)
+    return "\n".join(t for t in (result.txts or ()) if t.strip())
+
+
+def office_to_text(path: Path) -> tuple[str, str]:
+    """(text, title) of a PowerPoint, Excel or EPUB file, through MarkItDown, as Markdown."""
+    from markitdown import MarkItDown
+
+    result = MarkItDown().convert(str(path))
+    return _normalize_lines(result.text_content or ""), (getattr(result, "title", None) or "").strip()
+
+
+def read_file(path: Path, data: bytes, max_pdf_pages: int, ocr: bool = True) -> FileText:
+    """A file's text. With `ocr`, a PDF page with no text layer (a scan) and a picture are read with
+    RapidOCR when it is installed; office files need MarkItDown (local.SUPPORTED lists only what can be read)."""
     from .fetch import html_to_text, pdf_to_text
 
     suffix = path.suffix.lower()
     if suffix == ".pdf":
-        text, offsets = pdf_to_text(data, max_pdf_pages)
+        text, offsets = pdf_to_text(data, max_pdf_pages, ocr=ocr_image if ocr and installed("rapidocr") else None)
         return FileText("pdf", path.name, text, offsets)
+    if suffix in IMAGE_SUFFIXES:
+        return FileText("image", path.name, ocr_image(data) if ocr else "")
+    if suffix in OFFICE_SUFFIXES:
+        text, title = office_to_text(path)
+        return FileText("office", title or path.name, text)
     if suffix == ".docx":
         text, title = docx_to_text(data)
         return FileText("docx", title or path.name, text)
@@ -227,7 +282,8 @@ class IndexReport:
         if self.failed:
             parts.append(f"{len(self.failed)} could not be read")
         if self.empty:
-            parts.append(f"{len(self.empty)} with no text (a scanned PDF needs OCR, which is not built yet)")
+            why = "no text found" if installed("rapidocr") else "a scanned PDF needs OCR: uv sync --extra ocr"
+            parts.append(f"{len(self.empty)} with no text ({why})")
         return ", ".join(parts)
 
 
@@ -360,7 +416,7 @@ class LocalIndex:
             with self._lock, self.db:
                 self.db.execute("UPDATE files SET mtime = ?, size = ? WHERE path = ?", (stat.st_mtime, stat.st_size, key))
             return None, False
-        content = read_file(path, data, self.settings.local_max_pdf_pages)
+        content = read_file(path, data, self.settings.local_max_pdf_pages, ocr=self.settings.ocr == "auto")
         vectors = self._embed(content.title, content.text)  # outside the lock: searches go on meanwhile
         with self._lock, self.db:
             if row:

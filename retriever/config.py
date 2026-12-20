@@ -301,6 +301,17 @@ class Settings(BaseSettings):
         default="auto",
         description="auto: your folders first, the web for what they do not answer; local: folders only; web: web only",
     )
+    cross_check: bool = Field(
+        default=False,
+        description="When your files answer, also search the web for the question as you typed it (nothing from "
+        "the files is sent) and show where your files and the web disagree, both quotes side by side. With "
+        "sources local, web pages only check the files and are never used in the answer",
+    )
+    ocr: Literal["auto", "off"] = Field(
+        default="auto",
+        description="auto: scanned PDF pages (no text layer) and pictures in your files are read with RapidOCR "
+        "when it is installed (uv sync --extra ocr); off: never",
+    )
     file_privacy: Literal["strict", "off"] = Field(
         default="off",
         description="off: web searches go as the model wrote them, so a fact from your files can be looked up "

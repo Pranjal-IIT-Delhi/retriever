@@ -512,7 +512,8 @@ def shown_text(p: Passage, text: str = "") -> str:
 
 def source_label(p: Passage) -> str:
     """How a passage is introduced to the extractor: its page, and its table or list context."""
-    return f"(from {p.title or p.url}; {p.context})" if p.context else f"(from {p.title or p.url})"
+    name = f"your file {p.title or p.url}" if p.url.startswith("file:") else p.title or p.url
+    return f"(from {name}; {p.context})" if p.context else f"(from {name})"
 
 
 def _lstrip_len(s: str) -> int:

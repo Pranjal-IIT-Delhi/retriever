@@ -130,14 +130,18 @@ def render_markdown(
     notices: list[str] | tuple[str, ...] = (),
     more_sites: list | tuple = (),
     remarks: list[str] | tuple[str, ...] = (),
+    conflicts: list | tuple = (),
 ) -> str:
     """`link_files=False` shows citations to local files without links, for viewers (such as the
     terminal) that refuse `file:` links. `notices` are fixed sentences shown above the answer
     (trust.py); with no answer they replace the general "no verified answer" sentence. `more_sites`
-    (models.SiteRef) are sites the model pointed the reader to for what the answer lacks. `remarks`
+    (models.SiteRef) are sites the model pointed the reader to for what the answer lacks. `conflicts`
+    (models.Conflict) are where your files and the web disagree, shown collapsed, both quotes side by side. `remarks`
     are the model's notes about the sources, shown apart under the answer as its note: never cited."""
     if draft is None:
-        return _render_no_answer(question, findings, stats, notices, more_sites, remarks)
+        cite = _Citations(claims, collapsible, link_files)
+        return _render_no_answer(question, findings, stats, notices, more_sites, remarks,
+                                 _conflicts(conflicts, claims, cite))
 
     cite = _Citations(claims, collapsible, link_files)
     out: list[str] = [f"# {draft.title.strip() or question}", ""]
@@ -148,6 +152,7 @@ def render_markdown(
 
     for name in draft.sections:
         out += _SECTION_RENDERERS[name](draft, cite)
+    out += _conflicts(conflicts, claims, cite)
     out += _remarks(remarks)
     out += _more_sites(more_sites)
 
@@ -293,6 +298,45 @@ REMARKS_TITLE = "The agent's note on the sources"
 REMARKS_TEXT = "not from the sources, not checked"
 
 
+CONFLICTS_TITLE = "Your files and the web disagree"
+
+
+def _source_name(claim: VerifiedClaim) -> str:
+    if claim.url.startswith("file:"):
+        where = f", page {claim.page}" if claim.page else f", line {claim.line}" if claim.line else ""
+        return f"{claim.title or claim.url.rsplit('/', 1)[-1]}{where}"
+    return claim.domain or claim.url
+
+
+def _conflicts(conflicts, claims: dict[str, VerifiedClaim], cite: _Citations) -> list[str]:
+    """Where a fact in your files and one on the web cannot both be true: collapsed, a table of the two
+    quotes side by side, each linked to its source."""
+    pairs = [c for c in conflicts if c.file_claim in claims and c.web_claim in claims]
+    if not pairs:
+        return []
+    body = []
+    for c in pairs:
+        mine, web = claims[c.file_claim], claims[c.web_claim]
+        body += [f"**{c.about}**" if c.about else "**They disagree:**", "", "| Your file | The web |", "|---|---|",
+                 (f"| “{_esc_cell(mine.quote)}” ({cite.link(_esc_cell(_source_name(mine)), mine)}) "
+                  f"| “{_esc_cell(web.quote)}” ({cite.link(_esc_cell(_source_name(web)), web)}) |"), ""]
+    return _collapsible(f"{CONFLICTS_TITLE} ({len(pairs)})", body[:-1], cite.collapsible)
+
+
+def _conflicts_html(conflicts, claims: dict[str, VerifiedClaim]) -> str:
+    pairs = [c for c in conflicts if c.file_claim in claims and c.web_claim in claims]
+    if not pairs:
+        return ""
+    rows = []
+    for c in pairs:
+        mine, web = claims[c.file_claim], claims[c.web_claim]
+        cells = "".join(f"<td>“{_e(x.quote)}” (<a href=\"{_e(fragment_url(x))}\">{_e(_source_name(x))}</a>)</td>"
+                        for x in (mine, web))
+        about = f"<p><strong>{_e(c.about or 'They disagree:')}</strong></p>"
+        rows.append(f"{about}<table class=conflict><tr><th>Your file</th><th>The web</th></tr><tr>{cells}</tr></table>")
+    return f"<details><summary>{_e(CONFLICTS_TITLE)} ({len(pairs)})</summary>{''.join(rows)}</details>"
+
+
 def _remarks(remarks) -> list[str]:
     """The model's notes about the sources, apart from the answer and with no citation marks."""
     if not remarks:
@@ -312,9 +356,10 @@ def _more_sites(sites) -> list[str]:
 
 
 def _render_no_answer(question: str, findings: list[Finding], stats: RunStats, notices=(), more_sites=(),
-                      remarks=()) -> str:
+                      remarks=(), conflict_lines=()) -> str:
     said = [f"> **{n}**" for n in notices] or [f"> **No verified answer.** {NO_ANSWER_TEXT}"]
-    lines = [f"# {question}", "", *said, "", *_remarks(remarks), *_more_sites(more_sites), "## What was tried", ""]
+    lines = [f"# {question}", "", *said, "", *conflict_lines, *_remarks(remarks), *_more_sites(more_sites),
+             "## What was tried", ""]
     for f in findings:
         queries = "; ".join(f.queries) if f.queries else "no queries"
         lines.append(f"- {f.question} — {f.status.replace('_', ' ')} (searched: {queries})")
@@ -403,8 +448,9 @@ def render_html(
     stats: RunStats,
     notices: list[str] | tuple[str, ...] = (),
     remarks: list[str] | tuple[str, ...] = (),
+    conflicts: list | tuple = (),
 ) -> str:
-    note = _remarks_html(remarks)
+    note = _conflicts_html(conflicts, claims) + _remarks_html(remarks)
     if draft is None:
         said = "".join(f"<p class=tldr><strong>{_e(n)}</strong></p>" for n in notices) or (
             f"<p class=tldr><strong>No verified answer.</strong> {_e(NO_ANSWER_TEXT)}</p>"

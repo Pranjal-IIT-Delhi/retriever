@@ -12,6 +12,9 @@ one, Esc closes them. A pick is saved to the config file at once, so there is no
 - searxng (just below search with, while SearXNG is ticked): the engines SearXNG asks.
 - model: mock (search only, no model call; the default with no model key set or model picked) and the
   models the model server lists for your key, each with its limits, to pick from.
+- cross-check (just below sources, while it is auto or local): yes or no. Yes: when your files
+  answer, the question as typed is also searched on the web, and where they disagree both quotes are
+  shown side by side (rounds.discover, rounds.keep_conflicts).
 - your files: the files and folders searched before the web. Enter lists them under "add files or
   folders", which closes the menu for the picker (browse.py) and opens it again after; Enter on one
   of them stops searching it.
@@ -59,12 +62,16 @@ ROWS = [
     ("mode", "mode", "setting"),
     ("budget", "budget", "setting"),
     ("sources", "sources", "setting"),
+    ("cross-check", "cross_check", "yesno"),  # shown while sources is auto or local
     ("your files", "folders", "folders"),
     ("cores", "extract_workers", "cores"),
     ("Tests", "tests", "tests"),
 ]
+YES_NO = {key for _, key, kind in ROWS if kind == "yesno"}  # switches the menu shows as yes or no
 NOTES = {
     "sources": {"auto": "your files, then the web", "local": "your files only", "web": "the web only"},
+    "cross_check": {"yes": "your files' answers checked on the web; disagreements shown side by side",
+                    "no": "your files are not checked against the web"},
     "budget": {"small": "up to 20 model calls a question", "standard": "up to 50 model calls a question",
                "large": "up to 120 model calls a question"},
 }
@@ -146,7 +153,8 @@ class Menu:
 
     @property
     def rows(self) -> list[Row]:
-        return [Row(kind, key, label) for label, key, kind in ROWS if kind != "searxng" or self.searxng_on()]
+        return [Row(kind, key, label) for label, key, kind in ROWS
+                if (kind != "searxng" or self.searxng_on()) and (key != "cross_check" or self.settings.sources != "web")]
 
     def choices(self, row: Row) -> list[str]:
         if row.kind == "setting":
@@ -161,6 +169,8 @@ class Menu:
             return core_choices(self.cpus())
         if row.kind == "folders":
             return [ADD_FILES, *self.settings.folders]
+        if row.kind == "yesno":
+            return ["yes", "no"]
         if row.kind == "searxng":
             from .searxng import SEARXNG_ENGINES
 
@@ -188,7 +198,10 @@ class Menu:
         return list(question_sets())
 
     def value(self, name: str) -> str:
-        return edit.show(name, getattr(self.settings, name))
+        current = getattr(self.settings, name)
+        if name in YES_NO:
+            return "yes" if current else "no"
+        return edit.show(name, current)
 
     def keyed(self) -> list[str]:
         """The search APIs whose key is set."""
@@ -330,6 +343,9 @@ class Menu:
             return
         if row.kind == "cores":
             self.keep({"extract_workers": core_setting(options[self.sub])})
+            return
+        if row.kind == "yesno":
+            self.keep({row.key: options[self.sub] == "yes"})
             return
         if row.kind == "folders":
             if self.sub == 0:

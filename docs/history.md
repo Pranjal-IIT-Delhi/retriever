@@ -1760,3 +1760,14 @@ piece, remarks, was added: `RoundReply.remarks` holds the model's notes about th
 they leave out, where they disagree), shown under the answer as its note, never cited and never
 checked. No model was run for it. The wrong-quote matcher and the near-miss problem moved to
 Phase 8, which counts how often each happens with the main model before anything is built.
+
+## 2026-12-20: Phase 9, cross-check, formats and OCR
+
+Built: the terminal picker, single files as sources, cross-check with contradictions shown side by
+side, OCR (RapidOCR) and office formats (MarkItDown) as extras. Measured on simpleqa-1715's PDF
+(the 12 pages of its cloud fixture, the academia.edu caption page left out, ranked by today's
+MiniLM-L6): the answer passage ranked 23rd of 44 with pypdfium2's text and 24th of 42 with
+PyMuPDF4LLM's; the PDF alone, 2nd and 3rd; the caption alone as a passage, 39th of 45. MarkItDown's
+PDF text had no Figure 5 caption at all. Docling was installed (1.5 GB) and failed to load its models
+(PyTorch weights_only clash), so it was not measured. Real files with both extras installed: a
+scanned PDF, a PNG, a PowerPoint and an Excel file indexed in 6.8 s, each found by search.

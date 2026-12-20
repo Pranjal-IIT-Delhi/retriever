@@ -109,7 +109,8 @@ retriever --sources local "What did we decide about the budget?"   # never searc
 ```
 
 - **Nothing is uploaded:** an added file or folder stays where it is; its text goes into a local index. In the console, type `add` for the picker (Up and Down move, Enter opens a folder, Space ticks, Left goes up; on Windows the drives are listed above each drive), `add PATH` (a file dropped onto the terminal gives its path), or use the menu's "your files" row, which also removes them.
-- **Formats:** PDF, Word (.docx), Markdown, text and HTML. Hidden folders and build folders (such as `node_modules`) are skipped.
+- **Formats:** PDF, Word (.docx), Markdown, text, CSV and HTML. With `uv sync --extra formats` also PowerPoint, Excel (.xlsx, .xls) and EPUB (MarkItDown); with `uv sync --extra ocr` also scanned PDF pages and pictures (RapidOCR, on this computer).
+- **Cross-check:** with `cross_check` on (the menu's row under `sources`), when your files answer, the question as you typed it is also searched on the web, and where a file and a web page disagree both quotes are shown side by side. Nothing from your files is sent. Hidden folders and build folders (such as `node_modules`) are skipped.
 - **Files first:** each part of the question is looked up in your files; the web is searched only for what they do not answer. If the files answer only part of it, the web search covers just the missing part.
 - **Found by meaning, not only by words:** a file that says "span" is found for a question about "wingspan". Search combines keywords (for exact names and codes) with a small local model (Model2Vec, about 30 MB, downloaded once from Hugging Face; it runs on your computer). Offline, or with `RETRIEVER_EMBEDDING_MODEL=""`, search uses keywords only.
 - **Same checks:** quotes from files are checked against the file, and citations name the file and its page (PDF) or line (text and Markdown).

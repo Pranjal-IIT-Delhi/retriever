@@ -263,6 +263,26 @@ class RoundReply(ModelReply):
         default_factory=list, description="Notes about the sources themselves, one plain sentence each: what they do "
         "not say or where they disagree ('The sources do not give the 2024 figure.'). Never a fact about the subject. "
         "Shown apart as your note, never cited; usually empty")
+    conflicts: list[RoundConflict] = Field(
+        default_factory=list, description="Only when asked to cross-check: pairs of a fact from the user's files "
+        "and a fact from a web page that cannot both be true; usually empty")
+
+
+class RoundConflict(BaseModel):
+    """Rounds mode with cross_check: a fact from the user's files and a fact from a web page that
+    cannot both be true, as the model names them; code keeps the pair only when both quotes were found."""
+
+    file_fact: str = Field(description="Id of the fact from a passage of the user's files (F1, ... or C1, ...)")
+    web_fact: str = Field(description="Id of the fact from a web page's passage that disagrees with it")
+    about: str = Field(default="", description="What they disagree on, in a few words")
+
+
+class Conflict(BaseModel):
+    """Your files and the web disagree: the two verified facts (claim ids), shown side by side."""
+
+    file_claim: str
+    web_claim: str
+    about: str = ""
 
 
 class SiteRef(BaseModel):
@@ -500,4 +520,8 @@ class Report(BaseModel):
     remarks: list[str] = Field(
         default_factory=list, description="Rounds mode: the model's notes about the sources, shown apart as its note; "
         "never cited and not checked"
+    )
+    conflicts: list[Conflict] = Field(
+        default_factory=list, description="Rounds mode with cross_check: where your files and the web disagree, "
+        "each a pair of verified facts (claim ids)"
     )

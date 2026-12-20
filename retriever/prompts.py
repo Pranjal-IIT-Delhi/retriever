@@ -198,6 +198,18 @@ listed. A site is never a source for the answer: only facts are.
 6. remarks: notes about the sources themselves, one plain sentence each: what they do not say, or where they \
 disagree ("The sources do not give the 2024 figure."). Never a fact about the subject, never cited. Usually empty."""
 
+# added to ROUND_SYSTEM when cross_check is on and the user's files were searched
+ROUND_CONFLICTS_STEP = """
+7. conflicts: passages marked "your file" come from the user's own files, the others from web pages. When a fact \
+from a file and a fact from a web page cannot both be true (a different date, number or name for the same thing), \
+quote both as facts and list the pair: file_fact, web_fact, and in a few words what they disagree on. Not for facts \
+about different things, or that only differ in detail. Usually empty."""
+
+# added as well when the sources are the user's files only: web pages are there only to check them
+ROUND_FILES_ONLY = """
+The answer uses only facts from the user's files: a fact from a web page may appear only in conflicts, never in the \
+answer."""
+
 ROUND_QUOTE_FACTS = """1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 \
 words, character for character, without adding or changing anything; set passage_id to that passage and give it a \
 new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that \

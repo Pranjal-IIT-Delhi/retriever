@@ -46,8 +46,10 @@ from .evidence import (
 )
 from .fetch import forget_failures
 from .grounding import quote_found, statements
+from .local import is_file_url
 from .models import (
     AnswerDraft,
+    Conflict,
     Document,
     Finding,
     Passage,
@@ -59,7 +61,15 @@ from .models import (
     VerifiedClaim,
 )
 from .pages import mark_used, read_pages
-from .prompts import BLOCKED_SITES, ROUND_QUOTE_FACTS, ROUND_SENTENCE_FACTS, ROUND_SYSTEM, ROUND_USER
+from .prompts import (
+    BLOCKED_SITES,
+    ROUND_CONFLICTS_STEP,
+    ROUND_FILES_ONLY,
+    ROUND_QUOTE_FACTS,
+    ROUND_SENTENCE_FACTS,
+    ROUND_SYSTEM,
+    ROUND_USER,
+)
 from .search import choose_pages, code_queries, query_key
 from .verify import _sentence_refs, _verified, locate_quote
 from .writer import sanitize
@@ -103,6 +113,7 @@ class RoundsResult:
     rounds: int = 0
     more_sites: list[SiteRef] = field(default_factory=list)  # sites the last reply pointed the reader to
     remarks: list[str] = field(default_factory=list)  # the model's notes about the sources, with the answer kept
+    conflicts: list[Conflict] = field(default_factory=list)  # cross_check: where the files and the web disagree
 
 
 # --- discovery: code only ------------------------------------------------------------------------
@@ -128,14 +139,17 @@ async def discover(ctx: RunContext, tools, unit: str, question: str, shown: Show
     well, after the files: the model asked it because what it was shown did not answer, and code
     cannot tell whether the files' new passages do (plan mode searches the web for what its
     extraction found missing). Never with the sources set to local only; with `file_privacy`
-    strict, web searches carry no word seen in the files (privacy.py)."""
+    strict, web searches carry no word seen in the files (privacy.py). With `cross_check`, files that gave
+    passages are checked against the web: the question as written is searched there too, also with
+    the sources set to local (the web pages then only check the files)."""
     queries = [question, *keyword_queries(ctx, question)]
     finding = Finding(subquestion_id=unit, question=question, queries=queries)
     ctx.checklist.update(unit, state="searching", searches=list(queries))
     files: list[Passage] = []
     if local is not None:
         files = await _passages(ctx, local, unit, question, queries, shown, finding, "files", follow_up)
-        if (files and not follow_up) or ctx.settings.sources == "local":
+        checking = bool(files) and ctx.settings.cross_check
+        if ((files and not follow_up) or ctx.settings.sources == "local") and not checking:
             return finding, files
         queries = ctx.web_queries(queries)
         if not queries:
@@ -290,6 +304,27 @@ def keep_facts(ctx: RunContext, facts: list[RoundFact] | list[RoundSentenceFact]
     return kept
 
 
+def keep_conflicts(named: list, kept: dict[str, str], ctx: RunContext, earlier: list[Conflict]) -> list[Conflict]:
+    """The pairs the model says disagree, kept only when both facts were verified (their quotes found)
+    and one is from the user's files and the other from a web page; earlier rounds' pairs stay."""
+    out = list(earlier)
+    for pair in named:
+        ids = []
+        for raw in (pair.file_fact, pair.web_fact):
+            fid = raw.strip().strip("[]").upper()
+            ids.append(kept.get(fid) or (fid if fid in ctx.claims else ""))
+        file_id, web_id = ids
+        if not file_id or not web_id:
+            continue
+        if is_file_url(ctx.claims[web_id].url) and not is_file_url(ctx.claims[file_id].url):
+            file_id, web_id = web_id, file_id  # named the other way round
+        if not is_file_url(ctx.claims[file_id].url) or is_file_url(ctx.claims[web_id].url):
+            continue
+        if not any(c.file_claim == file_id and c.web_claim == web_id for c in out):
+            out.append(Conflict(file_claim=file_id, web_claim=web_id, about=" ".join(pair.about.split())))
+    return out
+
+
 def cited_sentences(fact: RoundSentenceFact, shown: Shown) -> tuple[str, str]:
     """(P id, the passage's own words) for a fact citing sentence ids: the sentences of the first
     passage it cites, as one run of up to 3 (a wider spread keeps its first sentence, as in plan mode,
@@ -392,6 +427,10 @@ async def run_rounds(ctx: RunContext, llm, tools, local=None) -> RoundsResult:
         today=ctx.today, max_followups=s.max_followups_per_round,
         sentence_note=", each sentence numbered {1}, {2}, ...: sentence 3 of P2 is P2.3" if by_sentence else "",
         facts_step=ROUND_SENTENCE_FACTS if by_sentence else ROUND_QUOTE_FACTS)
+    checking = local is not None and s.cross_check
+    files_only = local is not None and s.sources == "local"
+    if checking:
+        system += ROUND_CONFLICTS_STEP + (ROUND_FILES_ONLY if files_only else "")
     steps = [("R1", ctx.question)]
     for n in range(1, s.max_rounds + 1):
         for unit, question in steps:
@@ -433,7 +472,12 @@ async def run_rounds(ctx: RunContext, llm, tools, local=None) -> RoundsResult:
         kept = keep_facts(ctx, reply.facts, shown, findings)
         how = "cite sentences shown" if by_sentence else "quotes found in their passages"
         ctx.emit("verified", f"Round {n}: {len(kept)} of {len(reply.facts)} {how}")
-        draft, dropped = cite_verified(reply.answer, kept, set(ctx.claims))
+        usable = set(ctx.claims)
+        if files_only:  # web pages only checked the files: their facts never enter the answer
+            usable = {c for c in usable if is_file_url(ctx.claims[c].url)}
+        draft, dropped = cite_verified(reply.answer, {f: c for f, c in kept.items() if c in usable}, usable)
+        if checking:
+            result.conflicts = keep_conflicts(reply.conflicts, kept, ctx, result.conflicts)
         remarks = list(dict.fromkeys(r.strip() for r in reply.remarks if r.strip()))
         if statements(draft):  # an answer that kept a statement replaces the last one, with its remarks
             result.draft, result.dropped, result.remarks = draft, dropped, remarks

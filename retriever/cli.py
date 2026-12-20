@@ -374,6 +374,7 @@ async def _run_once(pipeline: ResearchPipeline, question: str, args: argparse.Na
             terminal_md = report.markdown if pipeline.settings.mock_llm else render_markdown(
                 report.question, report.draft, claims, report.findings, report.stats, collapsible=False,
                 link_files=False, notices=report.notices, more_sites=report.more_sites, remarks=report.remarks,
+                conflicts=report.conflicts,
             )
             answer = Markdown(terminal_md, hyperlinks=True)
             if boxed:

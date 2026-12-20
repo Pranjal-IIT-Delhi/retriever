@@ -151,8 +151,9 @@ class ResearchPipeline:
         notices = [n for n in (assumption_notice(assumption), subject_notice(subject, draft is not None)) if n]
         sites = ctx.extras.get("more_sites", [])
         remarks = ctx.extras.get("remarks", [])
+        conflicts = ctx.extras.get("conflicts", [])
         markdown = render_markdown(ctx.question, draft, ctx.claims, findings, ctx.stats, notices=notices,
-                                   more_sites=sites, remarks=remarks)
+                                   more_sites=sites, remarks=remarks, conflicts=conflicts)
         return Report(
             question=ctx.question,
             markdown=markdown,
@@ -165,6 +166,7 @@ class ResearchPipeline:
             notices=notices,
             more_sites=sites,
             remarks=remarks,
+            conflicts=conflicts,
         )
 
     async def _search_only(self, ctx: RunContext, started: float) -> Report:
@@ -208,6 +210,7 @@ class ResearchPipeline:
         result = await run_rounds(ctx, self.llm, self.tools, local=local)
         ctx.extras["more_sites"] = result.more_sites
         ctx.extras["remarks"] = result.remarks
+        ctx.extras["conflicts"] = result.conflicts
         assumption = None
         if result.assumption and self.settings.assumption_check != "off":
             ctx.checklist.add("A1", f"Check the question's assumption: {result.assumption}", "planned")

@@ -665,14 +665,31 @@ Built 2026-12-20: picking files in the terminal (`retriever/browse.py`).
   Tk is not in every Python (often missing on Linux) and has no window over SSH. The web
   interface can take an upload later if it is wanted.
 
+Built 2026-12-20: cross-check, contradictions, more formats and OCR.
+- **Cross-check** (`cross_check`, the menu's yes/no row under `sources` while it is auto or local):
+  when your files answer, the question as typed is also searched on the web (nothing from the files
+  is sent), in the same round. The model names pairs of facts that cannot both be true
+  (`RoundReply.conflicts`); code keeps a pair only when both quotes were found, one in a file and
+  one on a web page (`rounds.keep_conflicts`). With sources local, web facts never enter the answer.
+- **Contradictions shown** collapsed under the answer, "Your files and the web disagree", both quotes
+  side by side and linked, in the terminal, the Markdown file and the web page.
+- **Formats and OCR, as others do it** (Open WebUI's default is the same: the PDF text layer, RapidOCR
+  for scans): `uv sync --extra ocr` reads scanned PDF pages and pictures with RapidOCR (Apache-2.0,
+  ONNX); `uv sync --extra formats` reads PowerPoint, Excel and EPUB with MarkItDown (MIT). CSV and TSV
+  are read as text. Measured on simpleqa-1715's PDF before choosing: MarkItDown lost the Figure 5
+  caption and glued words together, so PDFs stay with pypdfium2; PyMuPDF4LLM (AGPL) put the caption
+  on its own but ranked it 24th of 42 against 23rd today; Docling (1.5 GB with PyTorch) could not load
+  its models in the container and was not measured. None of them recovers 1715: even as a passage of
+  its own the caption ranks 39th of 45, and free search never returns the PDF.
+- **HTML files trafilatura cannot parse** are indexed by their plain text, and files with no text
+  are named.
+
 Still to do:
 - a viewer in `retriever web` that opens a file at the quote;
-- web cross-checks of key file facts;
-- contradictions between files and the web, shown collapsed with both quotes side by side;
-- more formats and OCR as extras.
+- measure contradictions on a test folder with planted ones, with the main model.
 
 Done when, on the test folder: facts in the files are cited from the files, and at least 80% of
-planted contradictions are found with at most 10% false alarms.
+planted contradictions are found with at most 10% false alarms (cross_check on; a main-model run).
 
 ### 10. Fallback model (not done)
 
