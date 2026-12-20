@@ -1771,3 +1771,10 @@ PyMuPDF4LLM's; the PDF alone, 2nd and 3rd; the caption alone as a passage, 39th 
 PDF text had no Figure 5 caption at all. Docling was installed (1.5 GB) and failed to load its models
 (PyTorch weights_only clash), so it was not measured. Real files with both extras installed: a
 scanned PDF, a PNG, a PowerPoint and an Excel file indexed in 6.8 s, each found by search.
+
+## 2026-12-20: Phases 9 and 10 closed
+
+Phase 9 was marked done by the owner's decision, its measurements (planted contradictions, files
+cited from files) left for a main-model run. Phase 10: the fallback model, set in .env and switched
+from the menu; one plain call per unanswered part, shown apart as "From an external model, not
+checked against a source", never cited or counted as verified. No model was run for either.

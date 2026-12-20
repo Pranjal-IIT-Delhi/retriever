@@ -131,17 +131,19 @@ def render_markdown(
     more_sites: list | tuple = (),
     remarks: list[str] | tuple[str, ...] = (),
     conflicts: list | tuple = (),
+    external: list | tuple = (),
 ) -> str:
     """`link_files=False` shows citations to local files without links, for viewers (such as the
     terminal) that refuse `file:` links. `notices` are fixed sentences shown above the answer
     (trust.py); with no answer they replace the general "no verified answer" sentence. `more_sites`
     (models.SiteRef) are sites the model pointed the reader to for what the answer lacks. `conflicts`
-    (models.Conflict) are where your files and the web disagree, shown collapsed, both quotes side by side. `remarks`
+    (models.Conflict) are where your files and the web disagree, shown collapsed, both quotes side by side.
+    `external` (models.ExternalAnswer) are the fallback model's answers, in their own labelled block. `remarks`
     are the model's notes about the sources, shown apart under the answer as its note: never cited."""
     if draft is None:
         cite = _Citations(claims, collapsible, link_files)
         return _render_no_answer(question, findings, stats, notices, more_sites, remarks,
-                                 _conflicts(conflicts, claims, cite))
+                                 _conflicts(conflicts, claims, cite) + _external(external))
 
     cite = _Citations(claims, collapsible, link_files)
     out: list[str] = [f"# {draft.title.strip() or question}", ""]
@@ -153,6 +155,7 @@ def render_markdown(
     for name in draft.sections:
         out += _SECTION_RENDERERS[name](draft, cite)
     out += _conflicts(conflicts, claims, cite)
+    out += _external(external)
     out += _remarks(remarks)
     out += _more_sites(more_sites)
 
@@ -299,6 +302,31 @@ REMARKS_TEXT = "not from the sources, not checked"
 
 
 CONFLICTS_TITLE = "Your files and the web disagree"
+
+
+def _external(answers) -> list[str]:
+    """The fallback model's answers: a quoted block of their own, labelled, with no citation marks."""
+    from .fallback import LABEL
+
+    if not answers:
+        return []
+    models = ", ".join(dict.fromkeys(a.model for a in answers if a.model))
+    lines = [f"> _{LABEL}{f' ({models})' if models else ''}:_", ">"]
+    for a in answers:
+        lines += [f"> **{a.question.strip()}**", *(f"> {line}" if line.strip() else ">" for line in a.text.splitlines()),
+                  ">"]
+    return [*lines[:-1], ""]
+
+
+def _external_html(answers) -> str:
+    from .fallback import LABEL
+
+    if not answers:
+        return ""
+    models = ", ".join(dict.fromkeys(a.model for a in answers if a.model))
+    items = "".join(f"<p><strong>{_e(a.question)}</strong><br>{_e(a.text)}</p>" for a in answers)
+    suffix = f" ({_e(models)})" if models else ""
+    return f"<div class=external><p class=unchecked>{_e(LABEL)}{suffix}:</p>{items}</div>"
 
 
 def _source_name(claim: VerifiedClaim) -> str:
@@ -449,8 +477,9 @@ def render_html(
     notices: list[str] | tuple[str, ...] = (),
     remarks: list[str] | tuple[str, ...] = (),
     conflicts: list | tuple = (),
+    external: list | tuple = (),
 ) -> str:
-    note = _conflicts_html(conflicts, claims) + _remarks_html(remarks)
+    note = _conflicts_html(conflicts, claims) + _external_html(external) + _remarks_html(remarks)
     if draft is None:
         said = "".join(f"<p class=tldr><strong>{_e(n)}</strong></p>" for n in notices) or (
             f"<p class=tldr><strong>No verified answer.</strong> {_e(NO_ANSWER_TEXT)}</p>"

@@ -35,6 +35,9 @@ def make() -> tuple[Repl, io.StringIO]:
     return Repl(Console(file=buffer, width=120, color_system=None), run_question=lambda s, q: None), buffer
 
 
+LABEL_END = 3 + max(len(label) for label, _, _ in menu.ROWS)  # the label column: the pointer, then the longest label
+
+
 def drawn(m: Menu) -> str:
     buffer = io.StringIO()
     Console(file=buffer, width=120, color_system=None).print(m.view())
@@ -58,8 +61,8 @@ def test_each_row_shows_its_value_and_enter_opens_its_choices_below_it(clean_env
     view = drawn(m)
     for label in ("search with", "model", "mode", "budget", "sources", "Tests"):
         assert label in view
-    labels = [line[3:16].strip() for line in view.splitlines()]
-    assert "mock" in next(line for line in view.splitlines() if line[3:16].strip() == "model")  # no model key
+    labels = [line[3:LABEL_END].strip() for line in view.splitlines()]
+    assert "mock" in next(line for line in view.splitlines() if line[3:LABEL_END].strip() == "model")  # no model key
     for gone in ("search type", "llm", "mock llm", "reranker", "free engines", "web scraping", "paid search"):
         assert gone not in labels  # gone from the menu, or internal
     assert "rounds" in view and "only Wikipedia: Enter to tick SearXNG (free) or a search API" in view
@@ -67,7 +70,7 @@ def test_each_row_shows_its_value_and_enter_opens_its_choices_below_it(clean_env
     go_to(m, "mode")
     m.press("enter")
     lines = drawn(m).splitlines()
-    at = next(i for i, line in enumerate(lines) if line[3:16].strip() == "mode")
+    at = next(i for i, line in enumerate(lines) if line[3:LABEL_END].strip() == "mode")
     assert "○ plan" in lines[at + 1] and "○ framework" in lines[at + 2] and "● rounds" in lines[at + 3]
 
 
@@ -108,7 +111,7 @@ def test_ticked_providers_are_exactly_what_is_searched(clean_env, monkeypatch):
     assert "RETRIEVER_SEARCH_PROVIDERS=" in saved()
     assert "wikipedia, searxng, exa, tavily" in row_line(m, "search with")
     assert "bing, yandex" in row_line(m, "searxng")  # its row, just below search with
-    labels = [ln[3:16].strip() for ln in drawn(m).splitlines()]
+    labels = [ln[3:LABEL_END].strip() for ln in drawn(m).splitlines()]
     assert labels.index("searxng") == labels.index("search with") + 1
     m.press("enter")  # exa and tavily only: SearXNG off, nothing else asked
     m.sub = names.index("searxng")
@@ -116,7 +119,7 @@ def test_ticked_providers_are_exactly_what_is_searched(clean_env, monkeypatch):
     m.press("enter")
     s = repl.settings
     assert s.search_providers == ["exa", "tavily", "wikipedia"] and not s.searxng_local
-    assert "searxng" not in [ln[3:16].strip() for ln in drawn(m).splitlines()]
+    assert "searxng" not in [ln[3:LABEL_END].strip() for ln in drawn(m).splitlines()]
     from retriever.context import RunContext
     from retriever.search import enabled_providers, primary_providers
 
@@ -277,7 +280,7 @@ def test_the_cores_row_picks_and_saves_the_extraction_workers(clean_env, monkeyp
     monkeypatch.setattr(extract, "cpu_count", lambda: 8)
     repl, _ = make()
     m = Menu(repl)
-    line = next(line for line in drawn(m).splitlines() if line[3:16].strip() == "cores")
+    line = next(line for line in drawn(m).splitlines() if line[3:LABEL_END].strip() == "cores")
     assert "auto" in line and "4 of 8" in line  # one fewer than the CPUs, at most 4
     go_to(m, "extract_workers")
     m.press("enter")
@@ -304,7 +307,7 @@ def test_the_cores_row_picks_and_saves_the_extraction_workers(clean_env, monkeyp
 
 
 def row_line(m, label: str) -> str:
-    return next(line for line in drawn(m).splitlines() if line[3:16].strip() == label)
+    return next(line for line in drawn(m).splitlines() if line[3:LABEL_END].strip() == label)
 
 
 def test_the_searxng_row_ticks_the_engines_searxng_asks(clean_env):

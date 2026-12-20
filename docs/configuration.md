@@ -98,6 +98,11 @@ A sub-question here is, in plan mode, each item of the plan; in rounds mode, the
 | `llm_base_url` | empty | OpenAI-compatible endpoint. Empty: look for Ollama (:11434), LM Studio (:1234), llama.cpp (:8080) or vLLM (:8000) on this computer |
 | `llm_model` | empty | Model id. Empty: the first chat model the server lists (embedding models are skipped). Picked in the console's menu, or with `retriever setup` or `retriever config set llm_model NAME`, and read from the config file only: `RETRIEVER_LLM_MODEL` in `./.env` or the environment is ignored, so it can't quietly override the pick |
 | `llm_api_key` | `not-needed` | Key for hosted providers |
+| `model_fallback` | `true` | Yes (the menu's "model fallback" row): when a fallback model is set below, each part of the question no source answered gets one plain call to it, with the question alone (no passages, nothing from your files), at most `fallback_max_calls` a question. Its text is shown in a block of its own, "From an external model, not checked against a source", never a citation, never counted as verified, never checked. Never asked when the question's premise does not hold or its subject was not found, and never in search-only mode. No: never asked, without removing the lines from `.env` |
+| `fallback_llm_base_url` | empty | The fallback model's OpenAI-compatible server (put it in `.env`) |
+| `fallback_llm_model` | empty | The fallback model's name there |
+| `fallback_llm_api_key` | empty | Its key: keep it in `.env`, which git ignores |
+| `fallback_max_calls` | 3 | At most this many fallback calls a question |
 | `llm_concurrency` | 4 | Model calls in flight at once (raise it for vLLM; Ollama serves `OLLAMA_NUM_PARALLEL` at a time) |
 | `llm_timeout` | 180 | Seconds per model call |
 | `llm_rate_limit_wait` | 300 | When the provider rate-limits (HTTP 429), all calls to it wait as long as it asks; this is the most one call will wait in total before giving up (for example when a daily quota is used up) |

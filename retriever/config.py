@@ -153,6 +153,17 @@ class Settings(BaseSettings):
     # --- Language model (any OpenAI-compatible server: Ollama, LM Studio, vLLM, llama.cpp, OpenRouter, OpenAI) ---
     llm_base_url: str = Field(default="", description="Empty: detect a local server automatically")
     llm_api_key: str = "not-needed"
+    # --- Fallback model (Phase 10): a plain answer, labelled as not checked, for what no source answered ---
+    model_fallback: bool = Field(
+        default=True,
+        description="yes: when a fallback model is set (fallback_llm_base_url and fallback_llm_model, its key in "
+        "fallback_llm_api_key), each part of the question no source answered gets one plain call to it, shown as "
+        "'From an external model, not checked against a source', never cited or counted as verified; no: never",
+    )
+    fallback_llm_base_url: str = Field(default="", description="The fallback model's server (OpenAI-compatible)")
+    fallback_llm_model: str = Field(default="", description="The fallback model's name at that server")
+    fallback_llm_api_key: str = Field(default="", description="The fallback model's key; keep it in .env, never in git")
+    fallback_max_calls: int = Field(default=3, ge=1, description="At most this many fallback calls a question")
     llm_model: str = Field(default="", description="Empty: use the first chat model the server offers. Picked in "
                            "the console's menu (or `retriever config set llm_model NAME`) and read from the config "
                            "file only: RETRIEVER_LLM_MODEL in ./.env or the environment is ignored")

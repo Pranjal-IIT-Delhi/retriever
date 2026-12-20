@@ -98,6 +98,18 @@ retriever                                              # the console: Enter open
 | `retriever setup` | Pick a hosted model, add a search key, set a default model budget |
 | `retriever doctor` | Check the model, search and page reading, and say how to fix what fails |
 
+## Fallback model (optional)
+
+For what no source answers, retriever can ask a model of your choice once, with the question alone, and show its reply in a block of its own: "From an external model, not checked against a source". It is never cited and never counted as verified. Put it in `.env` (see `.env.example`):
+
+```bash
+RETRIEVER_FALLBACK_LLM_BASE_URL=https://api.openai.com/v1
+RETRIEVER_FALLBACK_LLM_MODEL=gpt-4o-mini
+RETRIEVER_FALLBACK_LLM_API_KEY=...
+```
+
+Turn it on or off with the menu's "model fallback" row (or `RETRIEVER_MODEL_FALLBACK=false`) without removing those lines.
+
 ## Your own files
 
 ```bash

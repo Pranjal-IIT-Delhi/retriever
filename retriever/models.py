@@ -435,9 +435,19 @@ class StageTokens(BaseModel):
         return self.prompt_tokens - self.instruction_tokens + self.completion_tokens
 
 
+class ExternalAnswer(BaseModel):
+    """The fallback model's plain answer to a part no source answered: never a citation, never verified."""
+
+    unit: str = ""
+    question: str
+    text: str
+    model: str = ""
+
+
 class RunStats(BaseModel):
     stages: dict[str, StageTokens] = Field(default_factory=dict, description="Model use per stage")
     llm_calls: int = 0
+    fallback_calls: int = Field(default=0, description="Plain calls to the fallback model (not in llm_calls)")
     prompt_tokens: int = Field(default=0, description="Input tokens of every model call")
     completion_tokens: int = Field(
         default=0, description="Output tokens of every model call, hidden reasoning included; kept apart from input "
@@ -524,4 +534,8 @@ class Report(BaseModel):
     conflicts: list[Conflict] = Field(
         default_factory=list, description="Rounds mode with cross_check: where your files and the web disagree, "
         "each a pair of verified facts (claim ids)"
+    )
+    external: list[ExternalAnswer] = Field(
+        default_factory=list, description="The fallback model's answers to parts no source answered; never "
+        "citations, never verified"
     )

@@ -648,7 +648,7 @@ becomes the only mode. If it does not, nothing changes and the reason is recorde
     gave any passage. Plan mode searches the web for what its extraction found missing.
   - The reader check ("understood") is an evaluation cost. Its tokens are not counted.
 
-### 9. Your folders (not done)
+### 9. Your folders (done, 2026-12-20; its measurements wait, see below)
 
 Built: `retriever add/remove/folders`, an index updated when files change, keyword and meaning
 search, files searched before the web, citations to file, page and line, and a warning when a
@@ -690,12 +690,29 @@ Still to do:
 
 Done when, on the test folder: facts in the files are cited from the files, and at least 80% of
 planted contradictions are found with at most 10% false alarms (cross_check on; a main-model run).
+Marked done on 2026-12-20 by the owner's decision, with these measurements and the viewer left for
+later: the features are built and tested with a mocked model, not yet measured with the main one.
 
-### 10. Fallback model (not done)
+### 10. Fallback model (done, 2026-12-20)
 
 The user's choice of provider, one plain call only for sub-questions with no verified fact. Its
 text is labelled "From an external model, not checked against a source", in its own style, never
 a citation and never counted as verified. Done when a test proves that.
+
+Built (`retriever/fallback.py`, tests in `tests/unit/test_fallback.py`):
+- **Set in `.env`**: `RETRIEVER_FALLBACK_LLM_BASE_URL`, `_MODEL` and `_API_KEY` (`.env.example` lists
+  them; git ignores `.env`). Any OpenAI-compatible server.
+- **On or off from the menu**: the "model fallback" row (yes/no, `model_fallback`), so the lines in
+  `.env` stay; with no model set, the row says so.
+- **When**: each part with no verified fact, one plain call with the question alone (no passages,
+  nothing from your files), at most `fallback_max_calls` (3) a question. The question itself counts
+  only when there is no answer at all. Never when the premise does not hold or the subject was not
+  found (the fixed sentence is the answer), never in search-only mode. A failed call costs only its
+  block.
+- **How it is shown**: a quoted block of its own under the answer, "From an external model, not
+  checked against a source (model)", in the terminal, the Markdown file and the web page. It is not
+  in the claims, not in the answer, not checked by HHEM, and counted apart (`fallback_calls`, not
+  `llm_calls` or `claims_verified`). The tests prove each of these with a mocked model.
 
 ### 11. Proof against Google (not done)
 
@@ -724,7 +741,7 @@ link to their source sentence.
 1. **Validate rounds mode** with the main model on a few questions, against plan mode: the
    first part of Phase 8.
 2. **Phase 8's full run**, both modes, with the wrong-quote and near-miss counts. Rounds mode is already the default (2026-12-18); if it does not hold, plan mode goes back to being the default.
-3. **Phases 9 to 14**, in order.
+3. **Phases 11 to 14**, in order; Phase 9's measurements with Phase 8's run.
 
 ## Status
 
@@ -736,8 +753,8 @@ link to their source sentence.
 - [x] 6. Discovery: find the page and the passage that answer (done 2026-12-20)
 - [x] 7. The round loop and statement checking (done 2026-12-20; validated in Phase 8)
 - [ ] 8. Full validation run (the only main-model run; starts with the rounds-mode check)
-- [ ] 9. Your folders
-- [ ] 10. Fallback model
+- [x] 9. Your folders (done 2026-12-20; measurements later)
+- [x] 10. Fallback model (done 2026-12-20)
 - [ ] 11. Proof against Google
 - [ ] 12. Follow-up questions
 - [ ] 13. Reach

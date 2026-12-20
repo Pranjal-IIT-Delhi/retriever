@@ -32,6 +32,7 @@ from .config import Settings, load_settings
 from .context import BudgetExceeded, EventHandler, RunContext
 from .endpoint import Endpoint, resolve_endpoint
 from .executor import Tools, WebTools, run_questions
+from .fallback import run_fallback
 from .fetch import close_browser
 from .framework import SHORT_ANSWER_TYPES, classify, run_framework, slots_for
 from .grounding import check_answer
@@ -80,6 +81,7 @@ class ResearchPipeline:
         ask_user: AskUser | None = None,
         local: Tools | None = None,
         knowledge: KnowledgeBase | None = None,
+        fallback_ask=None,
     ):
         self.settings = settings or load_settings()
         self.llm = llm  # resolved on first run when not given
@@ -89,6 +91,7 @@ class ResearchPipeline:
         self.on_event = on_event
         self.ask_user = ask_user
         self.knowledge = knowledge or Wikidata()
+        self.fallback_ask = fallback_ask  # the fallback model's call (fallback.py); from the settings when not given
 
     async def ensure_model(self, http: httpx.AsyncClient) -> None:
         """Find the model server and model (raises NoModelServer with setup help)."""
@@ -146,14 +149,17 @@ class ResearchPipeline:
                     task.cancel()  # pages still loading that no step waited for
                 await close_browser(ctx)
 
+        notices = [n for n in (assumption_notice(assumption), subject_notice(subject, draft is not None)) if n]
+        if not notices:  # a premise that does not hold, or a subject not found, is said, never answered from memory
+            ctx.extras["external"] = await run_fallback(ctx, draft, self.fallback_ask)
         ctx.stats.seconds = time.monotonic() - started
         findings = list(ctx.findings.values())
-        notices = [n for n in (assumption_notice(assumption), subject_notice(subject, draft is not None)) if n]
         sites = ctx.extras.get("more_sites", [])
         remarks = ctx.extras.get("remarks", [])
         conflicts = ctx.extras.get("conflicts", [])
+        external = ctx.extras.get("external", [])
         markdown = render_markdown(ctx.question, draft, ctx.claims, findings, ctx.stats, notices=notices,
-                                   more_sites=sites, remarks=remarks, conflicts=conflicts)
+                                   more_sites=sites, remarks=remarks, conflicts=conflicts, external=external)
         return Report(
             question=ctx.question,
             markdown=markdown,
@@ -167,6 +173,7 @@ class ResearchPipeline:
             more_sites=sites,
             remarks=remarks,
             conflicts=conflicts,
+            external=external,
         )
 
     async def _search_only(self, ctx: RunContext, started: float) -> Report:

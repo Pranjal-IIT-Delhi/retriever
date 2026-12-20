@@ -18,6 +18,9 @@ one, Esc closes them. A pick is saved to the config file at once, so there is no
 - your files: the files and folders searched before the web. Enter lists them under "add files or
   folders", which closes the menu for the picker (browse.py) and opens it again after; Enter on one
   of them stops searching it.
+- model fallback: yes or no. Yes: a part of the question no source answered gets one plain call to the
+  fallback model set in .env (fallback.py), shown as not checked against a source; with none set, the
+  row says so.
 - cores: how many worker processes turn downloaded pages into text (extract_workers): auto, a
   number up to this computer's logical CPUs, or off (in the program's own process, one page at a time).
 - Tests: the question sets and how many questions; a run follows the settings above.
@@ -59,6 +62,7 @@ ROWS = [
     ("search with", "search_with", "providers"),
     ("searxng", "searxng_engines", "searxng"),  # shown while SearXNG is ticked in search with
     ("model", "llm_model", "models"),
+    ("model fallback", "model_fallback", "yesno"),
     ("mode", "mode", "setting"),
     ("budget", "budget", "setting"),
     ("sources", "sources", "setting"),
@@ -70,6 +74,8 @@ ROWS = [
 YES_NO = {key for _, key, kind in ROWS if kind == "yesno"}  # switches the menu shows as yes or no
 NOTES = {
     "sources": {"auto": "your files, then the web", "local": "your files only", "web": "the web only"},
+    "model_fallback": {"yes": "what no source answers is asked of the fallback model, labelled as not checked",
+                       "no": "what no source answers stays unanswered"},
     "cross_check": {"yes": "your files' answers checked on the web; disagreements shown side by side",
                     "no": "your files are not checked against the web"},
     "budget": {"small": "up to 20 model calls a question", "standard": "up to 50 model calls a question",
@@ -88,6 +94,7 @@ SEARXNG_ENGINE_NOTES = {  # PC run of 2026-12-19 through SearXNG, older48 (48 se
     "google": "refused there (access denied)", "qwant": "refused there (access denied)",
     "mojeek": "no results there", "startpage": "no results there"}
 ADD_FILES = "add files or folders"
+FALLBACK_UNSET = "no fallback model set in .env (see .env.example)"
 CORES_HINT = ("logical CPUs, which can be more than the physical cores; each worker uses about 100 MB of "
               "memory")
 
@@ -422,6 +429,8 @@ class Menu:
             return ", ".join(self.searxng_engines()), "the engines SearXNG asks, all at once"
         value = self.value(row.key)
         notes = NOTES.get(row.key, {})
+        if row.key == "model_fallback" and not (s.fallback_llm_base_url and s.fallback_llm_model):
+            return value, FALLBACK_UNSET
         if row.key == "mode":
             from .repl import MODES
 
