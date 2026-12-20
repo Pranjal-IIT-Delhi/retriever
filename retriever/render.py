@@ -129,13 +129,15 @@ def render_markdown(
     link_files: bool = True,
     notices: list[str] | tuple[str, ...] = (),
     more_sites: list | tuple = (),
+    remarks: list[str] | tuple[str, ...] = (),
 ) -> str:
     """`link_files=False` shows citations to local files without links, for viewers (such as the
     terminal) that refuse `file:` links. `notices` are fixed sentences shown above the answer
     (trust.py); with no answer they replace the general "no verified answer" sentence. `more_sites`
-    (models.SiteRef) are sites the model pointed the reader to for what the answer lacks."""
+    (models.SiteRef) are sites the model pointed the reader to for what the answer lacks. `remarks`
+    are the model's notes about the sources, shown apart under the answer as its note: never cited."""
     if draft is None:
-        return _render_no_answer(question, findings, stats, notices, more_sites)
+        return _render_no_answer(question, findings, stats, notices, more_sites, remarks)
 
     cite = _Citations(claims, collapsible, link_files)
     out: list[str] = [f"# {draft.title.strip() or question}", ""]
@@ -146,6 +148,7 @@ def render_markdown(
 
     for name in draft.sections:
         out += _SECTION_RENDERERS[name](draft, cite)
+    out += _remarks(remarks)
     out += _more_sites(more_sites)
 
     evidence = []
@@ -286,6 +289,15 @@ NO_ANSWER_TEXT = "None of the pages read contained a quote that could be checked
 
 
 BLOCKED_SITE_TEXT = "we were blocked from reading this site; you can open it to read about it"
+REMARKS_TITLE = "The agent's note on the sources"
+REMARKS_TEXT = "not from the sources, not checked"
+
+
+def _remarks(remarks) -> list[str]:
+    """The model's notes about the sources, apart from the answer and with no citation marks."""
+    if not remarks:
+        return []
+    return [f"**{REMARKS_TITLE}** ({REMARKS_TEXT}):", "", *(f"- {r}" for r in remarks), ""]
 
 
 def _more_sites(sites) -> list[str]:
@@ -299,9 +311,10 @@ def _more_sites(sites) -> list[str]:
     return [*lines, ""]
 
 
-def _render_no_answer(question: str, findings: list[Finding], stats: RunStats, notices=(), more_sites=()) -> str:
+def _render_no_answer(question: str, findings: list[Finding], stats: RunStats, notices=(), more_sites=(),
+                      remarks=()) -> str:
     said = [f"> **{n}**" for n in notices] or [f"> **No verified answer.** {NO_ANSWER_TEXT}"]
-    lines = [f"# {question}", "", *said, "", *_more_sites(more_sites), "## What was tried", ""]
+    lines = [f"# {question}", "", *said, "", *_remarks(remarks), *_more_sites(more_sites), "## What was tried", ""]
     for f in findings:
         queries = "; ".join(f.queries) if f.queries else "no queries"
         lines.append(f"- {f.question} — {f.status.replace('_', ' ')} (searched: {queries})")
@@ -374,6 +387,14 @@ def _e(text: str) -> str:
     return html.escape(" ".join(text.split()))
 
 
+def _remarks_html(remarks) -> str:
+    if not remarks:
+        return ""
+    items = "".join(f"<li>{_e(r)}</li>" for r in remarks)
+    return (f"<div class=remarks><p><strong>{_e(REMARKS_TITLE)}</strong> "
+            f"<span class=unchecked>({_e(REMARKS_TEXT)})</span></p><ul>{items}</ul></div>")
+
+
 def render_html(
     question: str,
     draft: AnswerDraft | None,
@@ -381,11 +402,14 @@ def render_html(
     findings: list[Finding],
     stats: RunStats,
     notices: list[str] | tuple[str, ...] = (),
+    remarks: list[str] | tuple[str, ...] = (),
 ) -> str:
+    note = _remarks_html(remarks)
     if draft is None:
         said = "".join(f"<p class=tldr><strong>{_e(n)}</strong></p>" for n in notices) or (
             f"<p class=tldr><strong>No verified answer.</strong> {_e(NO_ANSWER_TEXT)}</p>"
         )
+        said += note
         tried = "".join(
             f"<li>{_e(f.question)} <span class=muted>({_e(f.status.replace('_', ' '))}; searched: "
             f"{_e('; '.join(f.queries) or 'nothing')})</span></li>"
@@ -451,6 +475,7 @@ def render_html(
             )
             out.append(f"<details><summary>Terms used</summary><dl>{items}</dl></details>")
 
+    out.append(note)
     evidence = []
     for n, cid in enumerate(cite.order, 1):
         c = claims[cid]

@@ -490,7 +490,7 @@ loss, every unanswerable question, short-string matches and the 7 reruns); the r
 on the automatic match. gen-034's set answer looks wrong: two passages say the Lotus Temple
 was dedicated in December 1986 and opened to the public on 1 January 1987.
 
-### 7. The round loop and statement checking (built; validated in Phase 8)
+### 7. The round loop and statement checking (done, 2026-12-20; validated in Phase 8)
 
 The old Phase 7 ("Citation: code ties statements to quotes") moved in here: in the round design,
 the call that writes the answer also copies the quotes, and code ties them to their passages.
@@ -539,20 +539,28 @@ Done (2026-12-15 to 2026-12-16), each with tests:
     worst 19.2% low; by characters it came out 9.8% to 12.5% high, at worst 23.3% high.
   - The budget (`max_run_tokens`) is unchanged: it counts every token, the fixed part included.
 
-Still to do (from the old Phase 7, judged again for the round design):
-- **Remarks as a separate field.** The baseline had about 10 remarks about the sources ("The
-  facts do not specify ..."). In rounds mode the field goes into `RoundReply`. Remarks are shown
-  apart, never cited, and a test checks that a remark is never rendered as a sourced statement.
+- **Remarks as a separate field (2026-12-20).** The baseline had about 10 remarks about the
+  sources ("The facts do not specify ..."). `RoundReply.remarks` holds them now, and the round
+  prompt sends what the facts leave out there instead of into the answer.
+  - A remark is kept with the answer it came with; an answer that keeps no statement leaves the
+    last remarks in place. With no answer at all, the remarks are still shown.
+  - They are shown under the answer as "The agent's note on the sources (not from the sources,
+    not checked)", in the terminal, the Markdown file and the web page (`Report.remarks`).
+  - Never cited, never in the evidence list, never checked by HHEM: tests check each of these.
+
+Moved to Phase 8, because they need its numbers:
 - **True statements citing the wrong quote.** The baseline had about 13. With HHEM as a flag
   they now stay, marked as the agent's claim, instead of being removed. A matcher that finds
   the quote that does support a statement would turn the mark into a citation: candidates by
-  BM25 and meaning, then HHEM. The single-source fix is a narrow first version of it. It waits
-  for Phase 8's count of how often the mark appears.
+  BM25 and meaning, then HHEM. The single-source fix is a narrow first version of it. It is
+  built only if Phase 8 shows the mark often enough to matter.
 - **Near misses.** A wrong value beside the right one passes HHEM: 17 of 49 in the benchmark,
-  and the pakinformation row above. No fix yet.
+  and the pakinformation row above. No fix that does not judge meaning by a rule is known.
+  Phase 8 counts how often it happens with the main model.
 
-Done when: rounds mode has been validated with the main model (Phase 8) and it becomes the
-default. Plan mode's planner, extraction and review calls are then removed.
+Done when (met, 2026-12-20): the round loop, the quote check, HHEM as a mark and remarks are
+built and tested with a mocked model. Validating rounds mode with the main model, and removing
+plan mode's planner, extraction and review calls if it passes, are Phase 8's.
 
 ### 8. Full validation run (not done)
 
@@ -574,6 +582,10 @@ Per question, reported against the baseline:
 Against the design's target (restated on 2026-12-16): the question's own material in a round's
 input under 2,000 tokens, the fixed prompt and schema apart. The per-stage cost comes from `RETRIEVER_LLM_LOG_FILE` and
 `evals/summarize_llm_log.py`.
+
+Also from Phase 7: count how often a true statement is marked as the agent's claim because it
+cites the wrong quote (the matcher is built only if this is common), and how often a near miss
+passes HHEM.
 
 Done when: every number above is recorded here, worse ones included.
 
@@ -683,9 +695,8 @@ link to their source sentence.
 
 1. **Validate rounds mode** with the main model on a few questions, against plan mode: the
    first part of Phase 8.
-2. **Phase 7's still-to-do items**: remarks, the matcher, near misses.
-3. **Phase 8's full run**, both modes. Rounds mode is already the default (2026-12-18); if it does not hold, plan mode goes back to being the default.
-4. **Phases 9 to 14**, in order.
+2. **Phase 8's full run**, both modes, with the wrong-quote and near-miss counts. Rounds mode is already the default (2026-12-18); if it does not hold, plan mode goes back to being the default.
+3. **Phases 9 to 14**, in order.
 
 ## Status
 
@@ -695,7 +706,7 @@ link to their source sentence.
 - [x] 4. Live plan checklist
 - [x] 5. Say what was answered instead
 - [x] 6. Discovery: find the page and the passage that answer (done 2026-12-20)
-- [ ] 7. The round loop and statement checking (built behind `RETRIEVER_MODE=rounds`; **next**: validation)
+- [x] 7. The round loop and statement checking (done 2026-12-20; validated in Phase 8)
 - [ ] 8. Full validation run (the only main-model run; starts with the rounds-mode check)
 - [ ] 9. Your folders
 - [ ] 10. Fallback model

@@ -179,7 +179,7 @@ You get the question, passages (P1, P2, ...{sentence_note}) and, after the first
 2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new \
 facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those \
 facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the \
-question, say so in caveats.
+question, say what they leave out in remarks, not in the answer.
    - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit \
 conversion), do not work it out: put the calculation in `calc` ("2011 - 1969", "3.2 m to ft") and write {{result}} \
 in the text where the number goes. Code works it out.
@@ -194,7 +194,9 @@ have none.
 questions to search for (names spelled out, no search operators). Empty when the answer is complete.
 5. more_sites: when the facts leave part of the question unanswered and a site listed under SITES THAT BLOCKED US \
 (S1, S2, ...) likely has it, its id, so the reader can open it; at most 2, usually empty, and empty when no site is \
-listed. A site is never a source for the answer: only facts are."""
+listed. A site is never a source for the answer: only facts are.
+6. remarks: notes about the sources themselves, one plain sentence each: what they do not say, or where they \
+disagree ("The sources do not give the 2024 figure."). Never a fact about the subject, never cited. Usually empty."""
 
 ROUND_QUOTE_FACTS = """1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 \
 words, character for character, without adding or changing anything; set passage_id to that passage and give it a \

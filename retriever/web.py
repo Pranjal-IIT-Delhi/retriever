@@ -45,6 +45,7 @@ ul,ol{padding-left:22px}li{margin:6px 0}table{border-collapse:collapse;width:100
 .cites{white-space:nowrap}.cite{display:inline-block;min-width:20px;margin-left:3px;padding:0 5px;font-size:12px;line-height:18px;text-align:center;border-radius:9px;background:var(--tag);color:var(--accent);text-decoration:none;vertical-align:1px}
 .cite:hover{background:var(--accent);color:#fff}.single{margin-left:6px;font-size:12px;color:var(--muted)}
 .unchecked{margin-left:6px;font-size:12px;font-style:italic;color:#b45309}
+.remarks{margin:12px 0;padding:8px 12px;border-left:3px solid #d6d3d1;color:#57534e}
 .agent-claim{margin-left:6px;font-size:12px;font-style:italic;color:#b45309}
 .tradeoffs{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media (max-width:600px){.tradeoffs{grid-template-columns:1fr}}
 details{margin:16px 0;border:1px solid var(--line);border-radius:10px;padding:8px 14px;background:var(--card)}summary{cursor:pointer;font-weight:600}
@@ -231,7 +232,7 @@ class _Handler(BaseHTTPRequestHandler):
                 body = render_passages_html(report.question, report.passages, report.stats)
             else:
                 body = render_html(report.question, report.draft, {c.id: c for c in report.claims},
-                                   report.findings, report.stats, report.notices)
+                                   report.findings, report.stats, report.notices, report.remarks)
             items = [i.model_dump() for i in report.checklist]
             self._event("answer", {"html": body, "markdown": report.markdown, "checklist": items,
                                    "checklist_summary": checklist_summary(report.checklist)})

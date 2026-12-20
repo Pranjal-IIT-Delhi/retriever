@@ -102,6 +102,7 @@ class RoundsResult:
     dropped: int = 0  # items of the answer that cited no fact whose quote was found
     rounds: int = 0
     more_sites: list[SiteRef] = field(default_factory=list)  # sites the last reply pointed the reader to
+    remarks: list[str] = field(default_factory=list)  # the model's notes about the sources, with the answer kept
 
 
 # --- discovery: code only ------------------------------------------------------------------------
@@ -433,8 +434,11 @@ async def run_rounds(ctx: RunContext, llm, tools, local=None) -> RoundsResult:
         how = "cite sentences shown" if by_sentence else "quotes found in their passages"
         ctx.emit("verified", f"Round {n}: {len(kept)} of {len(reply.facts)} {how}")
         draft, dropped = cite_verified(reply.answer, kept, set(ctx.claims))
-        if statements(draft):  # an answer that kept a statement replaces the last one
-            result.draft, result.dropped = draft, dropped
+        remarks = list(dict.fromkeys(r.strip() for r in reply.remarks if r.strip()))
+        if statements(draft):  # an answer that kept a statement replaces the last one, with its remarks
+            result.draft, result.dropped, result.remarks = draft, dropped, remarks
+        elif result.draft is None:
+            result.remarks = remarks
         if reply.assumption.strip():
             result.assumption = reply.assumption.strip()
         result.more_sites = more_sites(reply.more_sites, shown)

@@ -259,6 +259,10 @@ class RoundReply(ModelReply):
     more_sites: list[str] = Field(
         default_factory=list, description="Ids (S1, ...) of at most 2 listed sites that blocked us, for the reader to open "
         "for what the facts do not answer; usually empty")
+    remarks: list[str] = Field(
+        default_factory=list, description="Notes about the sources themselves, one plain sentence each: what they do "
+        "not say or where they disagree ('The sources do not give the 2024 figure.'). Never a fact about the subject. "
+        "Shown apart as your note, never cited; usually empty")
 
 
 class SiteRef(BaseModel):
@@ -492,4 +496,8 @@ class Report(BaseModel):
     )
     more_sites: list[SiteRef] = Field(
         default_factory=list, description="Rounds mode: sites the model pointed the reader to for what the answer lacks"
+    )
+    remarks: list[str] = Field(
+        default_factory=list, description="Rounds mode: the model's notes about the sources, shown apart as its note; "
+        "never cited and not checked"
     )

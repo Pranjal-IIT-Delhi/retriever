@@ -1752,3 +1752,11 @@ statements above), and the ids cost output tokens.
 
 Done when: on the saved drafts, wrongly removed true statements fall toward 0 with no memory
 statement let through, and the writer's output tokens are lower.
+
+## 2026-12-20: Phase 7 closed
+
+The round loop, the quote check and HHEM as a mark were built on 2026-12-15 and 16. The last
+piece, remarks, was added: `RoundReply.remarks` holds the model's notes about the sources (what
+they leave out, where they disagree), shown under the answer as its note, never cited and never
+checked. No model was run for it. The wrong-quote matcher and the near-miss problem moved to
+Phase 8, which counts how often each happens with the main model before anything is built.

@@ -509,3 +509,60 @@ def test_no_blocked_site_means_no_sites_section():
     assert "BLOCKED" not in round_user("Q?", "(none yet)", "(none yet)", "", "[P1] a\ntext")
     assert "SITES THAT BLOCKED US (could not be read):\nS1 X (e.org)\n\nPASSAGES:" in round_user(
         "Q?", "(none yet)", "(none yet)", "S1 X (e.org)", "[P1] a\ntext")
+
+
+@pytest.mark.asyncio
+async def test_a_remark_is_shown_apart_as_the_agents_note_and_never_as_a_sourced_statement(rounds):
+    from retriever.render import REMARKS_TEXT, REMARKS_TITLE, render_html
+
+    question = "When was the Alpha Engine released?"
+    remark = "The sources do not say when version 2 came out."
+
+    def handler(user):
+        return {**reply(facts=[("F1", pid(user, "March 2019"), "first released in March 2019 by the Northwind group")],
+                        tldr="The Alpha Engine was released in March 2019.", tldr_claims=["F1"]),
+                "remarks": [f"  {remark} ", remark, ""]}  # padded, repeated and empty: one remark is kept
+
+    report, *_ = await run(rounds, handler, {question: hits("https://a.org/alpha")}, question)
+    assert report.remarks == [remark]
+    md = report.markdown
+    assert f"**{REMARKS_TITLE}** ({REMARKS_TEXT}):\n\n- {remark}\n" in md  # its own block, a plain line, no mark
+    assert md.count(remark) == 1  # not in the answer, not in the evidence list
+    assert md.index(remark) > md.index("March 2019")  # under the answer
+    assert all(remark not in c.model_dump_json() for c in report.claims)
+    assert remark not in report.draft.model_dump_json()  # never a statement, so never cited or checked
+    page = render_html(report.question, report.draft, {c.id: c for c in report.claims}, report.findings,
+                       report.stats, report.notices, report.remarks)
+    assert "<div class=remarks>" in page and f"<li>{remark}</li>" in page
+
+
+@pytest.mark.asyncio
+async def test_remarks_go_with_the_answer_they_came_with_and_show_when_there_is_no_answer(rounds):
+    question = "When was the Alpha Engine released?"
+    follow_up = "When did Alpha Engine 2 come out?"
+
+    def handler(user):
+        if "ANSWER SO FAR:\n(none yet)" in user:
+            return {**reply(facts=[("F1", pid(user, "March 2019"), "first released in March 2019 by the Northwind group")],
+                            tldr="The Alpha Engine was released in March 2019.", tldr_claims=["F1"],
+                            follow_ups=[follow_up]), "remarks": ["Version 2 is not covered yet."]}
+        return {**reply(tldr="Unsupported."), "remarks": ["A remark of an answer that kept nothing."]}
+
+    results = {question: hits("https://a.org/alpha"), follow_up: hits("https://a.org/alpha")}
+    report, *_ = await run(rounds, handler, results, question)
+    assert report.remarks == ["Version 2 is not covered yet."]  # the second answer kept no statement: not used
+
+    def none(user):
+        return {**reply(), "remarks": ["The pages read do not give a release date."]}
+
+    report, *_ = await run(rounds, none, {question: hits("https://a.org/alpha")}, question)
+    assert report.draft is None and report.remarks == ["The pages read do not give a release date."]
+    assert "- The pages read do not give a release date." in report.markdown
+
+
+def test_the_round_prompt_puts_what_the_facts_leave_out_in_remarks():
+    from retriever.models import RoundReply
+    from retriever.prompts import ROUND_SYSTEM
+
+    assert "6. remarks:" in ROUND_SYSTEM and "say what they leave out in remarks, not in the answer" in ROUND_SYSTEM
+    assert "remarks" in RoundReply.model_json_schema()["properties"]
