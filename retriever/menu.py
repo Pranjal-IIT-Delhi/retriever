@@ -12,6 +12,9 @@ one, Esc closes them. A pick is saved to the config file at once, so there is no
 - searxng (just below search with, while SearXNG is ticked): the engines SearXNG asks.
 - model: mock (search only, no model call; the default with no model key set or model picked) and the
   models the model server lists for your key, each with its limits, to pick from.
+- your files: the files and folders searched before the web. Enter lists them under "add files or
+  folders", which closes the menu for the picker (browse.py) and opens it again after; Enter on one
+  of them stops searching it.
 - cores: how many worker processes turn downloaded pages into text (extract_workers): auto, a
   number up to this computer's logical CPUs, or off (in the program's own process, one page at a time).
 - Tests: the question sets and how many questions; a run follows the settings above.
@@ -32,6 +35,7 @@ import os
 import sys
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 from rich.console import Group
@@ -55,11 +59,12 @@ ROWS = [
     ("mode", "mode", "setting"),
     ("budget", "budget", "setting"),
     ("sources", "sources", "setting"),
+    ("your files", "folders", "folders"),
     ("cores", "extract_workers", "cores"),
     ("Tests", "tests", "tests"),
 ]
 NOTES = {
-    "sources": {"auto": "your folders, then the web", "local": "your folders only", "web": "the web only"},
+    "sources": {"auto": "your files, then the web", "local": "your files only", "web": "the web only"},
     "budget": {"small": "up to 20 model calls a question", "standard": "up to 50 model calls a question",
                "large": "up to 120 model calls a question"},
 }
@@ -75,6 +80,7 @@ SEARXNG_ENGINE_NOTES = {  # PC run of 2026-12-19 through SearXNG, older48 (48 se
     "duckduckgo": "a CAPTCHA 45 times of 48 there", "brave": "too many requests 38 times of 48 there",
     "google": "refused there (access denied)", "qwant": "refused there (access denied)",
     "mojeek": "no results there", "startpage": "no results there"}
+ADD_FILES = "add files or folders"
 CORES_HINT = ("logical CPUs, which can be more than the physical cores; each worker uses about 100 MB of "
               "memory")
 
@@ -153,6 +159,8 @@ class Menu:
             return ["how many", *self.sets()]
         if row.kind == "cores":
             return core_choices(self.cpus())
+        if row.kind == "folders":
+            return [ADD_FILES, *self.settings.folders]
         if row.kind == "searxng":
             from .searxng import SEARXNG_ENGINES
 
@@ -263,6 +271,9 @@ class Menu:
 
                 self.status = [(no_sets_line(), "yellow")]
             return
+        if row.kind == "folders":
+            self.sub = 0
+            return
         if row.kind == "cores":
             current = core_value(self.settings.extract_workers)
         else:
@@ -320,6 +331,14 @@ class Menu:
         if row.kind == "cores":
             self.keep({"extract_workers": core_setting(options[self.sub])})
             return
+        if row.kind == "folders":
+            if self.sub == 0:
+                self.outcome = ("browse",)  # the picker at the prompt, then the menu again
+                self.done = True
+                return
+            self.status = [(line, "green") for line in self.repl.remove([options[self.sub]])]
+            self.sub = min(self.sub, len(self.choices(row)) - 1)
+            return
         self.keep({row.key: edit.parse_value(row.key, options[self.sub])})
 
     def keep_providers(self) -> None:
@@ -375,6 +394,12 @@ class Menu:
         if row.kind == "cores":
             value = core_value(s.extract_workers)
             return value, core_note(value, self.cpus())
+        if row.kind == "folders":
+            n = len(s.folders)
+            value = f"{n} added" if n else "none"
+            if n and s.sources == "web":
+                return value, "not searched while sources is web"
+            return value, "searched before the web; Enter to add or remove"
         if row.kind == "searxng":
             if s.searxng_url:
                 return "your server", f"{s.searxng_url}: its own settings pick the engines"
@@ -439,6 +464,12 @@ class Menu:
             for j, name in enumerate(options):
                 box = "[x]" if name in self.ticked else "[ ]"
                 lines.append(("", Text(f"{box} {name}", style=self._chosen(j)), SEARXNG_ENGINE_NOTES.get(name, "")))
+        elif row.kind == "folders":
+            lines.append(("", Text(f"+ {ADD_FILES}", style=self._chosen(0) or "green"),
+                          "a picker walks this computer's drives and folders"))
+            for j, path in enumerate(options[1:], start=1):
+                missing = "" if Path(path).expanduser().exists() else "not found · "
+                lines.append(("", Text(path, style=self._chosen(j)), f"{missing}Enter stops searching it"))
         elif row.kind == "cores":
             cpus, current = self.cpus(), core_value(self.settings.extract_workers)
             for j, option in enumerate(options):
@@ -491,6 +522,8 @@ class Menu:
             return "  ↑↓ move · Space tick · Enter keep · Esc cancel"
         if self.open == "tests":
             return "  ↑↓ move · ←→ change how many · Enter run a set · Esc close"
+        if self.open == "folders":
+            return "  ↑↓ move · Enter add, or stop searching the one picked · Esc close"
         if self.open:
             return "  ↑↓ move · Enter choose and save · Esc close"
         return "  ↑↓ move · Enter open · Esc back to the prompt, where you type a question"
@@ -531,9 +564,11 @@ def fetch_models(settings) -> tuple[str, list[tuple[str, str]] | None]:
 
 # --- keys from the terminal ---
 
-WINDOWS_KEYS = {"H": "up", "P": "down", "M": "right", "K": "left"}
+WINDOWS_KEYS = {"H": "up", "P": "down", "M": "right", "K": "left", "G": "home", "O": "end", "I": "pageup",
+                "Q": "pagedown"}
 POSIX_KEYS = {"[A": "up", "[B": "down", "[C": "right", "[D": "left", "OA": "up", "OB": "down", "OC": "right",
-              "OD": "left"}
+              "OD": "left", "[H": "home", "[F": "end", "OH": "home", "OF": "end", "[1": "home", "[4": "end",
+              "[5": "pageup", "[6": "pagedown"}
 PLAIN_KEYS = {"\r": "enter", "\n": "enter", "\x1b": "esc", " ": "space", "\x03": "ctrl-c", "\x7f": "backspace",
               "\x08": "backspace", "\t": "down"}
 
@@ -564,7 +599,7 @@ def posix_keys(fd: int) -> Iterator[str]:
         if text == "\x1b":
             while select.select([fd], [], [], 0.03)[0]:
                 text += os.read(fd, 1).decode(errors="ignore")
-                if len(text) >= 3:
+                if len(text) >= 3 and not text[-1].isdigit() or len(text) >= 6:  # ESC [ 5 ~ is Page Up
                     break
         yield name_key(text)
 
@@ -584,14 +619,21 @@ def open_menu(repl: Repl, keys: Iterator[str] | None = None, show: Callable[[Any
     if keys is not None:
         _loop(menu, keys, show or (lambda view: None))
         return menu
+    run_in_terminal(menu, repl.out)
+    return menu
+
+
+def run_in_terminal(screen: Any, out: Any) -> None:
+    """Draw `screen` in place and feed it keys until it is done. Anything with `press(key)`, `view()`
+    and `done` works: the menu, and the file picker (browse.py)."""
     from rich.live import Live
 
-    with Live(menu.view(), console=repl.out, auto_refresh=False, transient=True) as live:
+    with Live(screen.view(), console=out, auto_refresh=False, transient=True) as live:
         def draw(view: Any) -> None:
             live.update(view, refresh=True)
 
         if os.name == "nt":
-            _loop(menu, windows_keys(), draw)
+            _loop(screen, windows_keys(), draw)
         else:
             import termios
             import tty
@@ -600,13 +642,12 @@ def open_menu(repl: Repl, keys: Iterator[str] | None = None, show: Callable[[Any
             saved = termios.tcgetattr(fd)
             try:
                 tty.setcbreak(fd)
-                _loop(menu, posix_keys(fd), draw)
+                _loop(screen, posix_keys(fd), draw)
             finally:
                 termios.tcsetattr(fd, termios.TCSADRAIN, saved)
-    return menu
 
 
-def _loop(menu: Menu, keys: Iterator[str], show: Callable[[Any], None]) -> None:
+def _loop(menu: Any, keys: Iterator[str], show: Callable[[Any], None]) -> None:
     show(menu.view())
     try:
         for key in keys:

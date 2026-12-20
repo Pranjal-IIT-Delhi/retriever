@@ -43,7 +43,7 @@ from .boxes import (
     token_split,
 )
 from .checklist import describe
-from .config import config_file, load_settings
+from .config import load_settings
 from .endpoint import NoModelServer
 from .local import LocalIndex, index_path, normalize_folder
 from .pages import FINAL_STATES, grid_summary
@@ -410,7 +410,7 @@ def _ask(argv: list[str]) -> None:
     parser.add_argument("-o", "--output", help="Also save the Markdown answer to this file")
     parser.add_argument("--json", action="store_true", help="Print the full report as JSON")
     parser.add_argument(
-        "-f", "--folder", action="append", default=[], metavar="PATH", help="Also search this folder (repeatable)"
+        "-f", "--folder", action="append", default=[], metavar="PATH", help="Also search this folder or file (repeatable)"
     )
     parser.add_argument(
         "--sources",
@@ -425,9 +425,11 @@ def _ask(argv: list[str]) -> None:
     logging.basicConfig(level=logging.DEBUG if args.verbose else logging.ERROR, format="%(levelname)s %(name)s: %(message)s")
     if not args.verbose:
         quiet_model_downloads()
+    from .browse import refuse
+
     for folder in args.folder:
-        if not Path(folder).expanduser().is_dir():
-            console.print(f"[red]Not a folder: {folder}[/red]")
+        if why := refuse(normalize_folder(folder)):
+            console.print(f"[red]{escape(why)}[/red]", highlight=False)
             sys.exit(2)
     # flags are this session's changes: in the console, guide marks them and save keeps them
     session = {k: v for k, v in (("budget", args.budget), ("sources", args.sources)) if v is not None}
@@ -478,59 +480,52 @@ def _ask(argv: list[str]) -> None:
 
 
 def _configured_folders() -> list[str]:
-    from .wizard import read_config
+    from .browse import configured_sources
 
-    raw = read_config(config_file()).get("RETRIEVER_FOLDERS") or "[]"
-    try:
-        folders = json.loads(raw)
-    except json.JSONDecodeError:
-        return []
-    return [str(f) for f in folders] if isinstance(folders, list) else []
-
-
-def _save_folders(folders: list[str]) -> None:
-    from .wizard import write_config
-
-    write_config(config_file(), {"RETRIEVER_FOLDERS": json.dumps(folders) if folders else None})
+    return configured_sources()
 
 
 def _folders_command(name: str, argv: list[str]) -> None:
     settings = load_settings()
     if name == "folders":
-        argparse.ArgumentParser(prog="retriever folders", description="List the folders searched before the web.").parse_args(argv)
+        argparse.ArgumentParser(prog="retriever folders",
+                                description="List the files and folders searched before the web.").parse_args(argv)
         folders = settings.folders
         if not folders:
-            console.print("No folders yet. Add one with [bold]retriever add <folder>[/bold].")
+            console.print("No files or folders yet. Add some with [bold]retriever add[/bold] (it opens a picker) or "
+                          "[bold]retriever add <path>[/bold].")
             return
         counts = LocalIndex(index_path(settings), settings).stats()
         for folder in folders:
             folder = normalize_folder(folder)
-            missing = "" if Path(folder).is_dir() else "  [red](not found)[/red]"
+            missing = "" if Path(folder).exists() else "  [red](not found)[/red]"
             console.print(f"{folder}  [dim]{counts.get(folder, 0)} files indexed[/dim]{missing}", highlight=False)
         console.print(f"[dim]Index: {index_path(settings)}[/dim]", highlight=False)
         return
 
-    parser = argparse.ArgumentParser(prog=f"retriever {name}")
-    parser.add_argument("folder", nargs="+")
-    targets = [normalize_folder(f) for f in parser.parse_args(argv).folder]
-    current = [normalize_folder(f) for f in _configured_folders()]
-    index = LocalIndex(index_path(settings), settings)
+    from .browse import add_sources, pick, remove_sources
+    from .menu import can_open
+
+    parser = argparse.ArgumentParser(
+        prog=f"retriever {name}", description="Add files or folders to search before the web; with no path, a "
+        "picker opens to walk this computer's folders." if name == "add" else "Stop searching these files or folders.")
+    parser.add_argument("path", nargs="*" if name == "add" else "+")
+    targets = parser.parse_args(argv).path
     if name == "add":
-        missing = [t for t in targets if not Path(t).is_dir()]
-        if missing:
-            console.print(f"[red]Not a folder: {', '.join(missing)}[/red]", highlight=False)
+        if not targets:
+            if not can_open():
+                console.print("[red]The picker needs a terminal. Name the files or folders: retriever add PATH ...[/red]",
+                              highlight=False)
+                sys.exit(2)
+            targets = pick(console, _configured_folders())
+            if not targets:
+                console.print("Nothing added.")
+                return
+        if not add_sources(console, targets, settings):
             sys.exit(2)
-        _save_folders(current + [t for t in targets if t not in current])
-        with console.status("Indexing..."):
-            report = index.update(targets)
-        console.print(f"[green]Added[/green] {', '.join(targets)}: {report.summary()}", highlight=False)
-        for failure in report.failed[:10]:
-            console.print(f"[yellow]  could not read {failure}[/yellow]", highlight=False)
     else:
-        _save_folders([f for f in current if f not in targets])
-        for target in targets:
-            removed = index.forget_folder(target)
-            console.print(f"Removed {target} ({removed} files dropped from the index)", highlight=False)
+        for line in remove_sources(targets, settings):
+            console.print(escape(line), highlight=False)
 
 
 def _config_command(argv: list[str]) -> None:
@@ -577,19 +572,22 @@ def _config_command(argv: list[str]) -> None:
 
 def is_command(argv: list[str]) -> bool:
     """`retriever setup` is a command; `retriever setup a vpn on linux?` is a question. Likewise
-    `retriever add ~/notes` is a command only when every argument is a folder."""
+    `retriever add ~/notes` is a command only when every argument is a file or folder; `retriever add`
+    alone opens the picker."""
     if not argv:
         return False
     if argv[0] == "config" and len(argv) > 1 and argv[1] in CONFIG_ACTIONS:
         return True  # `retriever config set ...`; a question rarely starts with "config get"
     if argv[0] in COMMANDS:
         return len(argv) == 1 or argv[1].startswith("-")
+    if argv == ["add"]:
+        return True
     if argv[0] in FOLDER_COMMANDS and len(argv) > 1:
         targets = argv[1:]
         if argv[0] == "remove":
             known = {normalize_folder(f) for f in _configured_folders()}
-            return all(Path(t).expanduser().is_dir() or normalize_folder(t) in known for t in targets)
-        return all(Path(t).expanduser().is_dir() for t in targets)
+            return all(Path(t).expanduser().exists() or normalize_folder(t) in known for t in targets)
+        return all(Path(t).expanduser().exists() for t in targets)
     return False
 
 

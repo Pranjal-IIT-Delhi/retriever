@@ -296,7 +296,7 @@ class Settings(BaseSettings):
     )
 
     # --- Your folders (searched before the web) ---
-    folders: list[str] = Field(default_factory=list, description="Folders to search; managed by `retriever add`")
+    folders: list[str] = Field(default_factory=list, description="Files and folders to search; managed by `retriever add` (alone: a picker)")
     sources: Literal["auto", "local", "web"] = Field(
         default="auto",
         description="auto: your folders first, the web for what they do not answer; local: folders only; web: web only",

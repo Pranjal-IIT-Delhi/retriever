@@ -101,12 +101,14 @@ retriever                                              # the console: Enter open
 ## Your own files
 
 ```bash
-retriever add ~/notes ~/papers       # index these folders and search them first
+retriever add                        # a picker: walk this computer's drives and folders, tick files or folders
+retriever add ~/notes ~/papers       # or name them: folders, or single files
 retriever folders                    # what is indexed
 retriever remove ~/papers
 retriever --sources local "What did we decide about the budget?"   # never search the web
 ```
 
+- **Nothing is uploaded:** an added file or folder stays where it is; its text goes into a local index. In the console, type `add` for the picker (Up and Down move, Enter opens a folder, Space ticks, Left goes up; on Windows the drives are listed above each drive), `add PATH` (a file dropped onto the terminal gives its path), or use the menu's "your files" row, which also removes them.
 - **Formats:** PDF, Word (.docx), Markdown, text and HTML. Hidden folders and build folders (such as `node_modules`) are skipped.
 - **Files first:** each part of the question is looked up in your files; the web is searched only for what they do not answer. If the files answer only part of it, the web search covers just the missing part.
 - **Found by meaning, not only by words:** a file that says "span" is found for a question about "wingspan". Search combines keywords (for exact names and codes) with a small local model (Model2Vec, about 30 MB, downloaded once from Hugging Face; it runs on your computer). Offline, or with `RETRIEVER_EMBEDDING_MODEL=""`, search uses keywords only.

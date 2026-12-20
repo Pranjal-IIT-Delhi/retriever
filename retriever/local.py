@@ -77,8 +77,22 @@ def under(path: str, folder: str) -> bool:
     return path == folder or path.startswith(folder.rstrip(os.sep) + os.sep)
 
 
+def readable(path: Path) -> bool:
+    """A file of a kind we read (by its suffix), not hidden."""
+    return not path.name.startswith(".") and path.suffix.lower() in SUPPORTED
+
+
 def iter_files(folder: str, max_bytes: int) -> Iterator[Path]:
-    """Supported files under `folder`, skipping hidden folders and build or package folders."""
+    """Supported files under `folder`, skipping hidden folders and build or package folders. A source
+    can also be one file: then it is the only file."""
+    if Path(folder).is_file():
+        path = Path(folder)
+        try:
+            if path.suffix.lower() in SUPPORTED and path.stat().st_size <= max_bytes:
+                yield path
+        except OSError:
+            pass
+        return
     for root, dirs, files in os.walk(folder):
         dirs[:] = sorted(d for d in dirs if not d.startswith(".") and d not in SKIP_DIRS)
         for name in sorted(files):
@@ -262,8 +276,8 @@ class LocalIndex:
         report = IndexReport()
         max_bytes = int(self.settings.max_file_mb * 1_000_000)
         for folder in (normalize_folder(f) for f in folders):
-            if not Path(folder).is_dir():
-                report.failed.append(f"{folder} (folder not found)")
+            if not Path(folder).exists():
+                report.failed.append(f"{folder} (not found)")
                 continue
             seen = set()
             for path in iter_files(folder, max_bytes):
@@ -373,8 +387,9 @@ class LocalIndex:
         if not folders or not (terms or self.embedder):
             return []
         folders = [normalize_folder(f) for f in folders]
-        inside = " OR ".join(["path LIKE ? ESCAPE '\\'"] * len(folders))
-        patterns = [_like_prefix(f.rstrip(os.sep) + os.sep) for f in folders]
+        files = [Path(f).is_file() for f in folders]  # a source that is one file matches only itself
+        inside = " OR ".join("path = ?" if one else "path LIKE ? ESCAPE '\\'" for one in files)
+        patterns = [f if one else _like_prefix(f.rstrip(os.sep) + os.sep) for f, one in zip(folders, files, strict=True)]
 
         keyword_rank: dict[int, int] = {}
         snippets: dict[int, str] = {}
@@ -456,7 +471,7 @@ class LocalIndex:
     def _label(path: str, folders: list[str], title: str) -> str:
         for folder in folders:
             if under(path, folder):
-                relative = Path(os.path.relpath(path, folder)).as_posix()
+                relative = Path(path).name if path == folder else Path(os.path.relpath(path, folder)).as_posix()
                 return relative if title in ("", Path(path).name) else f"{title} ({relative})"
         return title or Path(path).name
 

@@ -58,7 +58,9 @@ MORE = [
     ("save", "keep this session's changes for next time"),
     ("reset [NAME]", "undo this session's changes"),
     ("unset NAME", "remove a saved value, back to the default"),
-    ("folders", "the folders searched before the web"),
+    ("add [PATH]", "add files or folders to search first: alone, a picker walks this computer"),
+    ("remove [PATH]", "stop searching a file or folder: alone, pick one in the menu"),
+    ("folders", "the files and folders searched before the web"),
     ("doctor", "check the model, search and page reading"),
     ("write FILE", "save the last answer as Markdown"),
     ("config", "where your settings are saved"),
@@ -71,7 +73,7 @@ SCRAPING_SHORT = {
 }
 ALONE = {"guide", "help", "menu", "commands", "save", "providers", "folders", "doctor", "config", "quit", "exit", "q", "?"}
 WORDS = sorted(ALONE | set(SHORTCUTS) | {"settings", "show", "get", "set", "reset", "unset", "write", "ask", "test", "tests",
-                                       "mock", "paid_search"})
+                                       "mock", "paid_search", "add", "remove"})
 COMMANDS = WORDS  # Tab completion
 NAME_COMMANDS = ("show", "get", "set", "reset", "unset", "settings")
 ALIASES = {"help": "guide", "?": "guide", "menu": "guide", "get": "show", "exit": "quit", "q": "quit", "tests": "test",
@@ -85,6 +87,27 @@ def _is_name(word: str) -> bool:
     except edit.SettingError:
         return False
     return True
+
+
+def split_paths(text: str, known: list[str] | tuple[str, ...] = ()) -> list[str] | None:
+    """The paths in `text` when every one exists (or is in `known`), else None. A path with spaces
+    is written in quotes, as a file dropped onto the terminal or Windows' "Copy as path" gives it;
+    one path with spaces also works unquoted."""
+    from .local import normalize_folder
+
+    known = {normalize_folder(k) for k in known}
+
+    def found(path: str) -> bool:
+        try:
+            return Path(path).expanduser().exists() or normalize_folder(path) in known
+        except (OSError, ValueError):
+            return False
+
+    words = [a or b or c for a, b, c in re.findall(r'"([^"]+)"|\'([^\']+)\'|(\S+)', text)]
+    if words and all(found(w) for w in words):
+        return words
+    whole = text.strip().strip("\"'")
+    return [whole] if whole and found(whole) else None
 
 
 def parse_command(line: str) -> tuple[str, list[str]] | None:
@@ -104,6 +127,14 @@ def parse_command(line: str) -> tuple[str, list[str]] | None:
         return command, rest
     if line.endswith("?") and word != "?":
         return None
+    if word in ("add", "remove"):
+        text = line.lstrip("/").split(None, 1)[1] if len(words) > 1 else ""
+        if not text:
+            return word, []
+        from .browse import configured_sources
+
+        paths = split_paths(text, configured_sources() if word == "remove" else ())
+        return (word, paths) if paths else None
     if word in ALONE:
         fits = not rest
     elif command == "test":
@@ -260,6 +291,9 @@ class Repl:
                 self.cmd_menu([], start="search_with")
         elif outcome[0] == "providers":
             self.cmd_providers([])
+        elif outcome[0] == "browse":
+            self.cmd_add([])
+            self.cmd_menu([], start="folders")
         elif outcome[0] == "doctor":
             self.cmd_doctor([])
 
@@ -446,11 +480,60 @@ class Repl:
     def cmd_folders(self, rest: list[str]) -> None:
         folders = self.settings.folders
         if not folders:
-            self.say("No folders yet. Add one with `retriever add <folder>`, or set folders PATH,PATH.")
+            self.say("No files or folders yet. Type add to pick some, or add PATH.")
             return
         for folder in folders:
-            missing = "" if Path(folder).expanduser().is_dir() else "  [red](not found)[/red]"
+            missing = "" if Path(folder).expanduser().exists() else "  [red](not found)[/red]"
             self.say(f"{escape(folder)}{missing}")
+
+    def cmd_add(self, rest: list[str]) -> None:
+        """`add PATH ...` adds those; `add` alone opens the picker (browse.py)."""
+        from .browse import add_sources, pick
+
+        if not rest:
+            if not self.interactive:
+                self.say("Name the files or folders: add PATH ... (the picker needs a terminal).", "yellow")
+                return
+            rest = pick(self.out, self.settings.folders)
+            if not rest:
+                self.say("Nothing added.", "dim")
+                return
+        if not add_sources(self.out, rest, self.settings):
+            return
+        self._sources_changed(added=rest)
+        if self.settings.sources == "web":
+            self.say("sources is web, so your files are not searched: type set sources auto to search them first.",
+                     "yellow")
+
+    def cmd_remove(self, rest: list[str]) -> None:
+        """`remove PATH ...` stops searching those; `remove` alone opens the menu at your files."""
+        if not rest:
+            if self.interactive:
+                self.cmd_menu([], start="folders")
+            else:
+                self.cmd_folders([])
+                self.say("Name the one to stop searching: remove PATH", "dim")
+            return
+        for line in self.remove(rest):
+            self.say(escape(line))
+
+    def remove(self, targets: list[str]) -> list[str]:
+        """Stop searching these files or folders; the lines that say what was done."""
+        from .browse import remove_sources
+
+        lines = remove_sources(targets, self.settings)
+        self._sources_changed(removed=targets)
+        return lines
+
+    def _sources_changed(self, added: list[str] = (), removed: list[str] = ()) -> None:
+        """The config file's list changed: read it again (and this session's own list, if it has one)."""
+        from .local import normalize_folder
+
+        if "folders" in self.session:
+            gone = {normalize_folder(t) for t in removed}
+            kept = [f for f in self.session["folders"] if normalize_folder(f) not in gone]
+            self.session["folders"] = list(dict.fromkeys([*kept, *(normalize_folder(t) for t in added)]))
+        self.settings = edit.build(self.session)
 
     def cmd_doctor(self, rest: list[str]) -> None:
         from .doctor import print_checks, run_checks

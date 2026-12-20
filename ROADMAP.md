@@ -654,6 +654,17 @@ Built: `retriever add/remove/folders`, an index updated when files change, keywo
 search, files searched before the web, citations to file, page and line, and a warning when a
 hosted model would see file excerpts.
 
+Built 2026-12-20: picking files in the terminal (`retriever/browse.py`).
+- `add` alone (in the console or as `retriever add`) opens a picker that walks the whole computer,
+  from the drives on Windows. Space ticks files or folders, and the first row adds them.
+- `add PATH` takes quoted paths with spaces, so a file dropped onto the terminal works.
+- The menu's "your files" row lists the sources, opens the picker and removes one.
+- A single file can be a source, not only a folder. Nothing is uploaded: files are indexed where
+  they are.
+- No mouse and no system file dialog: a terminal cannot show one without a desktop toolkit, and
+  Tk is not in every Python (often missing on Linux) and has no window over SSH. The web
+  interface can take an upload later if it is wanted.
+
 Still to do:
 - a viewer in `retriever web` that opens a file at the quote;
 - web cross-checks of key file facts;
