@@ -47,7 +47,7 @@ def names(b: Browser) -> list[str]:
 
 def drawn(b: Browser) -> str:
     buffer = io.StringIO()
-    Console(file=buffer, width=120, color_system=None).print(b.view())
+    Console(file=buffer, width=400, color_system=None).print(b.view())  # temp paths are long on macOS and Windows
     return buffer.getvalue()
 
 
