@@ -10,6 +10,10 @@ A line is a command only when its first word is a command and the rest has that 
 file name...), and it does not end with "?". Anything else is a question: "set theory in one
 paragraph" and "mode of transport in Delhi?" are researched. `ask` in front forces a question.
 
+A question asked after an answer is a follow-up in one conversation (conversation.py): "when was it
+built?" is read with the questions before it. `new` starts a new conversation; the conversation
+lasts for the session only.
+
 `test` lists the question sets in evals/ and `test NAME` runs one with the live board and the one
 report every run ends in (suites.py).
 
@@ -50,6 +54,7 @@ CHANGE = [
 ]
 MORE = [
     ("guide", "the menu: pick settings and tests with the arrow keys"),
+    ("new", "start a new conversation: the questions before are forgotten"),
     ("commands", "this list"),
     ("test [SET] [N]", "run a question set with the live grid, then its report"),
     ("settings [WORD]", "every setting (or those whose name holds WORD)"),
@@ -58,20 +63,22 @@ MORE = [
     ("save", "keep this session's changes for next time"),
     ("reset [NAME]", "undo this session's changes"),
     ("unset NAME", "remove a saved value, back to the default"),
-    ("folders", "the folders searched before the web"),
+    ("add [PATH]", "add files or folders to search first: alone, a picker walks this computer"),
+    ("remove [PATH]", "stop searching a file or folder: alone, pick one in the menu"),
+    ("folders", "the files and folders searched before the web"),
     ("doctor", "check the model, search and page reading"),
     ("write FILE", "save the last answer as Markdown"),
     ("config", "where your settings are saved"),
-    ("quit", "leave (or Ctrl+D)"),
+    ("quit", "leave (or Ctrl+C)"),
 ]
 SCRAPING_SHORT = {
     "auto": "free engines join under 2 working API keys",
     "on": "free engines first, API keys as the fallback",
     "off": "API keys and Wikipedia only, no scraping",
 }
-ALONE = {"guide", "help", "menu", "commands", "save", "providers", "folders", "doctor", "config", "quit", "exit", "q", "?"}
+ALONE = {"guide", "help", "menu", "commands", "new", "save", "providers", "folders", "doctor", "config", "quit", "exit", "q", "?"}
 WORDS = sorted(ALONE | set(SHORTCUTS) | {"settings", "show", "get", "set", "reset", "unset", "write", "ask", "test", "tests",
-                                       "mock", "paid_search"})
+                                       "mock", "paid_search", "add", "remove"})
 COMMANDS = WORDS  # Tab completion
 NAME_COMMANDS = ("show", "get", "set", "reset", "unset", "settings")
 ALIASES = {"help": "guide", "?": "guide", "menu": "guide", "get": "show", "exit": "quit", "q": "quit", "tests": "test",
@@ -85,6 +92,27 @@ def _is_name(word: str) -> bool:
     except edit.SettingError:
         return False
     return True
+
+
+def split_paths(text: str, known: list[str] | tuple[str, ...] = ()) -> list[str] | None:
+    """The paths in `text` when every one exists (or is in `known`), else None. A path with spaces
+    is written in quotes, as a file dropped onto the terminal or Windows' "Copy as path" gives it;
+    one path with spaces also works unquoted."""
+    from .local import normalize_folder
+
+    known = {normalize_folder(k) for k in known}
+
+    def found(path: str) -> bool:
+        try:
+            return Path(path).expanduser().exists() or normalize_folder(path) in known
+        except (OSError, ValueError):
+            return False
+
+    words = [a or b or c for a, b, c in re.findall(r'"([^"]+)"|\'([^\']+)\'|(\S+)', text)]
+    if words and all(found(w) for w in words):
+        return words
+    whole = text.strip().strip("\"'")
+    return [whole] if whole and found(whole) else None
 
 
 def parse_command(line: str) -> tuple[str, list[str]] | None:
@@ -104,6 +132,14 @@ def parse_command(line: str) -> tuple[str, list[str]] | None:
         return command, rest
     if line.endswith("?") and word != "?":
         return None
+    if word in ("add", "remove"):
+        text = line.lstrip("/").split(None, 1)[1] if len(words) > 1 else ""
+        if not text:
+            return word, []
+        from .browse import configured_sources
+
+        paths = split_paths(text, configured_sources() if word == "remove" else ())
+        return (word, paths) if paths else None
     if word in ALONE:
         fits = not rest
     elif command == "test":
@@ -139,8 +175,11 @@ class Repl:
     """One console session: the settings changed in it, the last answer, and the commands."""
 
     def __init__(self, out: Console, session: dict[str, Any] | None = None,
-                 run_question: Callable[[Settings, str], Any] | None = None) -> None:
+                 run_question: Callable[[Settings, str, Any], Any] | None = None) -> None:
+        from .conversation import Conversation
+
         self.out = out
+        self.conversation = Conversation()  # this session's questions and answers, for follow-ups
         self.session: dict[str, Any] = dict(session or {})
         self.run_question = run_question
         self.last_report = None
@@ -180,7 +219,7 @@ class Repl:
         if self.run_question is None:
             self.say("Questions cannot be run here.", "yellow")
             return
-        report = self.run_question(self.settings, question)
+        report = self.run_question(self.settings, question, self.conversation)
         if report is not None:
             self.last_report = report
 
@@ -255,13 +294,48 @@ class Repl:
         if outcome[0] == "run":
             _, name, limit, llm = outcome
             self.run_set(name, limit, llm)
+        elif outcome[0] == "install_searxng":
+            if self.install_searxng(outcome[1]):
+                self.cmd_menu([], start="search_with")
         elif outcome[0] == "providers":
             self.cmd_providers([])
+        elif outcome[0] == "browse":
+            self.cmd_add([])
+            self.cmd_menu([], start="folders")
         elif outcome[0] == "doctor":
             self.cmd_doctor([])
 
+    def install_searxng(self, ticked: set[str]) -> bool:
+        """The menu's yes to installing SearXNG: install and start it, each step said with its time,
+        then keep the engine row's ticks. False (and why) when it failed: SearXNG stays off."""
+        from . import searxng
+        from .menu import provider_changes
+
+        self.say(f"Installing SearXNG in {searxng.home(self.settings)} ({searxng.INSTALL_SIZE})", "bold")
+        try:
+            with self.out.status("SearXNG", spinner="dots") as status:
+                def say(line: str) -> None:
+                    status.update(f"SearXNG: {line}")
+                    self.say(f"  {line}", "dim")
+
+                seconds = searxng.setup(self.settings.model_copy(update={"searxng_local": True}), say)
+        except Exception as exc:
+            self.say(f"SearXNG was not installed: {exc}", "red")
+            self.say(f"The steps it ran are in {searxng.home(self.settings) / 'install.log'}.", "dim")
+            return False
+        self.say(f"SearXNG is ready ({seconds:.0f} s).", "green")
+        for line, style in self.keep(provider_changes(self.settings, ticked)):
+            self.say(line, style)
+        return True
+
     def cmd_guide(self, rest: list[str]) -> None:
         self.cmd_menu(rest)
+
+    def cmd_new(self, rest: list[str]) -> None:
+        had = len(self.conversation.turns)
+        self.conversation.clear()
+        self.say("New conversation: the next question starts fresh." if had else "Nothing to forget yet: no question "
+                 "asked.", "green" if had else "")
 
     def cmd_commands(self, rest: list[str]) -> None:
         self.out.print(guide_view(self.settings, self.session))
@@ -420,11 +494,60 @@ class Repl:
     def cmd_folders(self, rest: list[str]) -> None:
         folders = self.settings.folders
         if not folders:
-            self.say("No folders yet. Add one with `retriever add <folder>`, or set folders PATH,PATH.")
+            self.say("No files or folders yet. Type add to pick some, or add PATH.")
             return
         for folder in folders:
-            missing = "" if Path(folder).expanduser().is_dir() else "  [red](not found)[/red]"
+            missing = "" if Path(folder).expanduser().exists() else "  [red](not found)[/red]"
             self.say(f"{escape(folder)}{missing}")
+
+    def cmd_add(self, rest: list[str]) -> None:
+        """`add PATH ...` adds those; `add` alone opens the picker (browse.py)."""
+        from .browse import add_sources, pick
+
+        if not rest:
+            if not self.interactive:
+                self.say("Name the files or folders: add PATH ... (the picker needs a terminal).", "yellow")
+                return
+            rest = pick(self.out, self.settings.folders)
+            if not rest:
+                self.say("Nothing added.", "dim")
+                return
+        if not add_sources(self.out, rest, self.settings):
+            return
+        self._sources_changed(added=rest)
+        if self.settings.sources == "web":
+            self.say("sources is web, so your files are not searched: type set sources auto to search them first.",
+                     "yellow")
+
+    def cmd_remove(self, rest: list[str]) -> None:
+        """`remove PATH ...` stops searching those; `remove` alone opens the menu at your files."""
+        if not rest:
+            if self.interactive:
+                self.cmd_menu([], start="folders")
+            else:
+                self.cmd_folders([])
+                self.say("Name the one to stop searching: remove PATH", "dim")
+            return
+        for line in self.remove(rest):
+            self.say(escape(line))
+
+    def remove(self, targets: list[str]) -> list[str]:
+        """Stop searching these files or folders; the lines that say what was done."""
+        from .browse import remove_sources
+
+        lines = remove_sources(targets, self.settings)
+        self._sources_changed(removed=targets)
+        return lines
+
+    def _sources_changed(self, added: list[str] = (), removed: list[str] = ()) -> None:
+        """The config file's list changed: read it again (and this session's own list, if it has one)."""
+        from .local import normalize_folder
+
+        if "folders" in self.session:
+            gone = {normalize_folder(t) for t in removed}
+            kept = [f for f in self.session["folders"] if normalize_folder(f) not in gone]
+            self.session["folders"] = list(dict.fromkeys([*kept, *(normalize_folder(t) for t in added)]))
+        self.settings = edit.build(self.session)
 
     def cmd_doctor(self, rest: list[str]) -> None:
         from .doctor import print_checks, run_checks
@@ -516,6 +639,8 @@ def _heading(text: str) -> Text:
 
 def no_web_line(settings: Settings) -> str:
     """What to type when the web is not searched (search.scraping_note says why)."""
+    if settings.web_scraping != "off":
+        return "Only Wikipedia is searched: tick SearXNG (free) or a search API in search with."
     if not settings.paid_search:
         return "Only Wikipedia is searched: type paid on, or scraping on."
     return "Only Wikipedia is searched: add a search API key, or type scraping on."
@@ -609,12 +734,14 @@ def welcome(interactive: bool = False) -> Group:
     """What the console says when it opens: two short lines."""
     return Group(
         Text.assemble(("retriever", "bold cyan"), ("  every sentence linked to its source", "dim")),
-        Text.assemble("Ask a question, or press ", ("Enter", "bold"), " for your settings and tests.") if interactive
-        else Text.assemble("Ask a question, or type ", ("guide", "bold"), " to see and change your settings."),
+        Text.assemble("Ask a question, press ", ("Enter", "bold"), " for your settings and tests, or ", ("Ctrl+C", "bold"),
+                      " to leave.") if interactive
+        else Text.assemble("Ask a question, type ", ("guide", "bold"), " to see and change your settings, or ",
+                           ("Ctrl+C", "bold"), " to leave."),
     )
 
 
-def run(out: Console, session: dict[str, Any], run_question: Callable[[Settings, str], Any]) -> None:
+def run(out: Console, session: dict[str, Any], run_question: Callable[[Settings, str, Any], Any]) -> None:
     """The console loop, until quit, Ctrl+D or Ctrl+C."""
     from .menu import can_open
 
@@ -623,10 +750,14 @@ def run(out: Console, session: dict[str, Any], run_question: Callable[[Settings,
     if out.is_terminal:
         install_completion()
     out.print(welcome(repl.interactive))
+    from .searxng import warm
+
+    warm(repl.settings)  # the local SearXNG, if ticked, starts now: the first question does not wait for it
     while True:
         try:
             line = out.input("\n[bold green]›[/bold green] ")
-        except (EOFError, KeyboardInterrupt):
+        except (EOFError, KeyboardInterrupt):  # Ctrl+C on every system, Ctrl+D on Linux and macOS
+            out.print()  # the shell's prompt starts on a line of its own, not after "› ^C"
             break
         if not repl.handle(line):
             break

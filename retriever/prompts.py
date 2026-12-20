@@ -179,7 +179,7 @@ You get the question, passages (P1, P2, ...{sentence_note}) and, after the first
 2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new \
 facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those \
 facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the \
-question, say so in caveats.
+question, say what they leave out in remarks, not in the answer.
    - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit \
 conversion), do not work it out: put the calculation in `calc` ("2011 - 1969", "3.2 m to ft") and write {{result}} \
 in the text where the number goes. Code works it out.
@@ -192,9 +192,23 @@ an event happened), that as one plain sentence ("A human has walked on Mars."). 
 have none.
 4. follow_ups: what the question asks that the facts do not answer yet, as up to {max_followups} standalone \
 questions to search for (names spelled out, no search operators). Empty when the answer is complete.
-5. more_sites: when the facts leave part of the question unanswered and a listed site (S1, S2, ...) likely has it, \
-above all one that could not be read, its id; at most 2, usually empty. A site is never a source for the answer: \
-only facts are."""
+5. more_sites: when the facts leave part of the question unanswered and a site listed under SITES THAT BLOCKED US \
+(S1, S2, ...) likely has it, its id, so the reader can open it; at most 2, usually empty, and empty when no site is \
+listed. A site is never a source for the answer: only facts are.
+6. remarks: notes about the sources themselves, one plain sentence each: what they do not say, or where they \
+disagree ("The sources do not give the 2024 figure."). Never a fact about the subject, never cited. Usually empty."""
+
+# added to ROUND_SYSTEM when cross_check is on and the user's files were searched
+ROUND_CONFLICTS_STEP = """
+7. conflicts: passages marked "your file" come from the user's own files, the others from web pages. When a fact \
+from a file and a fact from a web page cannot both be true (a different date, number or name for the same thing), \
+quote both as facts and list the pair: file_fact, web_fact, and in a few words what they disagree on. Not for facts \
+about different things, or that only differ in detail. Usually empty."""
+
+# added as well when the sources are the user's files only: web pages are there only to check them
+ROUND_FILES_ONLY = """
+The answer uses only facts from the user's files: a fact from a web page may appear only in conflicts, never in the \
+answer."""
 
 ROUND_QUOTE_FACTS = """1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 \
 words, character for character, without adding or changing anything; set passage_id to that passage and give it a \
@@ -207,6 +221,12 @@ consecutive sentences of ONE passage that state it (["P2.3"] or ["P2.3", "P2.4"]
 not ones nearby. A fact citing no shown sentence is thrown out, and so is every item that cites only it. Keep the \
 subject exact: never take a fact about one thing for another thing the passage mentions."""
 
+# only when a page blocked us; the model can point the reader to one (more_sites)
+BLOCKED_SITES = """SITES THAT BLOCKED US (could not be read):
+{sites}
+
+"""
+
 ROUND_USER = """QUESTION:
 {question}
 
@@ -216,9 +236,44 @@ ANSWER SO FAR:
 FACTS ALREADY VERIFIED:
 {facts}
 
-SITES VISITED:
-{sites}
-
-PASSAGES:
+{blocked_sites}PASSAGES:
 {passages}
+"""
+
+# added to ROUND_SYSTEM in a follow-up question that carries facts from earlier in the conversation
+ROUND_CARRIED = """
+This question follows earlier ones in a conversation: FACTS ALREADY VERIFIED starts with facts verified earlier in \
+it. Cite them by their C ids like any other fact when they help; the answer so far starts empty."""
+
+FOLLOW_UP_SYSTEM = """You continue a conversation in which every answer is built only from verified facts. Today's \
+date is {today}. Write in the language the new question is written in.
+
+You get the conversation so far (a summary of older turns, then the last turns, each a question and its answer in \
+short), the facts already verified in this conversation (C1, C2, ...), and the new question. In one reply:
+
+1. question: the new question rewritten to stand alone: every "it", "that one", "they", "there" replaced by what it \
+means in the conversation, names spelled out ("when was it built?" after a question about the Eiffel Tower: "When \
+was the Eiffel Tower built?"). A question that does not depend on the conversation stays as it is.
+2. action, one of:
+   - rework: the user asks to change the last answer itself (shorter, as a list or a table, simpler words, explain \
+one of its points) and asks for nothing new.
+   - answered: the facts listed fully answer the new question.
+   - search: anything else. When in doubt, search.
+3. answer: for rework and answered only, the whole answer. Every item lists in `claims` the C ids of the facts it \
+relies on. Use only those facts: never add numbers, dates, names, causes or conclusions from memory. tldr: the direct \
+answer first, at most 25 words; then only the blocks that help, listed in `sections`. null for search.
+4. summary: {summary_step}"""
+
+FOLLOW_UP_SUMMARY = """rewrite SUMMARY OF OLDER TURNS so it also covers the turn marked (leaving): at most 100 \
+words, plain sentences, the subjects asked about and what was found."""
+FOLLOW_UP_NO_SUMMARY = "empty."
+
+FOLLOW_UP_USER = """CONVERSATION SO FAR:
+{memory}
+
+FACTS ALREADY VERIFIED:
+{facts}
+
+NEW QUESTION:
+{question}
 """

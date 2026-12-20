@@ -46,6 +46,11 @@ browser = ["playwright>=1.66.0"]
 # without the main model; the model downloads on first use. onnxruntime is now a core
 # dependency (the answer check uses it), so this extra adds nothing and stays for old commands.
 framework = []
+# OCR for your files: scanned PDF pages and pictures (RapidOCR, Apache-2.0, ONNX on the base
+# install's onnxruntime; its models, about 30 MB, come with the package).
+ocr = ["rapidocr>=3.10.1"]
+# More file types for your folders: PowerPoint, Excel (.xlsx, .xls) and EPUB, through MarkItDown (MIT).
+formats = ["markitdown[pptx,xlsx,xls,epub]>=0.1.10"]
 # Readability scores in the evaluation script.
 evals = ["textstat>=0.7.13"]
 

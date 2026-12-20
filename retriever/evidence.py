@@ -19,6 +19,7 @@ import asyncio
 import itertools
 import logging
 import re
+import time
 from functools import lru_cache
 
 from .config import Settings
@@ -203,7 +204,7 @@ def table_ruler(settings: Settings):
 
 def split_passages(
     doc: Document, target_words: int, headers: bool = True, tables=None, whole_page_words: int = 0,
-    titles: bool = False,
+    titles: bool = False, prose_titles: bool = False, heading_splits: bool = False,
 ) -> list[Passage]:
     """Passages of about `target_words`. No text is dropped, but for a table's header and the
     heading line above it, which every section of the table shows instead: a short piece (a
@@ -224,7 +225,10 @@ def split_passages(
     if (whole_page_words and doc.text.strip() and not tables_found
             and _cell_words(doc.text) <= whole_page_words):
         raw = doc.text
-        return [Passage(url=doc.url, title=doc.title, text=raw.strip(), start=_lstrip_len(raw))]
+        whole = Passage(url=doc.url, title=doc.title, text=raw.strip(), start=_lstrip_len(raw))
+        if prose_titles:
+            whole.scored_title = doc.title.strip()
+        return [whole]
     passages: list[Passage] = []
     sections: set[int] = set()  # indexes in `passages` of table sections
     group: list[tuple[int, int]] = []
@@ -247,6 +251,9 @@ def split_passages(
     line_at = {offset: i for i, (offset, _) in enumerate(lines)}
     done_tables: set[int] = set()
     for span in _segments(doc.text, max_words=target_words * 2):
+        if (heading_splits and group and words >= MIN_PASSAGE_WORDS and span[0] in line_at
+                and is_heading_line(doc.text[span[0]:span[1]])):
+            flush()  # a section heading starts a new passage, so one passage never spans two sections
         table = next((i for i, (a, b, _) in enumerate(tables_found) if a <= span[0] < b), None)
         if table is not None:
             if table not in done_tables:
@@ -283,6 +290,10 @@ def split_passages(
         for i, p in enumerate(passages):
             if i not in sections:
                 p.context = block_context(doc.text, p.start)
+    if prose_titles:
+        for i, p in enumerate(passages):
+            if i not in sections:
+                p.scored_title = prose_title(doc, lines, p.start)
     return passages
 
 
@@ -322,6 +333,38 @@ def _heading_above(lines: list[tuple[int, str]], first: int) -> str:
               if _BRACKETED_RE.sub("", line).strip() and _line_kind(line) != "table"]
     return next((b for b in reversed(before)
                  if len(b.split()) <= MAX_HEADING_WORDS and not b.endswith((".", ":", ";", ","))), "")
+
+
+MAX_SECTION_HEADING_WORDS = 10
+
+
+def is_heading_line(line: str) -> bool:
+    """A line that reads as a section heading in trafilatura's text: short, alone on its line, no
+    sentence end, not a list item or table row, not brackets only (Wikipedia's "[edit]")."""
+    line = line.strip()
+    if not line or _line_kind(line) or not _BRACKETED_RE.sub("", line).strip():
+        return False
+    return len(line.split()) <= MAX_SECTION_HEADING_WORDS and not line.endswith((".", ":", ";", ",", "!", "?", '"', "”"))
+
+
+def section_heading(lines: list[tuple[int, str]], start: int) -> str:
+    """The nearest section heading above the line holding `start`: the heading the passage sits under."""
+    at = max(i for i, (o, _) in enumerate(lines) if o <= start)
+    return next((lines[i][1].strip() for i in range(at - 1, -1, -1) if is_heading_line(lines[i][1])), "")
+
+
+def prose_title(doc: Document, lines: list[tuple[int, str]], start: int) -> str:
+    """What the cross-encoder reads in front of a prose passage (passage_titles): its page's title and
+    the section heading it sits under, when the passage does not start with that heading. A passage
+    saying "He received the award in 1995" names nobody; under "David DeWitt" and "Awards" it does
+    (simpleqa-4223, the other bench of 2026-12-19)."""
+    title = doc.title.strip()
+    parts = [title] if title else []
+    first_line = doc.text[start:].lstrip().split("\n", 1)[0]
+    heading = "" if is_heading_line(first_line) else section_heading(lines, start)  # a passage may open with its own
+    if heading and heading != title:
+        parts.append(heading)
+    return "\n".join(parts)
 
 
 def block_context(text: str, start: int) -> str:
@@ -469,7 +512,8 @@ def shown_text(p: Passage, text: str = "") -> str:
 
 def source_label(p: Passage) -> str:
     """How a passage is introduced to the extractor: its page, and its table or list context."""
-    return f"(from {p.title or p.url}; {p.context})" if p.context else f"(from {p.title or p.url})"
+    name = f"your file {p.title or p.url}" if p.url.startswith("file:") else p.title or p.url
+    return f"(from {name}; {p.context})" if p.context else f"(from {name})"
 
 
 def _lstrip_len(s: str) -> int:
@@ -526,16 +570,26 @@ def bm25_rank(query: str, passages: list[Passage], k: int) -> list[Passage]:
     return ranked
 
 
-def meaning_rank(query: str, passages: list[Passage], k: int, embedder) -> list[Passage]:
-    """Passages closest in meaning to the query (cosine of static embeddings), best first."""
+def similarities(query: str, passages: list[Passage], embedder):
+    """Each passage's closeness in meaning to the query: the cosine of static embeddings."""
+    return embedder.encode([passage_text(p) for p in passages]) @ embedder.encode([query])[0]
+
+
+def meaning_rank(query: str, passages: list[Passage], k: int, embedder, known: dict | None = None) -> list[Passage]:
+    """Passages closest in meaning to the query, best first. `known` holds similarities already
+    computed (`PassageScores`, by passage key); the rest are computed here."""
     if not passages:
         return []
-    vectors = embedder.encode([passage_text(p) for p in passages])
-    similarities = vectors @ embedder.encode([query])[0]
-    return [passages[int(i)] for i in similarities.argsort()[::-1][:k]]
+    import numpy as np
+
+    if known is not None and all(passage_key(p) in known for p in passages):
+        sims = np.array([known[passage_key(p)] for p in passages], dtype=np.float32)
+    else:
+        sims = similarities(query, passages, embedder)
+    return [passages[int(i)] for i in sims.argsort()[::-1][:k]]
 
 
-def hybrid_rank(query: str, passages: list[Passage], settings: Settings) -> list[Passage]:
+def hybrid_rank(query: str, passages: list[Passage], settings: Settings, known: dict | None = None) -> list[Passage]:
     """BM25 candidates, fused with candidates by meaning when the embedding model is available.
 
     BM25 alone misses a passage that answers in other words ("span" for "wingspan").
@@ -550,7 +604,7 @@ def hybrid_rank(query: str, passages: list[Passage], settings: Settings) -> list
     embedder = load_embedder(settings.embedding_model)
     if embedder is None or len(passages) <= 1:
         return _each_page_best(by_words, [words_all]) if every_page else by_words
-    meaning_all = meaning_rank(query, passages, len(passages) if every_page else k, embedder)
+    meaning_all = meaning_rank(query, passages, len(passages) if every_page else k, embedder, known)
     by_meaning = meaning_all[:k]
     copies = {passage_key(p): p for p in words_all}  # carry the BM25 score where there is one
     keys = fuse([passage_key(p) for p in by_words], [passage_key(p) for p in by_meaning])  # up to 2k
@@ -598,26 +652,97 @@ def _cross_encoder(model_name: str):
         return None
 
 
-async def rerank(query: str, passages: list[Passage], settings: Settings) -> list[Passage]:
+async def _scorer(s: Settings):
+    """The cross-encoder's scoring function for `s.rerank`, or None when it is off or cannot load."""
+    if s.rerank == "off":
+        return None
+    if s.rerank == "onnx":
+        model = await asyncio.to_thread(load_cross_encoder, s.rerank_onnx_model, s.rerank_onnx_file, s.rerank_onnx_tokenizer)
+        return model.score if model is not None else None
+    model = await asyncio.to_thread(_cross_encoder, s.rerank_model)
+    return model.predict if model is not None else None
+
+
+async def rerank(query: str, passages: list[Passage], settings: Settings, known: dict | None = None,
+                 counts: dict | None = None) -> list[Passage]:
+    """Re-score with the cross-encoder, best first. `known` holds scores already computed for this
+    query (`PassageScores`, by passage key): only the others are scored here, and `counts["late"]`
+    says how many that was."""
     s = settings
     if s.rerank == "off" or len(passages) < 2:
         return passages
-    if s.rerank == "onnx":
-        model = await asyncio.to_thread(load_cross_encoder, s.rerank_onnx_model, s.rerank_onnx_file, s.rerank_onnx_tokenizer)
-        score = model.score if model is not None else None
-    else:
-        model = await asyncio.to_thread(_cross_encoder, s.rerank_model)
-        score = model.predict if model is not None else None
+    score = await _scorer(s)
     if score is None:
         return passages
     passages, rest = (passages[: s.rerank_candidates], passages[s.rerank_candidates :]) if s.rerank_candidates else (passages, [])
-    scores = await asyncio.to_thread(score, [(query, scored_text(p)) for p in passages])
+    known = known or {}
+    missing = [p for p in passages if passage_key(p) not in known]
+    fresh = await asyncio.to_thread(score, [(query, scored_text(p)) for p in missing]) if missing else []
+    if counts is not None:
+        counts["late"] = counts.get("late", 0) + len(missing)
+    found = {**known, **{passage_key(p): float(v) for p, v in zip(missing, fresh)}}
     rescored = []
-    for passage, score in zip(passages, scores):
+    for passage in passages:
         p = passage.model_copy()
-        p.score = float(score)
+        p.score = float(found[passage_key(passage)])
         rescored.append(p)
     return sorted(rescored, key=lambda p: p.score, reverse=True) + rest
+
+
+async def second_rerank(query: str, ranked: list[Passage], settings: Settings) -> list[Passage]:
+    """A second, larger cross-encoder over the first one's best `second_rerank_top` (second_rerank=onnx):
+    those are put in its order, the rest keep theirs. Off, or a model that cannot load: unchanged."""
+    s = settings
+    if s.second_rerank == "off" or s.rerank == "off" or len(ranked) < 2:
+        return ranked
+    model = await asyncio.to_thread(load_cross_encoder, s.second_rerank_onnx_model, s.second_rerank_onnx_file,
+                                    s.second_rerank_onnx_tokenizer)
+    if model is None:
+        return ranked
+    top, rest = ranked[: s.second_rerank_top], ranked[s.second_rerank_top :]
+    values = await asyncio.to_thread(model.score, [(query, scored_text(p)) for p in top])
+    order = sorted(range(len(top)), key=lambda i: -values[i])
+    return [top[i] for i in order] + rest
+
+
+_CITATION_LINE = re.compile(r"^\s*(?:[-*•]\s*)?(?:↑|\^|\[\d+\])|Retrieved \d|Archived from|\bISBN\b|\bdoi:", re.MULTILINE)
+
+
+def is_reference_list(p: Passage) -> bool:
+    """A references or external-links block: at least half its lines are citations ("↑ ...",
+    "Retrieved 5 May 2026", "Archived from the original", ISBN, doi). In the free run of 2026-12-17,
+    15% of the passages shown were these (Wikipedia's References), full of the question's names."""
+    lines = [line for line in p.text.split("\n") if line.strip()]
+    if len(lines) < 2:
+        return bool(lines) and len(_CITATION_LINE.findall(p.text)) >= 2
+    return sum(1 for line in lines if _CITATION_LINE.search(line)) * 2 >= len(lines)
+
+
+REFERENCE_LIST_PLACE = 3  # below3: a reference list never takes the first places
+
+
+def place_reference_lists(ranked: list[Passage], mode: str) -> list[Passage]:
+    """keep: as ranked; below3: no reference list in the first REFERENCE_LIST_PLACE places (one ranked
+    higher waits until that many other passages are placed, then follows them; a lower one keeps its
+    place; select_passages applies it to the passages chosen, so it only reorders them); drop: none at
+    all (unless nothing else is left)."""
+    if mode == "keep" or not any(is_reference_list(p) for p in ranked):
+        return ranked
+    if mode == "drop":
+        return [p for p in ranked if not is_reference_list(p)] or ranked
+    out: list[Passage] = []
+    waiting: list[Passage] = []
+    placed = 0
+    for p in ranked:
+        if is_reference_list(p):
+            (waiting if placed < REFERENCE_LIST_PLACE else out).append(p)
+            continue
+        out.append(p)
+        placed += 1
+        if placed == REFERENCE_LIST_PLACE:
+            out += waiting
+            waiting = []
+    return out + waiting
 
 
 _WORD = re.compile(r"\w+")
@@ -652,20 +777,122 @@ def diversify(passages: list[Passage], limit: int, per_source: int) -> list[Pass
     return chosen
 
 
+def _split(doc: Document, settings: Settings, ruler) -> list[Passage]:
+    return split_passages(doc, settings.passage_words, settings.table_headers, ruler, settings.whole_page_words,
+                          settings.table_section_titles, settings.passage_titles, settings.heading_splits)
+
+
 async def select_passages(
     query: str, docs: list[Document], settings: Settings, exclude: set[tuple[str, int]] | None = None,
-    rerank_query: str = "",
+    rerank_query: str = "", scores: PassageScores | None = None,
 ) -> list[Passage]:
     """The best passages for `query`. Passages whose key is in `exclude` are left out. The
-    cross-encoder scores against `rerank_query` when given (settings.rerank_query)."""
-    ruler = await asyncio.to_thread(table_ruler, settings)
-    passages = [p for doc in docs for p in split_passages(doc, settings.passage_words, settings.table_headers,
-                                                       ruler, settings.whole_page_words, settings.table_section_titles)]
+    cross-encoder scores against `rerank_query` when given (settings.rerank_query). With `scores`
+    (made with the same queries and settings), the pages it already split and scored as
+    they arrived are not done again; what is chosen is the same."""
+    if scores is not None:
+        passages = await scores.passages(docs)
+    else:
+        ruler = await asyncio.to_thread(table_ruler, settings)
+        passages = [p for doc in docs for p in _split(doc, settings, ruler)]
     if exclude:
         passages = [p for p in passages if passage_key(p) not in exclude]
-    candidates = await asyncio.to_thread(hybrid_rank, query, passages, settings)
-    ranked = await rerank(rerank_query or query, candidates, settings)
+    known = scores.similarity if scores is not None else None
+    candidates = await asyncio.to_thread(hybrid_rank, query, passages, settings, known)
+    ranked = await rerank(rerank_query or query, candidates, settings, scores.cross if scores is not None else None,
+                          scores.counts if scores is not None else None)
+    ranked = await second_rerank(rerank_query or query, ranked, settings)
+    if settings.reference_lists == "drop":
+        ranked = place_reference_lists(ranked, "drop")
     selected = diversify(ranked, settings.passages_per_subquestion, settings.max_passages_per_source)
+    if settings.reference_lists == "below3":
+        # after the cut, so a list moved down keeps its slot: moved first, the per-page cap could
+        # drop it (simpleqa-3849, 2026-12-19: the answer was in a References line of the one page)
+        selected = place_reference_lists(selected, "below3")
     for i, p in enumerate(selected, 1):
         p.id = f"P{i}"
     return selected
+
+
+class PassageScores:
+    """Passage scores worked out page by page, while the other pages are still being read.
+
+    For each page as it arrives: split it into passages, give every passage its similarity to the
+    query (embeddings), and have the cross-encoder score the page's `early_rerank_per_page` best
+    passages by meaning and as many by the page's own BM25 order. What needs every page is left for
+    `select_passages` at the end: BM25 (its word statistics are the whole pool's), the fused
+    candidates, the cut, the copies and the per-site cap. A final candidate the cross-encoder has
+    not scored yet is scored then, so the passages chosen are those `select_passages` would choose
+    without this; the prefilter only decides how much scoring is left for the end.
+
+    Why: on one PC run of older48 (search only, 2026-12-18) the passage step took a median 2.7 s
+    after reading ended, while the pages had arrived over several seconds before it."""
+
+    def __init__(self, query: str, rerank_query: str, settings: Settings, ctx=None):
+        self.query, self.rerank_query, self.settings = query, rerank_query or query, settings
+        self.ctx = ctx
+        self.similarity: dict[tuple[str, int], float] = {}
+        self.cross: dict[tuple[str, int], float] = {}
+        self.counts: dict[str, int] = {"early": 0, "late": 0}
+        self._split: dict[int, list[Passage]] = {}  # id(doc) -> its passages
+        self._tasks: dict[int, asyncio.Task] = {}
+        self._docs: list[Document] = []  # kept alive, so an id is never reused while it is a key
+        self._ruler = None
+        self._ruler_ready = False
+        self._turn = asyncio.Lock()  # one cross-encoder batch at a time: it uses every core already
+
+    def add(self, doc: Document) -> None:
+        """Start on a page that has just been read."""
+        if id(doc) not in self._tasks:
+            self._docs.append(doc)
+            self._tasks[id(doc)] = asyncio.ensure_future(self._page(doc))
+
+    async def passages(self, docs: list[Document]) -> list[Passage]:
+        """Every passage of `docs`, page by page in their order, once each page's early work is done."""
+        for doc in docs:
+            self.add(doc)
+        await asyncio.gather(*(self._tasks[id(d)] for d in docs), return_exceptions=True)
+        out = []
+        for doc in docs:
+            if id(doc) not in self._split:  # its early work failed: split it here, as before
+                self._split[id(doc)] = await self._passages_of(doc)
+            out += self._split[id(doc)]
+        return out
+
+    def close(self) -> None:
+        for task in self._tasks.values():
+            task.cancel()
+
+    async def _passages_of(self, doc: Document) -> list[Passage]:
+        if not self._ruler_ready:
+            self._ruler = await asyncio.to_thread(table_ruler, self.settings)
+            self._ruler_ready = True
+        return await asyncio.to_thread(_split, doc, self.settings, self._ruler)
+
+    async def _page(self, doc: Document) -> None:
+        s, began = self.settings, time.monotonic()
+        passages = await self._passages_of(doc)
+        self._split[id(doc)] = passages
+        if not passages:
+            return
+        embedder = await asyncio.to_thread(load_embedder, s.embedding_model) if s.embedding_model else None
+        if embedder is not None:
+            sims = await asyncio.to_thread(similarities, self.query, passages, embedder)
+            self.similarity.update({passage_key(p): float(v) for p, v in zip(passages, sims)})
+        per_page = s.early_rerank_per_page
+        if s.rerank == "off" or per_page <= 0:
+            return
+        picked = await asyncio.to_thread(bm25_rank, self.query, passages, per_page)
+        if embedder is not None:
+            picked += sorted(passages, key=lambda p: -self.similarity[passage_key(p)])[:per_page]
+        todo = list({passage_key(p): p for p in picked if passage_key(p) not in self.cross}.values())
+        score = await _scorer(s)
+        if score is None or not todo:
+            return
+        async with self._turn:
+            values = await asyncio.to_thread(score, [(self.rerank_query, scored_text(p)) for p in todo])
+        self.cross.update({passage_key(p): float(v) for p, v in zip(todo, values)})
+        self.counts["early"] += len(todo)
+        if self.ctx is not None:
+            self.ctx.record("page_scores", time.monotonic() - began, started=began, url=doc.url,
+                            passages=len(passages), scored=len(todo))

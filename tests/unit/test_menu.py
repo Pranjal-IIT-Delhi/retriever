@@ -32,7 +32,10 @@ def clean_env(tmp_path, monkeypatch):
 
 def make() -> tuple[Repl, io.StringIO]:
     buffer = io.StringIO()
-    return Repl(Console(file=buffer, width=120, color_system=None), run_question=lambda s, q: None), buffer
+    return Repl(Console(file=buffer, width=120, color_system=None), run_question=lambda s, q, c=None: None), buffer
+
+
+LABEL_END = 3 + max(len(label) for label, _, _ in menu.ROWS)  # the label column: the pointer, then the longest label
 
 
 def drawn(m: Menu) -> str:
@@ -58,59 +61,81 @@ def test_each_row_shows_its_value_and_enter_opens_its_choices_below_it(clean_env
     view = drawn(m)
     for label in ("search with", "model", "mode", "budget", "sources", "Tests"):
         assert label in view
-    labels = [line[3:16].strip() for line in view.splitlines()]
-    assert "mock" in next(line for line in view.splitlines() if line[3:16].strip() == "model")  # no model key
+    labels = [line[3:LABEL_END].strip() for line in view.splitlines()]
+    assert "mock" in next(line for line in view.splitlines() if line[3:LABEL_END].strip() == "model")  # no model key
     for gone in ("search type", "llm", "mock llm", "reranker", "free engines", "web scraping", "paid search"):
         assert gone not in labels  # gone from the menu, or internal
-    assert "rounds" in view and "web scraping, wikipedia" in view and "no search API key is set" in view
+    assert "rounds" in view and "only Wikipedia: Enter to tick SearXNG (free) or a search API" in view
+    assert "engine" not in labels and "searxng" not in labels  # the engine row is gone; searxng: only when on
     go_to(m, "mode")
     m.press("enter")
     lines = drawn(m).splitlines()
-    at = next(i for i, line in enumerate(lines) if line[3:16].strip() == "mode")
+    at = next(i for i, line in enumerate(lines) if line[3:LABEL_END].strip() == "mode")
     assert "○ plan" in lines[at + 1] and "○ framework" in lines[at + 2] and "● rounds" in lines[at + 3]
 
 
-def test_with_no_key_web_scraping_does_the_search(clean_env):
+def test_with_no_key_search_with_still_offers_searxng(clean_env):
     repl, _ = make()
     m = Menu(repl)
     m.press("enter")  # search with
-    assert m.open is None and "web scraping does the search" in drawn(m)
+    view = drawn(m)
+    assert m.open == "search_with" and m.ticked == {"wikipedia"}
+    assert "[x] wikipedia" in view and "[ ] searxng" in view and "free: SearXNG on this computer" in view
+    assert "[ ] exa" in view and "no key set" in view
 
 
-def test_ticked_search_apis_are_the_search_and_none_ticked_is_web_scraping(clean_env, monkeypatch):
+def test_ticked_providers_are_exactly_what_is_searched(clean_env, monkeypatch):
     monkeypatch.setenv("RETRIEVER_EXA_API_KEY", "exa-key")
     monkeypatch.setenv("RETRIEVER_TAVILY_API_KEY", "tavily-key")
+    monkeypatch.setattr(Menu, "searxng_installed", lambda self: True)
     repl, _ = make()
     m = Menu(repl)
     m.press("enter")
+    names = m.choices(m.rows[m.cursor])
+    assert names == ["wikipedia", "searxng", "brave", "exa", "tavily", "jina"]
     assert m.open == "search_with" and m.ticked == {"wikipedia", "exa", "tavily"}
     view = drawn(m)
     assert "[x] wikipedia" in view and "always searched" in view and "[ ] brave" in view and "no key set" in view
     m.sub = 0
     m.press("space")
     assert "wikipedia" in m.ticked and "always searched" in drawn(m)  # it can't be unticked
-    m.sub = 1  # brave
+    m.sub = names.index("brave")
     m.press("space")
     assert "brave" not in m.ticked  # no key: it can't be ticked
-    m.sub = 3  # tavily
+    m.sub = names.index("searxng")
+    m.press("space")  # SearXNG on, beside exa and tavily
+    m.press("enter")
+    s = repl.settings
+    assert s.search_providers == ["searxng", "exa", "tavily", "wikipedia"] and s.searxng_local
+    assert s.search_fallback == ["wikipedia"] and s.paid_search is True and s.web_scraping == "auto"
+    assert "RETRIEVER_SEARCH_PROVIDERS=" in saved()
+    assert "wikipedia, searxng, exa, tavily" in row_line(m, "search with")
+    assert "bing, yandex" in row_line(m, "searxng")  # its row, just below search with
+    labels = [ln[3:LABEL_END].strip() for ln in drawn(m).splitlines()]
+    assert labels.index("searxng") == labels.index("search with") + 1
+    m.press("enter")  # exa and tavily only: SearXNG off, nothing else asked
+    m.sub = names.index("searxng")
     m.press("space")
     m.press("enter")
     s = repl.settings
-    assert "tavily" not in s.search_providers and "exa" in s.search_providers and "wikipedia" in s.search_providers
-    assert "brave" in s.search_providers and "jina" in s.search_providers  # no key: left as they were
-    assert s.paid_search is True and s.web_scraping == "auto"  # the free engines only as the fallback
-    assert "RETRIEVER_SEARCH_PROVIDERS=" in saved() and "RETRIEVER_WEB_SCRAPING=auto" in saved()
-    row = drawn(m).split("search with")[1].splitlines()[0]
-    assert "exa, wikipedia" in row and "+ web scraping" not in row and "steps in when under 2" in row
+    assert s.search_providers == ["exa", "tavily", "wikipedia"] and not s.searxng_local
+    assert "searxng" not in [ln[3:LABEL_END].strip() for ln in drawn(m).splitlines()]
+    from retriever.context import RunContext
+    from retriever.search import enabled_providers, primary_providers
+
+    assert enabled_providers(s) == ["exa", "tavily", "wikipedia"]
+    assert primary_providers(RunContext(settings=s, question="q")) == ["exa", "tavily", "wikipedia"]
+    m.press("enter")  # nothing but Wikipedia
+    for name in ("exa", "tavily"):
+        m.sub = names.index(name)
+        m.press("space")
     m.press("enter")
-    assert m.ticked == {"wikipedia", "exa"}
-    m.sub = 2  # exa off: no search API left
-    m.press("space")
-    m.press("enter")
-    assert repl.settings.paid_search is False and repl.settings.web_scraping == "on"
-    assert "web scraping, wikipedia" in drawn(m)
-    m.press("enter")
-    assert m.ticked == {"wikipedia"}
+    assert repl.settings.search_providers == ["wikipedia"]
+    assert "only Wikipedia" in row_line(m, "search with")
+    assert "Only Wikipedia is searched: tick SearXNG (free) or a search API" in drawn(m)
+    from retriever.search import scraping_note
+
+    assert "Only Wikipedia is searched" in scraping_note(repl.settings)  # also said when a question runs
 
 
 def test_the_model_row_lists_the_servers_models_with_their_limits(clean_env, monkeypatch):
@@ -237,3 +262,116 @@ def test_ctrl_c_leaves_the_menu_not_the_console(clean_env):
 
     repl, _ = make()
     assert open_menu(repl, keys=keys()).done
+
+
+@pytest.mark.parametrize(("cpus", "choices"), [
+    (1, ["auto", "1", "off"]),
+    (4, ["auto", "1", "2", "4", "off"]),
+    (7, ["auto", "1", "2", "4", "6", "7", "off"]),
+    (16, ["auto", "1", "2", "4", "6", "8", "10", "12", "14", "16", "off"]),
+])
+def test_the_cores_choices_come_from_the_cpu_count(cpus, choices):
+    assert menu.core_choices(cpus) == choices
+
+
+def test_the_cores_row_picks_and_saves_the_extraction_workers(clean_env, monkeypatch):
+    from retriever import extract
+
+    monkeypatch.setattr(extract, "cpu_count", lambda: 8)
+    repl, _ = make()
+    m = Menu(repl)
+    line = next(line for line in drawn(m).splitlines() if line[3:LABEL_END].strip() == "cores")
+    assert "auto" in line and "4 of 8" in line  # one fewer than the CPUs, at most 4
+    go_to(m, "extract_workers")
+    m.press("enter")
+    view = drawn(m)
+    assert "● auto" in view and "○ 6" in view and "6 of 8" in view and "○ off" in view
+    assert "more than the physical cores" in view and "100 MB" in view
+    m.press("down")  # 1
+    m.press("down")  # 2
+    m.press("down")  # 4
+    m.press("down")  # 6
+    m.press("enter")
+    assert repl.settings.extract_workers == 6 and "extract_workers" in saved().lower()
+    assert m.open is None and "6 of 8" in drawn(m)
+    go_to(m, "extract_workers")
+    m.press("enter")
+    m.press("up")  # 4
+    m.press("up")  # 2
+    m.press("up")  # 1
+    m.press("up")  # auto
+    m.press("up")  # off, round the list
+    m.press("enter")
+    assert repl.settings.extract_workers == 0
+    assert make()[0].settings.extract_workers == 0  # read back from the config file
+
+
+def row_line(m, label: str) -> str:
+    return next(line for line in drawn(m).splitlines() if line[3:LABEL_END].strip() == label)
+
+
+def test_the_searxng_row_ticks_the_engines_searxng_asks(clean_env):
+    repl, _ = make()
+    repl.keep({"searxng_local": True})
+    m = Menu(repl)
+    go_to(m, "searxng_engines")
+    m.press("enter")
+    view = drawn(m)
+    assert "[x] bing" in view and "[ ] duckduckgo" in view and "48 of 48" in view
+    names = m.choices(m.rows[m.cursor])
+    for _ in range(names.index("duckduckgo")):
+        m.press("down")
+    m.press("space")  # duckduckgo on
+    for _ in range(names.index("bing") - names.index("duckduckgo")):
+        m.press("down")
+    m.press("space")  # bing off
+    m.press("enter")
+    assert repl.settings.searxng_engines == ["duckduckgo", "yandex"]
+    assert make()[0].settings.searxng_engines == repl.settings.searxng_engines
+
+
+def test_ticking_searxng_when_it_is_not_installed_asks_first(clean_env, monkeypatch):
+    monkeypatch.setattr(Menu, "searxng_installed", lambda self: False)
+    repl, _ = make()
+    m = Menu(repl)
+    m.press("enter")  # search with
+    m.sub = 1  # searxng
+    m.press("space")
+    m.press("enter")
+    view = drawn(m)
+    assert m.asking == "install_searxng" and "Install it now?" in view and "y install now" in view
+    m.press("down")  # not an answer: still asking, nothing moved or saved
+    assert m.asking and saved() == ""
+    m.press("n")
+    assert not m.asking and not m.done and not repl.settings.searxng_local and saved() == ""
+    assert "[ ] searxng" in drawn(m)  # left off
+    m.press("space")
+    m.press("enter")
+    m.press("y")
+    assert m.done and m.outcome == ("install_searxng", {"searxng", "wikipedia"}) and saved() == ""
+
+def test_a_yes_installs_searxng_at_the_prompt_then_keeps_the_ticks(clean_env, monkeypatch):
+    from retriever import searxng
+
+    calls = []
+    monkeypatch.setattr(searxng, "setup", lambda settings, say, download=None: (say("installed in 4.2 s"),
+                                                                                 calls.append(settings), 6.0)[-1])
+    repl, out = make()
+    assert repl.install_searxng({"searxng"})
+    s = repl.settings
+    assert calls and calls[0].searxng_local and s.searxng_local and "searxng" in s.search_providers
+    assert s.search_providers == ["searxng", "wikipedia"] and "SEARXNG_LOCAL=true" in saved()
+    assert "installed in 4.2 s" in out.getvalue() and "SearXNG is ready" in out.getvalue()
+
+
+def test_a_failed_install_leaves_searxng_off(clean_env, monkeypatch):
+    from retriever import searxng
+
+    def fail(settings, say, download=None):
+        raise RuntimeError("uv failed (exit 2)")
+
+    monkeypatch.setattr(searxng, "setup", fail)
+    repl, out = make()
+    assert not repl.install_searxng({"searxng", "yandex"})
+    assert not repl.settings.searxng_local and saved() == ""
+    assert "SearXNG was not installed: uv failed (exit 2)" in out.getvalue() and "install.log" in out.getvalue()

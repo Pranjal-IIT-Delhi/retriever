@@ -257,16 +257,55 @@ class RoundReply(ModelReply):
     follow_ups: list[str] = Field(
         default_factory=list, description="Standalone questions for what is still missing; empty when nothing is")
     more_sites: list[str] = Field(
-        default_factory=list, description="Ids (S1, ...) of at most 2 listed sites the reader could open for what the "
-        "facts do not answer, above all sites that could not be read; usually empty")
+        default_factory=list, description="Ids (S1, ...) of at most 2 listed sites that blocked us, for the reader to open "
+        "for what the facts do not answer; usually empty")
+    remarks: list[str] = Field(
+        default_factory=list, description="Notes about the sources themselves, one plain sentence each: what they do "
+        "not say or where they disagree ('The sources do not give the 2024 figure.'). Never a fact about the subject. "
+        "Shown apart as your note, never cited; usually empty")
+    conflicts: list[RoundConflict] = Field(
+        default_factory=list, description="Only when asked to cross-check: pairs of a fact from the user's files "
+        "and a fact from a web page that cannot both be true; usually empty")
+
+
+class FollowUpReply(ModelReply):
+    """A follow-up question (conversation.py): rewritten to stand alone, and what it needs."""
+
+    question: str = Field(description="The new question rewritten to stand alone: every 'it', 'that one', 'they' "
+                          "replaced by what it means in the conversation, names spelled out")
+    action: Literal["search", "rework", "answered"] = Field(
+        description="rework: change the last answer itself (shorter, another form, explain a point) and ask nothing "
+        "new; answered: the facts listed fully answer the new question; search: anything else")
+    answer: AnswerDraft | None = Field(
+        default=None, description="For rework and answered only: the answer, each item citing in `claims` the C ids "
+        "of the facts it relies on; null for search")
+    summary: str = Field(default="", description="Only when asked: the summary of older turns, rewritten to cover "
+                         "the turn marked (leaving), at most 100 words; otherwise empty")
+
+
+class RoundConflict(BaseModel):
+    """Rounds mode with cross_check: a fact from the user's files and a fact from a web page that
+    cannot both be true, as the model names them; code keeps the pair only when both quotes were found."""
+
+    file_fact: str = Field(description="Id of the fact from a passage of the user's files (F1, ... or C1, ...)")
+    web_fact: str = Field(description="Id of the fact from a web page's passage that disagrees with it")
+    about: str = Field(default="", description="What they disagree on, in a few words")
+
+
+class Conflict(BaseModel):
+    """Your files and the web disagree: the two verified facts (claim ids), shown side by side."""
+
+    file_claim: str
+    web_claim: str
+    about: str = ""
 
 
 class SiteRef(BaseModel):
-    """A site a round visited, offered to the reader to open (`more_sites`)."""
+    """A site that blocked a round, offered to the reader to open (`more_sites`)."""
 
     url: str
     title: str = ""
-    blocked: bool = Field(default=False, description="The page could not be read (blocked, failed or skipped)")
+    blocked: bool = Field(default=False, description="The page blocked us (blocked, or its site blocked earlier pages)")
 
 
 class RoundSentenceReply(RoundReply):
@@ -411,9 +450,21 @@ class StageTokens(BaseModel):
         return self.prompt_tokens - self.instruction_tokens + self.completion_tokens
 
 
+class ExternalAnswer(BaseModel):
+    """The fallback model's plain answer to a part no source answered: never a citation, never verified."""
+
+    unit: str = ""
+    question: str
+    text: str
+    model: str = ""
+
+
 class RunStats(BaseModel):
     stages: dict[str, StageTokens] = Field(default_factory=dict, description="Model use per stage")
     llm_calls: int = 0
+    fallback_calls: int = Field(default=0, description="Plain calls to the fallback model (not in llm_calls)")
+    facts_carried: int = Field(default=0, description="Facts verified earlier in the conversation and carried into "
+                               "this follow-up (not in claims_verified)")
     prompt_tokens: int = Field(default=0, description="Input tokens of every model call")
     completion_tokens: int = Field(
         default=0, description="Output tokens of every model call, hidden reasoning included; kept apart from input "
@@ -493,3 +544,18 @@ class Report(BaseModel):
     more_sites: list[SiteRef] = Field(
         default_factory=list, description="Rounds mode: sites the model pointed the reader to for what the answer lacks"
     )
+    remarks: list[str] = Field(
+        default_factory=list, description="Rounds mode: the model's notes about the sources, shown apart as its note; "
+        "never cited and not checked"
+    )
+    conflicts: list[Conflict] = Field(
+        default_factory=list, description="Rounds mode with cross_check: where your files and the web disagree, "
+        "each a pair of verified facts (claim ids)"
+    )
+    external: list[ExternalAnswer] = Field(
+        default_factory=list, description="The fallback model's answers to parts no source answered; never "
+        "citations, never verified"
+    )
+    asked: str = Field(default="", description="The question as researched: a follow-up rewritten to stand alone")
+    follow_up: str = Field(default="", description="A follow-up's note under the heading: how it was read and "
+                           "whether it was searched")

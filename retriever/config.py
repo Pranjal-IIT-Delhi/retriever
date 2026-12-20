@@ -16,6 +16,7 @@ below are fixed values, not tied to a budget.
 from __future__ import annotations
 
 import os
+import platform
 import sys
 from pathlib import Path
 from typing import Literal
@@ -26,10 +27,13 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 # HHEM-2.1-Open as ONNX fp16 (220 MB), made from vectara/hallucination_evaluation_model at revision
 # de9a5e6b and checked against it (99.7% the same verdicts on 300 RAGTruth pairs); the repository
 # holds the export script. Pinned: a change to the repository needs a release of retriever.
-# jina-reranker-v1-turbo-en (Apache-2.0), int8: 38 MB. On the saved SimpleQA fixtures it brought 19 of 20
-# answers to the extractor at standard depth and 18 at quick (17 and 16 without it); MS MARCO MiniLM-L6
-# gained none and lost two others (2026-12-15: docs/history.md, working notes, Phase 6, step 3)
-RERANK_ONNX_MODEL = "jinaai/jina-reranker-v1-turbo-en"
+# MS MARCO MiniLM-L6 (Apache-2.0) as int8 ONNX, 23 MB, pinned. On 2026-12-19 (evals/passage_bench.py, scored
+# against the question alone) it put the answer in passage 1 for 62% of 198 CRAG web questions against 50%
+# for jina-reranker-v1-turbo-en (the default from 2026-12-15, chosen on 20 SimpleQA questions), and the same
+# on 152 of our questions' Wikipedia pages (59%); same speed on 4 cores. Its int8 export is per CPU family.
+RERANK_ONNX_MODEL = "cross-encoder/ms-marco-MiniLM-L6-v2@233902d25c440f23af6f7d6e94d2946bac0bee0a"
+# ddgs is deprecated (2026-12-19): SearXNG (searxng.py) answered better on older48 (top 3 41 and 41 against
+# 38 and 38 for Yandex through ddgs); it runs only when search_providers lists it.
 # Free search engines asked by default (ddgs_backends). Probe of 2026-12-17 (evals/probe_ddgs_engines.py,
 # 10 SimpleQA questions per engine, from a cloud container): only Yandex answered every search (6 of 10
 # with the answer in its results). Brave answered HTTP 429 to 8 or 9 of 10 (and its links came back as
@@ -39,7 +43,11 @@ RERANK_ONNX_MODEL = "jinaai/jina-reranker-v1-turbo-en"
 # provider (Wikipedia's API) covers it. Grokipedia's pages are in skip_domains. Engines blocked from a
 # cloud address may answer from a home one: probe there before adding them.
 DEFAULT_DDGS_BACKENDS = ("yandex",)
-RERANK_ONNX_FILE = "onnx/model_int8.onnx"
+RERANK_ONNX_FILE = ("onnx/model_qint8_arm64.onnx" if platform.machine().lower() in ("arm64", "aarch64")
+                    else "onnx/model_quint8_avx2.onnx")
+# gte-reranker-modernbert-base (Apache-2.0) as int8 ONNX, 151 MB: the optional second pass (second_rerank).
+SECOND_RERANK_ONNX_MODEL = "Alibaba-NLP/gte-reranker-modernbert-base@f7481e6055501a30fb19d090657df9ec1f79ab2c"
+SECOND_RERANK_ONNX_FILE = "onnx/model_int8.onnx"
 HHEM_MODEL = "pranjal278/hhem-2.1-open-onnx@04e4b5f7de1d6275c0535a5852eacc671eb2b8d4"
 HHEM_TOKENIZER = "google/flan-t5-base@7bcac572ce56db69c1ea7c8af255c5d7c9672fc2"
 
@@ -145,6 +153,36 @@ class Settings(BaseSettings):
     # --- Language model (any OpenAI-compatible server: Ollama, LM Studio, vLLM, llama.cpp, OpenRouter, OpenAI) ---
     llm_base_url: str = Field(default="", description="Empty: detect a local server automatically")
     llm_api_key: str = "not-needed"
+    # --- Fallback model (Phase 10): a plain answer, labelled as not checked, for what no source answered ---
+    model_fallback: bool = Field(
+        default=True,
+        description="yes: when a fallback model is set (fallback_llm_base_url and fallback_llm_model, its key in "
+        "fallback_llm_api_key), each part of the question no source answered gets one plain call to it, shown as "
+        "'From an external model, not checked against a source', never cited or counted as verified; no: never",
+    )
+    fallback_llm_base_url: str = Field(default="", description="The fallback model's server (OpenAI-compatible)")
+    fallback_llm_model: str = Field(default="", description="The fallback model's name at that server")
+    fallback_llm_api_key: str = Field(default="", description="The fallback model's key; keep it in .env, never in git")
+    fallback_max_calls: int = Field(default=3, ge=1, description="At most this many fallback calls a question")
+    # --- Follow-up questions (Phase 12): a conversation in the console and `retriever web` ---
+    follow_ups: bool = Field(
+        default=True,
+        description="yes: a question asked after an answer is a follow-up: one small model call rewrites it to "
+        "stand alone and decides whether it needs a search, reworks the last answer, or is answered by facts the "
+        "conversation already verified; no: every question stands alone",
+    )
+    carried_facts: int = Field(
+        default=8, ge=0, le=30,
+        description="A follow-up carries at most this many facts verified earlier in the conversation, the ones the "
+        "cross-encoder ranks highest against it",
+    )
+    page_cache_turns: int = Field(
+        default=3, ge=0, le=20,
+        description="Pages read in the last this many turns stay in memory; a follow-up chooses its passages from "
+        "them as well as from its own search's pages",
+    )
+    page_cache_pages: int = Field(default=60, ge=0, le=1000,
+                                  description="At most this many pages in that cache, oldest dropped first")
     llm_model: str = Field(default="", description="Empty: use the first chat model the server offers. Picked in "
                            "the console's menu (or `retriever config set llm_model NAME`) and read from the config "
                            "file only: RETRIEVER_LLM_MODEL in ./.env or the environment is ignored")
@@ -210,11 +248,15 @@ class Settings(BaseSettings):
 
     # --- Search ---
     search_providers: list[str] = Field(
-        default_factory=lambda: ["brave", "searxng", "exa", "tavily", "jina", "wikipedia", "ddgs"]
+        default_factory=lambda: ["brave", "searxng", "exa", "tavily", "jina", "wikipedia"],
+        description="The providers asked, all at once (each only with its key, or for searxng a server). ddgs "
+        "(free search) is deprecated: not listed by default, and left out by the menu's search with; it still "
+        "runs when listed here",
     )
     search_fallback: list[str] = Field(
-        default_factory=lambda: ["wikipedia", "ddgs"],
-        description="Free providers asked when every provider in search_providers found nothing or failed",
+        default_factory=lambda: ["wikipedia"],
+        description="Free providers asked when every provider in search_providers found nothing or failed "
+        "(wikipedia; ddgs, deprecated, only when listed)",
     )
     ddgs_primary: Literal["auto", "always"] = Field(
         default="auto",
@@ -238,7 +280,8 @@ class Settings(BaseSettings):
     )
     ddgs_backends: list[str] = Field(
         default_factory=lambda: list(DEFAULT_DDGS_BACKENDS),
-        description="The engines free search (ddgs) asks, each on its own and all at once, their results fused: "
+        description="Deprecated, with ddgs (used only when search_providers lists ddgs). The engines free search "
+        "(ddgs) asks, each on its own and all at once, their results fused: "
         "brave, duckduckgo, bing, google, mojeek, yahoo, yandex, startpage, wikipedia, grokipedia. An engine "
         "that fails or blocks does not stop the others. [\"auto\"]: ddgs picks (Wikipedia and Grokipedia first, "
         "then others, two at a time, until it has enough results)",
@@ -257,12 +300,47 @@ class Settings(BaseSettings):
     tavily_api_key: str = ""
     jina_api_key: str = ""
     searxng_url: str = Field(default="", description="Base URL of a self-hosted SearXNG instance")
+    searxng_local: bool = Field(
+        default=False, description="Run a SearXNG server on this computer (searxng.py), started with each "
+        "session and stopped on exit. Installed only from the menu's engine row, after asking (about 120 MB, an "
+        "environment of its own, with uv); a search never installs it. searxng_url, when set, is used instead")
+    searxng_engines: list[str] = Field(
+        default_factory=lambda: ["bing", "yandex"],
+        description="The engines the local SearXNG asks: duckduckgo, google, brave, bing, mojeek, yandex, "
+        "startpage, qwant. One that blocks is suspended by SearXNG and does not stop the others. On a home PC "
+        "(2026-12-19, older48, all 8 asked) only Bing and Yandex answered all 48 searches (DuckDuckGo a CAPTCHA 45 "
+        "times, Brave too many requests 38, Google and Qwant access denied, Mojeek and Startpage empty); with "
+        "these two the answer was in the first 3 passages for 42 of 48, against 37 with all 8")
+    searxng_dir: str = Field(default="", description="Folder of the local SearXNG; empty: retriever's data folder")
+    searxng_safesearch: int = Field(
+        default=1, ge=0, le=2,
+        description="SearXNG's safe search: 0 off, 1 moderate, 2 strict. Bing through SearXNG, searching one word of "
+        "a question, returned adult sites (2026-12-19 bench); moderate keeps them out",
+    )
+    keyword_query: Literal["off", "scraping", "all"] = Field(
+        default="scraping",
+        description="Round 1 also searches the question without its question words. scraping: free engines only "
+        "(they cost nothing a search); all: the search APIs too; off: the question alone. On 172 held-out "
+        "questions (Yandex, 2026-12-19) the two queries put a page known to hold the answer in the top 10 for 8 "
+        "questions the question alone missed, against 1 the other way",
+    )
 
     # --- Your folders (searched before the web) ---
-    folders: list[str] = Field(default_factory=list, description="Folders to search; managed by `retriever add`")
+    folders: list[str] = Field(default_factory=list, description="Files and folders to search; managed by `retriever add` (alone: a picker)")
     sources: Literal["auto", "local", "web"] = Field(
         default="auto",
         description="auto: your folders first, the web for what they do not answer; local: folders only; web: web only",
+    )
+    cross_check: bool = Field(
+        default=False,
+        description="When your files answer, also search the web for the question as you typed it (nothing from "
+        "the files is sent) and show where your files and the web disagree, both quotes side by side. With "
+        "sources local, web pages only check the files and are never used in the answer",
+    )
+    ocr: Literal["auto", "off"] = Field(
+        default="auto",
+        description="auto: scanned PDF pages (no text layer) and pictures in your files are read with RapidOCR "
+        "when it is installed (uv sync --extra ocr); off: never",
     )
     file_privacy: Literal["strict", "off"] = Field(
         default="off",
@@ -309,8 +387,14 @@ class Settings(BaseSettings):
         default=10.0, ge=1,
         description="Reading stops after this long once at least one good page is in, without waiting for slow pages",
     )
+    page_rank_wait_seconds: float = Field(
+        default=2.0, ge=0,
+        description="Once enough good pages are in, reading waits up to this long more for better-ranked pages "
+        "already downloaded and being turned into text (large pages take 1-2 s), so a fast low-ranked page does not "
+        "take the slot of the best one; pages still downloading are not waited for; 0 turns the wait off",
+    )
     extract_workers: int = Field(
-        default=-1, ge=-1, le=16,
+        default=-1, ge=-1, le=256,
         description="Worker processes that turn downloaded pages into text, so pages read at once do not slow each "
         "other down; -1 means one fewer than the CPUs, at most 4; 0 extracts in this process, one page at a time",
     )
@@ -391,6 +475,12 @@ class Settings(BaseSettings):
         "best) the cross-encoder scores, best first; 0: all. Fewer is faster (the time grows with the count) "
         "but drops what only one ranker listed: the fused order puts every passage both list first",
     )
+    early_rerank_per_page: int = Field(
+        default=4, ge=0, le=100,
+        description="As each page arrives, while others are still read, the cross-encoder scores its best "
+        "passages: this many by meaning and this many by the page's own BM25 order. The passages chosen do "
+        "not change: a final candidate not scored yet is scored at the end. 0: all scoring at the end",
+    )
     rerank_every_page: bool = Field(
         default=True,
         description="Each page read also sends its best passage by BM25 and by meaning to the cross-encoder, "
@@ -429,7 +519,7 @@ class Settings(BaseSettings):
         "(with table_sections on). 0: off",
     )
     rerank_query: Literal["joined", "question"] = Field(
-        default="joined",
+        default="question",
         description="What the cross-encoder scores pages and passages against: joined, the sub-question and its "
         "search queries together; question, the sub-question alone (BM25 and meaning still use them all)",
     )
@@ -438,6 +528,33 @@ class Settings(BaseSettings):
         description="A passage that starts inside a list (or a table, with table_sections off) carries the heading "
         "above it and the table's header row, for ranking and for the extractor to read (never as quotable text)",
     )
+    passage_titles: bool = Field(
+        default=True,
+        description="The cross-encoder reads every prose passage with its page's title and the section heading it "
+        "sits under in front (a passage saying \"He received the award\" names nobody); the model sees the page "
+        "under the source label as before",
+    )
+    heading_splits: bool = Field(
+        default=False,
+        description="A section heading starts a new passage, so one passage never runs across two sections",
+    )
+    reference_lists: Literal["keep", "below3", "drop"] = Field(
+        default="below3",
+        description="Passages that are reference or external-link lists (most lines citations): keep, as ranked; "
+        "below3, chosen as ranked but never shown in the first 3 places; drop, never shown unless nothing else is left",
+    )
+    second_rerank: Literal["off", "onnx"] = Field(
+        default="off",
+        description="A second, larger cross-encoder re-orders the first one's best second_rerank_top passages. "
+        "Slower: see docs/history.md for its measured gain and cost",
+    )
+    second_rerank_onnx_model: str = Field(
+        default=SECOND_RERANK_ONNX_MODEL, description="The second cross-encoder: a Hugging Face repository "
+        "(owner/name or owner/name@commit), a local folder or a local file",
+    )
+    second_rerank_onnx_file: str = Field(default=SECOND_RERANK_ONNX_FILE, description="Its ONNX file")
+    second_rerank_onnx_tokenizer: str = Field(default="", description="Its tokenizer.json; empty: beside the model")
+    second_rerank_top: int = Field(default=12, ge=2, le=100, description="How many passages the second cross-encoder re-orders")
     page_rerank: Literal["onnx", "fuse", "off"] = Field(
         default="onnx",
         description="Order the merged search results by the ONNX cross-encoder (question and queries "

@@ -578,3 +578,110 @@ async def test_a_query_keeps_page_candidates_results_and_only_the_free_scrapers_
         asked.clear()
         paid = await web_search(ctx, "paid")
     assert asked == {"exa": 6} and len(paid) == 6  # one API's six results: all it gave
+
+
+@pytest.mark.asyncio
+async def test_queries_that_send_wikipedia_the_same_words_make_one_wikipedia_search(settings):
+    """Wikipedia gets a query's keywords, so the question and its keyword query send it the same
+    words: one request, whose hits both queries get. The other providers get each query."""
+    import asyncio
+
+    from retriever import search
+
+    asked: dict[str, list[str]] = {"wikipedia": [], "ddgs": []}
+
+    def provider(name):
+        async def run(ctx, query, limit):
+            asked[name].append(query)
+            await asyncio.sleep(0.01)  # both queries are in flight at once
+            return [SearchHit(title=name, url=f"https://{name}.org/{len(asked[name])}", provider=name)]
+        return run
+
+    settings.search_providers = ["wikipedia", "ddgs"]
+    ctx = RunContext(settings=settings, question="q")
+    question = "When was the Eiffel Tower completed?"
+    with patch.dict(search.PROVIDERS, {"wikipedia": provider("wikipedia"), "ddgs": provider("ddgs")}):
+        first, second = await asyncio.gather(web_search(ctx, question),
+                                             web_search(ctx, search.keyword_query(question)))
+        later = await web_search(ctx, "Eiffel Tower completed?!")  # the same search: the cache
+    assert len(asked["wikipedia"]) == 1 and len(asked["ddgs"]) == 2
+    assert "https://wikipedia.org/1" in {h.url for h in first} and "https://wikipedia.org/1" in {h.url for h in second}
+    assert later == second
+    searches = [t for t in ctx.stats.timings if t["step"] == "search"]
+    assert [t["provider"] for t in searches].count("wikipedia") == 1  # the report counts one request
+
+
+@pytest.mark.asyncio
+async def test_a_wikipedia_search_that_fails_fails_once_and_the_other_query_gets_no_hits(settings):
+    import asyncio
+
+    from retriever import search
+
+    calls = []
+
+    async def wiki(ctx, query, limit):
+        calls.append(query)
+        await asyncio.sleep(0.01)
+        raise RuntimeError("HTTP 429")
+
+    async def free(ctx, query, limit):
+        return [SearchHit(title="F", url=f"https://f.org/{len(query)}", provider="ddgs")]
+
+    settings.search_providers = ["wikipedia", "ddgs"]
+    ctx = RunContext(settings=settings, question="q")
+    with patch.dict(search.PROVIDERS, {"wikipedia": wiki, "ddgs": free}):
+        hits = await asyncio.gather(web_search(ctx, "Who wrote Pride and Prejudice?"),
+                                    web_search(ctx, "wrote Pride Prejudice"))
+    assert len(calls) == 1 and ctx.provider_failures["wikipedia"] == 1
+    assert all(h and {x.provider for x in h} == {"ddgs"} for h in hits)
+
+
+@pytest.mark.asyncio
+async def test_stopping_one_query_does_not_stop_the_wikipedia_search_the_other_waits_on(settings):
+    import asyncio
+
+    from retriever import search
+
+    async def wiki(ctx, query, limit):
+        await asyncio.sleep(0.05)
+        return [SearchHit(title="W", url="https://en.wikipedia.org/wiki/W", provider="wikipedia")]
+
+    settings.search_providers = ["wikipedia"]
+    ctx = RunContext(settings=settings, question="q")
+    with patch.dict(search.PROVIDERS, {"wikipedia": wiki}):
+        owner = asyncio.create_task(web_search(ctx, "wrote Pride Prejudice"))
+        await asyncio.sleep(0.01)
+        waiter = asyncio.create_task(web_search(ctx, "Who wrote Pride and Prejudice?"))
+        await asyncio.sleep(0.01)
+        waiter.cancel()
+        assert [h.url for h in await owner] == ["https://en.wikipedia.org/wiki/W"]
+    with pytest.raises(asyncio.CancelledError):
+        await waiter
+
+
+async def test_a_keyword_query_goes_to_the_free_engines_only(monkeypatch):
+    """keyword_query=scraping: the question goes to every provider, its keyword query to SearXNG and ddgs only."""
+    from retriever import search
+    from retriever.config import Settings
+    from retriever.context import RunContext
+    from retriever.models import SearchHit
+
+    asked = []
+
+    def provider(name):
+        async def run(ctx, query, limit):
+            asked.append((name, query))
+            return [SearchHit(url=f"https://{name}.example/{len(asked)}", title=query)]
+        return run
+
+    for name in ("searxng", "exa", "wikipedia"):
+        monkeypatch.setitem(search.PROVIDERS, name, provider(name))
+    s = Settings(search_providers=["searxng", "exa", "wikipedia"], exa_api_key="k", searxng_url="http://127.0.0.1:1",
+                 web_scraping="on", paid_search=True)
+    ctx = RunContext(question="When was the Alpha Engine released?", settings=s)
+    monkeypatch.setattr(search, "primary_providers", lambda ctx: ["searxng", "exa", "wikipedia"])
+    ctx.extras["scraping_only_queries"] = {search.query_key("Alpha Engine released")}
+    await search.web_search(ctx, "When was the Alpha Engine released?")
+    await search.web_search(ctx, "Alpha Engine released")
+    assert {n for n, q in asked if q == "Alpha Engine released"} == {"searxng"}
+    assert {n for n, q in asked if q.startswith("When")} == {"searxng", "exa", "wikipedia"}

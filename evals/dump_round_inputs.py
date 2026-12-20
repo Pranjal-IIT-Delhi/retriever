@@ -132,8 +132,8 @@ def install_capture() -> None:
         return
     real = pipeline.run_rounds
 
-    async def capturing(ctx, llm, tools, local=None):
-        result = await real(ctx, llm, tools, local=local)
+    async def capturing(ctx, llm, tools, local=None, earlier_pages=None):
+        result = await real(ctx, llm, tools, local=local, earlier_pages=earlier_pages)
         holder = _captured.get()
         if holder is not None:
             holder["result"] = result

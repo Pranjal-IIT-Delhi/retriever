@@ -129,16 +129,28 @@ def render_markdown(
     link_files: bool = True,
     notices: list[str] | tuple[str, ...] = (),
     more_sites: list | tuple = (),
+    remarks: list[str] | tuple[str, ...] = (),
+    conflicts: list | tuple = (),
+    external: list | tuple = (),
+    follow_up: str = "",
 ) -> str:
     """`link_files=False` shows citations to local files without links, for viewers (such as the
     terminal) that refuse `file:` links. `notices` are fixed sentences shown above the answer
     (trust.py); with no answer they replace the general "no verified answer" sentence. `more_sites`
-    (models.SiteRef) are sites the model pointed the reader to for what the answer lacks."""
+    (models.SiteRef) are sites the model pointed the reader to for what the answer lacks. `conflicts`
+    (models.Conflict) are where your files and the web disagree, shown collapsed, both quotes side by side.
+    `external` (models.ExternalAnswer) are the fallback model's answers, in their own labelled block. `remarks`
+    are the model's notes about the sources, shown apart under the answer as its note: never cited.
+    `follow_up` is a follow-up's line under the heading (how it was read, whether it was searched)."""
     if draft is None:
-        return _render_no_answer(question, findings, stats, notices, more_sites)
+        cite = _Citations(claims, collapsible, link_files)
+        return _render_no_answer(question, findings, stats, notices, more_sites, remarks,
+                                 _conflicts(conflicts, claims, cite) + _external(external), follow_up)
 
     cite = _Citations(claims, collapsible, link_files)
     out: list[str] = [f"# {draft.title.strip() or question}", ""]
+    if follow_up:
+        out += [f"_{follow_up}_", ""]
     for notice in notices:
         out += [f"> **Note:** {notice}", ""]
     tldr_marks = cite.cited(draft.tldr)
@@ -146,6 +158,9 @@ def render_markdown(
 
     for name in draft.sections:
         out += _SECTION_RENDERERS[name](draft, cite)
+    out += _conflicts(conflicts, claims, cite)
+    out += _external(external)
+    out += _remarks(remarks)
     out += _more_sites(more_sites)
 
     evidence = []
@@ -286,6 +301,79 @@ NO_ANSWER_TEXT = "None of the pages read contained a quote that could be checked
 
 
 BLOCKED_SITE_TEXT = "we were blocked from reading this site; you can open it to read about it"
+REMARKS_TITLE = "The agent's note on the sources"
+REMARKS_TEXT = "not from the sources, not checked"
+
+
+CONFLICTS_TITLE = "Your files and the web disagree"
+
+
+def _external(answers) -> list[str]:
+    """The fallback model's answers: a quoted block of their own, labelled, with no citation marks."""
+    from .fallback import LABEL
+
+    if not answers:
+        return []
+    models = ", ".join(dict.fromkeys(a.model for a in answers if a.model))
+    lines = [f"> _{LABEL}{f' ({models})' if models else ''}:_", ">"]
+    for a in answers:
+        lines += [f"> **{a.question.strip()}**", *(f"> {line}" if line.strip() else ">" for line in a.text.splitlines()),
+                  ">"]
+    return [*lines[:-1], ""]
+
+
+def _external_html(answers) -> str:
+    from .fallback import LABEL
+
+    if not answers:
+        return ""
+    models = ", ".join(dict.fromkeys(a.model for a in answers if a.model))
+    items = "".join(f"<p><strong>{_e(a.question)}</strong><br>{_e(a.text)}</p>" for a in answers)
+    suffix = f" ({_e(models)})" if models else ""
+    return f"<div class=external><p class=unchecked>{_e(LABEL)}{suffix}:</p>{items}</div>"
+
+
+def _source_name(claim: VerifiedClaim) -> str:
+    if claim.url.startswith("file:"):
+        where = f", page {claim.page}" if claim.page else f", line {claim.line}" if claim.line else ""
+        return f"{claim.title or claim.url.rsplit('/', 1)[-1]}{where}"
+    return claim.domain or claim.url
+
+
+def _conflicts(conflicts, claims: dict[str, VerifiedClaim], cite: _Citations) -> list[str]:
+    """Where a fact in your files and one on the web cannot both be true: collapsed, a table of the two
+    quotes side by side, each linked to its source."""
+    pairs = [c for c in conflicts if c.file_claim in claims and c.web_claim in claims]
+    if not pairs:
+        return []
+    body = []
+    for c in pairs:
+        mine, web = claims[c.file_claim], claims[c.web_claim]
+        body += [f"**{c.about}**" if c.about else "**They disagree:**", "", "| Your file | The web |", "|---|---|",
+                 (f"| “{_esc_cell(mine.quote)}” ({cite.link(_esc_cell(_source_name(mine)), mine)}) "
+                  f"| “{_esc_cell(web.quote)}” ({cite.link(_esc_cell(_source_name(web)), web)}) |"), ""]
+    return _collapsible(f"{CONFLICTS_TITLE} ({len(pairs)})", body[:-1], cite.collapsible)
+
+
+def _conflicts_html(conflicts, claims: dict[str, VerifiedClaim]) -> str:
+    pairs = [c for c in conflicts if c.file_claim in claims and c.web_claim in claims]
+    if not pairs:
+        return ""
+    rows = []
+    for c in pairs:
+        mine, web = claims[c.file_claim], claims[c.web_claim]
+        cells = "".join(f"<td>“{_e(x.quote)}” (<a href=\"{_e(fragment_url(x))}\">{_e(_source_name(x))}</a>)</td>"
+                        for x in (mine, web))
+        about = f"<p><strong>{_e(c.about or 'They disagree:')}</strong></p>"
+        rows.append(f"{about}<table class=conflict><tr><th>Your file</th><th>The web</th></tr><tr>{cells}</tr></table>")
+    return f"<details><summary>{_e(CONFLICTS_TITLE)} ({len(pairs)})</summary>{''.join(rows)}</details>"
+
+
+def _remarks(remarks) -> list[str]:
+    """The model's notes about the sources, apart from the answer and with no citation marks."""
+    if not remarks:
+        return []
+    return [f"**{REMARKS_TITLE}** ({REMARKS_TEXT}):", "", *(f"- {r}" for r in remarks), ""]
 
 
 def _more_sites(sites) -> list[str]:
@@ -299,9 +387,11 @@ def _more_sites(sites) -> list[str]:
     return [*lines, ""]
 
 
-def _render_no_answer(question: str, findings: list[Finding], stats: RunStats, notices=(), more_sites=()) -> str:
+def _render_no_answer(question: str, findings: list[Finding], stats: RunStats, notices=(), more_sites=(),
+                      remarks=(), conflict_lines=(), follow_up: str = "") -> str:
     said = [f"> **{n}**" for n in notices] or [f"> **No verified answer.** {NO_ANSWER_TEXT}"]
-    lines = [f"# {question}", "", *said, "", *_more_sites(more_sites), "## What was tried", ""]
+    lines = [f"# {question}", "", *([f"_{follow_up}_", ""] if follow_up else []), *said, "", *conflict_lines, *_remarks(remarks), *_more_sites(more_sites),
+             "## What was tried", ""]
     for f in findings:
         queries = "; ".join(f.queries) if f.queries else "no queries"
         lines.append(f"- {f.question} — {f.status.replace('_', ' ')} (searched: {queries})")
@@ -374,6 +464,14 @@ def _e(text: str) -> str:
     return html.escape(" ".join(text.split()))
 
 
+def _remarks_html(remarks) -> str:
+    if not remarks:
+        return ""
+    items = "".join(f"<li>{_e(r)}</li>" for r in remarks)
+    return (f"<div class=remarks><p><strong>{_e(REMARKS_TITLE)}</strong> "
+            f"<span class=unchecked>({_e(REMARKS_TEXT)})</span></p><ul>{items}</ul></div>")
+
+
 def render_html(
     question: str,
     draft: AnswerDraft | None,
@@ -381,23 +479,30 @@ def render_html(
     findings: list[Finding],
     stats: RunStats,
     notices: list[str] | tuple[str, ...] = (),
+    remarks: list[str] | tuple[str, ...] = (),
+    conflicts: list | tuple = (),
+    external: list | tuple = (),
+    follow_up: str = "",
 ) -> str:
+    read_as = f"<p class=muted><em>{_e(follow_up)}</em></p>" if follow_up else ""
+    note = _conflicts_html(conflicts, claims) + _external_html(external) + _remarks_html(remarks)
     if draft is None:
         said = "".join(f"<p class=tldr><strong>{_e(n)}</strong></p>" for n in notices) or (
             f"<p class=tldr><strong>No verified answer.</strong> {_e(NO_ANSWER_TEXT)}</p>"
         )
+        said += note
         tried = "".join(
             f"<li>{_e(f.question)} <span class=muted>({_e(f.status.replace('_', ' '))}; searched: "
             f"{_e('; '.join(f.queries) or 'nothing')})</span></li>"
             for f in findings
         )
         return (
-            f"<h1>{_e(question)}</h1>{said}<h2>What was tried</h2><ul>{tried}</ul>"
+            f"<h1>{_e(question)}</h1>{read_as}{said}<h2>What was tried</h2><ul>{tried}</ul>"
             f"<p class=stats>{_e(_stats_text(stats))}</p>"
         )
 
     cite = _HtmlCitations(claims)
-    out = [f"<h1>{_e(draft.title or question)}</h1>"]
+    out = [f"<h1>{_e(draft.title or question)}</h1>{read_as}"]
     out += [f"<p class=notice><strong>Note:</strong> {_e(n)}</p>" for n in notices]
     tldr_marks = cite.cited(draft.tldr) if draft.tldr.claims else ""
     out.append(f"<p class=tldr><strong>{_e(draft.tldr.text)}</strong>{tldr_marks}</p>")
@@ -451,6 +556,7 @@ def render_html(
             )
             out.append(f"<details><summary>Terms used</summary><dl>{items}</dl></details>")
 
+    out.append(note)
     evidence = []
     for n, cid in enumerate(cite.order, 1):
         c = claims[cid]

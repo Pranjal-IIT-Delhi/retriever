@@ -15,6 +15,11 @@ plan, extraction, review and writing with one model call a round (rounds.py):
           -> follow-ups: discovery and the next round ... -> assumption check (HHEM on the passages)
           -> answer check -> single-source note -> render
 
+A follow-up question in a conversation (conversation.py, `follow_ups`) first goes through one small
+call that rewrites it to stand alone and decides: search (the run above, with the conversation's
+best facts and its recent pages carried in), or rework / answered (the answer written from facts
+already verified, checked as any answer, no search).
+
 `RETRIEVER_MOCK_LLM=true` (search only) runs round 1's discovery and extraction and stops there:
 no model is looked for or called, and the report lists the passages found (rounds.search_only).
 """
@@ -30,11 +35,13 @@ import httpx
 
 from .config import Settings, load_settings
 from .context import BudgetExceeded, EventHandler, RunContext
+from .conversation import Conversation, Decision, decide, rank_facts
 from .endpoint import Endpoint, resolve_endpoint
 from .executor import Tools, WebTools, run_questions
+from .fallback import run_fallback
 from .fetch import close_browser
 from .framework import SHORT_ANSWER_TYPES, classify, run_framework, slots_for
-from .grounding import check_answer
+from .grounding import check_answer, statements
 from .llm import OpenAICompatibleLLM
 from .local import LocalTools, is_local_server
 from .models import Plan, PlannedQuestion, Report
@@ -42,7 +49,7 @@ from .planner import make_plan
 from .privacy import words_of
 from .render import render_markdown, render_passages
 from .reviewer import review
-from .rounds import passage_claims, run_rounds, search_only
+from .rounds import cite_verified, passage_claims, run_rounds, search_only
 from .trust import (
     AssumptionCheck,
     KnowledgeBase,
@@ -80,6 +87,7 @@ class ResearchPipeline:
         ask_user: AskUser | None = None,
         local: Tools | None = None,
         knowledge: KnowledgeBase | None = None,
+        fallback_ask=None,
     ):
         self.settings = settings or load_settings()
         self.llm = llm  # resolved on first run when not given
@@ -89,6 +97,7 @@ class ResearchPipeline:
         self.on_event = on_event
         self.ask_user = ask_user
         self.knowledge = knowledge or Wikidata()
+        self.fallback_ask = fallback_ask  # the fallback model's call (fallback.py); from the settings when not given
 
     async def ensure_model(self, http: httpx.AsyncClient) -> None:
         """Find the model server and model (raises NoModelServer with setup help)."""
@@ -98,9 +107,19 @@ class ResearchPipeline:
             self.llm = OpenAICompatibleLLM(self.settings, base_url=ep.base_url, model=ep.model, api_key=ep.api_key,
                                            server_name=ep.source)
 
-    async def run(self, question: str) -> Report:
+    async def run(self, question: str, conversation: Conversation | None = None) -> Report:
+        """Research `question`. With a `conversation` that has turns, it is a follow-up
+        (conversation.py); the finished turn is added to the conversation either way."""
+        from .extract import check_not_importing_main
+
+        check_not_importing_main()  # a script without a main guard, re-imported by an extraction worker
+        from .searxng import warm
+
+        warm(self.settings)  # the local SearXNG, if ticked and not up yet, starts while the run begins
         started = time.monotonic()
         ctx = RunContext(settings=self.settings, question=question.strip(), on_event=self.on_event)
+        typed = ctx.question
+        talking = conversation is not None and self.settings.follow_ups and not self.settings.mock_llm
         headers = {"User-Agent": self.settings.user_agent}
         async with httpx.AsyncClient(headers=headers, follow_redirects=True) as http:
             ctx.http = http
@@ -109,15 +128,22 @@ class ResearchPipeline:
             await self.ensure_model(http)
             if self.endpoint:
                 ctx.emit("stage", f"Model: {self.endpoint.model} ({self.endpoint.source})")
-            local = await self._prepare_local(ctx)
             subject: SubjectCheck | None = None
             assumption: AssumptionCheck | None = None
             draft = None
+            plan = None
+            decision: Decision | None = None
             try:
-                if self.settings.mode == "rounds":
-                    plan = None
-                    draft, assumption = await self._rounds(ctx, local)
+                if talking and conversation.turns:
+                    decision = await decide(ctx, self.llm, conversation, typed)
+                    draft = await self._follow_up(ctx, conversation, decision)
+                if decision is not None and decision.action != "search":
+                    pass  # answered from facts already verified: no search
+                elif self.settings.mode == "rounds":
+                    local = await self._prepare_local(ctx)
+                    draft, assumption = await self._rounds(ctx, local, conversation.earlier_pages() if talking else None)
                 else:
+                    local = await self._prepare_local(ctx)
                     plan = await self._framework(ctx, local) if self.settings.mode == "framework" else None
                     if plan is None:
                         plan, subject = await self._plan(ctx, local)
@@ -140,14 +166,21 @@ class ResearchPipeline:
                     task.cancel()  # pages still loading that no step waited for
                 await close_browser(ctx)
 
+        notices = [n for n in (assumption_notice(assumption), subject_notice(subject, draft is not None)) if n]
+        if not notices:  # a premise that does not hold, or a subject not found, is said, never answered from memory
+            ctx.extras["external"] = await run_fallback(ctx, draft, self.fallback_ask)
         ctx.stats.seconds = time.monotonic() - started
         findings = list(ctx.findings.values())
-        notices = [n for n in (assumption_notice(assumption), subject_notice(subject, draft is not None)) if n]
         sites = ctx.extras.get("more_sites", [])
-        markdown = render_markdown(ctx.question, draft, ctx.claims, findings, ctx.stats, notices=notices,
-                                   more_sites=sites)
-        return Report(
-            question=ctx.question,
+        remarks = ctx.extras.get("remarks", [])
+        conflicts = ctx.extras.get("conflicts", [])
+        external = ctx.extras.get("external", [])
+        note = follow_up_note(decision, typed)
+        markdown = render_markdown(typed, draft, ctx.claims, findings, ctx.stats, notices=notices,
+                                   more_sites=sites, remarks=remarks, conflicts=conflicts, external=external,
+                                   follow_up=note)
+        report = Report(
+            question=typed,
             markdown=markdown,
             draft=draft,
             plan=plan,
@@ -157,7 +190,48 @@ class ResearchPipeline:
             checklist=ctx.checklist.items,
             notices=notices,
             more_sites=sites,
+            remarks=remarks,
+            conflicts=conflicts,
+            external=external,
+            asked=ctx.question,
+            follow_up=note,
         )
+        if talking:
+            conversation.record(typed, report, asked=ctx.question, action=decision.action if decision else "first",
+                                read=ctx.extras.get("pages_read", {}), summary=decision.summary if decision else None,
+                                settings=self.settings)
+        return report
+
+    async def _follow_up(self, ctx: RunContext, conversation: Conversation, decision: Decision):
+        """After the follow-up call: a rework or answered turn's answer, cited from the facts it was
+        shown and checked as any answer; None to search, with the question rewritten and, in rounds
+        mode, the conversation's facts that rank highest against it carried in. An answer that cites
+        none of the facts shown searches after all."""
+        from .privacy import words_of
+
+        s = self.settings
+        ctx.user_words = words_of(ctx.question) | conversation.user_words  # only words the user typed go to the web
+        ctx.emit("stage", f"Follow-up ({decision.action}): {decision.question}")
+        ctx.question = decision.question
+        if decision.action != "search":
+            ids = {f"C{n}": ctx.add_claim(c.model_copy(deep=True)).id for n, c in enumerate(decision.facts, 1)}
+            draft, dropped = (cite_verified(decision.answer, ids, set(ctx.claims)) if decision.answer is not None
+                              else (None, 0))
+            if draft is not None and statements(draft):
+                ctx.stats.facts_carried = len(ctx.claims)
+                ctx.checklist.add("check", "Check each statement against its quotes", "checking")
+                draft = await self._check(ctx, draft)
+                ctx.stats.statements_checked += dropped
+                ctx.stats.statements_removed += dropped
+                return draft
+            ctx.claims.clear()
+            ctx.emit("stage", "That answer cited no verified fact: searching instead")
+            decision.action = "search"
+        if s.mode == "rounds" and s.carried_facts:
+            for claim in await rank_facts(decision.question, conversation.facts, s, s.carried_facts):
+                ctx.add_claim(claim.model_copy(deep=True))
+            ctx.stats.facts_carried = len(ctx.claims)
+        return None
 
     async def _search_only(self, ctx: RunContext, started: float) -> Report:
         """`mock_llm`: discovery and extraction only; the model is never looked for or called."""
@@ -194,11 +268,14 @@ class ResearchPipeline:
             return None
         return await self._check(ctx, draft)
 
-    async def _rounds(self, ctx: RunContext, local: Tools | None):
+    async def _rounds(self, ctx: RunContext, local: Tools | None, earlier_pages=None):
         """Rounds mode: research and write in rounds of one model call, then judge the question's
         assumption against every passage shown and check the answer."""
-        result = await run_rounds(ctx, self.llm, self.tools, local=local)
+        result = await run_rounds(ctx, self.llm, self.tools, local=local, earlier_pages=earlier_pages)
+        ctx.extras["pages_read"] = result.shown.fresh
         ctx.extras["more_sites"] = result.more_sites
+        ctx.extras["remarks"] = result.remarks
+        ctx.extras["conflicts"] = result.conflicts
         assumption = None
         if result.assumption and self.settings.assumption_check != "off":
             ctx.checklist.add("A1", f"Check the question's assumption: {result.assumption}", "planned")
@@ -377,6 +454,18 @@ class ResearchPipeline:
             for q in follow_ups:
                 ctx.checklist.add(q.id, q.question, "follow-up", before="write")
             await run_questions(ctx, self.llm, self.tools, follow_ups, follow_up=True, local=local)
+
+
+def follow_up_note(decision: Decision | None, typed: str) -> str:
+    """The line under a follow-up's heading: how it was read, and whether it was searched."""
+    if decision is None:
+        return ""
+    if decision.action == "search":
+        if " ".join(decision.question.split()).lower() == " ".join(typed.split()).lower():
+            return ""
+        return f"Follow-up, searched as: “{decision.question}”"
+    how = "the last answer reworked" if decision.action == "rework" else "answered"
+    return f"Follow-up, {how} from facts verified earlier in this conversation; no new search"
 
 
 async def research(question: str, settings: Settings | None = None, **kwargs) -> Report:

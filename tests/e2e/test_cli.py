@@ -121,6 +121,19 @@ def test_in_auto_mode_a_question_the_files_answer_does_not_read_web_pages(fake, 
     assert not any(path.startswith("/eiffel") for path in fake.web)  # the scout may search; no page is read
 
 
+def test_one_added_file_answers_a_question_and_is_cited(fake, tmp_path):
+    notes = tmp_path / "notes"
+    notes.mkdir()
+    (notes / "trip.md").write_text(FILE_TEXT, encoding="utf-8")
+    (notes / "other.md").write_text("Our visit to the Louvre is not booked yet.", encoding="utf-8")
+    added = run(fake, tmp_path, "add", str(notes / "trip.md"))  # one file, not its folder
+    assert added.returncode == 0, added.stderr
+    assert "trip.md" in run(fake, tmp_path, "folders").stdout
+    report = ask(fake, tmp_path, "When is our visit to the Eiffel Tower booked?", "--sources", "local")
+    assert {c["url"].rsplit("/", 1)[-1] for c in report["claims"]} == {"trip.md"}
+    assert "14 March 2027" in report["markdown"]
+
+
 def test_the_console_changes_a_setting_then_answers_with_it(fake, tmp_path):
     """`retriever` with no question, its lines piped in: two settings, a question, save, quit."""
     pick_model(tmp_path / "config")

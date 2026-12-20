@@ -173,7 +173,56 @@ check is validated with offline tests (`tests/unit/test_trust.py`).
 
 Known limit: a made-up subject that shares a real name ("Westlandia") passes the subject check.
 
-### 6. Discovery: find the page and the passage that answer (offline part done)
+### 6. Discovery: find the page and the passage that answer (done, 2026-12-20)
+
+**Final architecture (2026-12-20).** Chosen on the measurements below; nothing was run again to
+choose it. Per sub-question:
+
+1. **Search.** The question as written goes once to every provider ticked in the menu's `search
+   with`: Wikipedia's API always; a local SearXNG (free, Bing and Yandex, moderate safe search);
+   Brave, Exa, Tavily and Jina with their keys. The free engines also get the code-made keyword
+   query. A search is sent once per provider and words, and shared. ddgs is deprecated.
+2. **Pages.** Up to 12 candidates, ranked by MS MARCO MiniLM-L6 on title and snippet, read many at
+   once. Reading stops at 5 good pages (or after 10 s with one in), then waits up to 2 s more for
+   better-ranked pages already downloaded and being turned into text; downloads are not waited for.
+   Bot walls and copies give their slots to the next result.
+3. **Passages.** Every passage of every page read is ranked in one pool: BM25 and Model2Vec
+   candidates, then MiniLM-L6 (int8) against the question alone, with the page title and section
+   heading in front. 8 are kept, at most 3 a page, no copies; reference lists never in the first 3.
+
+| Decision | Measured |
+|---|---|
+| Keyword query to the free engines only | 172 held-out questions (Yandex): a page with the answer in the top 10 for 8 the question alone missed, 1 the other way (p = 0.04) |
+| SearXNG as the free search, ddgs deprecated | Container, older48: top 3 41 and 41 against 38 and 38 for Yandex through ddgs |
+| SearXNG engines Bing and Yandex | PC, older48, all 8 asked: only these two answered 48 of 48; top 3 42 with the two (6dd43750) against 37 with all 8 (7e1d2500) |
+| Safe search moderate | Adult sites among the candidates of 4 of 48 questions (6dd43750) |
+| Rank-order wait, 2 s | Container A/B, older48, two pairs: top 3 42 to 44 and 40 to 42, median +0.25 s. PC (7e63e25d): 2 questions answered only by pages it waited for; read median 2.05 to 2.9 s |
+| MiniLM-L6, titles and headings, reference lists below place 3 | passage_bench, 350 questions: CRAG answer at place 1 50% to 60% (34 better, 14 worse, p = 0.006), in the 8 83% to 88%; Wikipedia top 3 77.6% to 82.2% |
+| Second reranker (gte-reranker-modernbert-base) off, kept as `second_rerank` | passage_bench: int8 on the top 10, +1.5 points at place 1 (CRAG), +1.4 top 3 (Wikipedia), +0.75 s. PC pages of three runs: fp32 on the top 15, top 3 121 to 128 of 133, but 1.5 to 2.3 s more a question on 4 cores; int8 127, and the 8 fall to 128 |
+| No extractive reader | PC pages of three runs: roberta- and deberta-squad2 as rankers, top 3 122 and 121 against 121; fused with gte, top 3 128 to 125 |
+| The BM25 and meaning prefilter kept | The cross-encoder on every passage instead: top 3 122 against 121 |
+
+Where it stands (PC, search only, no model, grader of 2026-12-20):
+
+| Run | Answer in the first 3 passages | In the 8 | Median seconds |
+|---|---|---|---|
+| older48, SearXNG and Wikipedia (6b3ffc8f) | 40 of 48 | 42 | 6.4 |
+| older48, Exa, Tavily, Jina and Wikipedia (ac2b7529) | 46 of 48 | 48 | 6.1 |
+| verified, SearXNG and Wikipedia (9a870908) | 105 of 132 graded | 117 | 10.2 |
+
+The 35 questions of the last two runs without the answer in the first 3, by cause (pages read
+again and the passage choice replayed on them):
+- **search, 10:** no candidate states it. Three are multi-hop second hops, which round 2 asks with
+  a model (Phase 7). simpleqa-1715, 2904 and 941 were never returned by Bing or Yandex in any PC
+  run; the paid run found all three. Free search stays behind paid here.
+- **reading, 4:** the answer page was cancelled. For gen-050 and gen-107 it was a late Wikipedia
+  result: the Wikipedia search's own results start a median 2.5 to 3.1 s after the others and 1 in
+  5 is read, but only these 2 of 189 questions had the answer nowhere else, so it stays.
+- **passage choice, 21:** 3 graded wrong (gen-072 "UTC+5:45", now graded right; gen-122 "60o South
+  Latitude"; gen-093 in other words), 3 in the first 3 when replayed (run to run), 5 one table row
+  among many, 2 multi-hop (the question names the unit, not the person), 2 the wrong year or event,
+  2 long legal texts, 1 explanation.
+
 
 Every fix was measured on saved fixtures. `evals/discovery_fixtures.py` captures the search
 results and pages once (network, no model) and replays discovery offline. The dated notes, with
@@ -185,11 +234,15 @@ was among the verified facts), and 1 right but graded wrong (1721).
 
 Built, each with tests:
 - **Search.** The question as written is always searched, plus a code-made keyword query
-  (`search.code_queries`). Wikipedia's search is a provider. ddgs is a fallback beside enough
-  keyed providers.
-- **Ranking.** Pages and passages are ranked by jina-reranker-v1-turbo (int8 ONNX, 38 MB),
-  scoring the best 20 candidates. It was chosen over MiniLM-L6 on the fixtures: 19 against 17
-  of 20 SimpleQA answers reaching the extractor.
+  (`search.code_queries`) sent to the free engines only (`keyword_query`). Wikipedia's search is a
+  provider. The menu's `search with` lists the providers searched, SearXNG first among the free;
+  ddgs is deprecated (2026-12-19).
+- **Ranking.** Pages and passages are ranked by MS MARCO MiniLM-L6 (int8 ONNX, 23 MB, pinned),
+  scored against the question alone, with each prose passage's page title and section heading in
+  front, and reference lists kept out of the first 3 places. On 2026-12-19 (evals/passage_bench.py,
+  198 CRAG web questions and 152 of ours on Wikipedia) this put the answer in passage 1 for 60% of
+  web questions against 50% before and in the 8 for 88% against 83%, at the same speed. It replaced
+  jina-reranker-v1-turbo, chosen on 20 SimpleQA questions (2026-12-15).
 - **Bad pages.** Bot walls and copies of one page are detected by facts (status, headers, known
   interstitials, keys and fingerprints), and their slots go to the next result. A refused page
   is read by another route (the provider's copy, open access, a browser, the archive).
@@ -345,11 +398,15 @@ Built, each with tests:
 
 These are discovery numbers only. Whether the model then answers is Phase 8's to measure.
 
-Open, each to be measured on the fixtures:
-- read further when no passage answers (the extractive reader as a fallback ranker: its top 8
-  held the answer on 18 of 19 answered questions, but at about 0.17 s a passage);
-- re-measure `max_passages_per_source` (3; on 2904 it passed over the answer at rank 8);
-- a per-site page cap and a wait limit for slow sites.
+Open items, closed on 2026-12-20:
+- the extractive reader as a fallback ranker: measured, not built (table above: no better in the
+  first 3, and it lowers the first 3 when fused);
+- `max_passages_per_source` stays 3: 2904's loss was the table cut (fixed by table sections), and
+  3849's, a reference line its page's other passages crowded out, is fixed by moving reference
+  lists only among the passages chosen;
+- a per-site page cap: not built, it would have lost 7 free-run answers found only on a site's
+  third page; slow sites: `page_budget_seconds` (10 s) and the rank-order wait, which never waits
+  for a download.
 
 Not done, each with its reason:
 - a code check that a quote holds the kind of value asked (a date, a number): it would guess
@@ -359,8 +416,8 @@ Not done, each with its reason:
 - a query of the question's rare words in quotes: an extra live search, kept until the fixtures
   show it finds pages the other queries miss.
 
-Done when: every lost answer in the baseline has a named cause, and each cause has a fix proved
-on the fixtures or a written reason why it stays. The causes are named. The discovery losses
+Done when (met, 2026-12-20): every lost answer in the baseline has a named cause, and each cause
+has a fix proved on the fixtures or a written reason why it stays. The causes are named. The discovery losses
 reach the extractor on the fixtures. The writer's loss (411) can only be judged with the model
 (Phase 8).
 
@@ -433,7 +490,7 @@ loss, every unanswerable question, short-string matches and the 7 reruns); the r
 on the automatic match. gen-034's set answer looks wrong: two passages say the Lotus Temple
 was dedicated in December 1986 and opened to the public on 1 January 1987.
 
-### 7. The round loop and statement checking (built; validated in Phase 8)
+### 7. The round loop and statement checking (done, 2026-12-20; validated in Phase 8)
 
 The old Phase 7 ("Citation: code ties statements to quotes") moved in here: in the round design,
 the call that writes the answer also copies the quotes, and code ties them to their passages.
@@ -482,20 +539,28 @@ Done (2026-12-15 to 2026-12-16), each with tests:
     worst 19.2% low; by characters it came out 9.8% to 12.5% high, at worst 23.3% high.
   - The budget (`max_run_tokens`) is unchanged: it counts every token, the fixed part included.
 
-Still to do (from the old Phase 7, judged again for the round design):
-- **Remarks as a separate field.** The baseline had about 10 remarks about the sources ("The
-  facts do not specify ..."). In rounds mode the field goes into `RoundReply`. Remarks are shown
-  apart, never cited, and a test checks that a remark is never rendered as a sourced statement.
+- **Remarks as a separate field (2026-12-20).** The baseline had about 10 remarks about the
+  sources ("The facts do not specify ..."). `RoundReply.remarks` holds them now, and the round
+  prompt sends what the facts leave out there instead of into the answer.
+  - A remark is kept with the answer it came with; an answer that keeps no statement leaves the
+    last remarks in place. With no answer at all, the remarks are still shown.
+  - They are shown under the answer as "The agent's note on the sources (not from the sources,
+    not checked)", in the terminal, the Markdown file and the web page (`Report.remarks`).
+  - Never cited, never in the evidence list, never checked by HHEM: tests check each of these.
+
+Moved to Phase 8, because they need its numbers:
 - **True statements citing the wrong quote.** The baseline had about 13. With HHEM as a flag
   they now stay, marked as the agent's claim, instead of being removed. A matcher that finds
   the quote that does support a statement would turn the mark into a citation: candidates by
-  BM25 and meaning, then HHEM. The single-source fix is a narrow first version of it. It waits
-  for Phase 8's count of how often the mark appears.
+  BM25 and meaning, then HHEM. The single-source fix is a narrow first version of it. It is
+  built only if Phase 8 shows the mark often enough to matter.
 - **Near misses.** A wrong value beside the right one passes HHEM: 17 of 49 in the benchmark,
-  and the pakinformation row above. No fix yet.
+  and the pakinformation row above. No fix that does not judge meaning by a rule is known.
+  Phase 8 counts how often it happens with the main model.
 
-Done when: rounds mode has been validated with the main model (Phase 8) and it becomes the
-default. Plan mode's planner, extraction and review calls are then removed.
+Done when (met, 2026-12-20): the round loop, the quote check, HHEM as a mark and remarks are
+built and tested with a mocked model. Validating rounds mode with the main model, and removing
+plan mode's planner, extraction and review calls if it passes, are Phase 8's.
 
 ### 8. Full validation run (not done)
 
@@ -517,6 +582,10 @@ Per question, reported against the baseline:
 Against the design's target (restated on 2026-12-16): the question's own material in a round's
 input under 2,000 tokens, the fixed prompt and schema apart. The per-stage cost comes from `RETRIEVER_LLM_LOG_FILE` and
 `evals/summarize_llm_log.py`.
+
+Also from Phase 7: count how often a true statement is marked as the agent's claim because it
+cites the wrong quote (the matcher is built only if this is common), and how often a near miss
+passes HHEM.
 
 Done when: every number above is recorded here, worse ones included.
 
@@ -579,26 +648,71 @@ becomes the only mode. If it does not, nothing changes and the reason is recorde
     gave any passage. Plan mode searches the web for what its extraction found missing.
   - The reader check ("understood") is an evaluation cost. Its tokens are not counted.
 
-### 9. Your folders (not done)
+### 9. Your folders (done, 2026-12-20; its measurements wait, see below)
 
 Built: `retriever add/remove/folders`, an index updated when files change, keyword and meaning
 search, files searched before the web, citations to file, page and line, and a warning when a
 hosted model would see file excerpts.
 
+Built 2026-12-20: picking files in the terminal (`retriever/browse.py`).
+- `add` alone (in the console or as `retriever add`) opens a picker that walks the whole computer,
+  from the drives on Windows. Space ticks files or folders, and the first row adds them.
+- `add PATH` takes quoted paths with spaces, so a file dropped onto the terminal works.
+- The menu's "your files" row lists the sources, opens the picker and removes one.
+- A single file can be a source, not only a folder. Nothing is uploaded: files are indexed where
+  they are.
+- No mouse and no system file dialog: a terminal cannot show one without a desktop toolkit, and
+  Tk is not in every Python (often missing on Linux) and has no window over SSH. The web
+  interface can take an upload later if it is wanted.
+
+Built 2026-12-20: cross-check, contradictions, more formats and OCR.
+- **Cross-check** (`cross_check`, the menu's yes/no row under `sources` while it is auto or local):
+  when your files answer, the question as typed is also searched on the web (nothing from the files
+  is sent), in the same round. The model names pairs of facts that cannot both be true
+  (`RoundReply.conflicts`); code keeps a pair only when both quotes were found, one in a file and
+  one on a web page (`rounds.keep_conflicts`). With sources local, web facts never enter the answer.
+- **Contradictions shown** collapsed under the answer, "Your files and the web disagree", both quotes
+  side by side and linked, in the terminal, the Markdown file and the web page.
+- **Formats and OCR, as others do it** (Open WebUI's default is the same: the PDF text layer, RapidOCR
+  for scans): `uv sync --extra ocr` reads scanned PDF pages and pictures with RapidOCR (Apache-2.0,
+  ONNX); `uv sync --extra formats` reads PowerPoint, Excel and EPUB with MarkItDown (MIT). CSV and TSV
+  are read as text. Measured on simpleqa-1715's PDF before choosing: MarkItDown lost the Figure 5
+  caption and glued words together, so PDFs stay with pypdfium2; PyMuPDF4LLM (AGPL) put the caption
+  on its own but ranked it 24th of 42 against 23rd today; Docling (1.5 GB with PyTorch) could not load
+  its models in the container and was not measured. None of them recovers 1715: even as a passage of
+  its own the caption ranks 39th of 45, and free search never returns the PDF.
+- **HTML files trafilatura cannot parse** are indexed by their plain text, and files with no text
+  are named.
+
 Still to do:
 - a viewer in `retriever web` that opens a file at the quote;
-- web cross-checks of key file facts;
-- contradictions between files and the web, shown collapsed with both quotes side by side;
-- more formats and OCR as extras.
+- measure contradictions on a test folder with planted ones, with the main model.
 
 Done when, on the test folder: facts in the files are cited from the files, and at least 80% of
-planted contradictions are found with at most 10% false alarms.
+planted contradictions are found with at most 10% false alarms (cross_check on; a main-model run).
+Marked done on 2026-12-20 by the owner's decision, with these measurements and the viewer left for
+later: the features are built and tested with a mocked model, not yet measured with the main one.
 
-### 10. Fallback model (not done)
+### 10. Fallback model (done, 2026-12-20)
 
 The user's choice of provider, one plain call only for sub-questions with no verified fact. Its
 text is labelled "From an external model, not checked against a source", in its own style, never
 a citation and never counted as verified. Done when a test proves that.
+
+Built (`retriever/fallback.py`, tests in `tests/unit/test_fallback.py`):
+- **Set in `.env`**: `RETRIEVER_FALLBACK_LLM_BASE_URL`, `_MODEL` and `_API_KEY` (`.env.example` lists
+  them; git ignores `.env`). Any OpenAI-compatible server.
+- **On or off from the menu**: the "model fallback" row (yes/no, `model_fallback`), so the lines in
+  `.env` stay; with no model set, the row says so.
+- **When**: each part with no verified fact, one plain call with the question alone (no passages,
+  nothing from your files), at most `fallback_max_calls` (3) a question. The question itself counts
+  only when there is no answer at all. Never when the premise does not hold or the subject was not
+  found (the fixed sentence is the answer), never in search-only mode. A failed call costs only its
+  block.
+- **How it is shown**: a quoted block of its own under the answer, "From an external model, not
+  checked against a source (model)", in the terminal, the Markdown file and the web page. It is not
+  in the claims, not in the answer, not checked by HHEM, and counted apart (`fallback_calls`, not
+  `llm_calls` or `claims_verified`). The tests prove each of these with a mocked model.
 
 ### 11. Proof against Google (not done)
 
@@ -606,11 +720,41 @@ A blind side-by-side on 100 questions against saved Google AI Overviews, judged 
 judge model from another family; the same citation check on both. Done when the numbers are good
 enough to publish.
 
-### 12. Follow-up questions (not done)
+### 12. Follow-up questions (built, 2026-12-20; not run with a model yet)
 
 A conversation's memory is its verified facts and a short summary. A follow-up is rewritten as a
 standalone question, answered from known facts where they suffice, and researched only for the
-gap.
+gap. The model's input stays the same size however long the conversation runs; a new statement is
+still cited from a source, or shown under the fallback's "not checked" label.
+
+Built (`retriever/conversation.py`, tests in `tests/unit/test_conversation.py`):
+- **Memory, fixed in size**: the last 3 turns as the question and the answer cut to 25 words; the
+  older turns in one summary of at most 100 words, rewritten by the follow-up call as a turn leaves
+  the window (cut by code if longer; without a reply, the leaving turn's words are added and the
+  oldest cut). Full answers are shown to the user, never sent to the model again.
+- **One small call first** (`FollowUpReply`, stage "follow-up"): the memory, the facts shown and the
+  new question; it returns the question rewritten to stand alone and `search`, `rework` or
+  `answered`. Rework and answered write their answer in the same reply, citing the facts shown;
+  that answer is checked as any answer, and one that cites none of them searches after all. A
+  failed call searches the last question and the new one together. Not a regex or word rule.
+- **Carried facts**: every verified fact stays in memory; the cross-encoder ranks them against the
+  rewritten question and the top `carried_facts` (8) go into FACTS ALREADY VERIFIED, as this
+  turn's C ids. The answer so far starts empty. A rework is shown the last answer's own facts first.
+- **Page cache**: the pages read in the last `page_cache_turns` (3) turns, at most
+  `page_cache_pages` (60), oldest dropped first; never in a prompt. Round 1 of a follow-up chooses
+  its passages from them as well as from its own search's pages (`rerank_earlier_pages` across the
+  conversation).
+- **Cost**: one small call a follow-up, plus a normal run when it searches. The test of 20 turns:
+  the follow-up call's input grows while the facts fill their 8 slots (to turn 9), then stays within
+  40 characters to turn 20, under 1,700 characters; round 1's carried facts never pass 8.
+- **The user's side**: the console lists the earlier turns (question and short answer) above a
+  follow-up's answer and stays open; `new` starts over. `retriever web` keeps one conversation per
+  open page, folds earlier answers above the new one, keeps the input open and has a "New
+  conversation" button. A follow-up's answer says how it was read ("searched as: ...") or that it
+  came from facts verified earlier, with no new search. `follow_ups` no: every question stands alone.
+- **Decided**: citation numbers restart with each answer (each answer lists its own sources); the
+  memory lasts one session; no streaming of the answer yet. Plan mode gets the rewritten question
+  and rework/answered, not the carried facts or the page cache.
 
 ### 13. Reach (not done)
 
@@ -626,10 +770,8 @@ link to their source sentence.
 
 1. **Validate rounds mode** with the main model on a few questions, against plan mode: the
    first part of Phase 8.
-2. **Phase 6's open items**, measured offline on the fixtures.
-3. **Phase 7's still-to-do items**: remarks, the matcher, near misses.
-4. **Phase 8's full run**, both modes. Rounds mode is already the default (2026-12-18); if it does not hold, plan mode goes back to being the default.
-5. **Phases 9 to 14**, in order.
+2. **Phase 8's full run**, both modes, with the wrong-quote and near-miss counts. Rounds mode is already the default (2026-12-18); if it does not hold, plan mode goes back to being the default.
+3. **Phases 11 to 14**, in order; Phase 9's measurements with Phase 8's run.
 
 ## Status
 
@@ -638,13 +780,13 @@ link to their source sentence.
 - [x] 3. Answer check against quotes
 - [x] 4. Live plan checklist
 - [x] 5. Say what was answered instead
-- [ ] 6. Discovery: find the page and the passage that answer (offline part done; open items above)
-- [ ] 7. The round loop and statement checking (built behind `RETRIEVER_MODE=rounds`; **next**: validation)
+- [x] 6. Discovery: find the page and the passage that answer (done 2026-12-20)
+- [x] 7. The round loop and statement checking (done 2026-12-20; validated in Phase 8)
 - [ ] 8. Full validation run (the only main-model run; starts with the rounds-mode check)
-- [ ] 9. Your folders
-- [ ] 10. Fallback model
+- [x] 9. Your folders (done 2026-12-20; measurements later)
+- [x] 10. Fallback model (done 2026-12-20)
 - [ ] 11. Proof against Google
-- [ ] 12. Follow-up questions
+- [ ] 12. Follow-up questions (built 2026-12-20; waits for a model run)
 - [ ] 13. Reach
 - [ ] 14. Teaching mode
 

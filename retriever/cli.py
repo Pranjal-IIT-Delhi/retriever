@@ -43,7 +43,7 @@ from .boxes import (
     token_split,
 )
 from .checklist import describe
-from .config import config_file, load_settings
+from .config import load_settings
 from .endpoint import NoModelServer
 from .local import LocalIndex, index_path, normalize_folder
 from .pages import FINAL_STATES, grid_summary
@@ -345,14 +345,14 @@ async def _ask_user(question: str) -> str:
     return await asyncio.to_thread(console.input, "[yellow]Your answer (Enter to skip): [/yellow]")
 
 
-async def _run_once(pipeline: ResearchPipeline, question: str, args: argparse.Namespace):
+async def _run_once(pipeline: ResearchPipeline, question: str, args: argparse.Namespace, conversation=None):
     progress = getattr(pipeline.on_event, "__self__", None)
     progress = progress if isinstance(progress, Progress) else None
     boxed = progress is not None and console.is_terminal
     if progress is not None:
         progress.question = question if boxed else ""
     try:
-        report = await pipeline.run(question)
+        report = await pipeline.run(question, conversation)
     except BaseException:
         if progress is not None:
             progress.stop()
@@ -373,9 +373,13 @@ async def _run_once(pipeline: ResearchPipeline, question: str, args: argparse.Na
         else:
             terminal_md = report.markdown if pipeline.settings.mock_llm else render_markdown(
                 report.question, report.draft, claims, report.findings, report.stats, collapsible=False,
-                link_files=False, notices=report.notices, more_sites=report.more_sites,
+                link_files=False, notices=report.notices, more_sites=report.more_sites, remarks=report.remarks,
+                conflicts=report.conflicts, external=report.external,
             )
             answer = Markdown(terminal_md, hyperlinks=True)
+            earlier = earlier_turns(conversation, report)
+            if earlier is not None:
+                console.print(earlier)
             if boxed:
                 parts = [*sources_part(progress.final_grids), Text("")] if progress.final_grids else []
                 stats = report.stats
@@ -389,6 +393,28 @@ async def _run_once(pipeline: ResearchPipeline, question: str, args: argparse.Na
         await asyncio.to_thread(_write, args.output, report.markdown)
         console.print(f"\n[green]Saved to {args.output}[/green]")
     return report
+
+
+EARLIER_SHOWN = 5  # earlier turns listed above a follow-up's answer
+
+
+def earlier_turns(conversation, report) -> Text | None:
+    """The conversation's earlier turns, one dim line each (question, then its answer in short),
+    above a follow-up's answer; their full answers are higher up in the terminal. None for a first question."""
+    turns = conversation.turns if conversation is not None else []
+    if turns and turns[-1].report is report:
+        turns = turns[:-1]
+    if not turns:
+        return None
+    from .conversation import cut
+
+    text = Text("Earlier in this conversation", style="dim bold")
+    if len(turns) > EARLIER_SHOWN:
+        text.append(f" ({len(turns) - EARLIER_SHOWN} more above)", style="dim")
+    for n, turn in enumerate(turns[-EARLIER_SHOWN:], len(turns) - min(EARLIER_SHOWN, len(turns)) + 1):
+        text.append(f"\n {n}. {cut(turn.question, 14)}", style="dim")
+        text.append(f"  → {cut(turn.answer, 18)}", style="dim italic")
+    return text
 
 
 def _write(path: str, text: str) -> None:
@@ -410,7 +436,7 @@ def _ask(argv: list[str]) -> None:
     parser.add_argument("-o", "--output", help="Also save the Markdown answer to this file")
     parser.add_argument("--json", action="store_true", help="Print the full report as JSON")
     parser.add_argument(
-        "-f", "--folder", action="append", default=[], metavar="PATH", help="Also search this folder (repeatable)"
+        "-f", "--folder", action="append", default=[], metavar="PATH", help="Also search this folder or file (repeatable)"
     )
     parser.add_argument(
         "--sources",
@@ -425,9 +451,11 @@ def _ask(argv: list[str]) -> None:
     logging.basicConfig(level=logging.DEBUG if args.verbose else logging.ERROR, format="%(levelname)s %(name)s: %(message)s")
     if not args.verbose:
         quiet_model_downloads()
+    from .browse import refuse
+
     for folder in args.folder:
-        if not Path(folder).expanduser().is_dir():
-            console.print(f"[red]Not a folder: {folder}[/red]")
+        if why := refuse(normalize_folder(folder)):
+            console.print(f"[red]{escape(why)}[/red]", highlight=False)
             sys.exit(2)
     # flags are this session's changes: in the console, guide marks them and save keeps them
     session = {k: v for k, v in (("budget", args.budget), ("sources", args.sources)) if v is not None}
@@ -454,13 +482,13 @@ def _ask(argv: list[str]) -> None:
 
     held: dict = {"key": None, "pipeline": None}
 
-    def run_question(settings, question: str):
+    def run_question(settings, question: str, conversation=None):
         """One question in the console. The pipeline (and the model it found) is kept until a setting changes."""
         key = settings.model_dump_json()
         if held["key"] != key:
             held["key"], held["pipeline"] = key, make_pipeline(settings)
         try:
-            return asyncio.run(_run_once(held["pipeline"], question, args))
+            return asyncio.run(_run_once(held["pipeline"], question, args, conversation))
         except (NoModelServer, NoFolders) as exc:
             console.print(f"[red]{exc}[/red]", highlight=False)
         except KeyboardInterrupt:
@@ -478,59 +506,52 @@ def _ask(argv: list[str]) -> None:
 
 
 def _configured_folders() -> list[str]:
-    from .wizard import read_config
+    from .browse import configured_sources
 
-    raw = read_config(config_file()).get("RETRIEVER_FOLDERS") or "[]"
-    try:
-        folders = json.loads(raw)
-    except json.JSONDecodeError:
-        return []
-    return [str(f) for f in folders] if isinstance(folders, list) else []
-
-
-def _save_folders(folders: list[str]) -> None:
-    from .wizard import write_config
-
-    write_config(config_file(), {"RETRIEVER_FOLDERS": json.dumps(folders) if folders else None})
+    return configured_sources()
 
 
 def _folders_command(name: str, argv: list[str]) -> None:
     settings = load_settings()
     if name == "folders":
-        argparse.ArgumentParser(prog="retriever folders", description="List the folders searched before the web.").parse_args(argv)
+        argparse.ArgumentParser(prog="retriever folders",
+                                description="List the files and folders searched before the web.").parse_args(argv)
         folders = settings.folders
         if not folders:
-            console.print("No folders yet. Add one with [bold]retriever add <folder>[/bold].")
+            console.print("No files or folders yet. Add some with [bold]retriever add[/bold] (it opens a picker) or "
+                          "[bold]retriever add <path>[/bold].")
             return
         counts = LocalIndex(index_path(settings), settings).stats()
         for folder in folders:
             folder = normalize_folder(folder)
-            missing = "" if Path(folder).is_dir() else "  [red](not found)[/red]"
+            missing = "" if Path(folder).exists() else "  [red](not found)[/red]"
             console.print(f"{folder}  [dim]{counts.get(folder, 0)} files indexed[/dim]{missing}", highlight=False)
         console.print(f"[dim]Index: {index_path(settings)}[/dim]", highlight=False)
         return
 
-    parser = argparse.ArgumentParser(prog=f"retriever {name}")
-    parser.add_argument("folder", nargs="+")
-    targets = [normalize_folder(f) for f in parser.parse_args(argv).folder]
-    current = [normalize_folder(f) for f in _configured_folders()]
-    index = LocalIndex(index_path(settings), settings)
+    from .browse import add_sources, pick, remove_sources
+    from .menu import can_open
+
+    parser = argparse.ArgumentParser(
+        prog=f"retriever {name}", description="Add files or folders to search before the web; with no path, a "
+        "picker opens to walk this computer's folders." if name == "add" else "Stop searching these files or folders.")
+    parser.add_argument("path", nargs="*" if name == "add" else "+")
+    targets = parser.parse_args(argv).path
     if name == "add":
-        missing = [t for t in targets if not Path(t).is_dir()]
-        if missing:
-            console.print(f"[red]Not a folder: {', '.join(missing)}[/red]", highlight=False)
+        if not targets:
+            if not can_open():
+                console.print("[red]The picker needs a terminal. Name the files or folders: retriever add PATH ...[/red]",
+                              highlight=False)
+                sys.exit(2)
+            targets = pick(console, _configured_folders())
+            if not targets:
+                console.print("Nothing added.")
+                return
+        if not add_sources(console, targets, settings):
             sys.exit(2)
-        _save_folders(current + [t for t in targets if t not in current])
-        with console.status("Indexing..."):
-            report = index.update(targets)
-        console.print(f"[green]Added[/green] {', '.join(targets)}: {report.summary()}", highlight=False)
-        for failure in report.failed[:10]:
-            console.print(f"[yellow]  could not read {failure}[/yellow]", highlight=False)
     else:
-        _save_folders([f for f in current if f not in targets])
-        for target in targets:
-            removed = index.forget_folder(target)
-            console.print(f"Removed {target} ({removed} files dropped from the index)", highlight=False)
+        for line in remove_sources(targets, settings):
+            console.print(escape(line), highlight=False)
 
 
 def _config_command(argv: list[str]) -> None:
@@ -577,19 +598,22 @@ def _config_command(argv: list[str]) -> None:
 
 def is_command(argv: list[str]) -> bool:
     """`retriever setup` is a command; `retriever setup a vpn on linux?` is a question. Likewise
-    `retriever add ~/notes` is a command only when every argument is a folder."""
+    `retriever add ~/notes` is a command only when every argument is a file or folder; `retriever add`
+    alone opens the picker."""
     if not argv:
         return False
     if argv[0] == "config" and len(argv) > 1 and argv[1] in CONFIG_ACTIONS:
         return True  # `retriever config set ...`; a question rarely starts with "config get"
     if argv[0] in COMMANDS:
         return len(argv) == 1 or argv[1].startswith("-")
+    if argv == ["add"]:
+        return True
     if argv[0] in FOLDER_COMMANDS and len(argv) > 1:
         targets = argv[1:]
         if argv[0] == "remove":
             known = {normalize_folder(f) for f in _configured_folders()}
-            return all(Path(t).expanduser().is_dir() or normalize_folder(t) in known for t in targets)
-        return all(Path(t).expanduser().is_dir() for t in targets)
+            return all(Path(t).expanduser().exists() or normalize_folder(t) in known for t in targets)
+        return all(Path(t).expanduser().exists() for t in targets)
     return False
 
 

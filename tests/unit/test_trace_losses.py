@@ -98,3 +98,36 @@ def test_baseline_losses_have_the_causes_recorded_in_the_roadmap(tl):
         "simpleqa-2904": None, "simpleqa-1715": None, "simpleqa-2596": None,
         "simpleqa-411": "verified", "simpleqa-1721": "verified",
     }
+
+
+def test_a_full_date_states_a_month_and_year_answer(am):
+    """simpleqa-464: the passage said "entry into force on March 15, 2012"; the answer is "March 2012"."""
+    assert am.states("entry into force on March 15, 2012", ["March 2012"])
+    assert am.states("in force from 15 March 2012", ["March 2012"])
+    assert am.states("signed 2012-03-15", ["March 2012"])
+    assert not am.states("entry into force on March 15, 2013", ["March 2012"])
+    assert not am.states("in April 2012", ["March 2012"])
+
+
+def test_an_age_is_not_another_quantity(am):
+    """simpleqa-2876: "the ten year old Kunihiko" does not state that he wrote 10 papers."""
+    assert not am.states("the ten year old Kunihiko read the book", ["10"])
+    assert not am.states("a 10-year-old boy", ["10"])
+    assert not am.states("when he was aged 10", ["10"])
+    assert am.states("he wrote ten papers on the subject", ["10"])
+    assert am.states("10 papers in all", ["10"])
+    assert am.states("she was 10 years old", ["10 years old"])
+
+
+def test_a_full_date_answer_still_needs_its_day(am):
+    """gen-056: "2. April 2007" (written the German way) is a day, not a month-year answer."""
+    assert not am.states("construction began in April 2007", ["2. April 2007"])
+    assert not am.states("in December 1967 the surgeons", ["third of December 1967"])
+
+
+def test_a_value_starting_with_a_symbol_matches_after_a_word(am):
+    """gen-072 (2026-12-20): "UTC+5:45" states "+5:45"; words still need their boundaries."""
+    assert am.states("It stays on UTC+5:45 all year.", ["+5:45"])
+    assert am.states("Standard time | UTC+5:45 |", ["+5:45"])
+    assert not am.states("It stays on UTC+5:450 all year.", ["+5:45"])
+    assert not am.states("Scotland", ["Scot"])

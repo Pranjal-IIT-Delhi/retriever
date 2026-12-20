@@ -49,7 +49,7 @@ question
   └─ Render     code drops anything uncited and renders Markdown with highlight links
 ```
 
-That is plan mode (`RETRIEVER_MODE=plan`). The default is rounds mode: no planner, extraction or review call. Code searches the question as written and its keyword query, reads the pages and picks passages; one model call a round cites the sentences it relies on (each passage's sentences are numbered; `round_citations=quote` makes it copy the words instead), writes or extends the answer and asks follow-up questions, which code researches for the next round. The model also sees a short numbered list of the sites visited, including those that could not be read, and can point the reader to one for what the answer lacks; the answer then lists it under "Read more", with a note when the site blocked us. Quotes are checked and the answer is checked the same way in both modes.
+That is plan mode (`RETRIEVER_MODE=plan`). The default is rounds mode: no planner, extraction or review call. Code searches the question as written and its keyword query, reads the pages and picks passages; one model call a round cites the sentences it relies on (each passage's sentences are numbered; `round_citations=quote` makes it copy the words instead), writes or extends the answer and asks follow-up questions, which code researches for the next round. When a site blocked us, the model also sees a short numbered list of those sites (no list when none did) and can point the reader to one for what the answer lacks; the answer then lists it under "Read more", with a note that the site blocked us. Quotes are checked and the answer is checked the same way in both modes.
 
 There are no keyword rules deciding whether a question is "simple" or "deep". A plan with one sub-question *is* the fast path. Budgets (set by `--budget`) only stop runaway runs; search always reads the same amount.
 
@@ -98,16 +98,40 @@ retriever                                              # the console: Enter open
 | `retriever setup` | Pick a hosted model, add a search key, set a default model budget |
 | `retriever doctor` | Check the model, search and page reading, and say how to fix what fails |
 
+## Fallback model (optional)
+
+For what no source answers, retriever can ask a model of your choice once, with the question alone, and show its reply in a block of its own: "From an external model, not checked against a source". It is never cited and never counted as verified. Put it in `.env` (see `.env.example`):
+
+```bash
+RETRIEVER_FALLBACK_LLM_BASE_URL=https://api.openai.com/v1
+RETRIEVER_FALLBACK_LLM_MODEL=gpt-4o-mini
+RETRIEVER_FALLBACK_LLM_API_KEY=...
+```
+
+Turn it on or off with the menu's "model fallback" row (or `RETRIEVER_MODEL_FALLBACK=false`) without removing those lines.
+
+## Follow-up questions
+
+In the console (`retriever`) and the web page (`retriever web`), ask a follow-up the way you would
+in a chat: "when was it built?", "shorter please", "and the other one?". One small model call
+rewrites it to stand alone and decides whether it needs a new search; a shorter or reworded answer
+comes from the facts already verified, with no search. Every statement is still cited from a source.
+The model's input stays the same size however long the conversation runs. Type `new` (or press
+"New conversation") to start over; `RETRIEVER_FOLLOW_UPS=false` makes every question stand alone.
+
 ## Your own files
 
 ```bash
-retriever add ~/notes ~/papers       # index these folders and search them first
+retriever add                        # a picker: walk this computer's drives and folders, tick files or folders
+retriever add ~/notes ~/papers       # or name them: folders, or single files
 retriever folders                    # what is indexed
 retriever remove ~/papers
 retriever --sources local "What did we decide about the budget?"   # never search the web
 ```
 
-- **Formats:** PDF, Word (.docx), Markdown, text and HTML. Hidden folders and build folders (such as `node_modules`) are skipped.
+- **Nothing is uploaded:** an added file or folder stays where it is; its text goes into a local index. In the console, type `add` for the picker (Up and Down move, Enter opens a folder, Space ticks, Left goes up; on Windows the drives are listed above each drive), `add PATH` (a file dropped onto the terminal gives its path), or use the menu's "your files" row, which also removes them.
+- **Formats:** PDF, Word (.docx), Markdown, text, CSV and HTML. With `uv sync --extra formats` also PowerPoint, Excel (.xlsx, .xls) and EPUB (MarkItDown); with `uv sync --extra ocr` also scanned PDF pages and pictures (RapidOCR, on this computer).
+- **Cross-check:** with `cross_check` on (the menu's row under `sources`), when your files answer, the question as you typed it is also searched on the web, and where a file and a web page disagree both quotes are shown side by side. Nothing from your files is sent. Hidden folders and build folders (such as `node_modules`) are skipped.
 - **Files first:** each part of the question is looked up in your files; the web is searched only for what they do not answer. If the files answer only part of it, the web search covers just the missing part.
 - **Found by meaning, not only by words:** a file that says "span" is found for a question about "wingspan". Search combines keywords (for exact names and codes) with a small local model (Model2Vec, about 30 MB, downloaded once from Hugging Face; it runs on your computer). Offline, or with `RETRIEVER_EMBEDDING_MODEL=""`, search uses keywords only.
 - **Same checks:** quotes from files are checked against the file, and citations name the file and its page (PDF) or line (text and Markdown).
@@ -137,7 +161,7 @@ Most people need none. The three that matter, via `retriever setup`; the address
 | `browser` extra | Reads pages that only show text after running JavaScript | same, with `[browser]`, then `retriever setup` to fetch the headless browser |
 | Framework mode (experimental) | `RETRIEVER_MODE=framework`: the model only classifies the question and writes; a small local reader (248 MB, downloaded on first use) fills the facts. Used 60% fewer tokens on the test folder's file questions but answered one of five worse; see docs/history.md | set `RETRIEVER_MODE=framework` |
 
-The base install includes onnxruntime (about 74 MB, no PyTorch) for the answer check. Its model, HHEM-2.1-Open as ONNX (220 MB, from [pranjal278/hhem-2.1-open-onnx](https://huggingface.co/pranjal278/hhem-2.1-open-onnx)), is downloaded from Hugging Face on the first check; if it cannot be downloaded, answers are shown as not checked. The reranker that picks pages and passages, jina-reranker-v1-turbo-en as int8 ONNX (38 MB, from [jinaai/jina-reranker-v1-turbo-en](https://huggingface.co/jinaai/jina-reranker-v1-turbo-en)), runs on the same onnxruntime; if it cannot be downloaded, pages and passages keep the search and keyword order. The `verify` and `rerank` extras pull in PyTorch (from several hundred MB to a few GB, depending on your platform); the `browser` extra adds about 450 MB.
+The base install includes onnxruntime (about 74 MB, no PyTorch) for the answer check. Its model, HHEM-2.1-Open as ONNX (220 MB, from [pranjal278/hhem-2.1-open-onnx](https://huggingface.co/pranjal278/hhem-2.1-open-onnx)), is downloaded from Hugging Face on the first check; if it cannot be downloaded, answers are shown as not checked. The reranker that picks pages and passages, MS MARCO MiniLM-L6 as int8 ONNX (23 MB, from [cross-encoder/ms-marco-MiniLM-L6-v2](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2)), runs on the same onnxruntime; if it cannot be downloaded, pages and passages keep the search and keyword order. The `verify` and `rerank` extras pull in PyTorch (from several hundred MB to a few GB, depending on your platform); the `browser` extra adds about 450 MB.
 
 ### From Python
 

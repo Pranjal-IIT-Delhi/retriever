@@ -123,7 +123,7 @@ async def run_checks(settings: Settings) -> list[Check]:
 
         counts = LocalIndex(index_path(settings), settings).stats()
         for folder in (normalize_folder(f) for f in settings.folders):
-            found = Path(folder).is_dir()
+            found = Path(folder).exists()
             checks.append(Check(f"Folder {folder}", "ok" if found else "fail",
                                 f"{counts.get(folder, 0)} files indexed" if found else "not found",
                                 "" if found else f"Remove it with `retriever remove {folder}`"))

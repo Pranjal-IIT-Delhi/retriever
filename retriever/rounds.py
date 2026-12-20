@@ -1,7 +1,7 @@
 """Rounds mode: discovery is code, and the model is called once a round (ROADMAP, Design and Phase 7).
 
-    round 1: code searches the question as written and its keyword query (search.code_queries),
-             picks pages, reads them and selects passages
+    round 1: code searches the question as written, and the free engines its keyword query too
+             (keyword_query), picks pages, reads them and selects passages
     later rounds: each follow-up the same way, but choosing its passages from the pages earlier
              rounds read as well as its own (`rerank_earlier_pages`), and reading again a page that
              failed before if its search returns it (`retry_failed_pages`, fetch.forget_failures)
@@ -34,11 +34,22 @@ import logging
 from dataclasses import dataclass, field
 
 from .context import BudgetExceeded, RunContext
-from .evidence import passage_body, passage_key, select_passages, sentence_spans, shown_text, source_label, warm_soon
+from .evidence import (
+    PassageScores,
+    passage_body,
+    passage_key,
+    select_passages,
+    sentence_spans,
+    shown_text,
+    source_label,
+    warm_soon,
+)
 from .fetch import forget_failures
 from .grounding import quote_found, statements
+from .local import is_file_url
 from .models import (
     AnswerDraft,
+    Conflict,
     Document,
     Finding,
     Passage,
@@ -50,8 +61,17 @@ from .models import (
     VerifiedClaim,
 )
 from .pages import mark_used, read_pages
-from .prompts import ROUND_QUOTE_FACTS, ROUND_SENTENCE_FACTS, ROUND_SYSTEM, ROUND_USER
-from .search import choose_pages, code_queries
+from .prompts import (
+    BLOCKED_SITES,
+    ROUND_CARRIED,
+    ROUND_CONFLICTS_STEP,
+    ROUND_FILES_ONLY,
+    ROUND_QUOTE_FACTS,
+    ROUND_SENTENCE_FACTS,
+    ROUND_SYSTEM,
+    ROUND_USER,
+)
+from .search import choose_pages, code_queries, query_key
 from .verify import _sentence_refs, _verified, locate_quote
 from .writer import sanitize
 
@@ -71,13 +91,17 @@ class Shown:
     # this round's until the round ends (end_round), so parallel follow-ups see the same earlier set
     read: dict[str, dict[str, Document]] = field(default_factory=dict)
     reading: dict[str, dict[str, Document]] = field(default_factory=dict)
-    # the web pages the run tried to read, read or not: S id -> site; ids run on through the run
+    # the web pages that blocked us (blocked, or skipped because their site blocked earlier pages):
+    # S id -> site; ids run on through the run, and every round lists them all again
     sites: dict[str, SiteRef] = field(default_factory=dict)
-    new_sites: list[str] = field(default_factory=list)  # S ids not listed to the model yet
+    site_ids: int = 0  # S ids given out so far (a site read in a later round leaves the list, not its id)
+    earlier_turns: bool = False  # `read` starts with the pages earlier turns of a conversation read
+    fresh: dict[str, dict[str, Document]] = field(default_factory=dict)  # the pages this run read, by kind
 
     def end_round(self) -> None:
         for what, docs in self.reading.items():
             self.read.setdefault(what, {}).update(docs)
+            self.fresh.setdefault(what, {}).update(docs)
         self.reading = {}
 
     def keys(self) -> set[tuple[str, int]]:
@@ -92,27 +116,44 @@ class RoundsResult:
     dropped: int = 0  # items of the answer that cited no fact whose quote was found
     rounds: int = 0
     more_sites: list[SiteRef] = field(default_factory=list)  # sites the last reply pointed the reader to
+    remarks: list[str] = field(default_factory=list)  # the model's notes about the sources, with the answer kept
+    conflicts: list[Conflict] = field(default_factory=list)  # cross_check: where the files and the web disagree
 
 
 # --- discovery: code only ------------------------------------------------------------------------
 
 
+def keyword_queries(ctx: RunContext, question: str) -> list[str]:
+    """The question without its question words, as a second search (`keyword_query`). With "scraping"
+    only the free engines are sent it: on 172 held-out questions (Yandex, 2026-12-19) the two queries
+    found a page known to hold the answer for 8 questions the question alone missed, 1 the other way;
+    the search APIs, which charge a search, find it with the question alone almost every time."""
+    mode = ctx.settings.keyword_query
+    extra = code_queries(question) if mode != "off" else []
+    if extra and mode == "scraping":
+        ctx.extras.setdefault("scraping_only_queries", set()).update(query_key(q) for q in extra)
+    return extra
+
+
 async def discover(ctx: RunContext, tools, unit: str, question: str, shown: Shown, local=None,
                    follow_up: bool = False) -> tuple[Finding, list[Passage]]:
-    """Search the question as written and its keyword query, read the best pages and select the
+    """Search the question as written, read the best pages and select the
     passages not shown before. With the user's folders, they are read first. The question itself
     goes to the web only when the files give nothing; a follow-up question goes to the web as
     well, after the files: the model asked it because what it was shown did not answer, and code
     cannot tell whether the files' new passages do (plan mode searches the web for what its
     extraction found missing). Never with the sources set to local only; with `file_privacy`
-    strict, web searches carry no word seen in the files (privacy.py)."""
-    queries = [question, *code_queries(question)]
+    strict, web searches carry no word seen in the files (privacy.py). With `cross_check`, files that gave
+    passages are checked against the web: the question as written is searched there too, also with
+    the sources set to local (the web pages then only check the files)."""
+    queries = [question, *keyword_queries(ctx, question)]
     finding = Finding(subquestion_id=unit, question=question, queries=queries)
     ctx.checklist.update(unit, state="searching", searches=list(queries))
     files: list[Passage] = []
     if local is not None:
         files = await _passages(ctx, local, unit, question, queries, shown, finding, "files", follow_up)
-        if (files and not follow_up) or ctx.settings.sources == "local":
+        checking = bool(files) and ctx.settings.cross_check
+        if ((files and not follow_up) or ctx.settings.sources == "local") and not checking:
             return finding, files
         queries = ctx.web_queries(queries)
         if not queries:
@@ -139,13 +180,25 @@ async def _passages(ctx, tools, unit: str, question: str, queries: list[str], sh
     focus = " ".join([question, *queries])
     model_query = question if s.rerank_query == "question" else focus
     hits = await choose_pages(ctx, model_query, list(hit_lists))
-    earlier = dict(shown.read.get(what, {})) if follow_up and s.rerank_earlier_pages else {}
+    earlier = (dict(shown.read.get(what, {})) if (follow_up or shown.earlier_turns) and s.rerank_earlier_pages
+               else {})
     if not hits and not earlier:
         finding.status, finding.note = "no_pages", "search returned nothing" if what == "pages" else "no matching files"
         return []
+    scores = PassageScores(focus, model_query, s, ctx=ctx)  # passages scored as each page arrives
+    try:
+        return await _read_and_select(ctx, tools, unit, question, focus, model_query, hits, earlier, shown, finding,
+                                      what, scores)
+    finally:
+        scores.close()
+
+
+async def _read_and_select(ctx, tools, unit: str, question: str, focus: str, model_query: str, hits, earlier: dict,
+                           shown: Shown, finding: Finding, what: str, scores: PassageScores) -> list[Passage]:
+    s = ctx.settings
     docs: dict[str, Document] = {}
     if hits:
-        reading = await read_pages(ctx, tools, hits, grid=unit, title=question)
+        reading = await read_pages(ctx, tools, hits, grid=unit, title=question, on_page=scores.add)
         docs = {d.url: d for d in reading.docs}
         if what == "pages":
             note_sites(shown, hits, reading.states, docs)
@@ -158,8 +211,10 @@ async def _passages(ctx, tools, unit: str, question: str, queries: list[str], sh
         return []
     ctx.checklist.update(unit, state="reading")
     with ctx.timed("passages", pages=len(pool), earlier_pages=len(pool) - len(docs)) as t:
-        passages = await select_passages(focus, list(pool.values()), s, exclude=shown.keys(), rerank_query=model_query)
+        passages = await select_passages(focus, list(pool.values()), s, exclude=shown.keys(), rerank_query=model_query,
+                                         scores=scores)
         t["passages"] = len(passages)
+        t["scored_early"], t["scored_late"] = scores.counts["early"], scores.counts["late"]
     if not passages:
         finding.status, finding.note = "no_evidence", f"{what} had no new relevant passages"
         return []
@@ -172,34 +227,39 @@ async def _passages(ctx, tools, unit: str, question: str, queries: list[str], sh
     return passages
 
 
-UNREAD = ("blocked", "failed", "skipped")  # read_pages states of a page that could not be read
+BLOCKED = ("blocked", "skipped")  # read_pages states of a page that blocked us ("skipped": its site did earlier)
 
 
 def note_sites(shown: Shown, hits, states: dict[str, str], docs: dict[str, Document]) -> None:
-    """Give each page read, or that could not be read, an S id, once a run."""
-    listed = {site.url for site in shown.sites.values()}
+    """Give each page that blocked us an S id, once a run; one read after all leaves the list."""
+    listed = {site.url: sid for sid, site in shown.sites.items()}
     for hit in hits:
-        state = states.get(hit.url, "")
-        if hit.url in listed or not (hit.url in docs or state in UNREAD):
+        if hit.url in docs:
+            shown.sites.pop(listed.pop(hit.url, ""), None)
             continue
-        sid = f"S{len(shown.sites) + 1}"
-        title = docs[hit.url].title if hit.url in docs else hit.title
-        shown.sites[sid] = SiteRef(url=hit.url, title=" ".join((title or "").split()), blocked=hit.url not in docs)
-        shown.new_sites.append(sid)
-        listed.add(hit.url)
+        if hit.url in listed or states.get(hit.url, "") not in BLOCKED:
+            continue
+        shown.site_ids += 1
+        sid = f"S{shown.site_ids}"
+        shown.sites[sid] = SiteRef(url=hit.url, title=" ".join((hit.title or "").split()), blocked=True)
+        listed[hit.url] = sid
 
 
 def sites_text(shown: Shown) -> str:
-    """The sites not listed before, one short line each; marks them listed."""
+    """The sites that blocked us so far, one short line each; "" when none did."""
     from .context import domain_of
 
     lines = []
-    for sid in shown.new_sites:
-        site = shown.sites[sid]
+    for sid, site in shown.sites.items():
         title = site.title if len(site.title) <= 60 else site.title[:57].rsplit(" ", 1)[0] + "..."
-        lines.append(f"{sid} {title} ({domain_of(site.url)})" + (" - could not be read" if site.blocked else ""))
-    shown.new_sites = []
-    return "\n".join(lines) or NOTHING_YET
+        lines.append(f"{sid} {title} ({domain_of(site.url)})")
+    return "\n".join(lines)
+
+
+def round_user(question: str, draft: str, facts: str, sites: str, passages: str) -> str:
+    """One round's user message; the blocked-sites section only when a site blocked us."""
+    blocked = BLOCKED_SITES.format(sites=sites) if sites else ""
+    return ROUND_USER.format(question=question, draft=draft, facts=facts, blocked_sites=blocked, passages=passages)
 
 
 def more_sites(ids: list[str], shown: Shown) -> list[SiteRef]:
@@ -245,8 +305,29 @@ def keep_facts(ctx: RunContext, facts: list[RoundFact] | list[RoundSentenceFact]
         finding = findings.get(shown.unit[pid])
         if finding is not None and registered.id not in finding.claim_ids:
             finding.claim_ids.append(registered.id)
-    ctx.stats.claims_verified = len(ctx.claims)
+    ctx.stats.claims_verified = len(ctx.claims) - ctx.stats.facts_carried
     return kept
+
+
+def keep_conflicts(named: list, kept: dict[str, str], ctx: RunContext, earlier: list[Conflict]) -> list[Conflict]:
+    """The pairs the model says disagree, kept only when both facts were verified (their quotes found)
+    and one is from the user's files and the other from a web page; earlier rounds' pairs stay."""
+    out = list(earlier)
+    for pair in named:
+        ids = []
+        for raw in (pair.file_fact, pair.web_fact):
+            fid = raw.strip().strip("[]").upper()
+            ids.append(kept.get(fid) or (fid if fid in ctx.claims else ""))
+        file_id, web_id = ids
+        if not file_id or not web_id:
+            continue
+        if is_file_url(ctx.claims[web_id].url) and not is_file_url(ctx.claims[file_id].url):
+            file_id, web_id = web_id, file_id  # named the other way round
+        if not is_file_url(ctx.claims[file_id].url) or is_file_url(ctx.claims[web_id].url):
+            continue
+        if not any(c.file_claim == file_id and c.web_claim == web_id for c in out):
+            out.append(Conflict(file_claim=file_id, web_claim=web_id, about=" ".join(pair.about.split())))
+    return out
 
 
 def cited_sentences(fact: RoundSentenceFact, shown: Shown) -> tuple[str, str]:
@@ -342,15 +423,27 @@ def passages_text(passages: list[Passage], sentences: bool = False) -> str:
                        for p in passages)
 
 
-async def run_rounds(ctx: RunContext, llm, tools, local=None) -> RoundsResult:
+async def run_rounds(ctx: RunContext, llm, tools, local=None,
+                     earlier_pages: dict[str, dict[str, Document]] | None = None) -> RoundsResult:
+    """`earlier_pages`, in a follow-up question of a conversation: the pages its earlier turns read
+    (conversation.py), by kind; round 1 chooses passages from them as well as from its own pages."""
     s = ctx.settings
     shown = Shown()
+    if earlier_pages:
+        shown.read = {kind: dict(docs) for kind, docs in earlier_pages.items()}
+        shown.earlier_turns = True
     result = RoundsResult(draft=None, assumption="", shown=shown)
     by_sentence = s.round_citations == "sentence"
     system = ROUND_SYSTEM.format(
         today=ctx.today, max_followups=s.max_followups_per_round,
         sentence_note=", each sentence numbered {1}, {2}, ...: sentence 3 of P2 is P2.3" if by_sentence else "",
         facts_step=ROUND_SENTENCE_FACTS if by_sentence else ROUND_QUOTE_FACTS)
+    checking = local is not None and s.cross_check
+    files_only = local is not None and s.sources == "local"
+    if checking:
+        system += ROUND_CONFLICTS_STEP + (ROUND_FILES_ONLY if files_only else "")
+    if ctx.stats.facts_carried:
+        system += ROUND_CARRIED
     steps = [("R1", ctx.question)]
     for n in range(1, s.max_rounds + 1):
         for unit, question in steps:
@@ -370,8 +463,8 @@ async def run_rounds(ctx: RunContext, llm, tools, local=None) -> RoundsResult:
             reply = await llm.structured(
                 ctx,
                 system=system,
-                user=ROUND_USER.format(question=ctx.question, draft=draft_text(result.draft), facts=facts_text(ctx),
-                                       sites=sites_text(shown), passages=passages_text(new, by_sentence)),
+                user=round_user(ctx.question, draft_text(result.draft), facts_text(ctx), sites_text(shown),
+                                passages_text(new, by_sentence)),
                 schema=RoundSentenceReply if by_sentence else RoundReply,
                 max_tokens=3000,
                 reserved=n == 1,  # the first round writes the answer; later ones stop at the research share
@@ -392,9 +485,17 @@ async def run_rounds(ctx: RunContext, llm, tools, local=None) -> RoundsResult:
         kept = keep_facts(ctx, reply.facts, shown, findings)
         how = "cite sentences shown" if by_sentence else "quotes found in their passages"
         ctx.emit("verified", f"Round {n}: {len(kept)} of {len(reply.facts)} {how}")
-        draft, dropped = cite_verified(reply.answer, kept, set(ctx.claims))
-        if statements(draft):  # an answer that kept a statement replaces the last one
-            result.draft, result.dropped = draft, dropped
+        usable = set(ctx.claims)
+        if files_only:  # web pages only checked the files: their facts never enter the answer
+            usable = {c for c in usable if is_file_url(ctx.claims[c].url)}
+        draft, dropped = cite_verified(reply.answer, {f: c for f, c in kept.items() if c in usable}, usable)
+        if checking:
+            result.conflicts = keep_conflicts(reply.conflicts, kept, ctx, result.conflicts)
+        remarks = list(dict.fromkeys(r.strip() for r in reply.remarks if r.strip()))
+        if statements(draft):  # an answer that kept a statement replaces the last one, with its remarks
+            result.draft, result.dropped, result.remarks = draft, dropped, remarks
+        elif result.draft is None:
+            result.remarks = remarks
         if reply.assumption.strip():
             result.assumption = reply.assumption.strip()
         result.more_sites = more_sites(reply.more_sites, shown)
@@ -443,4 +544,4 @@ def passage_claims(shown: Shown) -> list[VerifiedClaim]:
 
 
 __all__ = ["RoundsResult", "Shown", "cite_verified", "discover", "keep_facts", "more_sites", "note_sites",
-           "passage_claims", "run_rounds", "search_only", "sites_text"]
+           "passage_claims", "round_user", "run_rounds", "search_only", "sites_text"]

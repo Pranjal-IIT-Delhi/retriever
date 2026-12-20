@@ -29,7 +29,7 @@ def make(questions: list | None = None) -> tuple[Repl, io.StringIO]:
     buffer = io.StringIO()
     out = Console(file=buffer, width=200, color_system=None)
 
-    def run_question(settings, question):
+    def run_question(settings, question, conversation=None):
         questions.append((settings, question))
         return SimpleNamespace(markdown=f"# {question}\n\nAn answer.\n")
 
@@ -94,11 +94,12 @@ def test_settings_lists_values_and_where_they_come_from(clean_env):
 
 
 def test_providers_show_what_runs_first_and_what_waits(clean_env):
-    s = load_settings(exa_api_key="k", web_scraping="on")
+    s = load_settings(exa_api_key="k", web_scraping="on", searxng_local=True)
     out = Console(file=io.StringIO(), width=200, color_system=None)
     out.print(providers_table(s))
     rows = {line.split()[0]: line for line in out.file.getvalue().splitlines()[1:] if line.strip()}
-    assert "first" in rows["ddgs"] and "first" in rows["wikipedia"] and "fallback" in rows["exa"]
+    assert "first" in rows["searxng"] and "first" in rows["wikipedia"] and "fallback" in rows["exa"]
+    assert "ddgs" not in rows  # deprecated: not listed by default
     assert "no key" in rows["brave"]
     out = Console(file=io.StringIO(), width=200, color_system=None)
     out.print(providers_table(load_settings(exa_api_key="k", web_scraping="off")))
@@ -203,6 +204,28 @@ def test_the_console_reads_lines_until_quit(clean_env, monkeypatch):
     monkeypatch.setattr(out, "input", lambda prompt="": next(lines))
     repl_module.run(out, {"budget": "small"}, lambda settings, question: None)
     assert "web_scraping → on" in buffer.getvalue() and "type guide" in buffer.getvalue()
+
+
+@pytest.mark.parametrize("key", [KeyboardInterrupt, EOFError])
+def test_ctrl_c_leaves_the_console_and_the_top_line_says_so(clean_env, monkeypatch, key):
+    """2026-12-20: leaving took typing exit. Ctrl+C at the prompt leaves on Windows, macOS and Linux
+    (Ctrl+D too, where the terminal sends it as the end of input), and the opening line names it."""
+    from retriever import repl as repl_module
+
+    asked = []
+
+    def press(prompt=""):
+        if asked:
+            raise key
+        asked.append(prompt)
+        return "set web_scraping on"
+
+    buffer = io.StringIO()
+    out = Console(file=buffer, width=200, color_system=None)
+    monkeypatch.setattr(out, "input", press)
+    repl_module.run(out, {}, lambda settings, question: None)
+    assert "Ctrl+C to leave" in buffer.getvalue() and buffer.getvalue().endswith("\n")
+    assert "Ctrl+C" in repl_module.welcome(interactive=True).renderables[1].plain
 
 
 def test_paid_search_and_mock_llm_from_the_console(clean_env):
@@ -316,5 +339,26 @@ def test_the_console_lists_the_older_48_and_the_141_verified_questions_graded():
         assert count_questions(sets[name]) == size
         rows = [json.loads(line) for line in sets[name].read_text(encoding="utf-8").splitlines() if line.strip()]
         assert all(r.get("expected_any") or r.get("expect_no_answer") for r in rows)  # 9 have no true answer
-    held_out = {json.loads(line)["id"] for line in sets["heldout"].read_text(encoding="utf-8").splitlines() if line}
+    held_out_file = Path(__file__).resolve().parents[2] / "evals" / "heldout_questions.jsonl"
+    held_out = {json.loads(line)["id"] for line in held_out_file.read_text(encoding="utf-8").splitlines() if line}
     assert held_out == {json.loads(line)["id"] for line in sets["verified"].read_text(encoding="utf-8").splitlines()}
+
+
+def test_every_set_in_the_tests_list_carries_its_answers():
+    """2026-12-19: the 141 questions without their answers (heldout) were in the Tests list beside the
+    verified set and graded nothing. Every listed set gives each question an expected answer, unless the
+    question has no true answer (expect_no_answer) or is open-ended (kind open)."""
+    import json
+    from pathlib import Path
+
+    from retriever.suites import question_sets
+
+    sets = question_sets(Path(__file__).resolve().parents[2] / "evals")
+    assert "heldout" not in sets and "verified" in sets
+    for name, path in sets.items():
+        rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+        bare = [r["id"] for r in rows if not (r.get("expected_any") or r.get("expected_all") or r.get("expect_no_answer")
+                                             or r.get("kind") == "open")]
+        assert not bare, f"{name}: no expected answer for {bare[:5]}"
+    gen_041 = next(json.loads(line) for line in sets["verified"].read_text(encoding="utf-8").splitlines() if '"gen-041"' in line)
+    assert gen_041["expected_any"] == ["111-129 mph"]

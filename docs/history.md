@@ -848,6 +848,59 @@ reader-check crash on `cmp-http3` (fixed since) and 6 of 198 statements with unq
 - [ ] Phase 6: `retriever check`, MCP server
 - [ ] Phase 7: teaching mode
 
+## 2026-12-20: Phase 6 closed
+
+The final discovery architecture and the numbers behind each choice are in ROADMAP.md, Phase 6.
+Two measurements not recorded elsewhere:
+
+- **Rankers on the pages of three PC runs** (6dd43750, 7e63e25d, ac2b7529: 774 of 1,025 candidate
+  pages read again in the container, split by retriever, cut as retriever cuts; 133 of 144
+  question-runs have the answer in some passage of the pages read). Answer in the first 3: today's
+  ranking then (jina turbo) 121; the same model on every passage, no prefilter, 122; MiniLM-L12 121;
+  mxbai-rerank-base-v1 120; bge-reranker-v2-m3 124 (1.3 pairs a second, torch); gte-reranker-
+  modernbert-base 128 (fp32 ONNX, 6.5 pairs a second; int8 127, 12 pairs a second, its 8 fall from
+  132 to 128); extractive readers roberta-base-squad2 122 and deberta-v3-base-squad2 121 (their 8:
+  130 and 132); gte fused with deberta 125. gte on the first ranker's top 15 equals gte on its top
+  30. The first ranker's top 20 held the answer for all 133.
+- **Why older48 did not move on the PC** (6b3ffc8f against 6dd43750, grader of 2026-12-20: 40
+  against 41): the same question's candidate pages repeat only 54% (median) from one run to the
+  next, two runs of identical settings here gave 42 and 40, and the answer was on a page read for at
+  most 44 of 48. A gain of 1 to 4 points on 350 questions is about 1 question on 48.
+
+## 2026-12-19: passage ranking measured on 350 questions (evals/passage_bench.py)
+
+The reranker chosen on 2026-12-15 (jina-reranker-v1-turbo, 19 against 17 of 20 SimpleQA answers) was
+checked on two larger pools with retriever's own `select_passages`: CRAG task 1 (198 questions whose
+5 web pages hold the answer somewhere; stats tables, news, shops) and 152 of our verified and older-48
+questions with the Wikipedia pages their saved runs found. Counted: a chosen passage states the answer
+at place 1, in the first 3, in the 8. Sign tests are on the questions where two variants differ.
+
+| Variant (one change against the defaults before) | CRAG place 1 | CRAG top 8 | Wikipedia place 1 | Wikipedia top 3 | Wikipedia top 8 |
+| --- | --- | --- | --- | --- | --- |
+| before: jina turbo, joined query | 49.5% | 82.8% | 59.2% | 77.6% | 85.5% |
+| jina turbo, question alone | 50.5% | 84.3% | 59.2% | 78.9% | 86.8% |
+| MiniLM-L6, question alone | 62.1% | 84.8% | 58.6% | 80.9% | 86.2% |
+| MiniLM-L12, question alone | 60.1% | 85.9% | 61.2% | 80.3% | 86.8% |
+| MiniLM-L6 + gte-modernbert int8 on its top 10 | 61.1% | 86.4% | 63.2% | 83.6% | 86.8% |
+| MiniLM-L6 + page titles and headings | 59.1% | 87.9% | 58.6% | 82.2% | 88.8% |
+| MiniLM-L6 + heading splits | 58.1% | 83.3% | 59.2% | 79.6% | 84.9% |
+| MiniLM-L6 + reference lists below place 3 | 61.1% | 84.8% | 61.8% | 80.3% | 85.5% |
+| **after**: MiniLM-L6 + titles + reference lists below 3 | 59.6% | 87.9% | 59.9% | 82.2% | 88.8% |
+
+After against before: CRAG place 1 better on 34 questions, worse on 14 (p = 0.006), top 8 12 to 2
+(p = 0.013); Wikipedia place 1 14 to 13, top 3 12 to 5, top 8 8 to 3; the older-48 pages alone (41
+questions, Wikipedia only) place 1 80.5% against 82.9% (1 to 2), top 8 97.6% against 95.1%.
+Reference lists are moved down only among the passages already chosen: moved before the cut, the
+per-page cap dropped simpleqa-3849's answer, which only a References line of its one page held. The fixed grader changes none of
+these by more than one question. Seconds for the choice, each alone on 4 cores, first 25 questions of
+each pool: before 1.05 (Wikipedia) and 0.53 (CRAG), after 1.01 and 0.62; MiniLM-L6 then gte int8 on
+the top 10, 1.84 and 1.28. MiniLM-L12 and gte as a second pass were not better at place 1 and cost
+twice the time; heading splits lost answers at place 1 on CRAG (2 to 10 against MiniLM-L6 alone).
+Discovery, same day: on 172 held-out questions (Yandex), the question and its keyword query put a
+page known to hold the answer in the top 10 for 8 questions the question alone missed, 1 the other
+way (p = 0.04), so the keyword query went back for the free engines (keyword_query). A cap of 2 pages
+a site would have lost 7 free-run answers found only on a site's third page (heldout-free), so none.
+
 ## Working notes, 2026-12-14 to 2026-12-16 (moved from ROADMAP.md)
 
 ### Phase 6: discovery, as it stood on 2026-12-16
@@ -1699,3 +1752,37 @@ statements above), and the ids cost output tokens.
 
 Done when: on the saved drafts, wrongly removed true statements fall toward 0 with no memory
 statement let through, and the writer's output tokens are lower.
+
+## 2026-12-20: Phase 7 closed
+
+The round loop, the quote check and HHEM as a mark were built on 2026-12-15 and 16. The last
+piece, remarks, was added: `RoundReply.remarks` holds the model's notes about the sources (what
+they leave out, where they disagree), shown under the answer as its note, never cited and never
+checked. No model was run for it. The wrong-quote matcher and the near-miss problem moved to
+Phase 8, which counts how often each happens with the main model before anything is built.
+
+## 2026-12-20: Phase 9, cross-check, formats and OCR
+
+Built: the terminal picker, single files as sources, cross-check with contradictions shown side by
+side, OCR (RapidOCR) and office formats (MarkItDown) as extras. Measured on simpleqa-1715's PDF
+(the 12 pages of its cloud fixture, the academia.edu caption page left out, ranked by today's
+MiniLM-L6): the answer passage ranked 23rd of 44 with pypdfium2's text and 24th of 42 with
+PyMuPDF4LLM's; the PDF alone, 2nd and 3rd; the caption alone as a passage, 39th of 45. MarkItDown's
+PDF text had no Figure 5 caption at all. Docling was installed (1.5 GB) and failed to load its models
+(PyTorch weights_only clash), so it was not measured. Real files with both extras installed: a
+scanned PDF, a PNG, a PowerPoint and an Excel file indexed in 6.8 s, each found by search.
+
+## 2026-12-20: Phases 9 and 10 closed
+
+Phase 9 was marked done by the owner's decision, its measurements (planted contradictions, files
+cited from files) left for a main-model run. Phase 10: the fallback model, set in .env and switched
+from the menu; one plain call per unanswered part, shown apart as "From an external model, not
+checked against a source", never cited or counted as verified. No model was run for either.
+
+## 2026-12-20: Phase 12 built
+
+Follow-up questions as agreed: a memory of fixed size (3 turns of question and 25-word answer, a
+100-word summary of the rest), one small call that rewrites the follow-up and decides search,
+rework or answered, the top 8 verified facts carried by the cross-encoder's rank, and the pages of
+the last 3 turns cached for the passage choice. Citation numbers restart each answer; the memory
+lasts one session. Tested offline with a mocked model only: no model was run for it.

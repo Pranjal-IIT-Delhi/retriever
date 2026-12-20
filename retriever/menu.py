@@ -4,16 +4,30 @@ Press Enter on an empty line (or type `guide`) and the menu opens in place: each
 current value. Up and Down move, Enter (or Right) opens a setting's choices just below it, Enter picks
 one, Esc closes them. A pick is saved to the config file at once, so there is no save step.
 
-- search with: Wikipedia, always, and the search APIs whose key is set, each ticked on or off. The
-  free search engines step in only while fewer than 2 ticked APIs answer. With none ticked (or no key
-  set), web scraping does the search: free search engines, no API that charges.
+- search with: what each search asks, each ticked on or off and all ticked ones asked at once:
+  Wikipedia (always), SearXNG (free: a server on this computer, searxng.py; ticking it when it is
+  not installed asks first, and yes installs it there and then with uv), and the search APIs whose
+  key is set (brave, exa, tavily, jina). Nothing else is asked: free search through ddgs is
+  deprecated and left out.
+- searxng (just below search with, while SearXNG is ticked): the engines SearXNG asks.
 - model: mock (search only, no model call; the default with no model key set or model picked) and the
   models the model server lists for your key, each with its limits, to pick from.
+- cross-check (just below sources, while it is auto or local): yes or no. Yes: when your files
+  answer, the question as typed is also searched on the web, and where they disagree both quotes are
+  shown side by side (rounds.discover, rounds.keep_conflicts).
+- your files: the files and folders searched before the web. Enter lists them under "add files or
+  folders", which closes the menu for the picker (browse.py) and opens it again after; Enter on one
+  of them stops searching it.
+- model fallback: yes or no. Yes: a part of the question no source answered gets one plain call to the
+  fallback model set in .env (fallback.py), shown as not checked against a source; with none set, the
+  row says so.
+- cores: how many worker processes turn downloaded pages into text (extract_workers): auto, a
+  number up to this computer's logical CPUs, or off (in the program's own process, one page at a time).
 - Tests: the question sets and how many questions; a run follows the settings above.
 
 Esc leaves the menu for the prompt, where any line is still a question to research and every typed
-command still works. The reranker and the free search engines are not in the menu: they keep their
-saved values (`set rerank ...`, `set ddgs_backends ...` still change them).
+command still works. The reranker is not in the menu: it keeps its saved value (`set rerank ...` still
+changes it).
 
 Keys are read without a dependency: msvcrt on Windows (PowerShell, Windows Terminal, the old
 console), termios on Linux and macOS. The menu is drawn with rich's Live display, so it redraws in
@@ -27,6 +41,7 @@ import os
 import sys
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 from rich.console import Group
@@ -45,17 +60,69 @@ API_KEYS = {"brave": "brave_api_key", "exa": "exa_api_key", "tavily": "tavily_ap
 # (label, key, kind) of the menu's rows, in order
 ROWS = [
     ("search with", "search_with", "providers"),
+    ("searxng", "searxng_engines", "searxng"),  # shown while SearXNG is ticked in search with
     ("model", "llm_model", "models"),
+    ("model fallback", "model_fallback", "yesno"),
     ("mode", "mode", "setting"),
     ("budget", "budget", "setting"),
     ("sources", "sources", "setting"),
+    ("cross-check", "cross_check", "yesno"),  # shown while sources is auto or local
+    ("your files", "folders", "folders"),
+    ("cores", "extract_workers", "cores"),
     ("Tests", "tests", "tests"),
 ]
+YES_NO = {key for _, key, kind in ROWS if kind == "yesno"}  # switches the menu shows as yes or no
 NOTES = {
-    "sources": {"auto": "your folders, then the web", "local": "your folders only", "web": "the web only"},
+    "sources": {"auto": "your files, then the web", "local": "your files only", "web": "the web only"},
+    "model_fallback": {"yes": "what no source answers is asked of the fallback model, labelled as not checked",
+                       "no": "what no source answers stays unanswered"},
+    "cross_check": {"yes": "your files' answers checked on the web; disagreements shown side by side",
+                    "no": "your files are not checked against the web"},
     "budget": {"small": "up to 20 model calls a question", "standard": "up to 50 model calls a question",
                "large": "up to 120 model calls a question"},
 }
+
+
+# search with's choices, in order; and the order providers are listed in search_providers
+PROVIDER_CHOICES = ("wikipedia", "searxng", *API_KEYS)
+PROVIDER_ORDER = ("brave", "searxng", "exa", "tavily", "jina", "wikipedia")
+INSTALL_LINE = "About 120 MB, in its own environment, with uv; it then starts with each session."
+SEARXNG_NOTE = "free: SearXNG on this computer, asking the engines in the row below"
+SEARXNG_ENGINE_NOTES = {  # PC run of 2026-12-19 through SearXNG, older48 (48 searches an engine)
+    "bing": "answered 48 of 48 on a home PC", "yandex": "answered 48 of 48 on a home PC",
+    "duckduckgo": "a CAPTCHA 45 times of 48 there", "brave": "too many requests 38 times of 48 there",
+    "google": "refused there (access denied)", "qwant": "refused there (access denied)",
+    "mojeek": "no results there", "startpage": "no results there"}
+ADD_FILES = "add files or folders"
+FALLBACK_UNSET = "no fallback model set in .env (see .env.example)"
+CORES_HINT = ("logical CPUs, which can be more than the physical cores; each worker uses about 100 MB of "
+              "memory")
+
+
+def core_choices(cpus: int) -> list[str]:
+    """The cores row's choices: auto, 1, 2, 4, 6, ... up to the CPUs (and the CPUs themselves), off."""
+    numbers = [n for n in (1, 2, *range(4, cpus + 1, 2)) if n <= cpus]
+    if cpus not in numbers:
+        numbers.append(cpus)
+    return ["auto", *map(str, numbers), "off"]
+
+
+def core_value(setting: int) -> str:
+    return "auto" if setting < 0 else "off" if setting == 0 else str(setting)
+
+
+def core_setting(choice: str) -> int:
+    return -1 if choice == "auto" else 0 if choice == "off" else int(choice)
+
+
+def core_note(choice: str, cpus: int) -> str:
+    from .extract import worker_count
+
+    if choice == "auto":
+        return f"{worker_count(-1)} of {cpus} (one fewer than the CPUs, at most 4)"
+    if choice == "off":
+        return "pages turned into text in this process, one at a time"
+    return f"{choice} of {cpus}"
 
 
 @dataclass
@@ -74,7 +141,7 @@ class Menu:
     open: str | None = None  # the key of the row whose choices are shown
     cursor: int = 0
     sub: int = 0
-    ticked: set[str] = field(default_factory=set)  # search APIs being picked
+    ticked: set[str] = field(default_factory=set)  # search APIs, or engines, being picked
     models: list[tuple[str, str]] | None = None  # (id, limits) from the model server
     models_from: str = ""  # the server they came from
     count: int = 0  # Tests: index in QUESTION_COUNTS
@@ -82,6 +149,7 @@ class Menu:
     done: bool = False
     outcome: tuple | None = None
     fetch_models: Callable[[Any], tuple[str, list[tuple[str, str]] | None]] | None = None
+    asking: str = ""  # a yes-or-no question waiting for y or n: "install_searxng"
 
     def __post_init__(self) -> None:
         self.fetch_models = self.fetch_models or fetch_models
@@ -92,18 +160,44 @@ class Menu:
 
     @property
     def rows(self) -> list[Row]:
-        return [Row(kind, key, label) for label, key, kind in ROWS]
+        return [Row(kind, key, label) for label, key, kind in ROWS
+                if (kind != "searxng" or self.searxng_on()) and (key != "cross_check" or self.settings.sources != "web")]
 
     def choices(self, row: Row) -> list[str]:
         if row.kind == "setting":
             return edit.choices(row.key)
         if row.kind == "providers":
-            return ["wikipedia", *API_KEYS]
+            return list(PROVIDER_CHOICES)
         if row.kind == "models":
             return ["mock", *(m for m, _ in self.models or [])]
         if row.kind == "tests":
             return ["how many", *self.sets()]
+        if row.kind == "cores":
+            return core_choices(self.cpus())
+        if row.kind == "folders":
+            return [ADD_FILES, *self.settings.folders]
+        if row.kind == "yesno":
+            return ["yes", "no"]
+        if row.kind == "searxng":
+            from .searxng import SEARXNG_ENGINES
+
+            return list(SEARXNG_ENGINES)
         return []
+
+    def searxng_on(self) -> bool:
+        """SearXNG is searched: listed in search_providers, with a server of the user's or our own."""
+        s = self.settings
+        return "searxng" in s.search_providers and bool(s.searxng_url or s.searxng_local)
+
+    def searxng_engines(self) -> list[str]:
+        from .searxng import engines_of
+
+        return engines_of(self.settings)
+
+    def cpus(self) -> int:
+        from .extract import cpu_count
+
+        return cpu_count()
 
     def sets(self) -> list[str]:
         from .suites import question_sets
@@ -111,7 +205,10 @@ class Menu:
         return list(question_sets())
 
     def value(self, name: str) -> str:
-        return edit.show(name, getattr(self.settings, name))
+        current = getattr(self.settings, name)
+        if name in YES_NO:
+            return "yes" if current else "no"
+        return edit.show(name, current)
 
     def keyed(self) -> list[str]:
         """The search APIs whose key is set."""
@@ -121,11 +218,18 @@ class Menu:
         """The search APIs ticked on: listed in search_providers, keyed, and paid search on."""
         if not self.settings.paid_search:
             return []
-        return [p for p in self.settings.search_providers if p in API_KEYS and p in self.keyed()]
+        return [p for p in API_KEYS if p in self.settings.search_providers and p in self.keyed()]
+
+    def searched(self) -> list[str]:
+        """What search with asks now, in its order: Wikipedia, SearXNG when on, the ticked search APIs."""
+        return ["wikipedia", *(["searxng"] if self.searxng_on() else []), *self.searched_apis()]
 
     # --- keys ---
 
     def press(self, key: str) -> None:
+        if self.asking:
+            self.answer(key)
+            return
         self.status = []
         rows = self.rows
         row = rows[self.cursor]
@@ -150,6 +254,8 @@ class Menu:
             self.cycle(1 if key == "right" else -1)
         elif key == "space" and row.kind == "providers":
             self.tick(options[self.sub])
+        elif key == "space" and row.kind == "searxng":
+            self.ticked ^= {options[self.sub]}
         elif key in ("enter", "space") or (key == "right" and row.kind != "tests"):
             self.pick(row, options)
 
@@ -163,6 +269,11 @@ class Menu:
     def choose_row(self, row: Row) -> None:
         if row.kind == "providers":
             self.open_providers()
+            return
+        if row.kind == "searxng":
+            self.open = row.key
+            self.ticked = set(self.searxng_engines())
+            self.sub = 0
             return
         if row.kind == "models":
             self.models_from, self.models = self.fetch_models(self.settings)
@@ -180,23 +291,27 @@ class Menu:
 
                 self.status = [(no_sets_line(), "yellow")]
             return
-        current = "mock" if row.kind == "models" and self.settings.mock_llm else self.value(row.key)
+        if row.kind == "folders":
+            self.sub = 0
+            return
+        if row.kind == "cores":
+            current = core_value(self.settings.extract_workers)
+        else:
+            current = "mock" if row.kind == "models" and self.settings.mock_llm else self.value(row.key)
         self.sub = options.index(current) if current in options else 0
 
     def open_providers(self) -> None:
-        """The search APIs with a key, to tick; Wikipedia is always searched."""
-        if not self.keyed():
-            self.status = [(("No search API key is set (brave, exa, tavily, jina), so web scraping does the search, "
-                             "with Wikipedia. Add a key with `retriever setup` to pick search APIs here."), "yellow")]
-            return
+        """Wikipedia (always), SearXNG and the search APIs with a key, to tick."""
         self.open = "search_with"
         self.cursor = next(i for i, row in enumerate(self.rows) if row.key == "search_with")
-        self.ticked = {"wikipedia", *self.searched_apis()}
+        self.ticked = set(self.searched())
         self.sub = 1
 
     def tick(self, name: str) -> None:
         if name == "wikipedia":
             self.status = [("Wikipedia is always searched.", "dim")]
+        elif name == "searxng":
+            self.ticked ^= {name}
         elif name not in self.keyed():
             self.status = [(f"No {name} key is set: add one with `retriever setup`.", "dim")]
         else:
@@ -211,7 +326,18 @@ class Menu:
             self.done = True
             return
         if row.kind == "providers":  # Enter keeps the ticks
-            self.keep_providers()
+            if "searxng" in self.ticked and not self.settings.searxng_url and not self.searxng_installed():
+                self.asking = "install_searxng"
+                self.status = [(f"SearXNG is not installed. Install it now? {INSTALL_LINE}", "yellow"),
+                               ("y install now · n not now (SearXNG stays off)", "bold")]
+            else:
+                self.keep_providers()
+            return
+        if row.kind == "searxng":  # Enter keeps the ticks
+            if not self.ticked & set(options):
+                self.status = [("Tick at least one engine (Space), or Esc to keep the ones you had.", "yellow")]
+                return
+            self.keep({"searxng_engines": [e for e in options if e in self.ticked]})
             return
         if row.kind == "models":
             if self.sub == 0:
@@ -222,22 +348,42 @@ class Menu:
                 changes["llm_base_url"] = self.models_from  # the local server the list came from
             self.keep(changes)
             return
+        if row.kind == "cores":
+            self.keep({"extract_workers": core_setting(options[self.sub])})
+            return
+        if row.kind == "yesno":
+            self.keep({row.key: options[self.sub] == "yes"})
+            return
+        if row.kind == "folders":
+            if self.sub == 0:
+                self.outcome = ("browse",)  # the picker at the prompt, then the menu again
+                self.done = True
+                return
+            self.status = [(line, "green") for line in self.repl.remove([options[self.sub]])]
+            self.sub = min(self.sub, len(self.choices(row)) - 1)
+            return
         self.keep({row.key: edit.parse_value(row.key, options[self.sub])})
 
     def keep_providers(self) -> None:
-        """The ticked search APIs and Wikipedia, nothing else; none ticked: web scraping and Wikipedia."""
-        apis = [p for p in API_KEYS if p in self.ticked]
-        if not apis:
-            self.keep({"paid_search": False, "web_scraping": "on"})
-            return
-        current = list(self.settings.search_providers)
-        keyed = self.keyed()  # a provider with no key stays listed, so adding its key later turns it on
-        chosen = [p for p in current if p not in keyed or p in self.ticked]
-        chosen += [p for p in apis if p not in chosen]
-        if "wikipedia" not in chosen:
-            chosen.append("wikipedia")
-        # web scraping auto: the free engines join only while fewer than 2 of these answer
-        self.keep({"search_providers": chosen, "paid_search": True, "web_scraping": "auto"})
+        self.keep(provider_changes(self.settings, self.ticked))
+
+    def answer(self, key: str) -> None:
+        """y or n to the question waiting (installing SearXNG); any other key asks again."""
+        if key in ("y", "Y"):
+            self.asking = ""
+            self.outcome = ("install_searxng", set(self.ticked))  # installed at the prompt, then the menu again
+            self.done = True
+        elif key in ("n", "N", "esc", "ctrl-c"):
+            self.asking = ""
+            self.ticked.discard("searxng")
+            self.status = [("SearXNG left off. Tick it again to install it.", "dim")]
+        else:
+            self.status = self.status[:2]
+
+    def searxng_installed(self) -> bool:
+        from .searxng import home, installed
+
+        return installed(home(self.settings))
 
     def keep(self, changes: dict[str, Any]) -> bool:
         """Save these settings to the config file now; False (and the reason shown) when refused."""
@@ -255,13 +401,10 @@ class Menu:
         """The value shown for a row, and the note after it."""
         s = self.settings
         if row.kind == "providers":
-            apis = self.searched_apis()
-            if not apis:
-                return "web scraping, wikipedia", ("Enter to pick search APIs instead" if self.keyed()
-                                                   else "no search API key is set")
-            value = ", ".join([*apis, "wikipedia"]) + (" + web scraping" if s.web_scraping == "on" else "")
-            return value, ("web scraping steps in when under 2 of them answer" if s.web_scraping == "auto"
-                           else "Enter to tick search APIs on or off")
+            searched = self.searched()
+            if searched == ["wikipedia"]:
+                return "wikipedia", "only Wikipedia: Enter to tick SearXNG (free) or a search API"
+            return ", ".join(searched), "all asked at once, their results merged"
         if row.kind == "models":
             model = s.llm_model or "found automatically"
             limits = dict(self.models or []).get(s.llm_model, "")
@@ -271,8 +414,23 @@ class Menu:
             return model, " · ".join(p for p in (limits, where) if p)
         if row.kind == "tests":
             return f"{len(self.sets())} question sets", "run one with the settings above, then its report"
+        if row.kind == "cores":
+            value = core_value(s.extract_workers)
+            return value, core_note(value, self.cpus())
+        if row.kind == "folders":
+            n = len(s.folders)
+            value = f"{n} added" if n else "none"
+            if n and s.sources == "web":
+                return value, "not searched while sources is web"
+            return value, "searched before the web; Enter to add or remove"
+        if row.kind == "searxng":
+            if s.searxng_url:
+                return "your server", f"{s.searxng_url}: its own settings pick the engines"
+            return ", ".join(self.searxng_engines()), "the engines SearXNG asks, all at once"
         value = self.value(row.key)
         notes = NOTES.get(row.key, {})
+        if row.key == "model_fallback" and not (s.fallback_llm_base_url and s.fallback_llm_model):
+            return value, FALLBACK_UNSET
         if row.key == "mode":
             from .repl import MODES
 
@@ -283,8 +441,8 @@ class Menu:
         table = Table.grid(padding=(0, 2))
         table.add_column(no_wrap=True, min_width=1)
         table.add_column(no_wrap=True, min_width=max(len(label) for label, _, _ in ROWS))
-        table.add_column(no_wrap=True, max_width=46, overflow="ellipsis")
-        table.add_column(style="dim", overflow="ellipsis", no_wrap=True)
+        table.add_column(no_wrap=True, min_width=16, max_width=46, overflow="ellipsis")  # fits "[x] wikipedia"
+        table.add_column(style="dim", overflow="ellipsis", no_wrap=True, ratio=1)  # a long note gives way first
         for i, row in enumerate(self.rows):
             if row.kind == "tests":
                 table.add_row("", "", "", "")
@@ -298,6 +456,8 @@ class Menu:
                 for line in self.option_rows(row):
                     table.add_row(*line)
         parts: list = [Text("Settings", style="bold cyan"), table]
+        if self.open == "extract_workers":
+            parts.append(Text(f"  Counted in {CORES_HINT}.", style="dim"))
         parts += [Text("  " + line, style=style) for line, style in self.status]
         parts.append(Text(self.keys_line(), style="dim"))
         return Group(*parts)
@@ -321,9 +481,25 @@ class Menu:
             keyed = self.keyed()
             for j, name in enumerate(options):
                 box = "[x]" if name in self.ticked else "[ ]"
-                note = "always searched" if name == "wikipedia" else "key set" if name in keyed else "no key set"
-                style = self._chosen(j) or ("" if name in keyed or name == "wikipedia" else "dim")
+                note = ("always searched" if name == "wikipedia" else self.searxng_note() if name == "searxng"
+                        else "key set" if name in keyed else "no key set")
+                style = self._chosen(j) or ("" if name in keyed or name in ("wikipedia", "searxng") else "dim")
                 lines.append(("", Text(f"{box} {name}", style=style), note))
+        elif row.kind == "searxng":
+            for j, name in enumerate(options):
+                box = "[x]" if name in self.ticked else "[ ]"
+                lines.append(("", Text(f"{box} {name}", style=self._chosen(j)), SEARXNG_ENGINE_NOTES.get(name, "")))
+        elif row.kind == "folders":
+            lines.append(("", Text(f"+ {ADD_FILES}", style=self._chosen(0) or "green"),
+                          "a picker walks this computer's drives and folders"))
+            for j, path in enumerate(options[1:], start=1):
+                missing = "" if Path(path).expanduser().exists() else "not found · "
+                lines.append(("", Text(path, style=self._chosen(j)), f"{missing}Enter stops searching it"))
+        elif row.kind == "cores":
+            cpus, current = self.cpus(), core_value(self.settings.extract_workers)
+            for j, option in enumerate(options):
+                lines.append(("", Text(f"{'●' if option == current else '○'} {option}", style=self._chosen(j)),
+                              core_note(option, cpus)))
         elif row.kind == "models":
             mock = self.settings.mock_llm
             current = None if mock else self.settings.llm_model
@@ -353,17 +529,42 @@ class Menu:
             shown.append((Text(" "), "", Text(f"↓ {len(rows) - start - SHOWN_OPTIONS} more", style="dim"), ""))
         return shown
 
+    def searxng_note(self) -> str:
+        from .searxng import INSTALL_SIZE, home, installed
+
+        s = self.settings
+        if s.searxng_url:
+            return f"your SearXNG server, {s.searxng_url}"
+        return SEARXNG_NOTE + ("; installed" if installed(home(s)) else f"; asks to install ({INSTALL_SIZE})")
+
     def _chosen(self, j: int) -> str:
         return "reverse bold" if j == self.sub else ""
 
     def keys_line(self) -> str:
-        if self.open == "search_with":
+        if self.asking:
+            return "  y yes · n no"
+        if self.open in ("search_with", "searxng_engines"):
             return "  ↑↓ move · Space tick · Enter keep · Esc cancel"
         if self.open == "tests":
             return "  ↑↓ move · ←→ change how many · Enter run a set · Esc close"
+        if self.open == "folders":
+            return "  ↑↓ move · Enter add, or stop searching the one picked · Esc close"
         if self.open:
             return "  ↑↓ move · Enter choose and save · Esc close"
         return "  ↑↓ move · Enter open · Esc back to the prompt, where you type a question"
+
+
+def provider_changes(s, ticked: set[str]) -> dict[str, Any]:
+    """The settings for search with's ticks: exactly the ticked providers are asked, all at once,
+    with Wikipedia always (free search through ddgs is deprecated and left out, the fallback too);
+    SearXNG is a server of our own unless searxng_url is set."""
+    sx, apis = "searxng" in ticked, [p for p in API_KEYS if p in ticked]
+    providers = [p for p in PROVIDER_ORDER if p in apis or (p == "searxng" and sx) or p == "wikipedia"]
+    changes: dict[str, Any] = {"search_providers": providers, "search_fallback": ["wikipedia"],
+                               "web_scraping": "auto", "searxng_local": sx and not s.searxng_url}
+    if apis:
+        changes["paid_search"] = True
+    return changes
 
 
 def fetch_models(settings) -> tuple[str, list[tuple[str, str]] | None]:
@@ -388,9 +589,11 @@ def fetch_models(settings) -> tuple[str, list[tuple[str, str]] | None]:
 
 # --- keys from the terminal ---
 
-WINDOWS_KEYS = {"H": "up", "P": "down", "M": "right", "K": "left"}
+WINDOWS_KEYS = {"H": "up", "P": "down", "M": "right", "K": "left", "G": "home", "O": "end", "I": "pageup",
+                "Q": "pagedown"}
 POSIX_KEYS = {"[A": "up", "[B": "down", "[C": "right", "[D": "left", "OA": "up", "OB": "down", "OC": "right",
-              "OD": "left"}
+              "OD": "left", "[H": "home", "[F": "end", "OH": "home", "OF": "end", "[1": "home", "[4": "end",
+              "[5": "pageup", "[6": "pagedown"}
 PLAIN_KEYS = {"\r": "enter", "\n": "enter", "\x1b": "esc", " ": "space", "\x03": "ctrl-c", "\x7f": "backspace",
               "\x08": "backspace", "\t": "down"}
 
@@ -421,7 +624,7 @@ def posix_keys(fd: int) -> Iterator[str]:
         if text == "\x1b":
             while select.select([fd], [], [], 0.03)[0]:
                 text += os.read(fd, 1).decode(errors="ignore")
-                if len(text) >= 3:
+                if len(text) >= 3 and not text[-1].isdigit() or len(text) >= 6:  # ESC [ 5 ~ is Page Up
                     break
         yield name_key(text)
 
@@ -441,14 +644,21 @@ def open_menu(repl: Repl, keys: Iterator[str] | None = None, show: Callable[[Any
     if keys is not None:
         _loop(menu, keys, show or (lambda view: None))
         return menu
+    run_in_terminal(menu, repl.out)
+    return menu
+
+
+def run_in_terminal(screen: Any, out: Any) -> None:
+    """Draw `screen` in place and feed it keys until it is done. Anything with `press(key)`, `view()`
+    and `done` works: the menu, and the file picker (browse.py)."""
     from rich.live import Live
 
-    with Live(menu.view(), console=repl.out, auto_refresh=False, transient=True) as live:
+    with Live(screen.view(), console=out, auto_refresh=False, transient=True) as live:
         def draw(view: Any) -> None:
             live.update(view, refresh=True)
 
         if os.name == "nt":
-            _loop(menu, windows_keys(), draw)
+            _loop(screen, windows_keys(), draw)
         else:
             import termios
             import tty
@@ -457,13 +667,12 @@ def open_menu(repl: Repl, keys: Iterator[str] | None = None, show: Callable[[Any
             saved = termios.tcgetattr(fd)
             try:
                 tty.setcbreak(fd)
-                _loop(menu, posix_keys(fd), draw)
+                _loop(screen, posix_keys(fd), draw)
             finally:
                 termios.tcsetattr(fd, termios.TCSADRAIN, saved)
-    return menu
 
 
-def _loop(menu: Menu, keys: Iterator[str], show: Callable[[Any], None]) -> None:
+def _loop(menu: Any, keys: Iterator[str], show: Callable[[Any], None]) -> None:
     show(menu.view())
     try:
         for key in keys:

@@ -41,4 +41,5 @@ async def main():
     print("AVG_TOKENS", round(sum(r["tokens"] for r in out) / len(out)))
 
 
-asyncio.run(main())
+if __name__ == "__main__":
+    asyncio.run(main())

@@ -86,6 +86,8 @@ licence at http://www.apache.org/licenses/LICENSE-2.0. The project ships no NOTI
 |---|---|---|
 | [MiniCheck](https://github.com/Liyan06/MiniCheck) | Apache-2.0 | `pip install "retriever[verify]"`: checks that a quote supports its claim |
 | [sentence-transformers](https://github.com/UKPLab/sentence-transformers) | Apache-2.0 | `pip install "retriever[rerank]"`: cross-encoder passage reranking |
+| [RapidOCR](https://github.com/RapidAI/RapidOCR) | Apache-2.0 (models from PaddleOCR, Apache-2.0) | `pip install "retriever[ocr]"`: scanned PDF pages and pictures in your files |
+| [MarkItDown](https://github.com/microsoft/markitdown) | MIT | `pip install "retriever[formats]"`: PowerPoint, Excel and EPUB files in your folders |
 | [textstat](https://github.com/textstat/textstat) | MIT | `pip install "retriever[evals]"`: readability scores in evals |
 
 Core dependencies (trafilatura, pypdfium2, bm25s, PyStemmer, rapidfuzz, ddgs, httpx,
