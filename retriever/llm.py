@@ -200,6 +200,10 @@ def cache_hints(base_url: str, server_name: str, schema_name: str) -> dict:
     return {}
 
 
+# how the message of RateLimited starts; a question set stops on it (suites.limit_reached)
+LIMIT_REACHED = "The model provider is rate-limiting and asks for a"
+
+
 class RateLimited(RuntimeError):
     """The model provider's rate limit needs a longer wait than allowed."""
 
@@ -453,7 +457,7 @@ class OpenAICompatibleLLM:
                 limit = self.settings.llm_rate_limit_wait
                 if waited + wait > limit:
                     raise RateLimited(
-                        f"The model provider is rate-limiting and asks for a {wait:.0f}s wait, beyond the "
+                        f"{LIMIT_REACHED} {wait:.0f}s wait, beyond the "
                         f"{limit:.0f}s allowed (RETRIEVER_LLM_RATE_LIMIT_WAIT). A daily quota may be used up."
                     ) from exc
                 _RESUME_AT[self.server] = max(_RESUME_AT.get(self.server, 0.0), time.monotonic() + wait)

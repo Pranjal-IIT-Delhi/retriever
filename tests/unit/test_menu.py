@@ -198,19 +198,19 @@ def test_esc_closes_the_choices_without_a_change_then_leaves_the_menu(clean_env)
 
 def test_tests_lists_the_sets_and_runs_one_with_the_settings_above(clean_env, monkeypatch):
     runs = []
-    monkeypatch.setattr(suites, "run_set", lambda out, settings, name, limit: runs.append((name, limit,
-                                                                                          settings.mock_llm)))
+    monkeypatch.setattr(suites, "run_set", lambda out, settings, name, limit, which: runs.append(
+        (name, limit, settings.mock_llm, which)))
     repl, _ = make()
     m = open_menu(repl, keys=iter(["up", "enter"]))  # up from search with wraps to Tests
     assert m.open == "tests" and "alpha" in drawn(m) and "beta" in drawn(m) and "llm" not in drawn(m).split("Tests")[1]
-    for key in ("up", "right", "right", "down", "down", "enter"):  # 5 each, beta
+    for key in ("up", "up", "right", "right", "down", "down", "down", "enter"):  # 5 each, beta
         m.press(key)
-    assert m.done and m.outcome == ("run", "beta", 5, False)  # the model is mock: search only
+    assert m.done and m.outcome == ("run", "beta", 5, False, "the first ones")  # the model is mock: search only
     repl.run_set(*m.outcome[1:])
-    assert runs == [("beta", 5, True)]
+    assert runs == [("beta", 5, True, "the first ones")]
     repl.keep({"mock_llm": False})  # a model picked: the model answers
     m = open_menu(repl, keys=iter(["up", "enter", "enter"]))
-    assert m.outcome == ("run", "alpha", None, True)
+    assert m.outcome == ("run", "alpha", None, True, "the first ones")
 
 
 def test_an_empty_line_opens_the_menu_in_a_terminal(clean_env, monkeypatch):
@@ -225,7 +225,7 @@ def test_an_empty_line_opens_the_menu_in_a_terminal(clean_env, monkeypatch):
     monkeypatch.setattr(menu, "open_menu", fake_open)
     monkeypatch.setattr(menu, "fetch_models", lambda settings: ("", [("m1", "")]))
     runs = []
-    monkeypatch.setattr(suites, "run_set", lambda out, settings, name, limit: runs.append((name, limit)))
+    monkeypatch.setattr(suites, "run_set", lambda out, settings, name, limit, which: runs.append((name, limit)))
     repl, out = make()
     repl.handle("")
     assert opened == [] and out.getvalue() == ""  # not a terminal: an empty line does nothing

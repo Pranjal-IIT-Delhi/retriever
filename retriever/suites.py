@@ -4,6 +4,13 @@
     test simpleqa        run one set: the live board (each question's steps and page grid, 5 cards
                          a row), then the report
     test simpleqa 5      its first 5 questions
+    test simpleqa 5 random   5 questions picked at random from the set
+    test continue        go on with the newest run that did not finish
+
+A run that stops early (Ctrl+C, a closed window, or the model provider's limit used up) can be
+continued: beside its results a small `.unfinished` file keeps which questions were picked and the
+settings they ran with. Continuing runs the questions that are missing or failed, with those same
+settings, into the same results file; the file goes away once every question has a result.
 
 Each question is run and measured by evals/run_evals.py (the same code as
 `uv run python evals/run_evals.py`), with the console's settings as they are now, so `mock_llm on`
@@ -25,9 +32,11 @@ import asyncio
 import importlib.util
 import json
 import os
+import random
 import sys
 import time
 from collections import Counter
+from dataclasses import dataclass, field
 from pathlib import Path
 from types import ModuleType
 from typing import Any
@@ -70,6 +79,11 @@ ABOUT = {
 # verified set and graded nothing (2026-12-19).
 HIDDEN_SETS = {"heldout"}
 FOLDERS = {"folder": "folder"}  # a set whose questions read a folder of evals/ before the web
+FIRST, RANDOM = "the first ones", "random"  # which questions a run takes when it does not take all
+# What a continued run keeps from the run it continues, so that one report never mixes two setups.
+# Keys are never written: they are read from the settings again.
+RUN_SETTINGS = ("llm_model", "mock_llm", "mode", "budget", "sources", "cross_check", "model_fallback",
+                "search_providers", "searxng_engines", "paid_search", "web_scraping")
 
 
 def evals_dir() -> Path | None:
@@ -319,9 +333,76 @@ def load_runner(folder: Path) -> ModuleType:
     return module
 
 
+@dataclass
+class Run:
+    """One run of a set: the questions it took, and where its results go. While it has questions left
+    it is also a file beside the results (`unfinished_file`), which `unfinished_runs` reads back."""
+
+    name: str
+    ids: list[str]
+    which: str
+    out_file: Path
+    settings: dict[str, Any] = field(default_factory=dict)
+    done: int = 0  # questions with a result, when it was read back
+
+    @property
+    def unfinished_file(self) -> Path:
+        return self.out_file.with_suffix(".unfinished")
+
+    def keep(self) -> None:
+        data = {"set": self.name, "which": self.which, "ids": self.ids, "settings": self.settings}
+        self.unfinished_file.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    def forget(self) -> None:
+        """Do not offer it again; its results stay."""
+        self.unfinished_file.unlink(missing_ok=True)
+
+
+def pick_items(items: list[dict], limit: int | None, which: str = FIRST) -> list[dict]:
+    if not limit or limit >= len(items):
+        return items
+    return random.sample(items, limit) if which == RANDOM else items[:limit]
+
+
+def finished_rows(out_file: Path) -> list[dict]:
+    """The results a run has so far, without the questions that failed: those are run again."""
+    try:
+        rows = json.loads(out_file.read_text(encoding="utf-8")).get("rows", [])
+    except (OSError, ValueError, AttributeError):
+        return []
+    return [r for r in rows if "error" not in r]
+
+
+def unfinished_runs(folder: Path | None = None) -> list[Run]:
+    """The runs that stopped before every question had a result, the newest first."""
+    folder = folder or evals_dir()
+    if folder is None:
+        return []
+    sets, runs = question_sets(folder), []
+    for path in (folder / "results").glob("*.unfinished"):
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            run = Run(data["set"], data["ids"], data["which"], path.with_suffix(".json"), data["settings"])
+            started = path.stat().st_mtime
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+        if run.name in sets:
+            run.done = len({r.get("id") for r in finished_rows(run.out_file)} & set(run.ids))
+            runs.append((started, run))
+    return [run for _, run in sorted(runs, key=lambda pair: pair[0], reverse=True)]
+
+
+def limit_reached(row: dict) -> bool:
+    """The question failed because the model provider's limit is used up: the next ones would too."""
+    from .llm import LIMIT_REACHED
+
+    return LIMIT_REACHED in str(row.get("error") or "")
+
+
 async def run_items(runner: ModuleType, items: list[dict], settings, out: Console, out_file: Path,
-                    rows: list[dict]) -> None:
-    """Run each question with the live board, saving the results after each; `rows` fills as they end."""
+                    rows: list[dict]) -> bool:
+    """Run each question with the live board, saving the results after each; `rows` fills as they end.
+    False when it stopped because the model provider's limit is used up."""
     from .cli import Board
 
     if not settings.mock_llm:
@@ -333,15 +414,19 @@ async def run_items(runner: ModuleType, items: list[dict], settings, out: Consol
     try:
         for item in items:
             row = await runner.evaluate(item, settings, board.start(item["id"], item["question"]))
-            rows.append(row)
-            runner.save(out_file, rows, settings)
+            stop = limit_reached(row)
+            if not stop:  # a question the limit cut off has no result: it is run when the run continues
+                rows.append(row)
+                runner.save(out_file, rows, settings)
             board.finish(item["id"], runner.result_line(row), ok="error" not in row, row=row)
+            if stop:
+                return False
     finally:
         board.close()
+    return True
 
 
-def run_set(out: Console, settings, name: str, limit: int | None = None) -> list[dict[str, Any]]:
-    """Run one set with the live board, then print the report. Ctrl+C stops it and reports what ended."""
+def _load(name: str) -> tuple[Path, ModuleType, list[dict]]:
     folder = evals_dir()
     sets = question_sets(folder)
     if folder is None or name not in sets:
@@ -351,19 +436,48 @@ def run_set(out: Console, settings, name: str, limit: int | None = None) -> list
     for item in items:
         if name in FOLDERS:
             item.setdefault("folder", FOLDERS[name])
-    items = items[:limit] if limit else items
-    settings = settings.model_copy()
+    return folder, runner, items
+
+
+def run_set(out: Console, settings, name: str, limit: int | None = None, which: str = FIRST) -> list[dict[str, Any]]:
+    """Run a set, or `limit` of its questions (the first ones, or picked at random), with the live
+    board, then print the report. Ctrl+C stops it and reports what ended."""
+    folder, runner, items = _load(name)
+    items = pick_items(items, limit, which)
     results = folder / "results"
     results.mkdir(exist_ok=True)
-    out_file = results / f"{name}-{time.strftime('%Y%m%d-%H%M%S')}.json"
-    rows: list[dict] = []
+    run = Run(name, [i["id"] for i in items], which, results / f"{name}-{time.strftime('%Y%m%d-%H%M%S')}.json",
+              {key: getattr(settings, key) for key in RUN_SETTINGS})
+    return _run(out, settings, run, runner, items, [])
+
+
+def continue_run(out: Console, settings, run: Run) -> list[dict[str, Any]]:
+    """Run the questions `run` has no result for, into the same results file, then print the report
+    over all of them. `settings` are the console's with run.settings on top (repl.continue_run)."""
+    _, runner, items = _load(run.name)
+    by_id = {item["id"]: item for item in items}
+    return _run(out, settings, run, runner, [by_id[i] for i in run.ids if i in by_id], finished_rows(run.out_file))
+
+
+def _run(out: Console, settings, run: Run, runner: ModuleType, items: list[dict], rows: list[dict]) -> list[dict]:
+    settings = settings.model_copy()
+    done = {r.get("id") for r in rows}
+    run.keep()
     try:
-        asyncio.run(run_items(runner, items, settings, out, out_file, rows))
+        ended = asyncio.run(run_items(runner, [i for i in items if i["id"] not in done], settings, out, run.out_file, rows))
+        if not ended:
+            out.print("[yellow]The model provider's limit is used up for now.[/yellow]")
     except KeyboardInterrupt:
         out.print("[yellow]Stopped.[/yellow]")
+    left = len({i["id"] for i in items} - {r.get("id") for r in rows if "error" not in r})
+    if not left:
+        run.forget()
     out.print()
-    out.print(report_view(rows, title=run_title(name, settings), total=len(items),
-                          saved=out_file if rows else None))
+    out.print(report_view(rows, title=run_title(run.name, settings), total=len(items),
+                          saved=run.out_file if rows else None))
+    if left:
+        out.print(f"[yellow]{left} of {len(items)} questions left.[/yellow] To go on, now or another day: press Enter, "
+                  "open Tests and pick continue (or type test continue).")
     return rows
 
 
@@ -372,5 +486,5 @@ def no_sets_line() -> str:
             "that checkout, or set RETRIEVER_EVALS_DIR to its evals folder.")
 
 
-__all__ = ["OUTCOMES", "SEARCH_OUTCOMES", "engine_counts", "engine_table", "evals_dir", "outcome", "outcome_counts", "question_sets",
-           "report_view", "run_set", "sets_table"]
+__all__ = ["FIRST", "OUTCOMES", "RANDOM", "SEARCH_OUTCOMES", "Run", "continue_run", "engine_counts", "engine_table", "evals_dir",
+           "outcome", "outcome_counts", "question_sets", "report_view", "run_set", "sets_table", "unfinished_runs"]
