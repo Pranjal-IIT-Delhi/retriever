@@ -23,7 +23,10 @@ one, Esc closes them. A pick is saved to the config file at once, so there is no
   row says so.
 - cores: how many worker processes turn downloaded pages into text (extract_workers): auto, a
   number up to this computer's logical CPUs, or off (in the program's own process, one page at a time).
-- Tests: the question sets and how many questions; a run follows the settings above.
+- Tests: the question sets, under how many questions to run (Left and Right, or type any number) and
+  which ones (the first ones, or picked at random). A run follows the settings above. One that
+  stopped early is offered first, as continue: it goes on with the settings it started with, and x
+  takes it off the list (its results stay).
 
 Esc leaves the menu for the prompt, where any line is still a question to research and every typed
 command still works. The reranker is not in the menu: it keeps its saved value (`set rerank ...` still
@@ -53,7 +56,11 @@ from . import settings_edit as edit
 if TYPE_CHECKING:
     from .repl import Repl
 
-QUESTION_COUNTS = (None, 1, 5, 10, 25)  # the Tests menu's "how many" choice; None is all
+QUESTION_COUNTS = (None, 1, 5, 10, 25)  # Tests, how many: what Left and Right step through; None is all
+MOST_QUESTIONS = 9999  # the largest number that can be typed there
+HOW_MANY, WHICH = "how many", "which ones"
+CONTINUE = "continue "  # an unfinished run's choice: this, then its results file's name
+SHOWN_RUNS = 3  # the unfinished runs offered, newest first
 SHOWN_OPTIONS = 12  # a longer list of choices scrolls
 API_KEYS = {"brave": "brave_api_key", "exa": "exa_api_key", "tavily": "tavily_api_key", "jina": "jina_api_key"}
 
@@ -135,7 +142,8 @@ class Row:
 @dataclass
 class Menu:
     """The menu's state; `press` moves it, `view` draws it. `outcome` is set when the menu closes
-    with something to do at the prompt: ("run", set, limit, llm), llm being the llm row's choice."""
+    with something to do at the prompt: ("run", set, limit, llm, which), llm being the model row's
+    choice, or ("continue", run)."""
 
     repl: Repl
     open: str | None = None  # the key of the row whose choices are shown
@@ -144,7 +152,10 @@ class Menu:
     ticked: set[str] = field(default_factory=set)  # search APIs, or engines, being picked
     models: list[tuple[str, str]] | None = None  # (id, limits) from the model server
     models_from: str = ""  # the server they came from
-    count: int = 0  # Tests: index in QUESTION_COUNTS
+    count: int | None = None  # Tests: how many questions; None is all
+    typing: bool = False  # Tests: the number is being typed, so the next digit is added to it
+    at_random: bool = False  # Tests: which ones
+    unfinished: list[Any] = field(default_factory=list)  # Tests: the runs to continue (suites.Run)
     status: list[tuple[str, str]] = field(default_factory=list)
     done: bool = False
     outcome: tuple | None = None
@@ -171,7 +182,7 @@ class Menu:
         if row.kind == "models":
             return ["mock", *(m for m, _ in self.models or [])]
         if row.kind == "tests":
-            return ["how many", *self.sets()]
+            return [HOW_MANY, WHICH, *(CONTINUE + run.out_file.stem for run in self.unfinished), *self.sets()]
         if row.kind == "cores":
             return core_choices(self.cpus())
         if row.kind == "folders":
@@ -244,6 +255,8 @@ class Menu:
                 self.done = True
             return
         options = self.choices(row)
+        if row.kind == "tests" and self.test_key(key, options):
+            return
         if key in ("esc", "ctrl-c", "backspace") or (key == "left" and not self.cycles(row)):
             self.open = None
         elif key in ("up", "k"):
@@ -260,11 +273,41 @@ class Menu:
             self.pick(row, options)
 
     def cycles(self, row: Row) -> bool:
-        """On the Tests row how many, Left and Right change the value."""
-        return row.kind == "tests" and self.sub == 0
+        """On the Tests rows how many and which ones, Left and Right change the value."""
+        return row.kind == "tests" and self.sub in (0, 1)
 
     def cycle(self, step: int) -> None:
-        self.count = (self.count + step) % len(QUESTION_COUNTS)
+        if self.sub == 1:
+            self.at_random = not self.at_random
+            return
+        # a typed number steps to its neighbour in the list; all comes before 1 and after the largest
+        numbers = [n for n in QUESTION_COUNTS if n]
+        now = self.count or 0
+        nearest = [n for n in numbers if n > now] if step > 0 else [n for n in reversed(numbers) if n < now]
+        self.count = nearest[0] if nearest else None if now else numbers[-1]
+
+    def test_key(self, key: str, options: list[str]) -> bool:
+        """The keys only the open Tests row has: digits type how many (from any line of it, so
+        `20` then Enter runs 20 of the set under the cursor), Backspace corrects the number, x takes an
+        unfinished run off the list. True when the key was one of them."""
+        if len(key) == 1 and key.isascii() and key.isdigit():
+            number = (self.count or 0) * 10 + int(key) if self.typing else int(key)
+            if 0 < number <= MOST_QUESTIONS:
+                self.count, self.typing = number, True
+            return True
+        if key == "backspace" and self.typing:
+            self.count = (self.count or 0) // 10 or None
+            self.typing = self.count is not None
+            return True
+        typed, self.typing = self.typing, False
+        if key == "x" and options[self.sub].startswith(CONTINUE):
+            self.unfinished.pop(self.sub - 2).forget()
+            self.status = [("Taken off the list. Its results are kept in evals/results.", "dim")]
+            return True
+        if key == "enter" and typed and self.sub == 0:  # the number is typed: on to what to run
+            self.sub = min(2, len(options) - 1)
+            return True
+        return False
 
     def choose_row(self, row: Row) -> None:
         if row.kind == "providers":
@@ -282,10 +325,14 @@ class Menu:
                                  "with `retriever setup`, or type set llm_model NAME.") if self.models_from else
                                 ("No model server was found: start a local one (Ollama, LM Studio), or set an "
                                  "address and key with `retriever setup`."), "yellow")]
+        if row.kind == "tests":
+            from .suites import unfinished_runs
+
+            self.unfinished, self.typing = unfinished_runs()[:SHOWN_RUNS], False
         options = self.choices(row)
         self.open = row.key
         if row.kind == "tests":
-            self.sub = 1 if len(options) > 1 else 0
+            self.sub = 2 if len(options) > 2 else 0  # the run to continue, else the first set
             if not self.sets():
                 from .suites import no_sets_line
 
@@ -319,10 +366,16 @@ class Menu:
 
     def pick(self, row: Row, options: list[str]) -> None:
         if row.kind == "tests":
-            if self.sub == 0:
+            from .suites import FIRST, RANDOM
+
+            if self.cycles(row):
                 self.cycle(1)
                 return
-            self.outcome = ("run", options[self.sub], QUESTION_COUNTS[self.count], not self.settings.mock_llm)
+            if options[self.sub].startswith(CONTINUE):
+                self.outcome = ("continue", self.unfinished[self.sub - 2])
+            else:
+                self.outcome = ("run", options[self.sub], self.count, not self.settings.mock_llm,
+                                RANDOM if self.at_random else FIRST)
             self.done = True
             return
         if row.kind == "providers":  # Enter keeps the ticks
@@ -467,16 +520,23 @@ class Menu:
         options = self.choices(row)
         lines: list[tuple] = []
         if row.kind == "tests":
-            from .suites import ABOUT, count_questions, question_sets
+            from .suites import ABOUT, FIRST, RANDOM, count_questions, question_sets
 
             found = question_sets()
-            count = QUESTION_COUNTS[self.count]
             lines = [
-                (Text("how many", style=self._chosen(0)), Text(f"‹ {count or 'all'} ›", style="cyan"),
-                 "the first of each set" if count else "every question in the set"),
+                (Text(HOW_MANY, style=self._chosen(0)), Text(f"‹ {self.count or 'all'} ›", style="cyan"),
+                 "type any number, or change it with ← →"),
+                (Text(WHICH, style=self._chosen(1)), Text(f"‹ {RANDOM if self.at_random else FIRST} ›", style="cyan"),
+                 "every question is run while how many is all" if not self.count
+                 else "a different pick each run" if self.at_random else "in the set's own order"),
             ]
+            for j, run in enumerate(self.unfinished, start=2):
+                model = "search only" if run.settings.get("mock_llm") else run.settings.get("llm_model") or "the model"
+                lines.append((Text("continue", style=self._chosen(j) or "green"),
+                              Text(f"{run.name}, {run.done} of {len(run.ids)} done", style="green"),
+                              f"stopped early · {model} · x takes it off this list"))
             lines += [(Text(name, style=self._chosen(j)), Text(str(count_questions(found[name])), style="dim"),
-                       ABOUT.get(name, "")) for j, name in enumerate(options[1:], start=1)]
+                       ABOUT.get(name, "")) for j, name in enumerate(self.sets(), start=2 + len(self.unfinished))]
         elif row.kind == "providers":
             keyed = self.keyed()
             for j, name in enumerate(options):
@@ -519,7 +579,7 @@ class Menu:
                 lines.append(("", Text(f"{'●' if option == current else '○'} {option}",
                                        style=self._chosen(j)), notes.get(option, "")))
         rows = [(Text("▸", style="bold cyan") if j == self.sub else Text(" "), *line) for j, line in enumerate(lines)]
-        if len(rows) <= SHOWN_OPTIONS:
+        if len(rows) <= SHOWN_OPTIONS or row.kind == "tests":  # how many stays in sight above the sets
             return rows
         start = min(max(self.sub - SHOWN_OPTIONS // 2, 0), len(rows) - SHOWN_OPTIONS)
         shown = rows[start:start + SHOWN_OPTIONS]
@@ -546,7 +606,7 @@ class Menu:
         if self.open in ("search_with", "searxng_engines"):
             return "  ↑↓ move · Space tick · Enter keep · Esc cancel"
         if self.open == "tests":
-            return "  ↑↓ move · ←→ change how many · Enter run a set · Esc close"
+            return "  ↑↓ move · type a number or ←→ to change how many · Enter run or continue · Esc close"
         if self.open == "folders":
             return "  ↑↓ move · Enter add, or stop searching the one picked · Esc close"
         if self.open:

@@ -15,7 +15,8 @@ built?" is read with the questions before it. `new` starts a new conversation; t
 lasts for the session only.
 
 `test` lists the question sets in evals/ and `test NAME` runs one with the live board and the one
-report every run ends in (suites.py).
+report every run ends in (suites.py); `test NAME 5 random` picks the questions at random, and
+`test continue` goes on with a run that stopped early.
 
 A change lasts for the session until `save` writes it to the user config file (the one
 `retriever setup` writes). Line editing and Tab completion come from the standard library's readline
@@ -56,7 +57,8 @@ MORE = [
     ("guide", "the menu: pick settings and tests with the arrow keys"),
     ("new", "start a new conversation: the questions before are forgotten"),
     ("commands", "this list"),
-    ("test [SET] [N]", "run a question set with the live grid, then its report"),
+    ("test [SET] [N] [random]", "run a question set, or N of its questions, then its report"),
+    ("test continue", "go on with the newest run that did not finish"),
     ("settings [WORD]", "every setting (or those whose name holds WORD)"),
     ("show NAME", "one setting in full"),
     ("providers", "which search providers run first, which wait"),
@@ -143,8 +145,9 @@ def parse_command(line: str) -> tuple[str, list[str]] | None:
     if word in ALONE:
         fits = not rest
     elif command == "test":
-        # `test`, `test SET` or `test SET N`; one word is taken as a set (an unknown one is refused with the names)
-        fits = len(rest) <= 1 or (len(rest) == 2 and rest[1].isdigit())
+        # `test`, `test SET`, `test SET N` or `test SET N random`; one word is taken as a set (an unknown
+        # one is refused with the names)
+        fits = len(rest) <= 1 or (rest[1].isdigit() and (len(rest) == 2 or [r.lower() for r in rest[2:]] == ["random"]))
     elif command in SHORTCUTS:
         if word == "engines":
             from .search import DDGS_ENGINES
@@ -292,8 +295,9 @@ class Repl:
         if outcome is None:
             return
         if outcome[0] == "run":
-            _, name, limit, llm = outcome
-            self.run_set(name, limit, llm)
+            self.run_set(*outcome[1:])
+        elif outcome[0] == "continue":
+            self.continue_run(outcome[1])
         elif outcome[0] == "install_searxng":
             if self.install_searxng(outcome[1]):
                 self.cmd_menu([], start="search_with")
@@ -455,23 +459,43 @@ class Repl:
         if not rest:
             self.out.print(_heading("Question sets"))
             self.out.print(Padding(suites.sets_table(sets), (0, 0, 0, 2)))
-            self.say("Type test NAME to run one, test NAME 5 for its first 5. It runs with your settings as they "
+            self.say("Type test NAME to run one, test NAME 5 for its first 5, test NAME 5 random for any 5, and test "
+                     "continue to go on with a run that stopped early. It runs with your settings as they "
                      "are now" + (": mock_llm is on, so search only." if self.settings.mock_llm
                                   else "; mock_llm on runs it search only, with no model call."), "dim")
             return
         name = rest[0].lower()
+        if name == "continue" and name not in sets:
+            unfinished = suites.unfinished_runs()
+            if unfinished:
+                self.continue_run(unfinished[0])
+            else:
+                self.say("No run is waiting to be continued: every one finished.", "yellow")
+            return
         if name not in sets:
             raise edit.SettingError(f"No question set named {name}. The sets: {', '.join(sets)}")
-        self.run_set(name, int(rest[1]) if len(rest) > 1 else None)
+        self.run_set(name, int(rest[1]) if len(rest) > 1 else None,
+                     which=suites.RANDOM if len(rest) > 2 else suites.FIRST)
 
-    def run_set(self, name: str, limit: int | None, llm: bool | None = None) -> None:
+    def continue_run(self, run: Any) -> None:
+        """Go on with a run that stopped early, with the settings it started with (not saved)."""
+        from . import suites
+        from .endpoint import NoModelServer
+
+        self.say(f"Continuing {run.name}: {run.done} of {len(run.ids)} done, with the settings it started with.", "dim")
+        try:
+            suites.continue_run(self.out, edit.build({**self.session, **run.settings}), run)
+        except NoModelServer as exc:
+            self.say(escape(str(exc)), "red")
+
+    def run_set(self, name: str, limit: int | None, llm: bool | None = None, which: str = "the first ones") -> None:
         """Run a question set with these settings; `llm` False runs it search only (mock_llm)."""
         from . import suites
         from .endpoint import NoModelServer
 
         settings = self.settings if llm is None else self.settings.model_copy(update={"mock_llm": not llm})
         try:
-            suites.run_set(self.out, settings, name, limit)
+            suites.run_set(self.out, settings, name, limit, which)
         except NoModelServer as exc:
             self.say(escape(str(exc)), "red")
 
@@ -720,7 +744,7 @@ def install_completion() -> None:
         elif ALIASES.get(first, first) == "test" and len(words) <= 2:
             from .suites import question_sets
 
-            options = [n for n in question_sets() if n.startswith(text)]
+            options = [n for n in [*question_sets(), "continue"] if n.startswith(text)]
         else:
             options = []
         return options[state] if state < len(options) else None
