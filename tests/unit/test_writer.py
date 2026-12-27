@@ -60,3 +60,20 @@ def test_table_rows_are_padded_to_column_count():
 def test_limits_are_enforced():
     d = sanitize(draft(key_points=[{"term": str(i), "text": "t", "claims": ["C1"]} for i in range(9)]), VALID)
     assert len(d.key_points) == 5
+
+
+def test_a_point_said_again_word_for_word_is_shown_once_and_the_order_kept():
+    """qwen3.8-27b wrote the same key point five times (2026-12-27)."""
+    from retriever.models import AnswerDraft, Cited, KeyPoint
+    from retriever.writer import sanitize
+
+    def point(text):
+        return KeyPoint(term="t", text=text, claims=["C1"])
+
+    draft = AnswerDraft(title="t", tldr=Cited(text="x", claims=["C1"]), sections=["key_points"],
+                        key_points=[point("Opened in 2012."), point("It has 500 beds."), point("opened  in 2012."),
+                                    *[point("Opened in 2012.")] * 3, point("It is red.")],
+                        caveats=[Cited(text="One source.", claims=["C1"])] * 2)
+    done = sanitize(draft, {"C1"})
+    assert [p.text for p in done.key_points] == ["Opened in 2012.", "It has 500 beds.", "It is red."]
+    assert len(done.caveats) == 1

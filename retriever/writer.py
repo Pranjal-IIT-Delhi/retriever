@@ -9,6 +9,7 @@ statements backed by checked quotes.
 from __future__ import annotations
 
 import logging
+from typing import Any
 
 from .context import RunContext
 from .models import AnswerDraft, Cited, Plan, ShortAnswer, Tradeoffs
@@ -62,19 +63,28 @@ def _ids(ids: list[str], valid: set[str]) -> list[str]:
     return out
 
 
+def _once(items: list) -> list:
+    """Without the items that say again, word for word, what one before them says: qwen3.8-27b filled a
+    list with the same point five times (2026-12-27)."""
+    first: dict[str, Any] = {}
+    for item in items:
+        first.setdefault(" ".join(f"{getattr(item, 'term', '')}: {item.text}".split()).casefold(), item)
+    return list(first.values())
+
+
 def _cited(items: list[Cited], valid: set[str], limit: int) -> list[Cited]:
     kept = []
     for item in items:
         item.claims = _ids(item.claims, valid)
         if item.claims and item.text.strip():
             kept.append(item)
-    return kept[:limit]
+    return _once(kept)[:limit]
 
 
 def sanitize(draft: AnswerDraft, valid: set[str]) -> AnswerDraft:
     for kp in draft.key_points:
         kp.claims = _ids(kp.claims, valid)
-    draft.key_points = [kp for kp in draft.key_points if kp.claims and kp.text.strip()][: LIMITS["key_points"]]
+    draft.key_points = _once([kp for kp in draft.key_points if kp.claims and kp.text.strip()])[: LIMITS["key_points"]]
 
     for n in draft.numbers:
         n.claims = _ids(n.claims, valid)

@@ -9,7 +9,7 @@ that has seen the check solved seldom asks again in the same window. The profile
 Nothing hides that a program drives the browser: a site that does not want that can keep asking, and
 the limits then make the engine rest.
 
-Needs the `browser` extra (playwright) and a browser: playwright's Chromium, Chrome, Edge or Brave.
+Needs the `browser` extra (playwright) and a browser: Brave, playwright's Chromium, Chrome or Edge.
 Playwright's plain API belongs to the one thread it was started in, so one worker thread owns the
 window; searches wait their turn there.
 """
@@ -22,6 +22,7 @@ import logging
 import os
 import queue
 import re
+import shutil
 import sys
 import threading
 import time
@@ -96,15 +97,27 @@ def available() -> bool:
     return browser_available()
 
 
-def browsers() -> list[dict[str, Any]]:
-    """What to start, in the order tried: playwright's own Chromium, then an installed browser."""
-    found: list[dict[str, Any]] = [{}, {"channel": "chrome"}, {"channel": "msedge"}]
+def brave() -> str | None:
+    """Where Brave is installed, None when it is not."""
     if sys.platform == "win32":
-        for base in ("LOCALAPPDATA", "PROGRAMFILES"):
-            path = Path(os.environ.get(base) or ".") / "BraveSoftware/Brave-Browser/Application/brave.exe"
-            if path.is_file():
-                found.append({"executable_path": str(path)})
-    return found
+        places = [Path(base) / "BraveSoftware/Brave-Browser/Application/brave.exe"
+                  for name in ("LOCALAPPDATA", "PROGRAMFILES") if (base := os.environ.get(name))]
+    elif sys.platform == "darwin":
+        places = [Path("/Applications/Brave Browser.app/Contents/MacOS/Brave Browser")]
+    else:
+        places = [Path(found) for name in ("brave-browser", "brave") if (found := shutil.which(name))]
+    return next((str(p) for p in places if p.is_file()), None)
+
+
+def browsers() -> dict[str, dict[str, Any]]:
+    """What to start, by name, in the order tried. Brave comes with no computer: who has it chose it, so
+    no other browser is started then. Else playwright's own Chromium, then an installed browser."""
+    if path := brave():
+        return {"Brave": {"executable_path": path}}
+    return {"Chromium": {}, "Chrome": {"channel": "chrome"}, "Edge": {"channel": "msedge"}}
+
+
+NO_BROWSER = "no browser could be started (install Brave, Chrome or Edge, or run: uv run playwright install chromium)"
 
 
 @contextlib.contextmanager
@@ -153,7 +166,7 @@ class Window:
         with out_of_reach_of_ctrl_c():
             self.playwright = sync_playwright().start()
         why = None
-        for browser in browsers():
+        for browser in browsers().values():
             try:
                 self.context = self.playwright.chromium.launch_persistent_context(
                     str(data_dir() / "browser"), headless=False, no_viewport=True, **browser)
@@ -162,7 +175,7 @@ class Window:
             except Error as exc:
                 why = exc
         self.close()
-        raise RuntimeError(f"no browser could be started (try: uv run playwright install chromium): {why}")
+        raise RuntimeError(f"{NO_BROWSER}: {why}")
 
     def _gone(self) -> None:  # the person closed it: the next search opens it again
         self.context, self.tabs = None, {}

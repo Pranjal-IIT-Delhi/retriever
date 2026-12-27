@@ -349,32 +349,90 @@ def browser_available() -> bool:
     return True
 
 
-async def _browser(ctx: RunContext):
-    """One headless Chromium per run, started on first use."""
-    lock = ctx.extras.setdefault("browser_lock", asyncio.Lock())
-    async with lock:
-        if "browser" not in ctx.extras:
-            from playwright.async_api import async_playwright
+class NotNeeded(RuntimeError):
+    """The browser was stopped while it started: no page waited for it any longer."""
 
-            playwright = await async_playwright().start()
+
+async def _start_browser(unneeded: asyncio.Event) -> tuple[Any, Any, str]:
+    """A headless browser: playwright, the browser and its name. Raises RuntimeError when none starts, and
+    NotNeeded, with everything closed again, as soon as `unneeded` is set."""
+    from playwright.async_api import Error, async_playwright
+
+    from .browser_search import NO_BROWSER, browsers
+
+    playwright, why = await async_playwright().start(), None
+    stopped = asyncio.ensure_future(unneeded.wait())
+    try:
+        for name, options in browsers().items():
+            launch = asyncio.ensure_future(playwright.chromium.launch(headless=True, **options))
+            await asyncio.wait({launch, stopped}, return_when=asyncio.FIRST_COMPLETED)
+            if unneeded.is_set():
+                await playwright.stop()  # ends the browser too
+                await asyncio.gather(launch, return_exceptions=True)
+                raise NotNeeded
             try:
-                browser = await playwright.chromium.launch(headless=True)
-            except Exception:
-                await playwright.stop()
-                ctx.extras["browser"] = None  # Chromium not installed: do not try again this run
-                raise
-            ctx.extras["playwright"] = playwright
-            ctx.extras["browser"] = browser
-    return ctx.extras["browser"]
+                return playwright, launch.result(), name
+            except Error as exc:
+                why = exc
+    finally:
+        stopped.cancel()
+    await playwright.stop()
+    raise RuntimeError(f"{NO_BROWSER}: {why}")
+
+
+async def browser_works() -> str:
+    """The browser that opens script-heavy pages, tried for real; "" when none starts."""
+    try:
+        playwright, browser, name = await _start_browser(asyncio.Event())
+    except Exception as exc:
+        logger.info("%s", exc)
+        return ""
+    version = browser.version
+    await browser.close()
+    await playwright.stop()
+    return f"{name} {version}"
+
+
+async def _browser(ctx: RunContext):
+    """One headless browser per run, started on first use. It is started in a task of its own: a page no
+    longer needed is cancelled, and a start cut off half way left its programs running and printed an error
+    when retriever closed. The start is ended when its last page is: it takes 1 to 6 seconds of a laptop's
+    processor, just when the passages are picked (2026-12-27)."""
+    if "browser" not in ctx.extras:
+        unneeded = asyncio.Event()
+        ctx.extras["browser"] = asyncio.ensure_future(_start_browser(unneeded))
+        ctx.extras["browser_unneeded"], ctx.extras["browser_waiting"] = unneeded, 0
+    start = ctx.extras["browser"]
+    if start is None:
+        return None
+    ctx.extras["browser_waiting"] += 1
+    try:
+        return (await asyncio.shield(start))[1]
+    except asyncio.CancelledError:
+        if ctx.extras["browser_waiting"] == 1 and not start.done() and ctx.extras.get("browser") is start:
+            ctx.extras["browser_unneeded"].set()
+            ctx.extras.setdefault("browsers_ending", []).append(ctx.extras.pop("browser"))
+        raise
+    except Exception:
+        ctx.extras["browser"] = None  # none could be started: do not try again this run
+        raise
+    finally:
+        ctx.extras["browser_waiting"] -= 1
 
 
 async def close_browser(ctx: RunContext) -> None:
-    browser = ctx.extras.pop("browser", None)
-    playwright = ctx.extras.pop("playwright", None)
-    if browser is not None:
-        await browser.close()
-    if playwright is not None:
-        await playwright.stop()
+    await asyncio.gather(*ctx.extras.pop("browsers_ending", []), return_exceptions=True)
+    start = ctx.extras.pop("browser", None)
+    if start is None:
+        return
+    ctx.extras["browser_unneeded"].set()
+    try:
+        playwright, browser, _ = await start
+    except Exception as exc:
+        logger.debug("the browser had not started: %s", exc)
+        return
+    await browser.close()
+    await playwright.stop()
 
 
 async def _browser_fetch(ctx: RunContext, url: str, title_hint: str) -> Document | None:

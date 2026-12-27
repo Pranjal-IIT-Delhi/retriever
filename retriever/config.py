@@ -408,7 +408,7 @@ class Settings(BaseSettings):
     max_pdf_pages: int = Field(default=60, ge=1)
     min_document_chars: int = Field(default=200, ge=0)
     browser_fallback: Literal["auto", "off"] = Field(
-        default="auto", description="Render script-heavy pages in a headless browser if the `browser` extra is installed"
+        default="auto", description="Render script-heavy pages in a headless browser (Brave if installed) with the `browser` extra"
     )
     reader_fallback: Literal["jina", "none"] = Field(
         default="jina", description="Retry pages that fail locally through the Jina Reader service"

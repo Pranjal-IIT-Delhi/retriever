@@ -4,6 +4,15 @@ from retriever import doctor
 from retriever.endpoint import NoModelServer
 
 
+@pytest.fixture(autouse=True)
+def no_browser_started(monkeypatch):
+    async def works():
+        return "Brave 1.0"
+
+    monkeypatch.setattr(doctor, "browser_available", lambda: True)
+    monkeypatch.setattr(doctor, "browser_works", works)
+
+
 @pytest.mark.asyncio
 async def test_doctor_reports_each_part_with_fixes(settings, monkeypatch, tmp_path):
     monkeypatch.setenv("RETRIEVER_CONFIG_DIR", str(tmp_path))
@@ -76,3 +85,18 @@ async def test_doctor_shows_the_user_agent_wikimedia_is_sent_once_a_contact_is_s
     checks = {c.name: c for c in await doctor.run_checks(settings)}
     assert checks["Wikimedia contact"].status == "ok"
     assert checks["Wikimedia contact"].detail.startswith("retriever-bot/") and "(me@example.org; " in checks["Wikimedia contact"].detail
+
+
+@pytest.mark.asyncio
+async def test_the_browser_check_says_what_starts_not_what_is_installed(monkeypatch):
+    """playwright was updated and its browser was not: doctor said "installed" and every page failed."""
+    assert (await doctor._browser_check()).status == "ok"
+
+    async def none():
+        return ""
+
+    monkeypatch.setattr(doctor, "browser_works", none)
+    check = await doctor._browser_check()
+    assert check.status == "warn" and check.detail == "none could be started" and "Brave" in check.fix
+    monkeypatch.setattr(doctor, "browser_available", lambda: False)
+    assert (await doctor._browser_check()).detail == "not installed"
