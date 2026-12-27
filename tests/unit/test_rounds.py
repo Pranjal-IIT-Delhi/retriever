@@ -8,7 +8,16 @@ import re
 
 import pytest
 
-from retriever.models import Document, Passage, SearchHit
+from retriever.models import (
+    AnswerDraft,
+    Cited,
+    Document,
+    Passage,
+    RoundFact,
+    RoundSentenceFact,
+    SearchHit,
+    VerifiedClaim,
+)
 from retriever.pipeline import ResearchPipeline
 from retriever.rounds import Shown, cite_verified, keep_facts, passage_claims
 from tests.conftest import FakeLLM, FakeTools
@@ -456,6 +465,26 @@ def test_keep_facts_with_sentence_ids_keeps_only_sentences_shown(ctx):
     assert kept == {"F1": "C1", "F4": "C2"} and ctx.stats.claims_quote_not_found == 3
     assert ctx.claims["C1"].quote == " ".join(ALPHA.split("\n", 1)[1].split())  # layout folded, as for quotes
     assert ctx.claims["C2"].quote == "Alpha Engine overview."
+
+
+@pytest.mark.parametrize("fact", [RoundSentenceFact(id="F1", sentences=["[c1]"]),
+                                  RoundFact(id="F1", passage_id="C1", quote="established around 1961")])
+def test_a_fact_that_names_one_already_verified_is_that_fact(ctx, fact):
+    """A follow-up answered from an earlier answer's fact: it was thrown out, and the answer with it."""
+    quote = "The oldest hostel is Shivalik Hostel, established around 1961."
+    ctx.add_claim(VerifiedClaim(claim=quote, quote=quote, url="https://old.example/", domain="old.example"))
+    kept = keep_facts(ctx, [fact], Shown(), {})
+    assert kept == {"F1": "C1"} and list(ctx.claims) == ["C1"]
+    assert ctx.stats.claims_extracted == 0  # nothing new was read out of a page
+    draft = AnswerDraft(title="t", tldr=Cited(text="Shivalik Hostel was established around 1961.", claims=["F1"]))
+    answer, dropped = cite_verified(draft, kept, set(ctx.claims))
+    assert answer.tldr.claims == ["C1"] and dropped == 0
+
+
+def test_a_fact_naming_an_id_never_verified_is_still_thrown_out(ctx):
+    facts = [RoundSentenceFact(id="F1", sentences=["C1"]), RoundSentenceFact(id="F2", sentences=[]),
+             RoundSentenceFact(id="F3", sentences=["P9.1"])]
+    assert keep_facts(ctx, facts, Shown(), {}) == {} and ctx.stats.claims_quote_not_found == 3
 
 
 def test_the_round_prompt_asks_for_quotes_or_sentence_ids():

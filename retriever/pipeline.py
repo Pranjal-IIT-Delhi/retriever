@@ -100,6 +100,11 @@ class ResearchPipeline:
         self.knowledge = knowledge or Wikidata()
         self.fallback_ask = fallback_ask  # the fallback model's call (fallback.py); from the settings when not given
 
+    async def close(self) -> None:
+        """Close the model connection (from the loop it was used in); the next question opens a new one."""
+        if isinstance(self.llm, OpenAICompatibleLLM):
+            await self.llm.close()
+
     async def ensure_model(self, http: httpx.AsyncClient) -> None:
         """Find the model server and model (raises NoModelServer with setup help)."""
         if self.llm is None:

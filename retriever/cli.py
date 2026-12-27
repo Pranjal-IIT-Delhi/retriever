@@ -480,15 +480,14 @@ def _ask(argv: list[str]) -> None:
             sys.exit(130)
         return
 
-    held: dict = {"key": None, "pipeline": None}
+    from .sessions import QuestionSession
+
+    questions = QuestionSession(make_pipeline)
 
     def run_question(settings, question: str, conversation=None):
-        """One question in the console. The pipeline (and the model it found) is kept until a setting changes."""
-        key = settings.model_dump_json()
-        if held["key"] != key:
-            held["key"], held["pipeline"] = key, make_pipeline(settings)
+        """One question in the console, in the session question_session says (sessions.py)."""
         try:
-            return asyncio.run(_run_once(held["pipeline"], question, args, conversation))
+            return questions.run(settings, lambda pipeline: _run_once(pipeline, question, args, conversation))
         except (NoModelServer, NoFolders) as exc:
             console.print(f"[red]{exc}[/red]", highlight=False)
         except KeyboardInterrupt:
@@ -503,6 +502,8 @@ def _ask(argv: list[str]) -> None:
     except SettingError as exc:  # a broken value in the config file or the environment
         console.print(f"[red]{exc}[/red]", highlight=False)
         sys.exit(2)
+    finally:
+        questions.close()
 
 
 def _configured_folders() -> list[str]:
