@@ -34,6 +34,7 @@ import httpx
 
 from . import extract
 from .context import RunContext, domain_of, is_wikimedia, wikimedia_user_agent
+from .dates import page_date, text_date
 from .models import Document
 from .pages import PageVerdict, needs_javascript, preview, url_key, wall_reason
 from .search import is_skipped
@@ -70,6 +71,18 @@ def html_to_text(html: str, url: str) -> tuple[str, str]:
     except Exception as exc:  # metadata is optional
         logger.debug("no metadata for %s: %s", url, exc)
     return _clean(text), title.strip()
+
+
+def html_to_page(html: str, url: str) -> tuple[str, str, str]:
+    """The page's text and title (html_to_text), and when it says it was published (dates.py), which
+    its text rarely keeps."""
+    text, title = html_to_text(html, url)
+    try:
+        dated = page_date(html, url)
+    except Exception as exc:  # the date is an extra: a page is never lost for it
+        logger.debug("no date for %s: %s", url, exc)
+        dated = ""
+    return text, title, dated
 
 
 _JSON_LD = re.compile(r"<script[^>]*application/ld\+json[^>]*>(.*?)</script>", re.IGNORECASE | re.DOTALL)
@@ -237,14 +250,15 @@ async def _local_fetch(ctx: RunContext, url: str, title_hint: str, *, source: st
             ctx.stats.pages_unreliable += 1
             return Fetched(None, f"marks itself as {genre}", dl.status, dl.final_url)
         with ctx.timed("extract", url=url, kind="html") as t:
-            text, title = await extract.run(s.extract_workers, html_to_text, html, url)
+            text, title, dated = await extract.run(s.extract_workers, html_to_page, html, url)
             t["chars"] = len(text)
         why = wall_reason(dl.status, dl.headers, text, html_title(html))
         if why:
             return Fetched(None, f"blocked: {why}", dl.status, dl.final_url, blocked=True)
         if needs_javascript(text, html_title(html)):
             return Fetched(None, NEEDS_JS, dl.status, dl.final_url)
-        doc = Document(url=url, title=title or title_hint, text=text, kind="html", canonical=canonical_of(html))
+        doc = Document(url=url, title=title or title_hint, text=text, kind="html", canonical=canonical_of(html),
+                       dated=dated)
         return Fetched(doc, "", dl.status, dl.final_url)
     if dl.content_type.startswith("text/"):
         text = _clean(dl.body.decode(resp_encoding(dl.content_type), errors="replace"))
@@ -266,7 +280,8 @@ async def _reader_fetch(ctx: RunContext, url: str, title_hint: str) -> Document 
     resp = await ctx.http.get(f"https://r.jina.ai/{url}", headers=headers, timeout=s.fetch_timeout + 15)
     if resp.status_code != 200:
         return None
-    return Document(url=url, title=title_hint, text=_clean(resp.text), kind="html")
+    text = _clean(resp.text)
+    return Document(url=url, title=title_hint, text=text, kind="html", dated=text_date(text, title_hint, url))
 
 
 def _provider_copy(ctx: RunContext, url: str, title_hint: str) -> Document | None:
@@ -274,7 +289,8 @@ def _provider_copy(ctx: RunContext, url: str, title_hint: str) -> Document | Non
     copy = ctx.extras.get("provider_text", {}).get(url_key(url))
     if not copy:
         return None
-    return Document(url=url, title=copy.get("title") or title_hint, text=_clean(copy["text"]), kind="html")
+    text, title = _clean(copy["text"]), copy.get("title") or title_hint
+    return Document(url=url, title=title, text=text, kind="html", dated=text_date(text, title, url))
 
 
 _DOI = re.compile(r"\b(10\.\d{4,9}/[^\s?#\"<>]+)")
@@ -378,8 +394,8 @@ async def _browser_fetch(ctx: RunContext, url: str, title_hint: str) -> Document
         html = await page.content()
     finally:
         await page.close()
-    text, title = await extract.run(s.extract_workers, html_to_text, html, url)
-    return Document(url=url, title=title or title_hint, text=text, kind="html")
+    text, title, dated = await extract.run(s.extract_workers, html_to_page, html, url)
+    return Document(url=url, title=title or title_hint, text=text, kind="html", dated=dated)
 
 
 NEEDS_JS = "needs JavaScript"

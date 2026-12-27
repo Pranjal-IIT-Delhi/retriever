@@ -225,7 +225,7 @@ def split_passages(
     if (whole_page_words and doc.text.strip() and not tables_found
             and _cell_words(doc.text) <= whole_page_words):
         raw = doc.text
-        whole = Passage(url=doc.url, title=doc.title, text=raw.strip(), start=_lstrip_len(raw))
+        whole = Passage(url=doc.url, title=doc.title, dated=doc.dated, text=raw.strip(), start=_lstrip_len(raw))
         if prose_titles:
             whole.scored_title = doc.title.strip()
         return [whole]
@@ -236,7 +236,7 @@ def split_passages(
 
     def passage(start: int, end: int) -> Passage:
         raw = doc.text[start:end]
-        return Passage(url=doc.url, title=doc.title, text=raw.strip(), start=start + _lstrip_len(raw))
+        return Passage(url=doc.url, title=doc.title, dated=doc.dated, text=raw.strip(), start=start + _lstrip_len(raw))
 
     def flush() -> None:
         nonlocal group, words
@@ -511,9 +511,10 @@ def shown_text(p: Passage, text: str = "") -> str:
 
 
 def source_label(p: Passage) -> str:
-    """How a passage is introduced to the extractor: its page, and its table or list context."""
+    """How a passage is introduced to the model: its page, with the date the page gives, and the
+    passage's table or list context."""
     name = f"your file {p.title or p.url}" if p.url.startswith("file:") else p.title or p.url
-    return f"(from {name}; {p.context})" if p.context else f"(from {name})"
+    return f"(from {'; '.join(x for x in (name, p.dated, p.context) if x)})"
 
 
 def _lstrip_len(s: str) -> int:

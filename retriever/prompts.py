@@ -173,7 +173,9 @@ ROUND_SYSTEM = """You answer a question from source passages, for a reader who w
 Today's date is {today}. Write in the language the question is written in.
 
 You get the question, passages (P1, P2, ...{sentence_note}) and, after the first round, the answer so far and the facts it cites \
-(C1, C2, ...). In one reply:
+(C1, C2, ...). A source may be labelled with when its page was published or dated: that is the day its "today" or "on \
+Friday" means, and you may state it, citing that sentence. It is the page's date, not the date of older things the \
+page tells of. In one reply:
 
 {facts_step}
 2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new \

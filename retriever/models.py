@@ -334,6 +334,9 @@ class Document(BaseModel):
     kind: Literal["html", "pdf", "text", "docx"] = "html"
     page_offsets: list[int] = Field(default_factory=list, description="Start offset of each PDF page in text")
     canonical: str = Field(default="", description="The page's own canonical address (<link rel=canonical>), if any")
+    dated: str = Field(
+        default="", description="When the page says it was published (dates.py), e.g. 'published 8 June 2012, 20:45 IST' "
+        "or 'dated 8 June 2012'; empty when it does not say")
 
 
 class Passage(BaseModel):
@@ -358,6 +361,7 @@ class Passage(BaseModel):
         description="For a table section: the table's header (title, header row and its |---| line), shown above "
         "the rows to the rankers and the model, never part of its quotable text",
     )
+    dated: str = Field(default="", description="Its page's date (Document.dated), shown in the source label; not ranked on")
 
 
 class SourceRef(BaseModel):
@@ -391,6 +395,8 @@ class VerifiedClaim(BaseModel):
     passage: str = Field(
         default="", exclude=True, repr=False,
         description="The text of the passage the quote was found in, for the answer check's quote check; not saved")
+    dated: str = Field(default="", description="When its page says it was published (Document.dated): what 'today' in "
+                       "the quote means")
     also: list[SourceRef] = Field(default_factory=list, description="Other sources that state the same fact")
 
     @property

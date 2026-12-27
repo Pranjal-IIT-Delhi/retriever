@@ -235,7 +235,7 @@ def calculate(ctx: RunContext, draft: AnswerDraft) -> tuple[set[str], dict[str, 
 
 def _source_text(claim: VerifiedClaim) -> str:
     """A cited quote as HHEM reads it; a table row as a sentence with its column names."""
-    label = (claim.title or claim.domain)[:80]
+    label = "; ".join(x for x in ((claim.title or claim.domain)[:80], claim.dated) if x)
     quote = claim.row_sentence or claim.quote
     return f"({label}) {quote}" if label else quote
 
