@@ -286,12 +286,15 @@ class OpenAICompatibleLLM:
         self.server_name = server_name
         self.cache_hint = settings.prompt_cache == "auto"  # turned off if the server rejects the hint
         self.model = model or settings.llm_model
-        self.client = client or AsyncOpenAI(
+        self._given = client is not None
+        self._connect = lambda: AsyncOpenAI(
             base_url=base_url or settings.llm_base_url,
             api_key=api_key or settings.llm_api_key or "not-needed",
             timeout=settings.llm_timeout,
             max_retries=2,  # the SDK retries 5xx and short 429s; longer rate limits are handled below
         )
+        self.client: AsyncOpenAI | None = client or self._connect()
+        self._loop: asyncio.AbstractEventLoop | None = None  # the loop the client's connections are open in
         self.mode = "json_schema" if settings.structured_output in ("auto", "json_schema") else "json_object"
         self.hint_level = 0 if settings.llm_reasoning == "auto" else len(REASONING_HINTS)
         # gpt-oss: low effort on every call (it rejects "none", so light calls start at "low" too)
@@ -299,6 +302,23 @@ class OpenAICompatibleLLM:
         if self.low_effort:
             self.hint_level = REASONING_HINTS.index(LOW_EFFORT)
         self.server = str(getattr(self.client, "base_url", "") or base_url or settings.llm_base_url)
+
+    def _live_client(self) -> AsyncOpenAI:
+        """The client, a new one when the last was used in another asyncio loop: its open connections
+        belong to that loop, and once it has ended the first call failed with "Event loop is closed"."""
+        loop = asyncio.get_running_loop()
+        if self.client is None or not self._given and self._loop not in (None, loop):
+            self.client = self._connect()
+        self._loop = loop
+        return self.client
+
+    async def close(self) -> None:
+        """Close the open connections; the next call opens new ones. A client that was given is left alone."""
+        if self._given or self.client is None:
+            return
+        client, self.client = self.client, None
+        if self._loop in (None, asyncio.get_running_loop()):
+            await client.close()
 
     @property
     def reasoning_hints(self) -> dict | None:
@@ -439,7 +459,7 @@ class OpenAICompatibleLLM:
                 slept += pause
             try:
                 async with ctx.llm_slots:
-                    response = await self.client.chat.completions.create(
+                    response = await self._live_client().chat.completions.create(
                         model=self.model,
                         temperature=0,
                         max_tokens=max_tokens,

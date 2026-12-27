@@ -75,6 +75,7 @@ ROWS = [
     ("sources", "sources", "setting"),
     ("cross-check", "cross_check", "yesno"),  # shown while sources is auto or local
     ("your files", "folders", "folders"),
+    ("session", "question_session", "setting"),
     ("cores", "extract_workers", "cores"),
     ("Tests", "tests", "tests"),
 ]
@@ -85,6 +86,8 @@ NOTES = {
                        "no": "what no source answers stays unanswered"},
     "cross_check": {"yes": "your files' answers checked on the web; disagreements shown side by side",
                     "no": "your files are not checked against the web"},
+    "question_session": {"same": "all questions in one session, an open model connection is reused",
+                         "new": "each question in its own session, with its own model connection"},
     "budget": {"small": "up to 20 model calls a question", "standard": "up to 50 model calls a question",
                "large": "up to 120 model calls a question"},
 }

@@ -276,15 +276,30 @@ def more_sites(ids: list[str], shown: Shown) -> list[SiteRef]:
 # --- the model's reply, checked by code ----------------------------------------------------------
 
 
+def verified_already(fact: RoundFact | RoundSentenceFact, known: set[str]) -> str:
+    """The id of the verified fact this one names where a passage or sentence id belongs (the first, when
+    it names only such facts), else ""."""
+    named = fact.sentences if isinstance(fact, RoundSentenceFact) else [fact.passage_id]
+    ids = [n.strip().strip("[]").upper() for n in named]
+    return ids[0] if ids and all(i in known for i in ids) else ""
+
+
 def keep_facts(ctx: RunContext, facts: list[RoundFact] | list[RoundSentenceFact], shown: Shown,
                findings: dict[str, Finding]) -> dict[str, str]:
     """Register each fact whose quote is in the passage it names, or that cites sentences shown;
     returns F id -> verified fact id (C1, ...). A fact naming a passage not shown, quoting words that
     are not in its passage, or citing no sentence shown is not kept. That is the only reason a fact
-    fails."""
+    fails. A fact that names one already verified (C1, ..., shown under FACTS ALREADY VERIFIED) instead
+    of a passage is that fact: gpt-oss-120b did so in 2 of 5 replies to a follow-up (2026-12-27), and
+    what it answered from those facts was lost."""
     kept: dict[str, str] = {}
-    ctx.stats.claims_extracted += len(facts)
+    known = set(ctx.claims)
     for fact in facts:
+        earlier = verified_already(fact, known)
+        if earlier:
+            kept[fact.id.strip().strip("[]").upper()] = earlier
+            continue
+        ctx.stats.claims_extracted += 1
         if isinstance(fact, RoundSentenceFact):
             pid, quote = cited_sentences(fact, shown)
             passage = shown.passages.get(pid)

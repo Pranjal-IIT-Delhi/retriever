@@ -107,6 +107,7 @@ A sub-question here is, in plan mode, each item of the plan; in rounds mode, the
 | `fallback_llm_model` | empty | The fallback model's name there |
 | `fallback_llm_api_key` | empty | Its key: keep it in `.env`, which git ignores |
 | `fallback_max_calls` | 3 | At most this many fallback calls a question |
+| `question_session` | `same` | How the console runs its questions. `same`: all in one session, an open model connection used again (it closes after 5 idle seconds). `new`: each question in a session of its own, with a new connection that is closed when it ends. Earlier questions are remembered either way: that is `follow_ups`. Also the menu's `session` row |
 | `follow_ups` | `true` | In the console and `retriever web`, a question asked after an answer is a follow-up: one small model call rewrites it to stand alone ("when was it built?" becomes "When was the Eiffel Tower built?") and decides whether it needs a search, reworks the last answer, or is answered by facts the conversation already verified. `new` in the console, or "New conversation" on the page, starts over. `false`: every question stands alone |
 | `carried_facts` | 8 | A follow-up carries at most this many facts verified earlier in the conversation, those the cross-encoder ranks highest against it (with the reranker off, the newest) |
 | `page_cache_turns` | 3 | Pages read in the last this many turns stay in memory, never in a prompt; a follow-up chooses its passages from them as well as from its own search's pages |

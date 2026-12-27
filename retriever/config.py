@@ -165,6 +165,12 @@ class Settings(BaseSettings):
     fallback_llm_api_key: str = Field(default="", description="The fallback model's key; keep it in .env, never in git")
     fallback_max_calls: int = Field(default=3, ge=1, description="At most this many fallback calls a question")
     # --- Follow-up questions (Phase 12): a conversation in the console and `retriever web` ---
+    question_session: Literal["same", "new"] = Field(
+        default="same",
+        description="How the console runs its questions. same: all in one session, an open model connection used "
+        "again (it closes after 5 idle seconds). new: each question in a session of its own, with a new connection closed when it ends. What "
+        "earlier questions found is remembered either way (follow_ups)",
+    )
     follow_ups: bool = Field(
         default=True,
         description="yes: a question asked after an answer is a follow-up: one small model call rewrites it to "
