@@ -35,6 +35,11 @@ _WORDS = (
 CONSTANTS = frozenset(Decimal(n) for n in (*range(11), 100, 1000))
 # "<arithmetic> <unit> to|in <unit>"
 _CONVERSION_RE = re.compile(r"(?P<amount>.*?[\d)])\s*(?P<src>[^\W\d_][^()]*?)\s+(?:to|in|into)\s+(?P<dst>[^\W\d_][^()]*)")
+_QUANTITY = r"(\d[\d,]*(?:\.\d+)?)\s*([^\W\d_]{0,12})"  # "508.2 m", "2011"
+# A value and no calculation, perhaps with its conversion as the page gives it: "508.2 m (1,667 ft)"
+_COPIED_RE = re.compile(rf"{_QUANTITY}(?:\s*\({_QUANTITY}\))?")
+# A sum or difference with the unit written after each number: "508.2 m - 451.9 m"
+_WITH_UNITS_RE = re.compile(rf"{_QUANTITY}(?:\s*[-+]\s*{_QUANTITY})+")
 
 
 class CalcError(ValueError):
@@ -46,6 +51,17 @@ class Calculation:
     value: float
     result: str  # the value as shown, e.g. "42" or "10.5"
     shown: str  # the whole calculation, e.g. "2011 − 1969 = 42" or "3.2 m = 10.5 ft"
+    unit: str = ""  # the unit the writer gave every number of a sum or difference
+
+
+def copied_value(expr: str, quotes: list[str]) -> tuple[str, str] | None:
+    """The value and its unit where `expr` only repeats one the quotes state: nothing to work out. A model
+    whose server makes it fill every field writes these ("508.2 m (1,667 ft)", gen-009, 2026-12-27)."""
+    text = " ".join(unicodedata.normalize("NFKC", expr).split())
+    found = _COPIED_RE.fullmatch(text)
+    if not found or not set(find_numbers(text)) <= source_numbers(quotes):
+        return None
+    return text, found[2]
 
 
 def find_numbers(text: str) -> list[Decimal]:
@@ -99,6 +115,11 @@ def evaluate(expr: str, quotes: list[str]) -> Calculation:
     expr = _clean(expr)
     if not expr:
         raise CalcError("empty calculation")
+    unit = ""
+    if _WITH_UNITS_RE.fullmatch(expr):
+        units = {u for _, u in re.findall(_QUANTITY, expr)}
+        if len(units) == 1 and (unit := units.pop()):
+            expr = re.sub(rf"(?<=\d)\s*{unit}\b", "", expr)
     conversion = _CONVERSION_RE.fullmatch(expr)
     amount = conversion["amount"] if conversion else expr
 
@@ -115,7 +136,7 @@ def evaluate(expr: str, quotes: list[str]) -> Calculation:
     pretty = amount.replace("*", "×").replace(" - ", " − ")
     if not conversion:
         result = fmt(value)
-        return Calculation(value, result, f"{pretty} = {result}")
+        return Calculation(value, result, f"{pretty} = {result}" + (f" {unit}" if unit else ""), unit)
     src, dst = conversion["src"].strip(), conversion["dst"].strip()
     try:
         converted = float(_units().Quantity(value, src).to(dst).magnitude)

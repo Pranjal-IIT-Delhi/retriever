@@ -67,6 +67,7 @@ async def run_checks(settings: Settings) -> list[Check]:
             llm = OpenAICompatibleLLM(settings, base_url=endpoint.base_url, model=endpoint.model, api_key=endpoint.api_key,
                                       server_name=endpoint.source)
             try:
+                await llm.check_format()
                 reply = await llm.structured(
                     ctx, system="Reply as instructed.", user='Set ok to true and word to "ready".', schema=_Ping, max_tokens=50
                 )

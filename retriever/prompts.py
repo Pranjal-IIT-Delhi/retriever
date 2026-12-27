@@ -219,7 +219,7 @@ cites only it. Keep the subject exact: never take a fact about one thing for ano
 
 ROUND_SENTENCE_FACTS = """1. facts: the sentences you rely on. For each fact, list in `sentences` the ids of the 1 to 3 \
 consecutive sentences of ONE passage that state it (["P2.3"] or ["P2.3", "P2.4"]), and give it a new id (F1, F2, \
-...). Cite only sentences shown; the sentences themselves become the fact, so cite the ones that state it, \
+...; C ids are only for facts verified earlier). Cite only sentences shown; the sentences themselves become the fact, so cite the ones that state it, \
 not ones nearby. A fact citing no shown sentence is thrown out, and so is every item that cites only it. Keep the \
 subject exact: never take a fact about one thing for another thing the passage mentions."""
 

@@ -197,7 +197,23 @@ class Settings(BaseSettings):
     llm_rate_limit_wait: float = Field(
         default=300.0, ge=0, description="Longest total wait (seconds) on the provider's rate limits for one call"
     )
-    structured_output: Literal["auto", "json_schema", "json_object"] = "auto"
+    structured_output: Literal["auto", "json_schema", "strict", "json_object"] = Field(
+        default="auto",
+        description="How a model is given the shape of its reply. auto: what a short check (a few hundred tokens, once "
+        "for each model) found to work, kept in model_formats; json_schema: beside the messages; strict: beside "
+        "them and enforced by the server; json_object: in the prompt",
+    )
+    model_formats: dict[str, Literal["json_schema", "strict", "json_object_schema", "json_object"]] = Field(
+        default_factory=dict,
+        description="What structured_output=auto uses for each model, as \"server model\": found when a model is first "
+        "used and written here; change an entry to choose yourself, remove it to have it checked again",
+    )
+    model_notes: dict[str, dict[str, str | int]] = Field(
+        default_factory=dict,
+        description="What else was learned about each model, written here so it is learned once: the options it "
+        "refuses, the largest schema it takes, how often its format failed in a row, and a local server's version "
+        "(a new version has the model checked again). Remove an entry to forget it",
+    )
     mode: Literal["plan", "framework", "rounds"] = Field(
         default="rounds",
         description="rounds (the default since 2026-12-18): code "

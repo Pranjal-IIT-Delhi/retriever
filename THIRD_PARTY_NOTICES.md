@@ -90,6 +90,12 @@ licence at http://www.apache.org/licenses/LICENSE-2.0. The project ships no NOTI
 | [MarkItDown](https://github.com/microsoft/markitdown) | MIT | `pip install "retriever[formats]"`: PowerPoint, Excel and EPUB files in your folders |
 | [textstat](https://github.com/textstat/textstat) | MIT | `pip install "retriever[evals]"`: readability scores in evals |
 
+How retriever learns what a model accepts (`retriever/llm.py`) follows two projects: telling a refused option
+from a refused value, and giving a format up only at the second failure, from
+[bilingual_book_maker](https://github.com/yihong0618/bilingual_book_maker) (MIT, Copyright (c) 2023 yihong); reading a
+schema's size limits from the refusal, and checking again when the server's version changes, from
+[Hercules](https://github.com/test-zeus-ai/testzeus-hercules) (Apache-2.0, TestZeus). The code was rewritten for retriever.
+
 Core dependencies (trafilatura, pypdfium2, bm25s, PyStemmer, rapidfuzz, ddgs, httpx,
 openai, pydantic, rich, simpleeval, pint, model2vec, numpy, onnxruntime (MIT), tokenizers,
 huggingface-hub) are installed from PyPI under their own permissive licences.
