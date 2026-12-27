@@ -8,7 +8,8 @@ one, Esc closes them. A pick is saved to the config file at once, so there is no
   Wikipedia (always), SearXNG (free: a server on this computer, searxng.py; ticking it when it is
   not installed asks first, and yes installs it there and then with uv), and the search APIs whose
   key is set (brave, exa, tavily, jina). Nothing else is asked: free search through ddgs is
-  deprecated and left out.
+  deprecated and left out. Paid search (paid_search) follows the ticks: on with any of the search
+  APIs ticked, off with none.
 - searxng (just below search with, while SearXNG is ticked): the engines SearXNG asks.
 - model: mock (search only, no model call; the default with no model key set or model picked) and the
   models the model server lists for your key, each with its limits, to pick from.
@@ -23,10 +24,11 @@ one, Esc closes them. A pick is saved to the config file at once, so there is no
   row says so.
 - cores: how many worker processes turn downloaded pages into text (extract_workers): auto, a
   number up to this computer's logical CPUs, or off (in the program's own process, one page at a time).
-- Tests: the question sets, under how many questions to run (Left and Right, or type any number) and
-  which ones (the first ones, or picked at random). A run follows the settings above. One that
-  stopped early is offered first, as continue: it goes on with the settings it started with, and x
-  takes it off the list (its results stay).
+- Tests: test set (Enter lists them to pick one), how many of its questions (a number from 1 to all of
+  them, typed or changed with Left and Right), which ones (the first ones, or picked at random), then
+  start, which names the run it starts, say random10_verified. A run follows the settings above.
+  Resume lists the runs that stopped early by that name: Enter goes on with one, with the settings it
+  started with and only the questions it has no result for; x takes it off the list (its results stay).
 
 Esc leaves the menu for the prompt, where any line is still a question to research and every typed
 command still works. The reranker is not in the menu: it keeps its saved value (`set rerank ...` still
@@ -56,11 +58,8 @@ from . import settings_edit as edit
 if TYPE_CHECKING:
     from .repl import Repl
 
-QUESTION_COUNTS = (None, 1, 5, 10, 25)  # Tests, how many: what Left and Right step through; None is all
-MOST_QUESTIONS = 9999  # the largest number that can be typed there
-HOW_MANY, WHICH = "how many", "which ones"
-CONTINUE = "continue "  # an unfinished run's choice: this, then its results file's name
-SHOWN_RUNS = 3  # the unfinished runs offered, newest first
+# the lines of the open Tests row, in order
+TEST_LINES = (TEST_SET, HOW_MANY, WHICH, RESUME, START) = ("test set", "how many", "which ones", "resume", "start")
 SHOWN_OPTIONS = 12  # a longer list of choices scrolls
 API_KEYS = {"brave": "brave_api_key", "exa": "exa_api_key", "tavily": "tavily_api_key", "jina": "jina_api_key"}
 
@@ -152,10 +151,13 @@ class Menu:
     ticked: set[str] = field(default_factory=set)  # search APIs, or engines, being picked
     models: list[tuple[str, str]] | None = None  # (id, limits) from the model server
     models_from: str = ""  # the server they came from
-    count: int | None = None  # Tests: how many questions; None is all
+    test_set: str = ""  # Tests: the set picked
+    count: int | None = None  # Tests: how many of its questions; None is all
     typing: bool = False  # Tests: the number is being typed, so the next digit is added to it
     at_random: bool = False  # Tests: which ones
-    unfinished: list[Any] = field(default_factory=list)  # Tests: the runs to continue (suites.Run)
+    unfinished: list[Any] = field(default_factory=list)  # Tests: the runs to resume (suites.Run)
+    listing: str = ""  # Tests: the line whose list is open, test set or resume
+    at: int = 0  # Tests: the cursor in that list
     status: list[tuple[str, str]] = field(default_factory=list)
     done: bool = False
     outcome: tuple | None = None
@@ -182,7 +184,7 @@ class Menu:
         if row.kind == "models":
             return ["mock", *(m for m, _ in self.models or [])]
         if row.kind == "tests":
-            return [HOW_MANY, WHICH, *(CONTINUE + run.out_file.stem for run in self.unfinished), *self.sets()]
+            return list(TEST_LINES)
         if row.kind == "cores":
             return core_choices(self.cpus())
         if row.kind == "folders":
@@ -254,60 +256,114 @@ class Menu:
             elif key in ("esc", "q", "ctrl-c", "left", "backspace"):
                 self.done = True
             return
-        options = self.choices(row)
-        if row.kind == "tests" and self.test_key(key, options):
+        if row.kind == "tests":
+            self.press_list(key) if self.listing else self.press_tests(key)
             return
-        if key in ("esc", "ctrl-c", "backspace") or (key == "left" and not self.cycles(row)):
+        options = self.choices(row)
+        if key in ("esc", "ctrl-c", "backspace", "left"):
             self.open = None
         elif key in ("up", "k"):
             self.sub = (self.sub - 1) % max(len(options), 1)
         elif key in ("down", "j"):
             self.sub = (self.sub + 1) % max(len(options), 1)
-        elif key in ("left", "right") and self.cycles(row):
-            self.cycle(1 if key == "right" else -1)
         elif key == "space" and row.kind == "providers":
             self.tick(options[self.sub])
         elif key == "space" and row.kind == "searxng":
             self.ticked ^= {options[self.sub]}
-        elif key in ("enter", "space") or (key == "right" and row.kind != "tests"):
+        elif key in ("enter", "space", "right"):
             self.pick(row, options)
 
-    def cycles(self, row: Row) -> bool:
-        """On the Tests rows how many and which ones, Left and Right change the value."""
-        return row.kind == "tests" and self.sub in (0, 1)
+    # --- the open Tests row ---
 
-    def cycle(self, step: int) -> None:
-        if self.sub == 1:
-            self.at_random = not self.at_random
-            return
-        # a typed number steps to its neighbour in the list; all comes before 1 and after the largest
-        numbers = [n for n in QUESTION_COUNTS if n]
-        now = self.count or 0
-        nearest = [n for n in numbers if n > now] if step > 0 else [n for n in reversed(numbers) if n < now]
-        self.count = nearest[0] if nearest else None if now else numbers[-1]
+    def total(self) -> int:
+        """How many questions the picked set has; 0 with none picked."""
+        from .suites import count_questions, question_sets
 
-    def test_key(self, key: str, options: list[str]) -> bool:
-        """The keys only the open Tests row has: digits type how many (from any line of it, so
-        `20` then Enter runs 20 of the set under the cursor), Backspace corrects the number, x takes an
-        unfinished run off the list. True when the key was one of them."""
-        if len(key) == 1 and key.isascii() and key.isdigit():
-            number = (self.count or 0) * 10 + int(key) if self.typing else int(key)
-            if 0 < number <= MOST_QUESTIONS:
-                self.count, self.typing = number, True
-            return True
-        if key == "backspace" and self.typing:
-            self.count = (self.count or 0) // 10 or None
+        path = question_sets().get(self.test_set)
+        return count_questions(path) if path else 0
+
+    def which(self) -> str:
+        from .suites import FIRST, RANDOM
+
+        return RANDOM if self.at_random else FIRST
+
+    def label(self) -> str:
+        from .suites import run_label
+
+        total = self.total()
+        return run_label(self.test_set, self.count or total, self.which(), total)
+
+    def press_tests(self, key: str) -> None:
+        line, typed, self.typing = TEST_LINES[self.sub], self.typing, False
+        if len(key) == 1 and key in "-0123456789":
+            self.type_count(key, typed)
+        elif key == "backspace" and line == HOW_MANY:  # empty is all of them
+            self.count = (self.count or self.total()) // 10 or None
             self.typing = self.count is not None
-            return True
-        typed, self.typing = self.typing, False
-        if key == "x" and options[self.sub].startswith(CONTINUE):
-            self.unfinished.pop(self.sub - 2).forget()
+        elif key in ("up", "k", "down", "j"):
+            self.sub = (self.sub + (1 if key in ("down", "j") else -1)) % len(TEST_LINES)
+        elif key in ("left", "right") and line == HOW_MANY:
+            self.set_count((self.count or self.total()) + (1 if key == "right" else -1))
+        elif key in ("left", "right", "enter", "space") and line == WHICH:
+            self.at_random = not self.at_random
+        elif key in ("esc", "ctrl-c", "backspace", "left"):
+            self.open = None
+        elif key not in ("enter", "space", "right"):
+            return
+        elif line == HOW_MANY:
+            self.sub += 1
+        elif line == RESUME and not self.unfinished:
+            self.status = [("No run stopped early, so there is nothing to resume.", "dim")]
+        elif line == START and self.test_set:
+            self.outcome = ("run", self.test_set, self.count, not self.settings.mock_llm, self.which())
+            self.done = True
+        else:
+            self.open_list(RESUME if line == RESUME else TEST_SET)
+
+    def type_count(self, key: str, typed: bool) -> None:
+        """A digit typed on any line of Tests: `20` is twenty questions. Only 1 to all of the set's
+        questions is taken; anything else says so and changes nothing, but for a number past the
+        last question, which becomes all of them."""
+        total = self.total()
+        if not total:
+            self.status = [("Pick a test set first: how many depends on it.", "yellow")]
+            return
+        self.sub, self.typing = TEST_LINES.index(HOW_MANY), typed
+        number = -1 if key == "-" else (self.count or total) * 10 + int(key) if typed else int(key)
+        if number > 0:
+            self.set_count(number)
+            self.typing = True
+        if not 0 < number <= total:
+            self.status = [(f"{self.test_set} has {total} questions: type a number from 1 to {total}.", "yellow")]
+
+    def set_count(self, number: int) -> None:
+        total = self.total()
+        if total:
+            self.count = None if number >= total else max(number, 1)
+
+    def open_list(self, line: str) -> None:
+        self.listing, self.sub = line, TEST_LINES.index(line)
+        sets = self.sets()
+        self.at = sets.index(self.test_set) if line == TEST_SET and self.test_set in sets else 0
+
+    def press_list(self, key: str) -> None:
+        """A key while the question sets, or the runs to resume, are listed."""
+        options = self.sets() if self.listing == TEST_SET else self.unfinished
+        if key in ("esc", "ctrl-c", "backspace", "left") or not options:
+            self.listing = ""
+        elif key in ("up", "k", "down", "j"):
+            self.at = (self.at + (1 if key in ("down", "j") else -1)) % len(options)
+        elif key == "x" and self.listing == RESUME:
+            options.pop(self.at).forget()
+            self.at = min(self.at, max(len(options) - 1, 0))
+            self.listing = self.listing if options else ""
             self.status = [("Taken off the list. Its results are kept in evals/results.", "dim")]
-            return True
-        if key == "enter" and typed and self.sub == 0:  # the number is typed: on to what to run
-            self.sub = min(2, len(options) - 1)
-            return True
-        return False
+        elif key in ("enter", "space", "right") and self.listing == RESUME:
+            self.outcome, self.done = ("continue", options[self.at]), True
+        elif key in ("enter", "space", "right"):
+            self.test_set, self.listing = options[self.at], ""
+            self.set_count(self.count or self.total())  # a number the new set does not have becomes all
+            self.sub = TEST_LINES.index(HOW_MANY)
 
     def choose_row(self, row: Row) -> None:
         if row.kind == "providers":
@@ -328,11 +384,11 @@ class Menu:
         if row.kind == "tests":
             from .suites import unfinished_runs
 
-            self.unfinished, self.typing = unfinished_runs()[:SHOWN_RUNS], False
+            self.unfinished, self.typing, self.listing = unfinished_runs(), False, ""
         options = self.choices(row)
         self.open = row.key
         if row.kind == "tests":
-            self.sub = 2 if len(options) > 2 else 0  # the run to continue, else the first set
+            self.sub = 0
             if not self.sets():
                 from .suites import no_sets_line
 
@@ -365,19 +421,6 @@ class Menu:
             self.ticked ^= {name}
 
     def pick(self, row: Row, options: list[str]) -> None:
-        if row.kind == "tests":
-            from .suites import FIRST, RANDOM
-
-            if self.cycles(row):
-                self.cycle(1)
-                return
-            if options[self.sub].startswith(CONTINUE):
-                self.outcome = ("continue", self.unfinished[self.sub - 2])
-            else:
-                self.outcome = ("run", options[self.sub], self.count, not self.settings.mock_llm,
-                                RANDOM if self.at_random else FIRST)
-            self.done = True
-            return
         if row.kind == "providers":  # Enter keeps the ticks
             if "searxng" in self.ticked and not self.settings.searxng_url and not self.searxng_installed():
                 self.asking = "install_searxng"
@@ -495,7 +538,9 @@ class Menu:
         table.add_column(no_wrap=True, min_width=1)
         table.add_column(no_wrap=True, min_width=max(len(label) for label, _, _ in ROWS))
         table.add_column(no_wrap=True, min_width=16, max_width=46, overflow="ellipsis")  # fits "[x] wikipedia"
-        table.add_column(style="dim", overflow="ellipsis", no_wrap=True, ratio=1)  # a long note gives way first
+        # The only column that may wrap, so the only one a narrow window makes narrower; its notes are
+        # one line all the same (note_text), cut with an ellipsis.
+        table.add_column(style="dim")
         for i, row in enumerate(self.rows):
             if row.kind == "tests":
                 table.add_row("", "", "", "")
@@ -504,10 +549,10 @@ class Menu:
             label = Text(row.label, style="reverse bold" if here else ("bold" if i == self.cursor or row.kind == "tests"
                                                                          else ""))
             value, note = self.row_value(row)
-            table.add_row(pointer, label, Text(value, style="cyan"), note)
+            table.add_row(pointer, label, Text(value, style="cyan"), note_text(note))
             if self.open == row.key:
-                for line in self.option_rows(row):
-                    table.add_row(*line)
+                for *line, note in self.option_rows(row):
+                    table.add_row(*line, note_text(note))
         parts: list = [Text("Settings", style="bold cyan"), table]
         if self.open == "extract_workers":
             parts.append(Text(f"  Counted in {CORES_HINT}.", style="dim"))
@@ -517,27 +562,11 @@ class Menu:
 
     def option_rows(self, row: Row) -> list[tuple]:
         """The open row's choices, each (mark, label, value, note); a long list scrolls around the cursor."""
+        if row.kind == "tests":
+            return self.test_rows()
         options = self.choices(row)
         lines: list[tuple] = []
-        if row.kind == "tests":
-            from .suites import ABOUT, FIRST, RANDOM, count_questions, question_sets
-
-            found = question_sets()
-            lines = [
-                (Text(HOW_MANY, style=self._chosen(0)), Text(f"‹ {self.count or 'all'} ›", style="cyan"),
-                 "type any number, or change it with ← →"),
-                (Text(WHICH, style=self._chosen(1)), Text(f"‹ {RANDOM if self.at_random else FIRST} ›", style="cyan"),
-                 "every question is run while how many is all" if not self.count
-                 else "a different pick each run" if self.at_random else "in the set's own order"),
-            ]
-            for j, run in enumerate(self.unfinished, start=2):
-                model = "search only" if run.settings.get("mock_llm") else run.settings.get("llm_model") or "the model"
-                lines.append((Text("continue", style=self._chosen(j) or "green"),
-                              Text(f"{run.name}, {run.done} of {len(run.ids)} done", style="green"),
-                              f"stopped early · {model} · x takes it off this list"))
-            lines += [(Text(name, style=self._chosen(j)), Text(str(count_questions(found[name])), style="dim"),
-                       ABOUT.get(name, "")) for j, name in enumerate(self.sets(), start=2 + len(self.unfinished))]
-        elif row.kind == "providers":
+        if row.kind == "providers":
             keyed = self.keyed()
             for j, name in enumerate(options):
                 box = "[x]" if name in self.ticked else "[ ]"
@@ -578,16 +607,55 @@ class Menu:
             for j, option in enumerate(options):
                 lines.append(("", Text(f"{'●' if option == current else '○'} {option}",
                                        style=self._chosen(j)), notes.get(option, "")))
-        rows = [(Text("▸", style="bold cyan") if j == self.sub else Text(" "), *line) for j, line in enumerate(lines)]
-        if len(rows) <= SHOWN_OPTIONS or row.kind == "tests":  # how many stays in sight above the sets
-            return rows
-        start = min(max(self.sub - SHOWN_OPTIONS // 2, 0), len(rows) - SHOWN_OPTIONS)
-        shown = rows[start:start + SHOWN_OPTIONS]
-        if start:
-            shown.insert(0, (Text(" "), "", Text(f"↑ {start} more", style="dim"), ""))
-        if start + SHOWN_OPTIONS < len(rows):
-            shown.append((Text(" "), "", Text(f"↓ {len(rows) - start - SHOWN_OPTIONS} more", style="dim"), ""))
-        return shown
+        return scrolled(lines, self.sub)
+
+    def test_rows(self) -> list[tuple]:
+        """The open Tests row: its lines, and below test set or resume the list opened there."""
+        s, total = self.settings, self.total()
+        count = self.count or total
+        uses = "search only, no model call" if s.mock_llm else f"{s.llm_model or 'the model found'}, budget {s.budget}"
+        if apis := self.searched_apis():
+            uses += f" · paid search: {', '.join(apis)}"
+        waiting = len(self.unfinished)
+        values = {
+            TEST_SET: (self.test_set or "pick one", f"{total} questions" if total else "Enter lists them"),
+            HOW_MANY: (f"‹ {count} ›" if total else "–",
+                       "" if not total else f"all of them; type a number from 1 to {total}" if not self.count
+                       else f"of {total}; type a number, or ← → for one less or more"),
+            WHICH: (f"‹ {self.which()} ›", "every question is run while how many is all" if total and not self.count
+                    else "a different pick each run" if self.at_random else "in the set's own order"),
+            RESUME: (f"{waiting} stopped early" if waiting else "none", "Enter lists them, to go on with one"
+                     if waiting else "a run that stops early is listed here, to go on without repeating questions"),
+            START: (self.label() if total else "–", uses if total else "pick a test set first"),
+        }
+        rows: list[tuple] = []
+        for j, name in enumerate(TEST_LINES):
+            here = j == self.sub and not self.listing
+            value, note = values[name]
+            style = "green" if name == RESUME and waiting else "cyan"
+            rows.append((Text("▸", style="bold cyan") if here else Text(" "),
+                         Text(name, style="reverse bold" if here else ""), Text(value, style=style), note))
+            if name == self.listing:
+                rows += scrolled(self.list_lines(), self.at)
+        return rows
+
+    def list_lines(self) -> list[tuple]:
+        """The open list's lines, each (label, value, note): the question sets, or the runs to resume."""
+        def marked(j: int) -> str:
+            return "reverse bold" if j == self.at else ""
+
+        if self.listing == TEST_SET:
+            from .suites import ABOUT, count_questions, question_sets
+
+            return [("", Text(f"{'●' if name == self.test_set else '○'} {name}", style=marked(j)),
+                     " · ".join(p for p in (f"{count_questions(path)} questions", ABOUT.get(name, "")) if p))
+                    for j, (name, path) in enumerate(question_sets().items())]
+        lines: list[tuple] = []
+        for j, run in enumerate(self.unfinished):
+            model = "search only" if run.settings.get("mock_llm") else run.settings.get("llm_model") or "the model"
+            lines.append(("", Text(run.label, style=marked(j)),
+                          f"{run.done} of {len(run.ids)} done · {model} · {run.when}"))
+        return lines
 
     def searxng_note(self) -> str:
         from .searxng import INSTALL_SIZE, home, installed
@@ -606,7 +674,11 @@ class Menu:
         if self.open in ("search_with", "searxng_engines"):
             return "  ↑↓ move · Space tick · Enter keep · Esc cancel"
         if self.open == "tests":
-            return "  ↑↓ move · type a number or ←→ to change how many · Enter run or continue · Esc close"
+            return "  ↑↓ move · " + {
+                TEST_SET: "Enter pick · Esc back", RESUME: "Enter go on with it · x take it off the list · Esc back",
+            }.get(self.listing, {HOW_MANY: "type a number, or ←→ · Enter next · Esc close",
+                                 WHICH: "←→ change · Esc close", START: "Enter start · Esc close",
+                                 }.get(TEST_LINES[self.sub], "Enter open · Esc close"))
         if self.open == "folders":
             return "  ↑↓ move · Enter add, or stop searching the one picked · Esc close"
         if self.open:
@@ -614,17 +686,33 @@ class Menu:
         return "  ↑↓ move · Enter open · Esc back to the prompt, where you type a question"
 
 
+def note_text(note: str) -> Text:
+    return Text(note, no_wrap=True, overflow="ellipsis")
+
+
+def scrolled(lines: list[tuple], at: int) -> list[tuple]:
+    """A list's lines with the cursor's mark on line `at`; a long list scrolls around it."""
+    rows = [(Text("▸", style="bold cyan") if j == at else Text(" "), *line) for j, line in enumerate(lines)]
+    if len(rows) <= SHOWN_OPTIONS:
+        return rows
+    start = min(max(at - SHOWN_OPTIONS // 2, 0), len(rows) - SHOWN_OPTIONS)
+    shown = rows[start:start + SHOWN_OPTIONS]
+    if start:
+        shown.insert(0, (Text(" "), "", Text(f"↑ {start} more", style="dim"), ""))
+    if start + SHOWN_OPTIONS < len(rows):
+        shown.append((Text(" "), "", Text(f"↓ {len(rows) - start - SHOWN_OPTIONS} more", style="dim"), ""))
+    return shown
+
+
 def provider_changes(s, ticked: set[str]) -> dict[str, Any]:
     """The settings for search with's ticks: exactly the ticked providers are asked, all at once,
     with Wikipedia always (free search through ddgs is deprecated and left out, the fallback too);
-    SearXNG is a server of our own unless searxng_url is set."""
+    SearXNG is a server of our own unless searxng_url is set. Paid search is on while a search API is
+    ticked and off with none, so no paid key is used then, the Jina Reader's for pages included."""
     sx, apis = "searxng" in ticked, [p for p in API_KEYS if p in ticked]
     providers = [p for p in PROVIDER_ORDER if p in apis or (p == "searxng" and sx) or p == "wikipedia"]
-    changes: dict[str, Any] = {"search_providers": providers, "search_fallback": ["wikipedia"],
-                               "web_scraping": "auto", "searxng_local": sx and not s.searxng_url}
-    if apis:
-        changes["paid_search"] = True
-    return changes
+    return {"search_providers": providers, "search_fallback": ["wikipedia"], "web_scraping": "auto",
+            "searxng_local": sx and not s.searxng_url, "paid_search": bool(apis)}
 
 
 def fetch_models(settings) -> tuple[str, list[tuple[str, str]] | None]:

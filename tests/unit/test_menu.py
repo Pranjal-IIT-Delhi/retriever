@@ -130,12 +130,41 @@ def test_ticked_providers_are_exactly_what_is_searched(clean_env, monkeypatch):
         m.sub = names.index(name)
         m.press("space")
     m.press("enter")
-    assert repl.settings.search_providers == ["wikipedia"]
+    assert repl.settings.search_providers == ["wikipedia"] and repl.settings.paid_search is False
     assert "only Wikipedia" in row_line(m, "search with")
     assert "Only Wikipedia is searched: tick SearXNG (free) or a search API" in drawn(m)
     from retriever.search import scraping_note
 
     assert "Only Wikipedia is searched" in scraping_note(repl.settings)  # also said when a question runs
+
+
+def test_paid_search_follows_the_ticks(clean_env, monkeypatch):
+    monkeypatch.setenv("RETRIEVER_EXA_API_KEY", "exa-key")
+    monkeypatch.setenv("RETRIEVER_JINA_API_KEY", "jina-key")
+    monkeypatch.setattr(Menu, "searxng_installed", lambda self: True)
+    repl, _ = make()
+    m = Menu(repl)
+
+    def toggle(*names):
+        m.press("enter")
+        for name in names:
+            m.sub = m.choices(m.rows[m.cursor]).index(name)
+            m.press("space")
+        m.press("enter")
+        return m.searched(), repl.settings.paid_search
+
+    assert toggle("searxng") == (["wikipedia", "searxng", "exa", "jina"], True)  # free and paid together
+    assert toggle("exa") == (["wikipedia", "searxng", "jina"], True)  # one of them is enough
+    assert toggle("jina") == (["wikipedia", "searxng"], False)  # none left: free only
+    assert "RETRIEVER_PAID_SEARCH=false" in saved()
+    assert toggle() == (["wikipedia", "searxng"], False)  # opened and kept as it was
+    assert toggle("jina") == (["wikipedia", "searxng", "jina"], True)  # ticked again
+    assert "RETRIEVER_PAID_SEARCH=true" in saved()
+    repl.handle("paid off")  # typed: every search API shows unticked, and ticking one turns it on
+    m.press("enter")
+    assert m.ticked == {"wikipedia", "searxng"}
+    m.press("esc")
+    assert toggle("exa") == (["wikipedia", "searxng", "exa"], True)
 
 
 def test_the_model_row_lists_the_servers_models_with_their_limits(clean_env, monkeypatch):
@@ -202,14 +231,18 @@ def test_tests_lists_the_sets_and_runs_one_with_the_settings_above(clean_env, mo
         (name, limit, settings.mock_llm, which)))
     repl, _ = make()
     m = open_menu(repl, keys=iter(["up", "enter"]))  # up from search with wraps to Tests
-    assert m.open == "tests" and "alpha" in drawn(m) and "beta" in drawn(m) and "llm" not in drawn(m).split("Tests")[1]
-    for key in ("up", "up", "right", "right", "down", "down", "down", "enter"):  # 5 each, beta
+    assert m.open == "tests" and "pick one" in row_line(m, "test set") and "none" in row_line(m, "resume")
+    m.press("enter")
+    assert "alpha" in drawn(m) and "beta" in drawn(m)
+    for key in ("down", "enter", "1", "down", "down", "down"):  # beta, 1 question, to start
         m.press(key)
-    assert m.done and m.outcome == ("run", "beta", 5, False, "the first ones")  # the model is mock: search only
+    assert "first1_beta" in row_line(m, "start") and "search only" in row_line(m, "start")
+    m.press("enter")
+    assert m.done and m.outcome == ("run", "beta", 1, False, "the first ones")  # the model is mock: search only
     repl.run_set(*m.outcome[1:])
-    assert runs == [("beta", 5, True, "the first ones")]
+    assert runs == [("beta", 1, True, "the first ones")]
     repl.keep({"mock_llm": False})  # a model picked: the model answers
-    m = open_menu(repl, keys=iter(["up", "enter", "enter"]))
+    m = open_menu(repl, keys=iter(["up", "enter", "enter", "enter", "up", "up", "enter"]))
     assert m.outcome == ("run", "alpha", None, True, "the first ones")
 
 
@@ -219,7 +252,7 @@ def test_an_empty_line_opens_the_menu_in_a_terminal(clean_env, monkeypatch):
 
     def fake_open(repl, start=None):
         opened.append(start)
-        return real(repl, keys=iter(["enter"] if start else ["down", "enter", "down", "enter", "esc"]),  # model m1
+        return real(repl, keys=iter(["enter", "enter", "up", "up", "enter"] if start else ["down", "enter", "down", "enter", "esc"]),  # model m1
                     start=start)
 
     monkeypatch.setattr(menu, "open_menu", fake_open)
@@ -232,7 +265,7 @@ def test_an_empty_line_opens_the_menu_in_a_terminal(clean_env, monkeypatch):
     repl.interactive = True
     repl.handle("")  # model: mock -> m1, saved
     assert opened == [None] and repl.settings.llm_model == "m1" and "RETRIEVER_MOCK_LLM=false" in saved()
-    repl.handle("test")  # opens on Tests at the first set; Enter runs it
+    repl.handle("test")  # opens on Tests: the first set, all of it, start
     assert opened == [None, "tests"] and runs and runs[0][0] == "alpha"
 
 

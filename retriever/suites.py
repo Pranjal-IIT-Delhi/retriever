@@ -5,7 +5,7 @@
                          a row), then the report
     test simpleqa 5      its first 5 questions
     test simpleqa 5 random   5 questions picked at random from the set
-    test continue        go on with the newest run that did not finish
+    test resume          go on with the newest run that did not finish
 
 A run that stops early (Ctrl+C, a closed window, or the model provider's limit used up) can be
 continued: beside its results a small `.unfinished` file keeps which questions were picked and the
@@ -344,6 +344,12 @@ class Run:
     out_file: Path
     settings: dict[str, Any] = field(default_factory=dict)
     done: int = 0  # questions with a result, when it was read back
+    total: int = 0  # questions in the set, and
+    when: str = ""  # when it last ran, both read back too
+
+    @property
+    def label(self) -> str:
+        return run_label(self.name, len(self.ids), self.which, self.total)
 
     @property
     def unfinished_file(self) -> Path:
@@ -356,6 +362,11 @@ class Run:
     def forget(self) -> None:
         """Do not offer it again; its results stay."""
         self.unfinished_file.unlink(missing_ok=True)
+
+
+def run_label(name: str, count: int, which: str, total: int) -> str:
+    """What the menu calls a run: first5_simpleqa, random10_verified, all20_simpleqa."""
+    return f"{'all' if count >= total > 0 else 'random' if which == RANDOM else 'first'}{count}_{name}"
 
 
 def pick_items(items: list[dict], limit: int | None, which: str = FIRST) -> list[dict]:
@@ -388,6 +399,8 @@ def unfinished_runs(folder: Path | None = None) -> list[Run]:
             continue
         if run.name in sets:
             run.done = len({r.get("id") for r in finished_rows(run.out_file)} & set(run.ids))
+            run.total = count_questions(sets[run.name])
+            run.when = time.strftime("%d %b %H:%M", time.localtime(started))
             runs.append((started, run))
     return [run for _, run in sorted(runs, key=lambda pair: pair[0], reverse=True)]
 
@@ -477,7 +490,7 @@ def _run(out: Console, settings, run: Run, runner: ModuleType, items: list[dict]
                           saved=run.out_file if rows else None))
     if left:
         out.print(f"[yellow]{left} of {len(items)} questions left.[/yellow] To go on, now or another day: press Enter, "
-                  "open Tests and pick continue (or type test continue).")
+                  "open Tests and pick resume (or type test resume).")
     return rows
 
 

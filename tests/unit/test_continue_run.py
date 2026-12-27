@@ -119,8 +119,8 @@ def test_the_providers_limit_stops_the_run_and_continue_finishes_it(evals, conso
     assert results(evals) == [["q1", "q2", "q3", "q4"]]  # the same file, nothing asked twice
     assert [a[0] for a in fake(evals).asked[3:]] == ["q3", "q4"]
     assert not list((evals / "results").glob("*.unfinished"))
-    repl.handle("test continue")
-    assert "No run is waiting" in out.getvalue()
+    repl.handle("test resume")
+    assert "nothing to resume" in out.getvalue()
 
 
 def test_ctrl_c_keeps_a_random_pick_for_later(evals, console, monkeypatch):
@@ -167,67 +167,125 @@ def test_it_goes_on_with_the_settings_it_started_with_and_leaves_yours_alone(eva
     assert (repl.settings.mode, repl.settings.budget) == ("plan", "large")
 
 
-def test_the_menu_takes_any_number_and_a_random_pick(evals, console):
-    repl, _ = console
-    m = open_tests(repl)
-    assert m.choices(m.rows[m.cursor])[m.sub] == "big"
-    for key in "170":
+def press(m: Menu, *keys: str) -> Menu:
+    for key in keys:
         m.press(key)
-    m.press("backspace")
-    assert m.count == 17 and "‹ 17 ›" in drawn(m) and m.open == "tests"
-    for key in ("up", "right"):
-        m.press(key)
-    assert "‹ random ›" in drawn(m)
-    for key in ("down", "enter"):
-        m.press(key)
+    return m
+
+
+def line(m: Menu, name: str) -> str:
+    return next(ln for ln in drawn(m).split("Tests", 1)[1].splitlines() if ln.lstrip(" ▸").startswith(name))
+
+
+def test_the_set_is_picked_first_then_how_many_which_ones_and_start(evals, console):
+    m = open_tests(console[0])
+    assert [ln.lstrip(" ▸").split("  ")[0] for ln in drawn(m).split("Tests", 1)[1].splitlines()[1:6]] == [
+        "test set", "how many", "which ones", "resume", "start"]
+    press(m, "4")  # no number before a set: how many depends on it
+    assert m.count is None and "Pick a test set first" in drawn(m)
+    press(m, "enter")
+    assert "30 questions" in drawn(m) and "4 questions" in drawn(m)
+    press(m, "enter")
+    assert "big" in line(m, "test set") and "‹ 30 ›" in line(m, "how many") and "all30_big" in line(m, "start")
+    press(m, "1", "7", "enter", "right", "down", "down")
+    assert "‹ 17 ›" in line(m, "how many") and "random" in line(m, "which ones") and "random17_big" in line(m, "start")
+    press(m, "enter")
     assert m.outcome == ("run", "big", 17, False, "random")
 
 
-def test_left_and_right_still_step_through_the_numbers(evals, console):
-    m = open_tests(console[0])
-    m.sub = 0
-    seen = []
-    for key in ("right",) * 5 + ("left",):
-        m.press(key)
-        seen.append(m.count)
-    assert seen == [1, 5, 10, 25, None, 25]
-    for key in ("7", "right"):
-        m.press(key)
-    assert m.count == 10  # from a typed 7, up to the next one
-    for key in ("0", "enter"):  # zero questions is not a number of questions
-        m.press(key)
-    assert m.count == 25 and not m.done
+@pytest.mark.parametrize(("typed", "count", "refused"), [
+    ("1", 1, False), ("12", 12, False), ("29", 29, False), ("30", None, False),  # None is all of them
+    ("0", None, True), ("-", None, True), ("31", None, True), ("999", None, True), ("50", None, True)])
+def test_how_many_takes_only_1_to_the_size_of_the_set(evals, console, typed, count, refused):
+    m = press(open_tests(console[0]), "enter", "enter", *typed)
+    assert m.count == count and ("type a number from 1 to 30." in drawn(m)) == refused
 
 
-def test_enter_after_typing_a_number_moves_on_to_the_sets(evals, console):
-    m = open_tests(console[0])
-    m.sub = 0
-    for key in ("8", "enter"):
-        m.press(key)
-    assert m.count == 8 and m.choices(m.rows[m.cursor])[m.sub] == "big"
+def test_a_refused_key_keeps_the_number_typed_so_far(evals, console):
+    m = press(open_tests(console[0]), "enter", "enter", "1", "-", "2")
+    assert m.count == 12
+    press(m, "backspace")
+    assert m.count == 1
+    press(m, "backspace")
+    assert m.count is None and m.open == "tests"
+    press(m, "left")
+    assert m.count == 29  # one less than all
+    press(m, "right", "right")
+    assert m.count is None
+    press(m, "1", "left")
+    assert m.count == 1  # never below 1
 
 
-def test_the_menu_offers_the_unfinished_run_first(evals, console):
+def test_a_number_the_next_set_does_not_have_becomes_all_of_it(evals, console):
+    m = press(open_tests(console[0]), "enter", "enter", "2", "0", "up", "enter", "down", "enter")
+    assert m.test_set == "tiny" and m.count is None and "all4_tiny" in line(m, "start")
+    press(m, "3", "up", "enter", "up", "enter")
+    assert m.test_set == "big" and m.count == 3
+
+
+def test_start_without_a_set_opens_the_sets_and_esc_goes_back_one_step(evals, console):
+    m = press(open_tests(console[0]), "up", "enter")
+    assert m.listing == "test set" and not m.done
+    press(m, "esc")
+    assert m.listing == "" and m.open == "tests"
+    press(m, "esc")
+    assert m.open is None and not m.done
+
+
+def test_resume_lists_the_runs_that_stopped_by_name(evals, console):
     repl, _ = console
+    m = press(open_tests(repl), "down", "down", "down", "enter")
+    assert "none" in line(m, "resume") and "nothing to resume" in drawn(m) and not m.listing
     fake(evals).trouble["q3"] = LIMIT
     repl.handle("test tiny")
+    fake(evals).trouble["q2"] = LIMIT
+    repl.handle("test big 5")
     m = open_tests(repl)
-    assert "tiny, 2 of 4 done" in drawn(m)
-    m.press("enter")
+    assert "2 stopped early" in line(m, "resume")
+    press(m, "up", "up", "enter")
+    assert "all4_tiny" in drawn(m) and "2 of 4 done" in drawn(m)
+    assert "first5_big" in drawn(m) and "1 of 5 done" in drawn(m)
+    m.at = [run.label for run in m.unfinished].index("all4_tiny")
+    press(m, "enter")
     assert m.outcome[0] == "continue"
     repl.continue_run(m.outcome[1])
-    assert results(evals) == [["q1", "q2", "q3", "q4"]] and "2 of 4 done" not in drawn(open_tests(repl))
+    assert ["q1", "q2", "q3", "q4"] in results(evals)
+    assert [run.label for run in suites.unfinished_runs()] == ["first5_big"]
 
 
 def test_x_takes_a_run_off_the_list_and_keeps_its_results(evals, console):
     repl, _ = console
     fake(evals).trouble["q3"] = LIMIT
     repl.handle("test tiny")
-    m = open_tests(repl)
-    m.press("x")
+    m = press(open_tests(repl), "x")  # only where the runs are listed
+    assert len(suites.unfinished_runs()) == 1
+    press(m, "up", "up", "enter", "x")
     assert suites.unfinished_runs() == [] and results(evals) == [["q1", "q2"]] and not m.done
-    m.press("x")  # on a set, x does nothing
-    assert m.open == "tests" and "big" in drawn(m)
+    assert m.listing == "" and "none" in line(m, "resume")
+
+
+@pytest.mark.parametrize("number", ["0", "-3", "31", "500"])
+def test_a_typed_number_out_of_range_is_refused_and_runs_nothing(evals, console, number):
+    repl, out = console
+    repl.handle(f"test big {number}")
+    assert "big has 30 questions: give a number from 1 to 30" in out.getvalue() and results(evals) == []
+
+
+@pytest.mark.parametrize("width", [70, 88, 150])
+def test_a_narrow_window_cuts_the_notes_and_nothing_else(evals, console, width):
+    m = press(open_tests(console[0]), "enter", "enter", "1", "7", "enter", "right", "down", "down")
+    out = io.StringIO()
+    Console(file=out, width=width).print(m.view())
+    lines = out.getvalue().splitlines()
+    assert any(ln.startswith("▸  start") and "random17_big" in ln for ln in lines)
+    assert any("‹ random ›" in ln for ln in lines) and all(len(ln) <= width for ln in lines)
+    assert len(lines) == len(drawn(m).splitlines())  # no note wraps onto a second line
+
+
+def test_run_names():
+    assert suites.run_label("simpleqa", 5, suites.FIRST, 20) == "first5_simpleqa"
+    assert suites.run_label("verified", 10, suites.RANDOM, 141) == "random10_verified"
+    assert suites.run_label("simpleqa", 20, suites.RANDOM, 20) == "all20_simpleqa"
 
 
 def test_a_broken_unfinished_file_is_passed_over(evals, console):
@@ -238,7 +296,7 @@ def test_a_broken_unfinished_file_is_passed_over(evals, console):
 
 
 @pytest.mark.parametrize(("line", "command"), [
-    ("test big 20 random", True), ("test continue", True), ("test big 20 Random", True),
+    ("test big 20 random", True), ("test continue", True), ("test resume", True), ("test big -5", True), ("test big 20 Random", True),
     ("test match 20 overs", False), ("test big random facts", False), ("test continue?", False)])
 def test_what_counts_as_the_command(line, command):
     assert (parse_command(line) is not None) == command
