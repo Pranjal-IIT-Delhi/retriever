@@ -7,8 +7,10 @@ their results. It is no other address: an engine that blocks this computer's add
 through SearXNG too. Probe of 2026-12-19 from a cloud container, 4 questions an engine: DuckDuckGo,
 Yandex and Mojeek answered (DuckDuckGo and Mojeek were blocked there through ddgs); Google, Brave,
 Qwant and Startpage were refused; Bing answered with unrelated pages (a months calendar for a wedding
-date), as it does through ddgs. On a home PC the same day (older48, all 8 asked) only Bing and Yandex
-answered all 48 searches, so they are the default (config.py, searxng_engines).
+date), as it does through ddgs. On a home PC (2026-12-27, about 30 searches) Yandex and DuckDuckGo gave
+the answer, DuckDuckGo until a CAPTCHA after several searches in a row, so they are the default (config.py,
+searxng_engines); Google, Brave and Qwant refused the first search. Left out of the list: Bing, whose
+results were unrelated to nearly every search (dictionary pages, adult sites), and Mojeek and Startpage, which SearXNG itself has switched off (they ask for a proof-of-work CAPTCHA).
 
 - install (setup, from the menu when SearXNG is ticked, after asking; never by a search): SearXNG's
   source from GitHub (its newest, as its engines' parsers are fixed there; it is
@@ -48,7 +50,15 @@ SOURCE_ZIP = "https://codeload.github.com/searxng/searxng/zip/refs/heads/master"
 START_WAIT = 60.0  # seconds for the server to answer /healthz: it loads every engine first
 INSTALL_SIZE = "about 120 MB"
 # the engines the menu offers; SearXNG's wikipedia engine is left out (the wikipedia provider covers it)
-SEARXNG_ENGINES = ("duckduckgo", "google", "brave", "bing", "mojeek", "yandex", "startpage", "qwant")
+SEARXNG_ENGINES = ("yandex", "duckduckgo", "google", "brave", "qwant")
+# How many of a question's two searches (as written, then its keywords) an engine is sent, and how many
+# it has in flight at once. Yandex takes both; the others block a computer that asks often, so they get
+# the question as written, one at a time.
+ENGINE_REQUESTS = {"yandex": 2}
+
+
+def engine_requests(name: str) -> int:
+    return ENGINE_REQUESTS.get(name, 1)
 
 
 def data_dir() -> Path:

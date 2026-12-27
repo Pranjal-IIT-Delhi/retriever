@@ -110,7 +110,7 @@ def test_ticked_providers_are_exactly_what_is_searched(clean_env, monkeypatch):
     assert s.search_fallback == ["wikipedia"] and s.paid_search is True and s.web_scraping == "auto"
     assert "RETRIEVER_SEARCH_PROVIDERS=" in saved()
     assert "wikipedia, searxng, exa, tavily" in row_line(m, "search with")
-    assert "bing, yandex" in row_line(m, "searxng")  # its row, just below search with
+    assert "yandex, duckduckgo" in row_line(m, "searxng")  # its row, just below search with
     labels = [ln[3:LABEL_END].strip() for ln in drawn(m).splitlines()]
     assert labels.index("searxng") == labels.index("search with") + 1
     m.press("enter")  # exa and tavily only: SearXNG off, nothing else asked
@@ -350,16 +350,17 @@ def test_the_searxng_row_ticks_the_engines_searxng_asks(clean_env):
     go_to(m, "searxng_engines")
     m.press("enter")
     view = drawn(m)
-    assert "[x] bing" in view and "[ ] duckduckgo" in view and "48 of 48" in view
+    assert "[x] yandex" in view and "[x] duckduckgo" in view and "[ ] brave" in view and "48 of 48" in view
+    assert not any(gone in view for gone in ("bing", "mojeek", "startpage"))
     names = m.choices(m.rows[m.cursor])
     for _ in range(names.index("duckduckgo")):
         m.press("down")
-    m.press("space")  # duckduckgo on
-    for _ in range(names.index("bing") - names.index("duckduckgo")):
+    m.press("space")  # duckduckgo off
+    for _ in range(names.index("brave") - names.index("duckduckgo")):
         m.press("down")
-    m.press("space")  # bing off
+    m.press("space")  # brave on
     m.press("enter")
-    assert repl.settings.searxng_engines == ["duckduckgo", "yandex"]
+    assert repl.settings.searxng_engines == ["yandex", "brave"]
     assert make()[0].settings.searxng_engines == repl.settings.searxng_engines
 
 

@@ -130,6 +130,7 @@ def keyword_queries(ctx: RunContext, question: str) -> list[str]:
     the search APIs, which charge a search, find it with the question alone almost every time."""
     mode = ctx.settings.keyword_query
     extra = code_queries(question) if mode != "off" else []
+    ctx.extras.setdefault("keyword_searches", set()).update(query_key(q) for q in extra)
     if extra and mode == "scraping":
         ctx.extras.setdefault("scraping_only_queries", set()).update(query_key(q) for q in extra)
     return extra

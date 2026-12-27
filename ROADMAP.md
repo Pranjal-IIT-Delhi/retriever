@@ -179,9 +179,9 @@ Known limit: a made-up subject that shares a real name ("Westlandia") passes the
 choose it. Per sub-question:
 
 1. **Search.** The question as written goes once to every provider ticked in the menu's `search
-   with`: Wikipedia's API always; a local SearXNG (free, Bing and Yandex, moderate safe search);
-   Brave, Exa, Tavily and Jina with their keys. The free engines also get the code-made keyword
-   query. A search is sent once per provider and words, and shared. ddgs is deprecated.
+   with`: Wikipedia's API always; a local SearXNG (free, Yandex and DuckDuckGo, moderate safe search);
+   Brave, Exa, Tavily and Jina with their keys. Yandex also gets the code-made keyword query
+   (the other SearXNG engines take one search a question). A search is sent once per provider and words, and shared. ddgs is deprecated.
 2. **Pages.** Up to 12 candidates, ranked by MS MARCO MiniLM-L6 on title and snippet, read many at
    once. Reading stops at 5 good pages (or after 10 s with one in), then waits up to 2 s more for
    better-ranked pages already downloaded and being turned into text; downloads are not waited for.
@@ -194,7 +194,8 @@ choose it. Per sub-question:
 |---|---|
 | Keyword query to the free engines only | 172 held-out questions (Yandex): a page with the answer in the top 10 for 8 the question alone missed, 1 the other way (p = 0.04) |
 | SearXNG as the free search, ddgs deprecated | Container, older48: top 3 41 and 41 against 38 and 38 for Yandex through ddgs |
-| SearXNG engines Bing and Yandex | PC, older48, all 8 asked: only these two answered 48 of 48; top 3 42 with the two (6dd43750) against 37 with all 8 (7e1d2500) |
+| SearXNG engines Bing and Yandex | PC, older48, all 8 asked: only these two answered 48 of 48; top 3 42 with the two (6dd43750) against 37 with all 8 (7e1d2500). Replaced 2026-12-27: next row |
+| SearXNG engines Yandex (2 searches a question) and DuckDuckGo (1, one at a time); Bing dropped | PC, about 30 searches: the answer in the results for 4 of 5 (Yandex), 6 of 6 before a CAPTCHA (DuckDuckGo), 0 of 8 questions (Bing: dictionary pages, adult sites); Google, Brave and Qwant refused the first. Not yet measured on a question set |
 | Safe search moderate | Adult sites among the candidates of 4 of 48 questions (6dd43750) |
 | Rank-order wait, 2 s | Container A/B, older48, two pairs: top 3 42 to 44 and 40 to 42, median +0.25 s. PC (7e63e25d): 2 questions answered only by pages it waited for; read median 2.05 to 2.9 s |
 | MiniLM-L6, titles and headings, reference lists below place 3 | passage_bench, 350 questions: CRAG answer at place 1 50% to 60% (34 better, 14 worse, p = 0.006), in the 8 83% to 88%; Wikipedia top 3 77.6% to 82.2% |

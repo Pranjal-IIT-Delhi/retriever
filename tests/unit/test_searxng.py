@@ -25,8 +25,8 @@ def test_its_settings_ask_only_the_ticked_engines_answer_json_and_listen_only_he
 
 
 def test_the_engines_are_the_known_ones_in_the_menus_order(settings):
-    settings.searxng_engines = ["Yandex", "nosuch", "duckduckgo", "yandex"]
-    assert searxng.engines_of(settings) == ["duckduckgo", "yandex"]
+    settings.searxng_engines = ["DuckDuckGo", "nosuch", "bing", "yandex", "duckduckgo"]  # bing: saved before it was dropped
+    assert searxng.engines_of(settings) == ["yandex", "duckduckgo"]
 
 
 def test_it_lives_in_the_local_data_folder_not_the_roaming_profile(monkeypatch, tmp_path, settings):
@@ -97,7 +97,7 @@ def test_the_server_starts_once_restarts_for_new_engines_and_a_failure_is_not_re
     assert local.url(settings) == local.url(settings) == "http://127.0.0.1:9001"
     settings.searxng_engines = ["duckduckgo"]
     assert local.url(settings) == "http://127.0.0.1:9002" and started == [searxng.engines_of(settings.model_copy(
-        update={"searxng_engines": ["bing", "yandex"]})), ["duckduckgo"]]
+        update={"searxng_engines": ["yandex", "duckduckgo"]})), ["duckduckgo"]]
     local.stop()
 
     broken = searxng.LocalSearxng()
@@ -136,7 +136,7 @@ async def test_a_local_searxng_search_records_each_engine_for_the_report(monkeyp
     from retriever.suites import engine_counts
 
     settings.searxng_local, settings.search_providers = True, ["searxng"]
-    settings.searxng_engines = ["duckduckgo", "google", "brave", "mojeek", "yandex", "qwant"]
+    settings.searxng_engines = ["duckduckgo", "google", "brave", "yandex", "qwant"]
     assert search.enabled_providers(settings) == ["searxng"]
     monkeypatch.setattr(searxng.local, "url", lambda s: "http://127.0.0.1:9123")
     monkeypatch.setattr(searxng, "installed", lambda folder: True)
@@ -145,15 +145,94 @@ async def test_a_local_searxng_search_records_each_engine_for_the_report(monkeyp
         route = respx.get("http://127.0.0.1:9123/search").mock(return_value=httpx.Response(200, json=ANSWER))
         hits = await search.web_search(ctx, "When was the Eiffel Tower completed?")
     params = route.calls[0].request.url.params
-    assert params["format"] == "json" and params["engines"] == "duckduckgo,google,brave,mojeek,yandex,qwant"
+    assert params["format"] == "json" and params["engines"] == "yandex,duckduckgo,google,brave,qwant"
     assert [h.url for h in hits] == ["https://en.wikipedia.org/wiki/Eiffel_Tower", "https://www.toureiffel.paris/en"]
     counts = engine_counts([{"timings": ctx.stats.timings}])
     assert counts["searxng/duckduckgo"]["results"] == 1 and counts["searxng/yandex"]["results"] == 1
-    assert counts["searxng/mojeek"]["empty"] == 1
     assert dict(counts["searxng/google"]["failed"]) == {"Suspended: access denied": 1}
     assert counts["searxng/brave"]["results"] == 1  # it answered, though its link is dropped
     assert dict(counts["searxng/qwant"]["failed"]) == {"too many requests": 1}
     assert counts["searxng"]["results"] == 1  # SearXNG itself answered
+
+
+async def rounds_searches(monkeypatch, settings, questions, engines):
+    """What the local SearXNG is asked for `questions` searched together, as (engines, query), and the
+    most searches each engine had in flight at once."""
+    import asyncio
+    from collections import Counter
+
+    from retriever import rounds, search
+
+    settings.searxng_local, settings.search_providers, settings.search_fallback = True, ["searxng"], []
+    settings.searxng_engines = engines
+    monkeypatch.setattr(searxng.local, "url", lambda s: "http://127.0.0.1:9123")
+    monkeypatch.setattr(searxng, "installed", lambda folder: True)
+    ctx = RunContext(settings=settings, question=questions[0])
+    asked, flying, most = [], Counter(), Counter()
+
+    async def answer(request):
+        names = request.url.params["engines"].split(",")
+        asked.append((request.url.params["engines"], request.url.params["q"]))
+        flying.update(names)
+        for name in names:
+            most[name] = max(most[name], flying[name])
+        await asyncio.sleep(0.02)
+        flying.subtract(names)
+        return httpx.Response(200, json={"results": [
+            {"title": "t", "url": "https://a.example/x", "content": "c", "engines": names}]})
+
+    with respx.mock:
+        respx.get("http://127.0.0.1:9123/search").mock(side_effect=answer)
+        await asyncio.wait_for(asyncio.gather(*(
+            search.web_search(ctx, q) for question in questions
+            for q in (question, *rounds.keyword_queries(ctx, question)))), 5)
+    return asked, dict(most), ctx
+
+
+@pytest.mark.asyncio
+async def test_yandex_gets_both_searches_of_a_question_and_the_others_one(monkeypatch, settings):
+    from retriever.suites import engine_counts
+
+    question = "When was the Eiffel Tower completed?"
+    asked, most, ctx = await rounds_searches(monkeypatch, settings, [question],
+                                             ["yandex", "duckduckgo", "google", "brave", "qwant"])
+    assert sorted(asked) == [("yandex", "Eiffel Tower completed"), ("yandex,duckduckgo,google,brave,qwant", question)]
+    assert most == {"yandex": 2, "duckduckgo": 1, "google": 1, "brave": 1, "qwant": 1}
+    counts = engine_counts([{"timings": ctx.stats.timings}])
+    assert counts["searxng/yandex"]["searches"] == 2 and counts["searxng/duckduckgo"]["searches"] == 1
+
+
+@pytest.mark.asyncio
+async def test_follow_ups_searched_together_keep_to_each_engines_limit(monkeypatch, settings):
+    questions = ["When was the Eiffel Tower completed?", "Who designed the Sydney Opera House?",
+                 "What is the capital of Bhutan?"]
+    asked, most, _ = await rounds_searches(monkeypatch, settings, questions, ["yandex", "duckduckgo"])
+    assert most == {"yandex": 2, "duckduckgo": 1}
+    assert sum("duckduckgo" in engines for engines, _ in asked) == 3 and len(asked) == 6
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("mode", ["scraping", "all"])
+async def test_without_yandex_the_keyword_search_is_not_sent(monkeypatch, settings, mode):
+    settings.keyword_query = mode
+    question = "When was the Eiffel Tower completed?"
+    asked, _, _ = await rounds_searches(monkeypatch, settings, [question], ["duckduckgo"])
+    assert asked == [("duckduckgo", question)]
+
+
+@pytest.mark.asyncio
+async def test_a_server_of_your_own_picks_its_engines(monkeypatch, settings):
+    from retriever import rounds, search
+
+    settings.searxng_url, settings.search_providers = "http://searx.example", ["searxng"]
+    ctx = RunContext(settings=settings, question="q")
+    ctx.http = httpx.AsyncClient()
+    question = "When was the Eiffel Tower completed?"
+    with respx.mock:
+        route = respx.get("http://searx.example/search").mock(return_value=httpx.Response(200, json=ANSWER))
+        for q in (question, *rounds.keyword_queries(ctx, question)):
+            await search.web_search(ctx, q)
+    assert len(route.calls) == 2 and all("engines" not in c.request.url.params for c in route.calls)
 
 
 @pytest.mark.asyncio

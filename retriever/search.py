@@ -20,6 +20,7 @@ everywhere, the fallback included.
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import logging
 import random
 import re
@@ -222,6 +223,7 @@ async def _searxng(ctx: RunContext, query: str, limit: int) -> list[SearchHit]:
     empty one, so it is asked again after a short wait. Each engine's answer is recorded on its own
     (searxng/<engine>) for the run's report."""
     s = ctx.settings
+    asked = searxng_engines_for(ctx, query)
     if s.searxng_url:
         base, http, own = s.searxng_url.rstrip("/"), ctx.http, None
     else:
@@ -235,11 +237,11 @@ async def _searxng(ctx: RunContext, query: str, limit: int) -> list[SearchHit]:
         base = await asyncio.to_thread(local.url, s)
         http = own = httpx.AsyncClient(trust_env=False)  # this computer: never through a proxy
     try:
-        data = await _searxng_ask(ctx, http, base, query, own is not None)
+        data = await _searxng_ask(ctx, http, base, query, asked)
     finally:
         if own is not None:
             await own.aclose()
-    record_searxng_engines(ctx, query, data)
+    record_searxng_engines(ctx, query, data, asked)
     for corrected in data.get("corrections") or []:
         record_correction(ctx, query, str(corrected))
         break
@@ -250,16 +252,44 @@ async def _searxng(ctx: RunContext, query: str, limit: int) -> list[SearchHit]:
     ]
 
 
-def record_searxng_engines(ctx: RunContext, query: str, data: dict) -> None:
+def searxng_engines_for(ctx: RunContext, query: str) -> list[str]:
+    """The local SearXNG's engines this query is sent to: a question's keyword search goes only to the
+    engines that take two searches a question (searxng.ENGINE_REQUESTS). None for a server of the
+    user's: its own settings pick them."""
+    from .searxng import engine_requests, engines_of
+
+    if ctx.settings.searxng_url:
+        return []
+    second = query_key(query) in ctx.extras.get("keyword_searches", ())
+    return [e for e in engines_of(ctx.settings) if not second or engine_requests(e) > 1]
+
+
+@contextlib.asynccontextmanager
+async def _engine_turns(ctx: RunContext, engines: list[str]):
+    """Wait until each of these engines has fewer searches in flight than it takes at once. Always taken
+    in the list's one order, so two searches never wait for each other."""
+    from .searxng import engine_requests
+
+    gates = ctx.extras.setdefault("searxng_gates", {})
+    held = []
+    try:
+        for name in engines:
+            gate = gates.setdefault(name, asyncio.Semaphore(engine_requests(name)))
+            await gate.acquire()
+            held.append(gate)
+        yield
+    finally:
+        for gate in held:
+            gate.release()
+
+
+def record_searxng_engines(ctx: RunContext, query: str, data: dict, asked: list[str]) -> None:
     """One search_engine step per SearXNG engine that answered or failed: results, empty, or why it
     failed ("Suspended: access denied" counts with "access denied")."""
     from collections import Counter
 
     found = Counter(e for r in data.get("results", []) for e in (r.get("engines") or [r.get("engine")]) if e)
     failed = {str(e[0]): str(e[1]) for e in data.get("unresponsive_engines") or [] if len(e) >= 2}
-    from .searxng import engines_of
-
-    asked = engines_of(ctx.settings) if not ctx.settings.searxng_url else []
     for name in dict.fromkeys([*asked, *found, *failed]):
         with ctx.timed("search_engine", provider="searxng", engine=f"searxng/{name}", query=query) as t:
             if name in failed:
@@ -269,15 +299,14 @@ def record_searxng_engines(ctx: RunContext, query: str, data: dict) -> None:
                 t["outcome"], t["results"] = ("results" if found[name] else "empty"), found[name]
 
 
-async def _searxng_ask(ctx: RunContext, http, base: str, query: str, ours: bool) -> dict:
+async def _searxng_ask(ctx: RunContext, http, base: str, query: str, engines: list[str]) -> dict:
     s = ctx.settings
     params = {"q": query, "format": "json", "safesearch": str(s.searxng_safesearch)}
-    if ours:  # SearXNG ships some engines switched off (Yandex, Mojeek): naming them asks them anyway
-        from .searxng import engines_of
-
-        params["engines"] = ",".join(engines_of(s))
+    if engines:  # SearXNG ships some engines switched off (Yandex, Qwant): naming them asks them anyway
+        params["engines"] = ",".join(engines)
     for attempt in range(SEARXNG_RETRIES + 1):
-        resp = await http.get(base + "/search", params=params, timeout=s.search_timeout)
+        async with _engine_turns(ctx, engines):
+            resp = await http.get(base + "/search", params=params, timeout=s.search_timeout)
         if resp.status_code == 403:
             raise RuntimeError("SearXNG refused JSON output: enable `json` under search.formats in its settings.yml")
         resp.raise_for_status()
@@ -683,8 +712,10 @@ async def web_search(ctx: RunContext, query: str, limit: int | None = None) -> l
     names = primary_providers(ctx)
     if key in ctx.extras.get("scraping_only_queries", ()):
         names = [n for n in names if n in SCRAPING_PROVIDERS]  # keyword_query=scraping: the free engines only
-        if not names:
-            return []
+    if key in ctx.extras.get("keyword_searches", ()) and not s.searxng_url and not searxng_engines_for(ctx, query):
+        names = [n for n in names if n != "searxng"]  # every engine ticked takes the question alone
+    if not names:
+        return []
     if (note := scraping_note(s)) and not ctx.extras.get("scraping_note_said"):
         ctx.extras["scraping_note_said"] = True
         ctx.emit("warning", note)

@@ -94,11 +94,12 @@ PROVIDER_CHOICES = ("wikipedia", "searxng", *API_KEYS)
 PROVIDER_ORDER = ("brave", "searxng", "exa", "tavily", "jina", "wikipedia")
 INSTALL_LINE = "About 120 MB, in its own environment, with uv; it then starts with each session."
 SEARXNG_NOTE = "free: SearXNG on this computer, asking the engines in the row below"
-SEARXNG_ENGINE_NOTES = {  # PC run of 2026-12-19 through SearXNG, older48 (48 searches an engine)
-    "bing": "answered 48 of 48 on a home PC", "yandex": "answered 48 of 48 on a home PC",
-    "duckduckgo": "a CAPTCHA 45 times of 48 there", "brave": "too many requests 38 times of 48 there",
-    "google": "refused there (access denied)", "qwant": "refused there (access denied)",
-    "mojeek": "no results there", "startpage": "no results there"}
+SEARXNG_ENGINE_NOTES = {  # PC runs of 2026-12-19 (48 searches an engine) and 2026-12-27, through SearXNG
+    "yandex": "2 searches a question; answered 48 of 48 on a home PC",
+    "duckduckgo": "1 a question; works, then a CAPTCHA after many in a row",
+    "google": "1 a question; refused there (access denied)",
+    "brave": "1 a question; too many requests after about 7 there",
+    "qwant": "1 a question; refused there (access denied)"}
 ADD_FILES = "add files or folders"
 FALLBACK_UNSET = "no fallback model set in .env (see .env.example)"
 CORES_HINT = ("logical CPUs, which can be more than the physical cores; each worker uses about 100 MB of "
