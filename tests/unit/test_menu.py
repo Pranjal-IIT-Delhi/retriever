@@ -409,3 +409,39 @@ def test_a_failed_install_leaves_searxng_off(clean_env, monkeypatch):
     assert not repl.install_searxng({"searxng", "yandex"})
     assert not repl.settings.searxng_local and saved() == ""
     assert "SearXNG was not installed: uv failed (exit 2)" in out.getvalue() and "install.log" in out.getvalue()
+
+
+def test_the_human_checks_row_picks_what_to_do_and_its_limits_never_go_under_their_least(clean_env):
+    repl, _ = make()
+    assert "engine_check" not in [r.key for r in Menu(repl).rows]  # no SearXNG: nothing can ask for a check
+    repl.keep({"searxng_local": True, "search_providers": ["searxng", "wikipedia"]})
+    m = Menu(repl)
+    go_to(m, "engine_check")
+    assert "rest the engine" in row_line(m, "human checks")
+    m.press("enter")
+    view = drawn(m)
+    assert "● rest the engine" in view and "○ let me solve it" in view
+    assert all(text in view for text in ("most in a run", "most in 2 runs", "most in 5 runs", "‹ 2 ›", "‹ 3 ›"))
+
+    def limits():
+        s = repl.settings
+        return s.checks_per_run, s.checks_per_2_runs, s.checks_per_5_runs
+
+    for _ in range(2):
+        m.press("down")
+    m.press("left")
+    assert limits() == (2, 2, 3) and "2 is the least" in drawn(m)
+    m.press("right")
+    assert limits() == (3, 3, 3)  # two runs in a row allow what one does
+    m.press("left")
+    assert limits() == (2, 3, 3)
+    m.press("down")
+    m.press("down")
+    for key in ("right", "left", "left"):
+        m.press(key)
+    assert limits() == (2, 3, 3) and "3 is the least" in drawn(m)
+    assert make()[0].settings.checks_per_2_runs == 3  # kept for the next session
+    for _ in range(3):
+        m.press("up")
+    m.press("enter")
+    assert repl.settings.engine_check == "solve" and "at most 2 in a run, 3 in 2, 3 in 5 in a row" in row_line(m, "human checks")

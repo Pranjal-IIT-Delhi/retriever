@@ -33,6 +33,7 @@ from urllib.parse import urlsplit
 
 import httpx
 
+from . import checks
 from .config import Settings, load_settings
 from .context import BudgetExceeded, EventHandler, RunContext
 from .conversation import Conversation, Decision, decide, rank_facts
@@ -116,6 +117,8 @@ class ResearchPipeline:
         from .searxng import warm
 
         warm(self.settings)  # the local SearXNG, if ticked and not up yet, starts while the run begins
+        if self.settings.engine_check == "solve":
+            checks.begin_run()
         started = time.monotonic()
         ctx = RunContext(settings=self.settings, question=question.strip(), on_event=self.on_event)
         typed = ctx.question

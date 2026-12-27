@@ -25,10 +25,12 @@ import logging
 import random
 import re
 import threading
+import time
 from urllib.parse import quote, urlsplit
 
 import httpx
 
+from . import browser_search, checks
 from .config import Settings
 from .context import RunContext, domain_of
 from .cross_encoder import load_cross_encoder
@@ -224,6 +226,82 @@ async def _searxng(ctx: RunContext, query: str, limit: int) -> list[SearchHit]:
     (searxng/<engine>) for the run's report."""
     s = ctx.settings
     asked = searxng_engines_for(ctx, query)
+    windowed = [e for e in asked if s.engine_check == "solve" and e in browser_search.leads]
+    if windowed:  # their checks were solved in the browser window: searched there from then on
+        asked = [e for e in asked if e not in windowed]
+        lists = await asyncio.gather(_searxng_server(ctx, query, limit, asked) if asked else _no_hits(),
+                                     *(_in_window(ctx, e, query, limit) for e in windowed), return_exceptions=True)
+        if isinstance(lists[0], Exception) and not any(lists[1:]):
+            raise lists[0]
+        return interleave([found for found in lists if isinstance(found, list)])[:limit]
+    return await _searxng_server(ctx, query, limit, asked)
+
+
+async def _no_hits() -> list[SearchHit]:
+    return []
+
+
+def interleave(lists: list[list[SearchHit]]) -> list[SearchHit]:
+    """Each list's first hit, then each one's second, and so on; a page once."""
+    hits: dict[str, SearchHit] = {}
+    for at in range(max(map(len, lists), default=0)):
+        for found in lists:
+            if at < len(found):
+                hits.setdefault(normalize_url(found[at].url), found[at])
+    return list(hits.values())
+
+
+async def _in_window(ctx: RunContext, engine: str, query: str, limit: int) -> list[SearchHit]:
+    """Search this engine in the browser window (browser_search.py), where the person solves its check if
+    it asks for one; no hits, and the engine rests, when that does not work out."""
+    s = ctx.settings
+
+    def tell() -> None:
+        ctx.emit("warning", f"{engine} asks for a human check: solve it in the browser window ({s.check_wait:.0f} s; "
+                            f"{checks.checks_left(s)} more allowed in this run)")
+
+    with ctx.timed("search_engine", provider="searxng", engine=f"browser/{engine}", query=query) as t:
+        try:
+            hits = await browser_search.search(engine, query, limit, may_show=lambda: checks.take_check(s), tell=tell,
+                                               wait=s.check_wait)
+        except Exception as exc:
+            browser_search.leads.discard(engine)
+            why = str(exc) if isinstance(exc, browser_search.CheckNotSolved) else f"{type(exc).__name__}: {exc}"
+            t["outcome"], t["error"] = "check not solved", why[:200]
+            # nobody there to solve it: an hour. Past the limits: shorter, as a next run may show one again
+            limited = isinstance(exc, browser_search.ChecksUsedUp)
+            checks.rest(engine, checks.REST_AFTER_REFUSAL if limited else checks.REST_AFTER_CAPTCHA)
+            ctx.emit("warning", f"{engine} rests for {'3 minutes' if limited else 'an hour'}: {why.splitlines()[0]}")
+            return []
+        t["outcome"], t["results"] = ("results" if hits else "empty"), len(hits)
+        checks.wake(engine)
+        return hits
+
+
+async def _refused(ctx: RunContext, query: str, limit: int, data: dict, asked: list[str]) -> list[list[SearchHit]]:
+    """The engines that refused this search: solved in the window (engine_check=solve), else they rest."""
+    found = []
+    errors = {str(e[0]): str(e[1]) for e in data.get("unresponsive_engines") or [] if len(e) >= 2}
+    for name, error in errors.items():
+        if name not in asked:
+            continue
+        seconds = checks.refusal(error)
+        solve = ctx.settings.engine_check == "solve" and name in browser_search.ENGINES
+        if solve and not browser_search.available():
+            solve = False
+            if not ctx.extras.get("browser_extra_said"):
+                ctx.extras["browser_extra_said"] = True
+                ctx.emit("warning", browser_search.NEEDS_EXTRA)
+        if solve and (seconds or error.lower().startswith("suspended")):
+            found.append(await _in_window(ctx, name, query, limit))
+        elif seconds:
+            checks.rest(name, seconds)
+    return found
+
+
+async def _searxng_server(ctx: RunContext, query: str, limit: int, asked: list[str]) -> list[SearchHit]:
+    """The search through SearXNG itself, of the engines in `asked` (none named for a server of the user's)."""
+    s = ctx.settings
     if s.searxng_url:
         base, http, own = s.searxng_url.rstrip("/"), ctx.http, None
     else:
@@ -245,23 +323,32 @@ async def _searxng(ctx: RunContext, query: str, limit: int) -> list[SearchHit]:
     for corrected in data.get("corrections") or []:
         record_correction(ctx, query, str(corrected))
         break
-    return [
+    solved = await _refused(ctx, query, limit, data, asked) if own is not None else []
+    hits = [
         SearchHit(title=r.get("title") or "", url=r.get("url") or "", snippet=r.get("content") or "", provider="searxng")
         # a link with no site in it ("http:///go/v1/...", Brave's redirects) cannot be read
         for r in [r for r in data.get("results", []) if urlsplit(r.get("url") or "").netloc][:limit]
     ]
+    return interleave([hits, *solved])[:limit] if any(solved) else hits
 
 
 def searxng_engines_for(ctx: RunContext, query: str) -> list[str]:
     """The local SearXNG's engines this query is sent to: a question's keyword search goes only to the
-    engines that take two searches a question (searxng.ENGINE_REQUESTS). None for a server of the
-    user's: its own settings pick them."""
+    engines that take two searches a question (searxng.ENGINE_REQUESTS), and none to an engine that is
+    resting after a refusal (checks.py). None for a server of the user's: its own settings pick them."""
     from .searxng import engine_requests, engines_of
 
     if ctx.settings.searxng_url:
         return []
     second = query_key(query) in ctx.extras.get("keyword_searches", ())
-    return [e for e in engines_of(ctx.settings) if not second or engine_requests(e) > 1]
+    awake = []
+    for name in engines_of(ctx.settings):
+        if (until := checks.resting_until(name)) is None:
+            awake.append(name)
+        elif name not in (said := ctx.extras.setdefault("resting_said", set())):
+            said.add(name)
+            ctx.emit("stage", f"{name} is resting until {time.strftime('%H:%M', time.localtime(until))}: it refused searches")
+    return [e for e in awake if not second or engine_requests(e) > 1]
 
 
 @contextlib.asynccontextmanager
@@ -709,11 +796,13 @@ async def web_search(ctx: RunContext, query: str, limit: int | None = None) -> l
     # search_results_per_query, so a paid search costs what it did.
     cut = limit or max(s.search_results_per_query, s.page_candidates)
     limit = limit or s.search_results_per_query
+    from .searxng import engines_of
+
     names = primary_providers(ctx)
     if key in ctx.extras.get("scraping_only_queries", ()):
         names = [n for n in names if n in SCRAPING_PROVIDERS]  # keyword_query=scraping: the free engines only
-    if key in ctx.extras.get("keyword_searches", ()) and not s.searxng_url and not searxng_engines_for(ctx, query):
-        names = [n for n in names if n != "searxng"]  # every engine ticked takes the question alone
+    if "searxng" in names and not s.searxng_url and engines_of(s) and not searxng_engines_for(ctx, query):
+        names = [n for n in names if n != "searxng"]  # every engine ticked rests, or takes the question alone
     if not names:
         return []
     if (note := scraping_note(s)) and not ctx.extras.get("scraping_note_said"):

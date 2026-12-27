@@ -41,6 +41,12 @@ from retriever.context import RunContext
 from retriever.models import Document, SearchHit
 
 
+@pytest.fixture(autouse=True)
+def own_data_folder(monkeypatch, tmp_path_factory):
+    """Never the person's own data folder: resting engines and counted checks are written there."""
+    monkeypatch.setenv("RETRIEVER_DATA_DIR", str(tmp_path_factory.mktemp("data")))
+
+
 @pytest.fixture
 def settings() -> Settings:
     return Settings(

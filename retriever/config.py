@@ -311,6 +311,19 @@ class Settings(BaseSettings):
         "written, one at a time. One that blocks is suspended by SearXNG and does not stop the others. On a home "
         "PC (2026-12-27) Google, Brave and Qwant refused the first search. Bing is not offered: its results were "
         "unrelated to the search")
+    engine_check: Literal["rest", "solve"] = Field(
+        default="rest",
+        description="When an engine of the local SearXNG refuses or asks for a human check (a CAPTCHA). rest: it is "
+        "left alone for a while (3 minutes, an hour after a CAPTCHA), also across sessions. solve: a browser window "
+        "opens and you solve the check (google, duckduckgo; needs the `browser` extra), within the limits "
+        "below; the engine is then searched in that window. Google's terms do not allow automated searches: for "
+        "light personal use")
+    checks_per_run: int = Field(default=2, ge=2, le=50, description="Most checks shown to you in one run: a question, "
+                                "or a whole question set. The strictest of the three limits wins")
+    checks_per_2_runs: int = Field(default=2, ge=2, le=100, description="Most checks in 2 runs in a row")
+    checks_per_5_runs: int = Field(default=3, ge=3, le=250, description="Most checks in 5 runs in a row")
+    check_wait: float = Field(default=60.0, ge=15, le=600, description="Seconds a check waits for you; then the engine "
+                              "rests and the search goes on without it")
     searxng_dir: str = Field(default="", description="Folder of the local SearXNG; empty: retriever's data folder")
     searxng_safesearch: int = Field(
         default=1, ge=0, le=2,
