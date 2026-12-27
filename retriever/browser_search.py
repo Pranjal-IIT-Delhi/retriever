@@ -17,7 +17,7 @@ window; searches wait their turn there.
 from __future__ import annotations
 
 import asyncio
-import atexit
+import contextlib
 import logging
 import os
 import queue
@@ -107,6 +107,29 @@ def browsers() -> list[dict[str, Any]]:
     return found
 
 
+@contextlib.contextmanager
+def out_of_reach_of_ctrl_c():
+    """Programs started inside do not get the terminal's Ctrl+C: it goes to every program of the
+    terminal, and ended playwright's driver, and the window with it, when a question was stopped."""
+    if sys.platform == "win32":
+        import ctypes
+
+        ignore = ctypes.windll.kernel32.SetConsoleCtrlHandler  # what is started inherits it
+        ignore(None, True)
+        try:
+            yield
+        finally:
+            ignore(None, False)
+    else:
+        import signal
+
+        before = signal.pthread_sigmask(signal.SIG_BLOCK, {signal.SIGINT})  # this thread's, and what it starts
+        try:
+            yield
+        finally:
+            signal.pthread_sigmask(signal.SIG_SETMASK, before)
+
+
 class Window:
     """The browser window, used only from the worker thread."""
 
@@ -127,7 +150,8 @@ class Window:
 
         from .searxng import data_dir
 
-        self.playwright = sync_playwright().start()
+        with out_of_reach_of_ctrl_c():
+            self.playwright = sync_playwright().start()
         why = None
         for browser in browsers():
             try:
@@ -260,16 +284,10 @@ class Worker:
             except BaseException as exc:
                 done.set_exception(exc)
 
-    def close(self) -> None:
-        if self.thread is not None:
-            try:
-                self.later(self.window.close).result(timeout=5)
-            except Exception as exc:
-                logger.debug("the search browser did not close: %s", exc)
 
-
+# Nothing to do on exit: playwright's driver closes the browser, its profile saved, when we are gone.
+# Waiting for that here kept the terminal for 5 seconds.
 _worker = Worker()
-atexit.register(_worker.close)
 leads: set[str] = set()  # engines searched in the window for the rest of this session
 
 

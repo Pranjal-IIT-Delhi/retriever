@@ -57,7 +57,7 @@ import random
 import re
 import time
 from dataclasses import dataclass
-from typing import Protocol, TypeVar
+from typing import Any, Protocol, TypeVar, get_args
 from urllib.parse import urlsplit
 
 import openai
@@ -269,6 +269,25 @@ def extract_json(text: str) -> str:
     return cleaned[start : end + 1]
 
 
+def invented_fields(data: Any, schema: type[BaseModel], deep: bool = True) -> list[str]:
+    """Fields the schema does not have, where a reply also leaves out some it does have: the model named
+    them itself. With `deep`, in the objects inside it too. Not every server holds the model to a
+    json_schema: Groq with qwen3.8-27b wrote facts_list for facts, or answer.sections_list and no facts at
+    all (4 of 4 replies; with the schema in the prompt 0 of 3, 2026-12-27)."""
+    if not isinstance(data, dict):
+        return []
+    known = {name for field, info in schema.model_fields.items() for name in (field, info.alias) if name}
+    found = sorted(set(data) - known) if set(schema.model_fields) - set(data) else []
+    for field, info in schema.model_fields.items() if deep else ():
+        inner = next((a for a in (info.annotation, *get_args(info.annotation))
+                      if isinstance(a, type) and issubclass(a, BaseModel)), None)
+        if inner is not None:
+            value = data.get(field)
+            for item in value if isinstance(value, list) else [value]:
+                found += [f"{field}.{name}" for name in invented_fields(item, inner)]
+    return list(dict.fromkeys(found))
+
+
 class OpenAICompatibleLLM:
     def __init__(
         self,
@@ -357,13 +376,23 @@ class OpenAICompatibleLLM:
             raw, finish = "", None
             try:
                 raw, finish = await self._complete(ctx, prompt[0], prompt[1], schema, max_tokens, light)
-                return schema.model_validate_json(extract_json(raw))
+                reply = extract_json(raw)
+                own_names = invented_fields(json.loads(reply), schema, deep=self.mode == "json_schema")
+                if own_names:
+                    # its content would be dropped without a word: not one fact of a correct answer was read
+                    wrong = ValueError(f"unknown fields {own_names}: use exactly the names of the schema")
+                    if self.mode == "json_schema" and self._step_down(wrong):
+                        prompt = (system, user)  # the schema goes in the prompt from now on
+                        continue
+                    raise wrong
+                return schema.model_validate_json(reply)
             except (ValidationError, ValueError) as exc:
                 invalid_replies += 1
                 last_error = exc
                 logger.warning("invalid %s output (%s), retrying: %s", schema.__name__, finish, exc)
-                if finish == "length" or "{" not in raw:
-                    # Nothing usable to repair: ask again with the full prompt.
+                if finish == "length" or "{" not in raw or not re.search(r"\w", raw[raw.find("{"):]):
+                    # Nothing usable to repair ("{}" too: qwen3.8-27b, not shown the question again, filled it
+                    # with "No question provided"): ask again with the full prompt.
                     prompt = (system, user + _retry_note(schema, exc, truncated=finish == "length"))
                     if finish == "length":
                         max_tokens = int(max_tokens * 1.5)

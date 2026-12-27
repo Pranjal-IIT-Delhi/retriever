@@ -12,11 +12,12 @@ from retriever.llm import (
     RateLimited,
     extract_json,
     fixed_share,
+    invented_fields,
     parse_duration,
     reasoning_text,
     token_count,
 )
-from retriever.models import QueryRewrite, Review
+from retriever.models import FollowUpReply, QueryRewrite, Review, RoundSentenceReply
 
 
 @pytest.fixture(autouse=True)
@@ -215,6 +216,53 @@ async def test_server_without_json_schema_switches_to_json_object(ctx):
     assert completions.requests[2]["response_format"] == {"type": "json_object"}
     assert "JSON Schema" in completions.requests[2]["messages"][0]["content"]
     assert llm.mode == "json_object"
+
+
+@pytest.mark.asyncio
+async def test_fields_the_model_named_itself_are_not_dropped_without_a_word(ctx):
+    """Qwen on Groq wrote its facts under facts_list: a correct answer was read as one without facts."""
+    good = '{"facts": [{"id": "F1", "sentences": ["P1.1"]}], "answer": {"title": "t", "tldr": {"text": "2011", "claims": ["F1"]}}}'
+    llm, completions = make_llm(ctx.settings, [good.replace('"facts"', '"facts_list"'), good, good])
+    for _ in range(2):
+        out = await llm.structured(ctx, system="s", user="u", schema=RoundSentenceReply)
+        assert [f.id for f in out.facts] == ["F1"]
+    assert len(completions.requests) == 3  # asked again once, then the schema stays in the prompt
+    assert "JSON Schema" in completions.requests[1]["messages"][0]["content"]
+    assert completions.requests[1]["messages"][1]["content"] == "u"  # the whole question again, not a repair
+    assert completions.requests[2]["response_format"]["type"] == "json_object"
+
+
+@pytest.mark.asyncio
+async def test_in_json_mode_invented_fields_are_repaired(ctx):
+    ctx.settings.structured_output = "json_object"
+    llm, completions = make_llm(ctx.settings, ['{"queries": ["x"]}', '{"search_queries": ["x"]}'])
+    out = await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
+    assert out.search_queries == ["x"] and "queries" in completions.requests[1]["messages"][1]["content"]
+
+
+def test_a_field_too_many_in_a_complete_reply_is_no_reason_to_ask_again():
+    assert invented_fields({"search_queries": ["x"], "note": "y"}, QueryRewrite) == []
+    assert invented_fields({"queries": ["x"]}, QueryRewrite) == ["queries"]
+    fact = {"id": "F1", "sentences": ["P1.1"], "text": "complete, and one too many"}
+    assert invented_fields({"facts": [fact], "answer": {"title": "t", "tldr": {"text": "a"}}}, RoundSentenceReply) == []
+
+
+@pytest.mark.asyncio
+async def test_invented_fields_inside_the_answer_are_noticed_too(ctx):
+    """Another reply of Qwen's: no facts at all, and the answer's blocks under a name of its own."""
+    lost = '{"answer": {"title": "t", "tldr": {"text": "2011"}, "sections_list": []}}'
+    good = '{"facts": [{"id": "F1", "sentences": ["P1.1"]}], "answer": {"title": "t", "tldr": {"text": "2011", "claims": ["F1"]}}}'
+    llm, completions = make_llm(ctx.settings, [lost, good])
+    out = await llm.structured(ctx, system="s", user="u", schema=RoundSentenceReply)
+    assert [f.id for f in out.facts] == ["F1"] and len(completions.requests) == 2
+
+
+@pytest.mark.asyncio
+async def test_an_empty_reply_is_asked_again_with_the_question_not_repaired_without_it(ctx):
+    llm, completions = make_llm(ctx.settings, ["{}", '{"question": "x", "action": "search"}'])
+    out = await llm.structured(ctx, system="s", user="the question", schema=FollowUpReply)
+    assert out.question == "x"
+    assert "the question" in completions.requests[1]["messages"][1]["content"]
 
 
 def server_error(status: int, message: str):

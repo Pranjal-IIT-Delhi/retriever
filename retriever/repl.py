@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import asyncio
 import re
+import signal
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
@@ -784,6 +785,8 @@ def run(out: Console, session: dict[str, Any], run_question: Callable[[Settings,
         try:
             line = out.input("\n[bold green]›[/bold green] ")
         except (EOFError, KeyboardInterrupt):  # Ctrl+C on every system, Ctrl+D on Linux and macOS
+            if out.is_terminal:  # leaving already: another Ctrl+C would only print an error
+                signal.signal(signal.SIGINT, signal.SIG_IGN)
             out.print()  # the shell's prompt starts on a line of its own, not after "› ^C"
             break
         if not repl.handle(line):
