@@ -8,7 +8,8 @@ one, Esc closes them. A pick is saved to the config file at once, so there is no
   Wikipedia (always), SearXNG (free: a server on this computer, searxng.py; ticking it when it is
   not installed asks first, and yes installs it there and then with uv), and the search APIs whose
   key is set (brave, exa, tavily, jina). Nothing else is asked: free search through ddgs is
-  deprecated and left out.
+  deprecated and left out. Paid search (paid_search) follows the ticks: on with any of the search
+  APIs ticked, off with none.
 - searxng (just below search with, while SearXNG is ticked): the engines SearXNG asks.
 - model: mock (search only, no model call; the default with no model key set or model picked) and the
   models the model server lists for your key, each with its limits, to pick from.
@@ -617,14 +618,12 @@ class Menu:
 def provider_changes(s, ticked: set[str]) -> dict[str, Any]:
     """The settings for search with's ticks: exactly the ticked providers are asked, all at once,
     with Wikipedia always (free search through ddgs is deprecated and left out, the fallback too);
-    SearXNG is a server of our own unless searxng_url is set."""
+    SearXNG is a server of our own unless searxng_url is set. Paid search is on while a search API is
+    ticked and off with none, so no paid key is used then, the Jina Reader's for pages included."""
     sx, apis = "searxng" in ticked, [p for p in API_KEYS if p in ticked]
     providers = [p for p in PROVIDER_ORDER if p in apis or (p == "searxng" and sx) or p == "wikipedia"]
-    changes: dict[str, Any] = {"search_providers": providers, "search_fallback": ["wikipedia"],
-                               "web_scraping": "auto", "searxng_local": sx and not s.searxng_url}
-    if apis:
-        changes["paid_search"] = True
-    return changes
+    return {"search_providers": providers, "search_fallback": ["wikipedia"], "web_scraping": "auto",
+            "searxng_local": sx and not s.searxng_url, "paid_search": bool(apis)}
 
 
 def fetch_models(settings) -> tuple[str, list[tuple[str, str]] | None]:

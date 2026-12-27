@@ -130,12 +130,41 @@ def test_ticked_providers_are_exactly_what_is_searched(clean_env, monkeypatch):
         m.sub = names.index(name)
         m.press("space")
     m.press("enter")
-    assert repl.settings.search_providers == ["wikipedia"]
+    assert repl.settings.search_providers == ["wikipedia"] and repl.settings.paid_search is False
     assert "only Wikipedia" in row_line(m, "search with")
     assert "Only Wikipedia is searched: tick SearXNG (free) or a search API" in drawn(m)
     from retriever.search import scraping_note
 
     assert "Only Wikipedia is searched" in scraping_note(repl.settings)  # also said when a question runs
+
+
+def test_paid_search_follows_the_ticks(clean_env, monkeypatch):
+    monkeypatch.setenv("RETRIEVER_EXA_API_KEY", "exa-key")
+    monkeypatch.setenv("RETRIEVER_JINA_API_KEY", "jina-key")
+    monkeypatch.setattr(Menu, "searxng_installed", lambda self: True)
+    repl, _ = make()
+    m = Menu(repl)
+
+    def toggle(*names):
+        m.press("enter")
+        for name in names:
+            m.sub = m.choices(m.rows[m.cursor]).index(name)
+            m.press("space")
+        m.press("enter")
+        return m.searched(), repl.settings.paid_search
+
+    assert toggle("searxng") == (["wikipedia", "searxng", "exa", "jina"], True)  # free and paid together
+    assert toggle("exa") == (["wikipedia", "searxng", "jina"], True)  # one of them is enough
+    assert toggle("jina") == (["wikipedia", "searxng"], False)  # none left: free only
+    assert "RETRIEVER_PAID_SEARCH=false" in saved()
+    assert toggle() == (["wikipedia", "searxng"], False)  # opened and kept as it was
+    assert toggle("jina") == (["wikipedia", "searxng", "jina"], True)  # ticked again
+    assert "RETRIEVER_PAID_SEARCH=true" in saved()
+    repl.handle("paid off")  # typed: every search API shows unticked, and ticking one turns it on
+    m.press("enter")
+    assert m.ticked == {"wikipedia", "searxng"}
+    m.press("esc")
+    assert toggle("exa") == (["wikipedia", "searxng", "exa"], True)
 
 
 def test_the_model_row_lists_the_servers_models_with_their_limits(clean_env, monkeypatch):
