@@ -67,6 +67,7 @@ API_KEYS = {"brave": "brave_api_key", "exa": "exa_api_key", "tavily": "tavily_ap
 ROWS = [
     ("search with", "search_with", "providers"),
     ("searxng", "searxng_engines", "searxng"),  # shown while SearXNG is ticked in search with
+    ("human checks", "engine_check", "checks"),  # shown while the SearXNG on this computer is ticked
     ("model", "llm_model", "models"),
     ("model fallback", "model_fallback", "yesno"),
     ("mode", "mode", "setting"),
@@ -94,13 +95,19 @@ PROVIDER_CHOICES = ("wikipedia", "searxng", *API_KEYS)
 PROVIDER_ORDER = ("brave", "searxng", "exa", "tavily", "jina", "wikipedia")
 INSTALL_LINE = "About 120 MB, in its own environment, with uv; it then starts with each session."
 SEARXNG_NOTE = "free: SearXNG on this computer, asking the engines in the row below"
-SEARXNG_ENGINE_NOTES = {  # PC run of 2026-12-19 through SearXNG, older48 (48 searches an engine)
-    "bing": "answered 48 of 48 on a home PC", "yandex": "answered 48 of 48 on a home PC",
-    "duckduckgo": "a CAPTCHA 45 times of 48 there", "brave": "too many requests 38 times of 48 there",
-    "google": "refused there (access denied)", "qwant": "refused there (access denied)",
-    "mojeek": "no results there", "startpage": "no results there"}
+SEARXNG_ENGINE_NOTES = {  # PC runs of 2026-12-19 (48 searches an engine) and 2026-12-27, through SearXNG
+    "yandex": "2 searches a question; answered 48 of 48 on a home PC",
+    "duckduckgo": "1 a question; works, then a CAPTCHA after many in a row",
+    "google": "1 a question; refused there (access denied)",
+    "brave": "1 a question; too many requests after about 7 there",
+    "qwant": "1 a question; refused there (access denied)"}
 ADD_FILES = "add files or folders"
 FALLBACK_UNSET = "no fallback model set in .env (see .env.example)"
+# the open human checks row: what to do, then the three limits (checks.LIMITS)
+CHECK_CHOICES = ("rest", "solve")
+CHECK_LABELS = {"rest": "rest the engine", "solve": "let me solve it"}
+CHECK_NOTES = {"rest": "it is skipped for a while: 3 minutes, an hour after a CAPTCHA",
+               "solve": "a browser window opens for you (google, duckduckgo); light personal use"}
 CORES_HINT = ("logical CPUs, which can be more than the physical cores; each worker uses about 100 MB of "
               "memory")
 
@@ -174,7 +181,9 @@ class Menu:
     @property
     def rows(self) -> list[Row]:
         return [Row(kind, key, label) for label, key, kind in ROWS
-                if (kind != "searxng" or self.searxng_on()) and (key != "cross_check" or self.settings.sources != "web")]
+                if (kind != "searxng" or self.searxng_on())
+                and (kind != "checks" or (self.searxng_on() and not self.settings.searxng_url))
+                and (key != "cross_check" or self.settings.sources != "web")]
 
     def choices(self, row: Row) -> list[str]:
         if row.kind == "setting":
@@ -195,6 +204,10 @@ class Menu:
             from .searxng import SEARXNG_ENGINES
 
             return list(SEARXNG_ENGINES)
+        if row.kind == "checks":
+            from .checks import LIMITS
+
+            return [*CHECK_CHOICES, *(name for name, _ in LIMITS)]
         return []
 
     def searxng_on(self) -> bool:
@@ -260,7 +273,9 @@ class Menu:
             self.press_list(key) if self.listing else self.press_tests(key)
             return
         options = self.choices(row)
-        if key in ("esc", "ctrl-c", "backspace", "left"):
+        if row.kind == "checks" and self.sub >= len(CHECK_CHOICES) and key in ("left", "right", "enter", "space"):
+            self.change_limit(options[self.sub], key)
+        elif key in ("esc", "ctrl-c", "backspace", "left"):
             self.open = None
         elif key in ("up", "k"):
             self.sub = (self.sub - 1) % max(len(options), 1)
@@ -450,6 +465,9 @@ class Menu:
         if row.kind == "yesno":
             self.keep({row.key: options[self.sub] == "yes"})
             return
+        if row.kind == "checks":
+            self.choose_check(options[self.sub])
+            return
         if row.kind == "folders":
             if self.sub == 0:
                 self.outcome = ("browse",)  # the picker at the prompt, then the menu again
@@ -459,6 +477,31 @@ class Menu:
             self.sub = min(self.sub, len(self.choices(row)) - 1)
             return
         self.keep({row.key: edit.parse_value(row.key, options[self.sub])})
+
+    def choose_check(self, choice: str) -> None:
+        from . import browser_search, checks
+
+        if not self.keep({"engine_check": choice}) or choice != "solve":
+            return
+        for engine in browser_search.ENGINES:  # one that rests is what it was chosen for: ask it again
+            checks.wake(engine)
+        if not browser_search.available():
+            self.status.append((browser_search.NEEDS_EXTRA + ".", "yellow"))
+
+    def change_limit(self, name: str, key: str) -> None:
+        """Left and Right on a limit: one check less or more, never under its least (checks.LEAST)."""
+        from .checks import LEAST, with_limit
+
+        now = getattr(self.settings, name)
+        if key not in ("left", "right"):
+            self.status = [("← → change it.", "dim")]
+        elif key == "left" and now <= LEAST[name]:
+            self.status = [(f"{LEAST[name]} is the least: with fewer, solving checks makes no sense.", "yellow")]
+        else:
+            at = self.open
+            changed = with_limit(self.settings, name, now + (1 if key == "right" else -1))
+            self.keep({n: v for n, v in changed.items() if v != getattr(self.settings, n)})
+            self.open = at
 
     def keep_providers(self) -> None:
         self.keep(provider_changes(self.settings, self.ticked))
@@ -523,6 +566,11 @@ class Menu:
             if s.searxng_url:
                 return "your server", f"{s.searxng_url}: its own settings pick the engines"
             return ", ".join(self.searxng_engines()), "the engines SearXNG asks, all at once"
+        if row.kind == "checks":
+            if s.engine_check == "rest":
+                return CHECK_LABELS["rest"], "when an engine asks for a CAPTCHA, it is skipped for a while"
+            return CHECK_LABELS["solve"], (f"at most {s.checks_per_run} in a run, {s.checks_per_2_runs} in 2, "
+                                           f"{s.checks_per_5_runs} in 5 in a row")
         value = self.value(row.key)
         notes = NOTES.get(row.key, {})
         if row.key == "model_fallback" and not (s.fallback_llm_base_url and s.fallback_llm_model):
@@ -578,6 +626,16 @@ class Menu:
             for j, name in enumerate(options):
                 box = "[x]" if name in self.ticked else "[ ]"
                 lines.append(("", Text(f"{box} {name}", style=self._chosen(j)), SEARXNG_ENGINE_NOTES.get(name, "")))
+        elif row.kind == "checks":
+            from .checks import LEAST, LIMITS
+
+            for j, choice in enumerate(CHECK_CHOICES):
+                mark = "●" if choice == self.settings.engine_check else "○"
+                lines.append(("", Text(f"{mark} {CHECK_LABELS[choice]}", style=self._chosen(j)), CHECK_NOTES[choice]))
+            for j, (name, span) in enumerate(LIMITS, start=len(CHECK_CHOICES)):
+                of = "a run is one question, or one whole question set" if span == 1 else f"{span} runs in a row"
+                lines.append((Text("most in a run" if span == 1 else f"most in {span} runs", style=self._chosen(j)),
+                              Text(f"‹ {getattr(self.settings, name)} ›", style="cyan"), f"at least {LEAST[name]}; {of}"))
         elif row.kind == "folders":
             lines.append(("", Text(f"+ {ADD_FILES}", style=self._chosen(0) or "green"),
                           "a picker walks this computer's drives and folders"))
@@ -679,6 +737,8 @@ class Menu:
             }.get(self.listing, {HOW_MANY: "type a number, or ←→ · Enter next · Esc close",
                                  WHICH: "←→ change · Esc close", START: "Enter start · Esc close",
                                  }.get(TEST_LINES[self.sub], "Enter open · Esc close"))
+        if self.open == "engine_check":
+            return "  ↑↓ move · " + ("Enter choose and save" if self.sub < len(CHECK_CHOICES) else "←→ change") + " · Esc close"
         if self.open == "folders":
             return "  ↑↓ move · Enter add, or stop searching the one picked · Esc close"
         if self.open:

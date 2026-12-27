@@ -29,6 +29,7 @@ answer says so.
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import importlib.util
 import json
 import os
@@ -45,6 +46,7 @@ from rich.console import Console, Group
 from rich.table import Table
 from rich.text import Text
 
+from . import checks
 from .boxes import row_tokens, token_split
 
 # One outcome per question: (name, mark, style, what it means).
@@ -477,7 +479,9 @@ def _run(out: Console, settings, run: Run, runner: ModuleType, items: list[dict]
     done = {r.get("id") for r in rows}
     run.keep()
     try:
-        ended = asyncio.run(run_items(runner, [i for i in items if i["id"] not in done], settings, out, run.out_file, rows))
+        with checks.question_set() if settings.engine_check == "solve" else contextlib.nullcontext():
+            ended = asyncio.run(run_items(runner, [i for i in items if i["id"] not in done], settings, out,
+                                          run.out_file, rows))
         if not ended:
             out.print("[yellow]The model provider's limit is used up for now.[/yellow]")
     except KeyboardInterrupt:
