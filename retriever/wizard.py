@@ -14,7 +14,7 @@ from rich.prompt import Confirm, Prompt
 
 from .config import config_file
 from .endpoint import choose_model, detect_local_servers, is_chat_model, list_models
-from .fetch import browser_available
+from .fetch import browser_available, browser_works
 
 HOSTED = {
     "openrouter": ("OpenRouter", "https://openrouter.ai/api/v1"),
@@ -117,9 +117,10 @@ def _budget_step(current: dict[str, str]) -> dict[str, str | None]:
 
 
 def _browser_step() -> None:
-    if not browser_available():
+    if not browser_available() or asyncio.run(browser_works()):
         return
-    if Confirm.ask("\nThe browser extra is installed. Download the headless Chromium it needs (~150 MB)?", default=True):
+    if Confirm.ask("\nThe browser extra is installed, but no browser it can use. Download headless Chromium (~150 MB)?",
+                   default=True):
         subprocess.run([sys.executable, "-m", "playwright", "install", "--only-shell", "chromium"], check=False)
 
 

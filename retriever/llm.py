@@ -237,6 +237,20 @@ def retry_after(exc: openai.RateLimitError) -> float | None:
             return value
     return None
 
+
+_LIMIT_HIT = re.compile(r"\b(tokens|requests) per (day|hour|minute)\b[^:]*:\s*limit\s+(\d+),\s*used\s+(\d+)", re.IGNORECASE)
+
+
+def limit_hit(exc: Exception) -> str:
+    """Which limit a refusal names, as Groq words it: " (200,000 tokens a day, 199,663 used)"; "" when it
+    names none. A wait for the minute's limit is short; one for the day's comes back with every question."""
+    found = _LIMIT_HIT.search(str(exc))
+    if not found:
+        return ""
+    what, period, limit, used = found.groups()
+    return f" ({int(limit):,} {what.lower()} {'an' if period.lower() == 'hour' else 'a'} {period.lower()}, {int(used):,} used)"
+
+
 REPAIR_SYSTEM = """You fix JSON so that it is valid for a schema.
 Keep the content. Change only what the error requires. Reply with one JSON object only."""
 
@@ -832,14 +846,15 @@ class OpenAICompatibleLLM:
             except openai.RateLimitError as exc:
                 wait = retry_after(exc)
                 wait = min(60.0, 5.0 * 2**attempt) if wait is None else wait + random.uniform(0.2, 1.5)
-                limit = self.settings.llm_rate_limit_wait
+                limit, hit = self.settings.llm_rate_limit_wait, limit_hit(exc)
                 if waited + wait > limit:
                     raise RateLimited(
                         f"{LIMIT_REACHED} {wait:.0f}s wait, beyond the "
-                        f"{limit:.0f}s allowed (RETRIEVER_LLM_RATE_LIMIT_WAIT). A daily quota may be used up."
+                        f"{limit:.0f}s allowed (RETRIEVER_LLM_RATE_LIMIT_WAIT). "
+                        + (f"The limit reached:{hit}." if hit else "A daily quota may be used up.")
                     ) from exc
                 _RESUME_AT[self.server] = max(_RESUME_AT.get(self.server, 0.0), time.monotonic() + wait)
-                ctx.emit("warning", f"The model provider is rate-limiting; waiting {wait:.0f}s")
+                ctx.emit("warning", f"The model provider is rate-limiting{hit}; waiting {wait:.0f}s")
                 waited += wait
                 attempt += 1
         choice = response.choices[0]

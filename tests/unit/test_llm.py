@@ -462,6 +462,31 @@ async def test_rate_limit_longer_than_allowed_gives_up_clearly(ctx):
 
 
 @pytest.mark.asyncio
+async def test_a_wait_says_which_limit_was_reached(ctx, no_real_waiting):
+    """A wait of minutes for the day's limit looked like a slow one for the minute's (2026-12-27)."""
+    def refused(period, limit, used):
+        exc = rate_limited({"retry-after": "191"})
+        said = f"tokens per {period}: Limit {limit}, Used {used}, Requested 3409. Please try again in 3m11s."
+        exc.args = ("Error code: 429 - Rate limit reached for model `m` in organization `o` service tier "
+                    "`on_demand` on " + said,)
+        return exc
+
+    said = []
+    ctx.on_event = lambda kind, message: said.append(message)
+    llm, _ = make_llm(ctx.settings, [refused("day (TPD)", 200000, 199663), '{"search_queries": []}'])
+    await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
+    assert any("rate-limiting (200,000 tokens a day, 199,663 used); waiting 19" in m for m in said)
+    assert llm_module.limit_hit(refused("minute (TPM)", 8000, 7000)) == " (8,000 tokens a minute, 7,000 used)"
+    assert llm_module.limit_hit(rate_limited({})) == ""
+
+    llm_module._RESUME_AT.clear()
+    ctx.settings.llm_rate_limit_wait = 60
+    llm, _ = make_llm(ctx.settings, [refused("day (TPD)", 200000, 199663)])
+    with pytest.raises(RateLimited, match="200,000 tokens a day"):
+        await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
+
+
+@pytest.mark.asyncio
 async def test_rate_limit_pause_is_shared_by_parallel_calls(ctx, no_real_waiting):
     llm, _ = make_llm(ctx.settings, ['{"search_queries": []}'])
     llm_module._RESUME_AT[llm.server] = llm_module.time.monotonic() + 30

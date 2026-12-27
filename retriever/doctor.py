@@ -12,7 +12,7 @@ from pydantic import BaseModel
 from .config import Settings, config_file
 from .context import RunContext, wikimedia_user_agent
 from .endpoint import NoModelServer, resolve_endpoint
-from .fetch import browser_available, fetch_document
+from .fetch import browser_available, browser_works, fetch_document
 from .llm import OpenAICompatibleLLM
 from .search import PROVIDERS, enabled_providers, scraping_note
 
@@ -135,9 +135,18 @@ async def run_checks(settings: Settings) -> list[Check]:
     checks.append(Check("Support check (MiniCheck)", "info", "installed" if _installed("minicheck") else "not installed",
                         "" if _installed("minicheck") else "Optional: install with the `verify` extra"))
     checks.append(await _reranker_check(settings))
-    checks.append(Check("Browser for script-heavy pages", "info", "installed" if browser_available() else "not installed",
-                        "" if browser_available() else "Optional: install with the `browser` extra, then `retriever setup`"))
+    checks.append(await _browser_check())
     return checks
+
+
+async def _browser_check() -> Check:
+    """Started for real: playwright being installed says nothing about there being a browser it can use."""
+    name = "Browser for script-heavy pages"
+    if not browser_available():
+        return Check(name, "info", "not installed", "Optional: install with the `browser` extra")
+    if found := await browser_works():
+        return Check(name, "ok", found)
+    return Check(name, "warn", "none could be started", "Install Brave, Chrome or Edge, or run `retriever setup`")
 
 
 async def _reranker_check(settings) -> Check:

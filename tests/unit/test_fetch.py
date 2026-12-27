@@ -1,3 +1,5 @@
+import asyncio
+
 import httpx
 import pytest
 import respx
@@ -232,3 +234,92 @@ async def test_a_page_gets_one_second_try_and_none_when_the_setting_is_off(setti
         respx.get(other).mock(return_value=httpx.Response(200, html=IMPERVA))
         assert await tools.fetch(ctx, other) is None
         assert forget_failures(ctx) == []  # off: a failure stays a failure, as before
+
+
+def test_brave_is_the_only_browser_started_where_it_is_installed(monkeypatch):
+    from retriever import browser_search
+
+    monkeypatch.setattr(browser_search, "brave", lambda: "/apps/brave")
+    assert browser_search.browsers() == {"Brave": {"executable_path": "/apps/brave"}}
+    monkeypatch.setattr(browser_search, "brave", lambda: None)
+    assert list(browser_search.browsers()) == ["Chromium", "Chrome", "Edge"]
+
+
+class StandInBrowser:
+    def __init__(self):
+        self.closed = 0
+
+    async def close(self):
+        self.closed += 1
+
+    stop = close
+
+
+@pytest.fixture
+def stand_in(monkeypatch):
+    """A browser that takes a moment to start; what happened to each one asked for."""
+    from retriever import fetch
+
+    started = []
+
+    async def start(unneeded):
+        one = {"playwright": StandInBrowser(), "browser": StandInBrowser(), "ended early": False}
+        started.append(one)
+        try:
+            await asyncio.wait_for(unneeded.wait(), 0.05)
+        except TimeoutError:
+            return one["playwright"], one["browser"], "Brave"
+        one["ended early"] = True
+        raise fetch.NotNeeded
+
+    monkeypatch.setattr(fetch, "_start_browser", start)
+    return started
+
+
+@pytest.mark.asyncio
+async def test_a_browser_no_page_waits_for_any_longer_is_ended_while_it_starts(settings, stand_in):
+    """What had started was left running, and Python printed an error when retriever closed; left to
+    finish, it took seconds of the processor from picking the passages (2026-12-27)."""
+    from retriever import fetch
+
+    ctx = RunContext(settings=settings, question="q")
+    page = asyncio.ensure_future(fetch._browser(ctx))
+    await asyncio.sleep(0.01)
+    page.cancel()
+    with pytest.raises(asyncio.CancelledError):
+        await page
+    assert await fetch._browser(ctx) is stand_in[1]["browser"]  # a later page can still start one
+    await fetch.close_browser(ctx)
+    assert [one["ended early"] for one in stand_in] == [True, False]
+    assert stand_in[1]["browser"].closed == stand_in[1]["playwright"].closed == 1
+
+
+@pytest.mark.asyncio
+async def test_a_browser_another_page_waits_for_goes_on_starting(settings, stand_in):
+    from retriever import fetch
+
+    ctx = RunContext(settings=settings, question="q")
+    pages = [asyncio.ensure_future(fetch._browser(ctx)) for _ in range(2)]
+    await asyncio.sleep(0.01)
+    pages[0].cancel()
+    assert await pages[1] is stand_in[0]["browser"] and len(stand_in) == 1
+    await fetch.close_browser(ctx)
+    assert stand_in[0]["browser"].closed == 1
+
+
+@pytest.mark.asyncio
+async def test_a_browser_that_does_not_start_is_tried_once_a_run(settings, monkeypatch):
+    from retriever import fetch
+
+    starts = []
+
+    async def start(unneeded):
+        starts.append(1)
+        raise RuntimeError("no browser could be started")
+
+    monkeypatch.setattr(fetch, "_start_browser", start)
+    ctx = RunContext(settings=settings, question="q")
+    with pytest.raises(RuntimeError):
+        await fetch._browser(ctx)
+    assert await fetch._browser(ctx) is None and len(starts) == 1
+    await fetch.close_browser(ctx)
