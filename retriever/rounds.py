@@ -388,7 +388,8 @@ def _claim(quote: str, passage: Passage, doc: Document | None, unit: str) -> Ver
         return claim
     from .context import domain_of
 
-    return VerifiedClaim(claim=quote, quote=quote, url=passage.url, title=passage.title, domain=domain_of(passage.url),
+    return VerifiedClaim(claim=quote, quote=quote, url=passage.url, title=passage.title, dated=passage.dated,
+                         domain=domain_of(passage.url),
                          subquestion_id=unit, passage=passage.text)
 
 
@@ -431,7 +432,7 @@ def draft_text(draft: AnswerDraft | None) -> str:
 def facts_text(ctx: RunContext) -> str:
     if not ctx.claims:
         return NOTHING_YET
-    return "\n".join(f"{c.id} [{c.domain}]: “{c.quote}”" for c in ctx.claims.values())
+    return "\n".join(f"{c.id} [{'; '.join(x for x in (c.domain, c.dated) if x)}]: “{c.quote}”" for c in ctx.claims.values())
 
 
 def passages_text(passages: list[Passage], sentences: bool = False) -> str:

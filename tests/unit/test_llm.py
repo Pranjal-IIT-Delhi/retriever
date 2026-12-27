@@ -6,17 +6,19 @@ import openai
 import pytest
 
 from retriever import llm as llm_module
+from retriever.config import Settings
 from retriever.context import BudgetExceeded
 from retriever.llm import (
     OpenAICompatibleLLM,
     RateLimited,
     extract_json,
     fixed_share,
+    invented_fields,
     parse_duration,
     reasoning_text,
     token_count,
 )
-from retriever.models import QueryRewrite, Review
+from retriever.models import FollowUpReply, QueryRewrite, Review, RoundSentenceReply
 
 
 @pytest.fixture(autouse=True)
@@ -215,6 +217,53 @@ async def test_server_without_json_schema_switches_to_json_object(ctx):
     assert completions.requests[2]["response_format"] == {"type": "json_object"}
     assert "JSON Schema" in completions.requests[2]["messages"][0]["content"]
     assert llm.mode == "json_object"
+
+
+@pytest.mark.asyncio
+async def test_fields_the_model_named_itself_are_not_dropped_without_a_word(ctx):
+    """Qwen on Groq wrote its facts under facts_list: a correct answer was read as one without facts."""
+    good = '{"facts": [{"id": "F1", "sentences": ["P1.1"]}], "answer": {"title": "t", "tldr": {"text": "2011", "claims": ["F1"]}}}'
+    llm, completions = make_llm(ctx.settings, [good.replace('"facts"', '"facts_list"'), good, good])
+    for _ in range(2):
+        out = await llm.structured(ctx, system="s", user="u", schema=RoundSentenceReply)
+        assert [f.id for f in out.facts] == ["F1"]
+    assert len(completions.requests) == 3  # asked again once, then strict stays
+    assert completions.requests[1]["response_format"]["json_schema"]["strict"] is True
+    assert completions.requests[1]["messages"][1]["content"] == "u"  # the whole question again, not a repair
+    assert completions.requests[2]["response_format"]["json_schema"]["strict"] is True
+
+
+@pytest.mark.asyncio
+async def test_in_json_mode_invented_fields_are_repaired(ctx):
+    ctx.settings.structured_output = "json_object"
+    llm, completions = make_llm(ctx.settings, ['{"queries": ["x"]}', '{"search_queries": ["x"]}'])
+    out = await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
+    assert out.search_queries == ["x"] and "queries" in completions.requests[1]["messages"][1]["content"]
+
+
+def test_a_field_too_many_in_a_complete_reply_is_no_reason_to_ask_again():
+    assert invented_fields({"search_queries": ["x"], "note": "y"}, QueryRewrite) == []
+    assert invented_fields({"queries": ["x"]}, QueryRewrite) == ["queries"]
+    fact = {"id": "F1", "sentences": ["P1.1"], "text": "complete, and one too many"}
+    assert invented_fields({"facts": [fact], "answer": {"title": "t", "tldr": {"text": "a"}}}, RoundSentenceReply) == []
+
+
+@pytest.mark.asyncio
+async def test_invented_fields_inside_the_answer_are_noticed_too(ctx):
+    """Another reply of Qwen's: no facts at all, and the answer's blocks under a name of its own."""
+    lost = '{"answer": {"title": "t", "tldr": {"text": "2011"}, "sections_list": []}}'
+    good = '{"facts": [{"id": "F1", "sentences": ["P1.1"]}], "answer": {"title": "t", "tldr": {"text": "2011", "claims": ["F1"]}}}'
+    llm, completions = make_llm(ctx.settings, [lost, good])
+    out = await llm.structured(ctx, system="s", user="u", schema=RoundSentenceReply)
+    assert [f.id for f in out.facts] == ["F1"] and len(completions.requests) == 2
+
+
+@pytest.mark.asyncio
+async def test_an_empty_reply_is_asked_again_with_the_question_not_repaired_without_it(ctx):
+    llm, completions = make_llm(ctx.settings, ["{}", '{"question": "x", "action": "search"}'])
+    out = await llm.structured(ctx, system="s", user="the question", schema=FollowUpReply)
+    assert out.question == "x"
+    assert "the question" in completions.requests[1]["messages"][1]["content"]
 
 
 def server_error(status: int, message: str):
@@ -568,3 +617,204 @@ async def test_the_pipeline_tells_the_model_client_how_the_server_was_found(sett
     research = pipeline_module.ResearchPipeline(settings)
     await research.ensure_model(None)
     assert research.llm.server_name == "detected llama.cpp" and research.llm.cache_hint
+
+
+# --- the connection check -------------------------------------------------------------------------
+
+CHECKED = '{"zq_items": [{"zq_text": "The sky is blue."}]}'
+OWN = '{"title": "The sky is blue", "content": "The sky is blue."}'  # what qwen3.8-27b sent: only the required field right
+
+
+def connect(settings, replies):
+    llm, completions = make_llm(settings, replies, model="m")
+    llm.client.with_options = lambda **_: llm.client
+    return llm, completions
+
+
+@pytest.fixture
+def config(monkeypatch, tmp_path):
+    monkeypatch.setenv("RETRIEVER_CONFIG_DIR", str(tmp_path / "cfg"))
+    return tmp_path / "cfg" / "config.env"
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(("replies", "mode", "calls"), [
+    ([CHECKED], "json_schema", 1),
+    ([OWN, CHECKED], "strict", 2),  # Groq with qwen3.8-27b: takes the schema and does not show it
+    ([OWN, OWN], "json_object_schema", 2),
+    ([bad_request(), bad_request()], "json_object_schema", 2),  # refused: no tokens used
+])
+async def test_the_connection_check_finds_the_format_once_and_keeps_it(ctx, config, replies, mode, calls):
+    llm, completions = connect(ctx.settings, replies)
+    assert await llm.check_format() == llm.mode == mode and len(completions.requests) == calls
+    from retriever.config import load_settings
+
+    saved = load_settings()
+    assert saved.model_formats == {llm.format_key: mode}
+    again, completions = connect(saved, [])
+    assert await again.check_format() == again.mode == mode and completions.requests == []  # the next start: free
+
+
+@pytest.mark.asyncio
+async def test_a_check_that_could_not_be_made_keeps_nothing(ctx, config):
+    llm, _ = connect(ctx.settings, [RuntimeError("no connection")])
+    assert await llm.check_format() == "" and llm.mode == "json_schema" and not config.exists()
+
+
+@pytest.mark.asyncio
+async def test_a_format_the_user_chose_is_not_checked(ctx, config):
+    ctx.settings.structured_output = "strict"
+    llm, completions = connect(ctx.settings, ['{"search_queries": ["x"]}'])
+    assert await llm.check_format() == "strict" and completions.requests == []
+    await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
+    sent = completions.requests[0]["response_format"]["json_schema"]
+    assert sent["strict"] is True and sent["schema"]["additionalProperties"] is False
+    assert sent["schema"]["required"] == list(QueryRewrite.model_fields)
+
+
+@pytest.mark.asyncio
+async def test_a_kept_format_that_stops_working_is_replaced(ctx, config):
+    llm, _ = connect(ctx.settings, [CHECKED])
+    await llm.check_format()
+    good, wrong = '{"search_queries": ["x"]}', '{"queries": ["x"]}'
+    llm.client.chat.completions.replies = [wrong, good, wrong, good, good]
+    from retriever.config import load_settings
+
+    await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
+    kept = load_settings()  # one bad reply: the question was asked again in strict, and nothing else changed
+    assert kept.model_formats[llm.format_key] == llm.mode == "json_schema"
+    assert kept.model_notes[llm.format_key] == {"failed QueryRewrite": 1}
+    again, completions = connect(kept, [wrong, good, good])  # the second comes after a restart
+    for _ in range(2):
+        await again.structured(ctx, system="s", user="u", schema=QueryRewrite)
+    assert [strictly(r) for r in completions.requests] == [False, True, True]
+    assert load_settings().model_formats[llm.format_key] == "strict" and load_settings().model_notes[llm.format_key] == {}
+
+
+def test_strict_schemas_close_every_object_and_keep_every_field():
+    schema = llm_module.strict_schema(RoundSentenceReply.model_json_schema())
+    objects = [schema, *(d for d in schema["$defs"].values() if d["type"] == "object")]
+    assert all(o["required"] == list(o["properties"]) and o["additionalProperties"] is False for o in objects)
+    assert list(schema["$defs"]["AnswerDraft"]["properties"]) == list(RoundSentenceReply.model_json_schema()["$defs"]["AnswerDraft"]["properties"])
+
+
+def test_the_sdk_leaves_rate_limits_to_us_so_the_wait_is_shown():
+    client = llm_module._Client(api_key="x", base_url="http://localhost/v1")
+    request = httpx.Request("POST", "http://localhost/v1")
+    assert not client._should_retry(httpx.Response(429, headers={"retry-after": "20"}, request=request))
+    assert client._should_retry(httpx.Response(503, request=request))
+
+
+def strictly(request):
+    return request["response_format"].get("json_schema", {}).get("strict")
+
+
+@pytest.mark.asyncio
+async def test_a_right_reply_clears_the_failure_of_its_own_schema_only(ctx, config):
+    llm, completions = connect(ctx.settings, [CHECKED])
+    await llm.check_format()
+    good, wrong = '{"search_queries": ["x"]}', '{"queries": ["x"]}'
+    completions.replies = [wrong, good, '{"done": true, "missing": ""}']
+    await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
+    await llm.structured(ctx, system="s", user="u", schema=Review)  # small schemas come out right regardless
+    assert llm.notes == {"failed QueryRewrite": 1}
+    completions.replies = [good, wrong, good]
+    for _ in range(2):
+        await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
+    assert llm.mode == "json_schema"  # wrong, right, wrong: never twice in a row
+
+
+@pytest.mark.asyncio
+async def test_an_error_about_something_else_does_not_change_the_kept_format(ctx, config):
+    from retriever.config import load_settings
+
+    llm, completions = connect(ctx.settings, [CHECKED])
+    await llm.check_format()
+    completions.replies = [bad_request("the prompt is too long")] * 3
+    with pytest.raises(openai.BadRequestError):
+        await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
+    assert load_settings().model_formats[llm.format_key] == "json_schema"
+    unknown, _ = connect(Settings(_env_file=None), [bad_request("no such model")])
+    assert await unknown.check_format() == ""  # not taken for a model without formats
+
+
+NO_MAX_TOKENS = "Unsupported parameter: 'max_tokens' is not supported with this model. Use 'max_completion_tokens' instead."
+NO_TEMPERATURE = "Unsupported value: 'temperature' does not support 0 with this model. Only the default (1) value is supported."
+
+
+@pytest.mark.asyncio
+async def test_refused_options_are_refused_once_and_do_not_cost_the_format(ctx, config):
+    from retriever.config import load_settings
+
+    llm, completions = connect(ctx.settings, [bad_request(NO_MAX_TOKENS), bad_request(NO_TEMPERATURE), CHECKED])
+    assert await llm.check_format() == "json_schema"
+    assert load_settings().model_notes[llm.format_key] == {"refuses": "max_tokens, temperature"}
+    again, completions = connect(load_settings(), ['{"search_queries": []}'])  # the next start: not sent at all
+    await again.structured(ctx, system="s", user="u", schema=QueryRewrite, max_tokens=200)
+    sent = completions.requests[0]
+    assert "temperature" not in sent and "max_tokens" not in sent
+    assert sent["max_completion_tokens"] == 200 + llm_module.REASONING_ALLOWANCE
+
+
+@pytest.mark.asyncio
+async def test_a_value_too_large_is_no_refused_option_and_parallel_refusals_count_once(ctx, config):
+    llm, _ = connect(ctx.settings, [])
+    sent = llm._options(100)
+    assert not llm._learn_refusal(bad_request("max_tokens is too large: 9000 is not supported"), sent)
+    assert llm._learn_refusal(bad_request(NO_MAX_TOKENS), sent) and llm._learn_refusal(bad_request(NO_MAX_TOKENS), sent)
+    assert llm.refused == {"max_tokens"}  # the message names the other field too
+    llm._drop_reasoning_hint(bad_request("reasoning_effort none"), 0)
+    llm._drop_reasoning_hint(bad_request("reasoning_effort none"), 0)
+    assert llm.hint_level == 1 and connect(ctx.settings, [])[0].hint_level == 1  # and after a restart
+
+
+@pytest.mark.asyncio
+async def test_a_schema_too_large_goes_in_the_prompt_and_the_others_keep_their_format(ctx, config):
+    size = llm_module.schema_size(RoundSentenceReply.model_json_schema())[0]
+    good = '{"facts": [], "answer": {"title": "t", "tldr": {"text": "a"}}}'
+    refusal = bad_request(f"schema is too large: maximum {size - 5} object properties")
+    llm, completions = connect(ctx.settings, [CHECKED, refusal, good, good, '{"search_queries": []}'])
+    await llm.check_format()
+    for schema in (RoundSentenceReply, RoundSentenceReply, QueryRewrite):
+        await llm.structured(ctx, system="s", user="u", schema=schema)
+    kinds = [r["response_format"]["type"] for r in completions.requests[1:]]
+    assert kinds == ["json_schema", "json_object", "json_object", "json_schema"]  # refused once
+    assert llm.notes == {"schema_properties": size - 5} and llm.mode == "json_schema"
+
+
+@pytest.mark.asyncio
+async def test_an_upgraded_local_server_is_checked_again(ctx, config, monkeypatch):
+    from retriever.config import load_settings
+
+    version = "0.12.0"
+
+    async def say(*_):
+        return version
+
+    monkeypatch.setattr(llm_module, "server_version", say)
+    llm, _ = connect(ctx.settings, [OWN, OWN])
+    assert await llm.check_format() == "json_object_schema"
+    same, completions = connect(load_settings(), [])
+    await same.check_format()
+    assert completions.requests == []
+    version = "0.13.0"
+    failed, _ = connect(load_settings(), [RuntimeError("still starting")])
+    assert await failed.check_format() == "" and failed.mode == "json_object_schema"  # asked again next time
+    new, _ = connect(load_settings(), [CHECKED])
+    assert await new.check_format() == "json_schema"
+    assert load_settings().model_notes[new.format_key] == {"server": "0.13.0"}
+
+
+@pytest.mark.asyncio
+async def test_only_a_server_nearby_is_asked_its_version(monkeypatch):
+    asked = []
+
+    def answer(request):
+        asked.append(str(request.url))
+        return httpx.Response(200, json={"build_info": "b7000"}) if request.url.path == "/props" else httpx.Response(404, text="no")
+
+    real = httpx.AsyncClient
+    monkeypatch.setattr(llm_module.httpx, "AsyncClient", lambda **k: real(transport=httpx.MockTransport(answer), **k))
+    assert await llm_module.server_version("https://api.groq.com/openai/v1", "key") == "" and asked == []
+    assert await llm_module.server_version("http://localhost:8080/v1") == "b7000"
+    assert asked == [f"http://localhost:8080{p}" for p in ("/api/version", "/version", "/props")]

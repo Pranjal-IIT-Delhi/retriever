@@ -44,12 +44,13 @@ def fragment_url(claim: VerifiedClaim | SourceRef) -> str:
 
 
 def _where(claim: VerifiedClaim | SourceRef) -> str:
-    """Where the quote is: the site, or the file with its page or line."""
+    """Where the quote is: the site, or the file with its page or line; and the date its page gives."""
     if claim.page:
         return f"{claim.domain}, p. {claim.page}"
     if claim.line:
         return f"{claim.domain}, line {claim.line}"
-    return claim.domain
+    dated = getattr(claim, "dated", "")
+    return f"{claim.domain}, {dated}" if dated else claim.domain
 
 
 AGENT_CLAIM_MD = "agent's claim, not confirmed by the cited source"

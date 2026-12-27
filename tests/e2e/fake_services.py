@@ -93,6 +93,8 @@ class FakeServices:
             def do_GET(self):
                 if self.path.startswith("/v1/models"):
                     return self._json(200, {"data": [{"id": "fake-model"}]})
+                if self.path == "/api/version":  # asked of the model server, not of the web
+                    return self._json(200, {"version": "1.0"})
                 services.web.append(self.path)
                 if self.path.startswith("/search"):
                     hit = {"title": "Eiffel Tower", "url": f"{services.base}/eiffel", "content": "330 metres"}
@@ -108,6 +110,11 @@ class FakeServices:
 
             def do_POST(self):
                 data = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+                if data["response_format"]["json_schema"]["name"] == "check":  # the connection check
+                    return self._json(200, {
+                        "id": "x", "object": "chat.completion", "created": 0, "model": "fake-model",
+                        "choices": [{"index": 0, "finish_reason": "stop", "message": {
+                            "role": "assistant", "content": '{"zq_items": [{"zq_text": "The sky is blue."}]}'}}]})
                 if not services.refused:
                     services.refused.append("429")
                     return self._json(429, {"error": {"message": "Rate limit reached: tokens per minute"}},

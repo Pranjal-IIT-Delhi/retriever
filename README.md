@@ -212,6 +212,7 @@ retriever/
   llm.py        async OpenAI-compatible client with validated JSON output and repair
   search.py     parallel multi-provider search (free search with backoff, Brave, SearXNG, ...)
   fetch.py      page download; HTML via trafilatura, PDF via pypdfium2, optional headless browser
+  dates.py      when a page says it was published, shown to the model beside its passages
   evidence.py   passage splitting, BM25 + meaning ranking, reranking, diversity
   cross_encoder.py  the ONNX reranker for pages and passages (onnxruntime, no PyTorch)
   verify.py     quote matching and optional support checking

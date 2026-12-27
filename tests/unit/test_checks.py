@@ -5,6 +5,9 @@ from __future__ import annotations
 
 import io
 import json
+import signal
+import subprocess
+import sys
 import threading
 import time
 from types import SimpleNamespace
@@ -276,6 +279,16 @@ def test_googles_redirects_become_the_pages_own_addresses_for_the_first_few():
     asked.clear()
     refused = [["x", browser_search.REDIRECT + "url=refused", ""], *redirects]
     assert browser_search.direct(tab, refused) == [] and len(asked) == 1  # it stops at a refusal
+
+
+@pytest.mark.skipif(sys.platform == "win32", reason="Windows sends Ctrl+C to a console, not to a process")
+def test_ctrl_c_does_not_reach_what_the_window_starts():
+    code = "import time; print('up', flush=True); time.sleep(1.5); print('still up', flush=True)"
+    with browser_search.out_of_reach_of_ctrl_c():
+        child = subprocess.Popen([sys.executable, "-c", code], stdout=subprocess.PIPE, text=True)
+    assert child.stdout.readline() == "up\n"
+    child.send_signal(signal.SIGINT)
+    assert child.communicate(timeout=20)[0] == "still up\n" and child.returncode == 0
 
 
 def test_running_a_question_set_counts_as_one_run(monkeypatch, tmp_path):

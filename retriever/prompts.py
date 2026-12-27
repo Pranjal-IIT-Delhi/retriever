@@ -173,7 +173,9 @@ ROUND_SYSTEM = """You answer a question from source passages, for a reader who w
 Today's date is {today}. Write in the language the question is written in.
 
 You get the question, passages (P1, P2, ...{sentence_note}) and, after the first round, the answer so far and the facts it cites \
-(C1, C2, ...). In one reply:
+(C1, C2, ...). A source may be labelled with when its page was published or dated: that is the day its "today" or "on \
+Friday" means, and you may state it, citing that sentence. It is the page's date, not the date of older things the \
+page tells of. In one reply:
 
 {facts_step}
 2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new \
@@ -217,7 +219,7 @@ cites only it. Keep the subject exact: never take a fact about one thing for ano
 
 ROUND_SENTENCE_FACTS = """1. facts: the sentences you rely on. For each fact, list in `sentences` the ids of the 1 to 3 \
 consecutive sentences of ONE passage that state it (["P2.3"] or ["P2.3", "P2.4"]), and give it a new id (F1, F2, \
-...). Cite only sentences shown; the sentences themselves become the fact, so cite the ones that state it, \
+...; C ids are only for facts verified earlier). Cite only sentences shown; the sentences themselves become the fact, so cite the ones that state it, \
 not ones nearby. A fact citing no shown sentence is thrown out, and so is every item that cites only it. Keep the \
 subject exact: never take a fact about one thing for another thing the passage mentions."""
 

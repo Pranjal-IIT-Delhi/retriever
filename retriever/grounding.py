@@ -46,7 +46,7 @@ import unicodedata
 from dataclasses import dataclass
 from typing import Any
 
-from .calc import CalcError, evaluate
+from .calc import CalcError, copied_value, evaluate
 from .context import RunContext
 from .models import AnswerDraft, Cited, Marked, VerifiedClaim
 from .writer import NO_DIRECT_ANSWER, sanitize
@@ -193,6 +193,12 @@ def _mark_result(text: str, result: str) -> str:
     return text[: found.start()] + PLACEHOLDER + text[found.end() :] if found else text
 
 
+def _with_unit(text: str, number: str, unit: str, value: str) -> str:
+    """What to put for {result}: `value` (the number with its unit), or `number` where the text has the unit."""
+    after = text.partition(PLACEHOLDER)[2].lstrip()
+    return number if unit and re.match(rf"{re.escape(unit)}\b", after) else value
+
+
 def calculate(ctx: RunContext, draft: AnswerDraft) -> tuple[set[str], dict[str, str]]:
     """Work out the writer's calculations in place. Returns the keys of statements to remove
     (a {result} with no valid calculation behind it) and, for each statement with a calculation,
@@ -207,6 +213,14 @@ def calculate(ctx: RunContext, draft: AnswerDraft) -> tuple[set[str], dict[str, 
                 failed.add(key)
             continue
         quotes = [ctx.claims[c].quote for c in item.claims if c in ctx.claims]
+        if copied := copied_value(item.calc, quotes):  # a value from the page: judged like any other statement
+            value, unit = copied
+            item.calc = ""
+            if field == "text":
+                item.text = text.replace(PLACEHOLDER, _with_unit(text, value.split()[0].removesuffix(unit), unit, value))
+            elif PLACEHOLDER in text or not text.strip():
+                item.value = value
+            continue
         try:
             calc = evaluate(item.calc, quotes)
         except CalcError as exc:
@@ -216,14 +230,15 @@ def calculate(ctx: RunContext, draft: AnswerDraft) -> tuple[set[str], dict[str, 
                 failed.add(key)
             continue
         if field == "value":  # a row of the numbers table: the value is the result
-            item.value = calc.result
+            item.value = f"{calc.result} {calc.unit}".rstrip()
             item.label = f"{item.label} (calculated: {calc.shown})"
             judged[key] = ""  # the whole row is the calculation
         else:
             if PLACEHOLDER not in text:
                 text = _mark_result(text, calc.result)
             judged[key] = without_calculation(text)
-            item.text = f"{text.replace(PLACEHOLDER, calc.result).rstrip()} (calculated: {calc.shown})"
+            result = _with_unit(text, calc.result, calc.unit, f"{calc.result} {calc.unit}".rstrip())
+            item.text = f"{text.replace(PLACEHOLDER, result).rstrip()} (calculated: {calc.shown})"
         item.calc = calc.shown
         ctx.stats.calculations += 1
     return failed, judged
@@ -235,7 +250,7 @@ def calculate(ctx: RunContext, draft: AnswerDraft) -> tuple[set[str], dict[str, 
 
 def _source_text(claim: VerifiedClaim) -> str:
     """A cited quote as HHEM reads it; a table row as a sentence with its column names."""
-    label = (claim.title or claim.domain)[:80]
+    label = "; ".join(x for x in ((claim.title or claim.domain)[:80], claim.dated) if x)
     quote = claim.row_sentence or claim.quote
     return f"({label}) {quote}" if label else quote
 

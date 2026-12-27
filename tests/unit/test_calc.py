@@ -2,7 +2,7 @@
 
 import pytest
 
-from retriever.calc import CalcError, evaluate, fmt
+from retriever.calc import CalcError, copied_value, evaluate, fmt
 
 QUOTES = [
     "Halvorsen Kite Works was founded in Bergen in 2011",
@@ -46,3 +46,24 @@ def test_calculations_with_uncited_numbers_or_bad_input_are_refused(expr, reason
 @pytest.mark.parametrize(("value", "shown"), [(42.0, "42"), (10.4987, "10.5"), (5894.83, "5,895"), (0.03149, "0.0315")])
 def test_results_are_shown_readably(value, shown):
     assert fmt(value) == shown
+
+
+HEIGHTS = ["Taipei 101 was the tallest, at 508.2 m (1,667 ft), exceeding the Petronas Towers at 451.9 m (1,483 ft)."]
+
+
+def test_a_difference_may_carry_its_unit():  # gen-009: qwen3.8-27b in strict mode
+    calc = evaluate("508.2 m - 451.9 m", HEIGHTS)
+    assert (calc.result, calc.unit, calc.shown) == ("56.3", "m", "508.2 − 451.9 = 56.3 m")
+    with pytest.raises(CalcError):
+        evaluate("508.2 m - 1483 ft", HEIGHTS)  # different units
+    with pytest.raises(CalcError, match="not in the cited"):
+        evaluate("508.2 m - 400 m", HEIGHTS)
+
+
+@pytest.mark.parametrize(("expr", "value"), [
+    ("508.2 m (1,667 ft)", ("508.2 m (1,667 ft)", "m")), ("451.9 m", ("451.9 m", "m")), ("1483", ("1483", "")),
+    ("509 m", None),  # no quote states it
+    ("508.2 m - 451.9 m", None), ("508.2 m to ft", None), ("", None),
+])
+def test_a_value_the_quotes_state_is_not_a_calculation(expr, value):
+    assert copied_value(expr, HEIGHTS) == value

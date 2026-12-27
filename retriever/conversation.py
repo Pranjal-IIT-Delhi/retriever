@@ -199,7 +199,7 @@ async def rank_facts(query: str, facts: list[VerifiedClaim], settings: Settings,
 def facts_text(facts: list[VerifiedClaim]) -> str:
     if not facts:
         return "(none)"
-    return "\n".join(f"C{n} [{c.domain}]: “{cut(c.quote, QUOTE_WORDS)}”" for n, c in enumerate(facts, 1))
+    return "\n".join(f"C{n} [{'; '.join(x for x in (c.domain, c.dated) if x)}]: “{cut(c.quote, QUOTE_WORDS)}”" for n, c in enumerate(facts, 1))
 
 
 def follow_up_prompt(conversation: Conversation, question: str, facts: list[VerifiedClaim]) -> str:

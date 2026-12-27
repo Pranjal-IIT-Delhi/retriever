@@ -1,8 +1,10 @@
 """Async client for any OpenAI-compatible chat endpoint, with validated structured output.
 
-Structured calls ask the server for JSON matching a Pydantic schema. Servers that do not
-support `json_schema` response formats are detected on the first failure and step down:
-first to JSON mode with the schema attached (llama-cpp-python's server then enforces it with a
+Structured calls ask the server for JSON matching a Pydantic schema. How a model has to be given it
+is found by a short check when it is first connected to (`check_format`) and kept in the settings
+(`model_formats`): beside the messages, beside them and enforced (`strict`), or in the prompt. What the
+check missed is detected on the first failure, and the format steps down: from `json_schema` to `strict`
+when the server took the schema and the model never saw it, else JSON mode with the schema attached (llama-cpp-python's server then enforces it with a
 grammar, so even a small model returns the right shape), then to plain JSON mode. Either way
 the schema is also in the prompt.
 
@@ -51,20 +53,22 @@ clear message (for example when a daily quota is used up).
 from __future__ import annotations
 
 import asyncio
+import ipaddress
 import json
 import logging
 import random
 import re
 import time
 from dataclasses import dataclass
-from typing import Protocol, TypeVar
+from typing import Any, Protocol, TypeVar, get_args
 from urllib.parse import urlsplit
 
+import httpx
 import openai
 from openai import AsyncOpenAI
 from pydantic import BaseModel, ValidationError
 
-from .config import Settings
+from .config import Settings, load_settings
 from .context import RunContext
 from .models import StageTokens
 
@@ -269,6 +273,136 @@ def extract_json(text: str) -> str:
     return cleaned[start : end + 1]
 
 
+def invented_fields(data: Any, schema: type[BaseModel], deep: bool = True) -> list[str]:
+    """Fields the schema does not have, where a reply also leaves out some it does have: the model named
+    them itself. With `deep`, in the objects inside it too. It happens where the server does not show the
+    model the schema (see `check_format`): Groq with qwen3.8-27b wrote facts_list for facts, or
+    answer.sections_list and no facts at all (6 of 6 replies; with the schema in the prompt 0 of 5)."""
+    if not isinstance(data, dict):
+        return []
+    known = {name for field, info in schema.model_fields.items() for name in (field, info.alias) if name}
+    found = sorted(set(data) - known) if set(schema.model_fields) - set(data) else []
+    for field, info in schema.model_fields.items() if deep else ():
+        inner = next((a for a in (info.annotation, *get_args(info.annotation))
+                      if isinstance(a, type) and issubclass(a, BaseModel)), None)
+        if inner is not None:
+            value = data.get(field)
+            for item in value if isinstance(value, list) else [value]:
+                found += [f"{field}.{name}" for name in invented_fields(item, inner)]
+    return list(dict.fromkeys(found))
+
+
+def strict_schema(node: Any) -> Any:
+    """A schema as strict mode takes it: every object closed and all its fields required (an unused one
+    comes back empty), without the titles and defaults it does not know."""
+    if isinstance(node, list):
+        return [strict_schema(n) for n in node]
+    if not isinstance(node, dict):
+        return node
+    out = {k: strict_schema(v) for k, v in node.items() if k not in ("title", "default") or isinstance(v, dict)}
+    if out.get("type") == "object" and "properties" in out:
+        out["required"], out["additionalProperties"] = list(out["properties"]), False
+    return out
+
+
+# The order in which reply formats are tried. json_object_schema: in the prompt, and attached for servers
+# that make a grammar of it.
+MODES = ["json_schema", "strict", "json_object_schema", "json_object"]
+
+# The connection check. Its field that matters is optional, with a name no model would think of: a reply
+# that fills it has seen the schema, or was held to all of it. (Required fields alone prove nothing: Groq
+# holds qwen3.8-27b to those without showing it the schema.) Small, since servers count a schema they show.
+CHECK_MESSAGE = "Fill in every field of your reply schema, for this sentence: The sky is blue. Reply in JSON."
+CHECK_SCHEMA = {
+    "$defs": {"ZqItem": {"type": "object", "properties": {"zq_text": {"type": "string"}}, "required": ["zq_text"]}},
+    "type": "object", "required": ["title"],
+    "properties": {
+        "title": {"type": "string"},
+        "zq_items": {"type": "array", "items": {"$ref": "#/$defs/ZqItem"}, "default": [],
+                     "description": "Always filled: the sentence"},
+    },
+}
+
+
+# How a request can limit the length of a reply, in the order tried: the newer OpenAI models refuse the first
+# and name the second, which many other servers do not know. Refused both, a request has no limit.
+LENGTH_FIELDS = ("max_tokens", "max_completion_tokens")
+# max_completion_tokens is what reasoning models take, and their hidden reasoning is counted in it.
+REASONING_ALLOWANCE = 1500
+# A field the server does not take, as opposed to a value it does not like: "max_tokens is too large" is no
+# reason to stop sending it. (Both lists after bilingual_book_maker, see THIRD_PARTY_NOTICES.md.)
+_REFUSED = ("unsupported parameter", "unsupported_parameter", "unknown parameter", "unrecognized", "unrecognised",
+            "not supported", "no longer supported", "extra inputs are not permitted", "extra_forbidden")
+_BAD_VALUE = re.compile(r"unsupported value|invalid value|must be (?:greater|less|at least|no more)|too large|too small"
+                        r"|maximum|minimum|greater than|less than")
+# An error about the output format; any other (a prompt that is too long) says nothing about it.
+_FORMAT_WORDS = ("response_format", "response format", "schema", "json", "structured output", "grammar")
+
+# Limits on a schema's size, as a refusal states them (after Hercules, see THIRD_PARTY_NOTICES.md).
+_MOST_PROPERTIES = re.compile(r"maximum\s+(\d+)\s+object\s+properties", re.IGNORECASE)
+_MOST_CHARACTERS = re.compile(r"cannot\s+exceed\s+(\d+)\s+characters", re.IGNORECASE)
+
+
+def schema_size(node: Any) -> tuple[int, int]:
+    """A schema's object properties, and the characters of its names and enum values, as servers count them."""
+    if isinstance(node, list):
+        sizes = [schema_size(n) for n in node]
+    elif isinstance(node, dict):
+        sizes = [schema_size(v) for v in node.values()]
+        if isinstance(names := node.get("properties"), dict):
+            sizes.append((len(names), sum(map(len, names))))
+        if isinstance(names := node.get("$defs"), dict):
+            sizes.append((0, sum(map(len, names))))
+        if isinstance(values := node.get("enum"), list):
+            sizes.append((0, sum(len(str(v)) for v in values)))
+    else:
+        return 0, 0
+    return sum(s[0] for s in sizes), sum(s[1] for s in sizes)
+
+
+def _about_the_format(exc: Exception) -> bool:
+    text = str(exc).lower()
+    return any(w in text for w in _FORMAT_WORDS)
+
+
+async def server_version(base_url: str, api_key: str = "") -> str:
+    """The version of a model server on this computer or network, "" when it does not say. Ollama, vLLM and
+    llama.cpp do; a hosted provider is not asked. Uses no tokens."""
+    host = (urlsplit(base_url).hostname or "").lower()
+    try:
+        near = host == "localhost" or ipaddress.ip_address(host).is_private
+    except ValueError:
+        near = False
+    if not near:
+        return ""
+    root = base_url.rstrip("/").removesuffix("/v1")
+    headers = {"Authorization": f"Bearer {api_key}"} if api_key else {}
+    async with httpx.AsyncClient(timeout=2, headers=headers) as http:
+        for path, name in (("/api/version", "version"), ("/version", "version"), ("/props", "build_info")):
+            try:
+                found = (await http.get(root + path)).json()
+            except httpx.TransportError:
+                return ""  # nothing answers: the next path would not either
+            except ValueError:
+                continue
+            if isinstance(found, dict) and isinstance(found.get(name), str) and found[name]:
+                return found[name]
+    return ""
+
+
+def format_key(server: str, model: str) -> str:
+    """A model's name in `model_formats`: the same model can behave differently on another server."""
+    parts = urlsplit(server)
+    return f"{parts.netloc or server} {model}"
+
+
+class _Client(AsyncOpenAI):
+    """The SDK waits out a rate limit silently, for up to two minutes; here `_complete` does, and says so."""
+
+    def _should_retry(self, response) -> bool:
+        return response.status_code != 429 and super()._should_retry(response)
+
+
 class OpenAICompatibleLLM:
     def __init__(
         self,
@@ -284,24 +418,192 @@ class OpenAICompatibleLLM:
         llama.cpp"), for the cache hint."""
         self.settings = settings
         self.server_name = server_name
+        self.check_tokens = 0  # what the connection check used
         self.cache_hint = settings.prompt_cache == "auto"  # turned off if the server rejects the hint
         self.model = model or settings.llm_model
         self._given = client is not None
-        self._connect = lambda: AsyncOpenAI(
+        self._key = api_key or settings.llm_api_key
+        self._connect = lambda: _Client(
             base_url=base_url or settings.llm_base_url,
             api_key=api_key or settings.llm_api_key or "not-needed",
             timeout=settings.llm_timeout,
-            max_retries=2,  # the SDK retries 5xx and short 429s; longer rate limits are handled below
+            max_retries=2,  # the SDK retries 5xx and lost connections; rate limits are handled below
         )
         self.client: AsyncOpenAI | None = client or self._connect()
         self._loop: asyncio.AbstractEventLoop | None = None  # the loop the client's connections are open in
-        self.mode = "json_schema" if settings.structured_output in ("auto", "json_schema") else "json_object"
+        self.mode = "json_schema" if settings.structured_output == "auto" else settings.structured_output
         self.hint_level = 0 if settings.llm_reasoning == "auto" else len(REASONING_HINTS)
         # gpt-oss: low effort on every call (it rejects "none", so light calls start at "low" too)
         self.low_effort = settings.llm_reasoning == "auto" and is_gpt_oss(self.model)
         if self.low_effort:
             self.hint_level = REASONING_HINTS.index(LOW_EFFORT)
         self.server = str(getattr(self.client, "base_url", "") or base_url or settings.llm_base_url)
+        self.format_key = format_key(self.server, self.model)
+        self.format_known = False  # checked, or read from the settings
+        self.new_version = ""  # of a local server that was upgraded since the last check
+        if settings.structured_output == "auto" and self.format_key in settings.model_formats:
+            self.mode, self.format_known = settings.model_formats[self.format_key], True
+        self._recall()
+
+    @property
+    def notes(self) -> dict[str, str | int]:
+        """What was learned about this model besides its format (`model_notes`)."""
+        return self.settings.model_notes.get(self.format_key, {})
+
+    def _note(self, **changes: str | int | None) -> None:
+        """Keep what was learned, now and in the settings for the next start; None removes it."""
+        from .settings_edit import save
+
+        kept = {k: v for k, v in {**self.notes, **changes}.items() if v is not None}
+        if kept == self.notes:
+            return
+        self.settings.model_notes[self.format_key] = kept
+        try:
+            save({"model_notes": {**load_settings().model_notes, self.format_key: kept}})
+        except Exception as exc:  # it is learned again next time
+            logger.warning("could not save what was learned about %s: %s", self.format_key, exc)
+
+    def _recall(self) -> None:
+        """Start from what the model refused before."""
+        self.refused = {w for w in str(self.notes.get("refuses", "")).split(", ") if w}
+        if "reasoning" in self.refused:
+            self.hint_level, self.low_effort = len(REASONING_HINTS), False
+        elif "reasoning none" in self.refused:
+            self.hint_level = max(self.hint_level, REASONING_HINTS.index(LOW_EFFORT))
+
+    def _refuse(self, option: str) -> None:
+        self.refused.add(option)
+        logger.info("%s refuses %s; not sending it again", self.format_key, option)
+        self._note(refuses=", ".join(sorted(self.refused)))
+
+    def _learn_refusal(self, exc: Exception, sent: dict) -> bool:
+        """Whether the server refused an option of those `sent`, which is left out from now on. Only one that
+        this call sent: a call beside it may have been refused the same one, and moved on to the next."""
+        text = str(exc).lower()
+        field = next((f for f in LENGTH_FIELDS if f in sent), None)
+        if "temperature" in sent and "temperature" in text:
+            refused = "temperature"
+        elif field and re.search(rf"\b{field}\b", text) and any(w in text for w in _REFUSED) and not _BAD_VALUE.search(text):
+            refused = field
+        else:
+            return False
+        if refused not in self.refused:
+            self._refuse(refused)
+        return True
+
+    def _length_field(self) -> str | None:
+        return next((f for f in LENGTH_FIELDS if f not in self.refused), None)
+
+    def _options(self, max_tokens: int) -> dict[str, int]:
+        """Temperature and reply length, as far as the model takes them."""
+        out = {} if "temperature" in self.refused else {"temperature": 0}
+        if field := self._length_field():
+            out[field] = max_tokens + (REASONING_ALLOWANCE if field == "max_completion_tokens" else 0)
+        return out
+
+    def _mode_for(self, schema: type[BaseModel]) -> str:
+        """The format for this schema: in the prompt where the server has said it takes none this large."""
+        most = [self.notes.get(k) for k in ("schema_properties", "schema_characters")]
+        if self.mode in ("json_schema", "strict") and self.settings.structured_output == "auto" and any(most):
+            size = schema_size(schema.model_json_schema())
+            if any(m and n > int(m) for n, m in zip(size, most)):
+                return "json_object"
+        return self.mode
+
+    def _learn_limit(self, exc: Exception, schema: type[BaseModel]) -> bool:
+        """Whether the server refused a schema for its size. The size is kept, so that only schemas this
+        large go in the prompt: the model's format still works for the others."""
+        if self.settings.structured_output != "auto":
+            return False
+        size, learned = schema_size(schema.model_json_schema()), {}
+        for name, pattern, own in zip(("schema_properties", "schema_characters"),
+                                      (_MOST_PROPERTIES, _MOST_CHARACTERS), size):
+            if found := pattern.search(str(exc)):
+                learned[name] = min(int(found[1]), max(own - 1, 1))  # this one was refused, however it is counted
+        if learned:
+            logger.info("%s takes no schema this large: %s", self.format_key, learned)
+            self._note(**learned)
+        return bool(learned)
+
+    async def _forget_after_upgrade(self) -> None:
+        """A local server's new version can do what the old one could not: have the model checked again."""
+        try:
+            version = await server_version(self.server, self._key)
+        except Exception as exc:
+            logger.info("no version from %s: %s", self.server, exc)
+            return
+        before = self.notes.get("server")
+        if version and before and version != before:
+            logger.info("%s went from version %s to %s", self.format_key, before, version)
+            self._note(**{**dict.fromkeys(self.notes), "server": before})  # until the check has been made
+            self._recall()
+            self.format_known, self.new_version = False, version
+        elif version:
+            self._note(server=version)
+
+    async def check_format(self) -> str:
+        """On connecting to a model for the first time: how it must be given the shape of its replies.
+        Being accepted says nothing: Groq takes a json_schema for qwen3.8-27b, holds it to the required fields
+        and never shows it the rest (57 input tokens where gpt-oss-120b was counted 1,950), so optional ones,
+        such as a reply's facts, came back renamed or not at all; strict made it right (2026-12-27). So a very
+        short reply is asked for and read. "" when the check could not be made; no format is kept then, and the
+        first question finds out as before."""
+        if self.settings.structured_output != "auto":
+            return self.mode
+        await self._forget_after_upgrade()
+        if self.format_known:
+            return self.mode
+        for mode in ("json_schema", "strict"):
+            strict = mode == "strict"
+            shape = {"name": "check", "schema": strict_schema(CHECK_SCHEMA) if strict else CHECK_SCHEMA, "strict": strict}
+            try:
+                response = await self._ask_check(shape)
+            except (openai.BadRequestError, openai.UnprocessableEntityError, openai.InternalServerError) as exc:
+                if not _about_the_format(exc):  # a server that is failing, a model it does not have
+                    logger.info("no connection check for %s: %s", self.format_key, exc)
+                    return ""
+                logger.info("the server refused %s in the connection check: %s", mode, exc)
+                continue
+            except Exception as exc:  # no connection, a rate limit, a client without options: not an answer
+                logger.info("no connection check for %s: %s", self.format_key, exc)
+                return ""
+            usage = getattr(response, "usage", None)
+            self.check_tokens += (getattr(usage, "prompt_tokens", 0) or 0) + (getattr(usage, "completion_tokens", 0) or 0)
+            try:
+                items = json.loads(extract_json(response.choices[0].message.content or ""))["zq_items"]
+                if items and all(isinstance(i["zq_text"], str) for i in items):
+                    return self._keep_format(mode)
+            except (ValueError, KeyError, TypeError, IndexError):
+                pass
+        return self._keep_format("json_object_schema")
+
+    async def _ask_check(self, shape: dict) -> Any:
+        """The check's call, again without each option the server refuses."""
+        while True:
+            effort = {"reasoning_effort": "low"} if self.low_effort else {}
+            options = self._options(300)
+            try:
+                return await self._live_client().with_options(max_retries=0, timeout=30).chat.completions.create(
+                    model=self.model, messages=[{"role": "user", "content": CHECK_MESSAGE}],
+                    response_format={"type": "json_schema", "json_schema": shape}, **options, **effort)
+            except (openai.BadRequestError, openai.UnprocessableEntityError) as exc:
+                if not self._learn_refusal(exc, options):
+                    raise
+
+    def _keep_format(self, mode: str) -> str:
+        """Use this format from now on, and write it to the settings for the next start."""
+        self.mode, self.format_known = mode, True
+        self._note(**{k: None for k in self.notes if k.startswith("failed ")},
+                   **({"server": self.new_version} if self.new_version else {}))
+        self.new_version = ""
+        from .settings_edit import save
+
+        self.settings.model_formats[self.format_key] = mode
+        try:
+            save({"model_formats": {**load_settings().model_formats, self.format_key: mode}})
+        except Exception as exc:  # it is checked again next time
+            logger.warning("could not save how %s takes its reply format: %s", self.format_key, exc)
+        return mode
 
     def _live_client(self) -> AsyncOpenAI:
         """The client, a new one when the last was used in another asyncio loop: its open connections
@@ -325,9 +627,14 @@ class OpenAICompatibleLLM:
         """The reasoning settings sent on light calls now, or None."""
         return REASONING_HINTS[self.hint_level] if self.hint_level < len(REASONING_HINTS) else None
 
-    def _drop_reasoning_hint(self) -> None:
+    def _drop_reasoning_hint(self, exc: Exception, sent: int) -> None:
+        """Leave out the reasoning settings of level `sent`, unless a call beside this one has done it."""
+        if self.hint_level != sent:
+            return
         logger.info("server rejected reasoning settings %s; trying the next option", self.reasoning_hints)
         self.hint_level += 1
+        if any(w in str(exc).lower() for w in _REASONING_WORDS):  # not a guess: keep it for the next start
+            self._refuse("reasoning" if self.hint_level >= len(REASONING_HINTS) else "reasoning none")
         if self.hint_level >= len(REASONING_HINTS):
             self.low_effort = False
 
@@ -352,18 +659,35 @@ class OpenAICompatibleLLM:
         last_error: Exception | None = None
         prompt = (system, user)
         invalid_replies = 0
+        once: str | None = None  # another format for this call alone
         while invalid_replies < 2:
+            mode = once or self._mode_for(schema)
+            options, level = self._options(max_tokens), self.hint_level
             ctx.budget.charge(reserved=reserved)
             raw, finish = "", None
             try:
-                raw, finish = await self._complete(ctx, prompt[0], prompt[1], schema, max_tokens, light)
-                return schema.model_validate_json(extract_json(raw))
+                raw, finish = await self._complete(ctx, prompt[0], prompt[1], schema, max_tokens, light, mode)
+                reply = extract_json(raw)
+                own_names = invented_fields(json.loads(reply), schema, deep=mode in ("json_schema", "strict"))
+                if own_names:
+                    # its content would be dropped without a word: not one fact of a correct answer was read
+                    wrong = ValueError(f"unknown fields {own_names}: use exactly the names of the schema")
+                    if mode in ("json_schema", "strict") and (after := self._ignored(wrong, schema, mode, once)):
+                        once = after if after != self.mode else None
+                        prompt = (system, user)
+                        continue
+                    raise wrong
+                valid = schema.model_validate_json(reply)
+                if once is None and mode == self.mode:
+                    self._note(**{f"failed {schema.__name__}": None})
+                return valid
             except (ValidationError, ValueError) as exc:
                 invalid_replies += 1
                 last_error = exc
                 logger.warning("invalid %s output (%s), retrying: %s", schema.__name__, finish, exc)
-                if finish == "length" or "{" not in raw:
-                    # Nothing usable to repair: ask again with the full prompt.
+                if finish == "length" or "{" not in raw or not re.search(r"\w", raw[raw.find("{"):]):
+                    # Nothing usable to repair ("{}" too: qwen3.8-27b, not shown the question again, filled it
+                    # with "No question provided"): ask again with the full prompt.
                     prompt = (system, user + _retry_note(schema, exc, truncated=finish == "length"))
                     if finish == "length":
                         max_tokens = int(max_tokens * 1.5)
@@ -390,52 +714,87 @@ class OpenAICompatibleLLM:
                     prompt = (system, user + _retry_note(schema, exc, truncated=True))
                     max_tokens *= 2
                     continue
+                if self._learn_refusal(exc, options):
+                    continue
+                if mode in ("json_schema", "strict") and self._learn_limit(exc, schema):
+                    once = "json_object"
+                    continue
                 message = str(exc).lower()
                 if self.cache_hint and ("prompt_cache_key" in message or "cache_prompt" in message):
                     self.cache_hint = False
                     logger.info("server rejected the prompt cache hint (%s); sending none", exc)
                     continue
                 sent = (light or self.low_effort) and self.reasoning_hints
-                if sent and (any(w in message for w in _REASONING_WORDS) or self.mode != "json_schema"):
-                    self._drop_reasoning_hint()
+                if sent and (any(w in message for w in _REASONING_WORDS) or mode not in ("json_schema", "strict")):
+                    self._drop_reasoning_hint(exc, level)
                     continue
-                if self._step_down(exc):
+                if after := self._step_down(exc, mode, once):
+                    once = after if after != self.mode else None
                     continue
                 if sent:
-                    self._drop_reasoning_hint()
+                    self._drop_reasoning_hint(exc, level)
                     continue
                 raise
             except (openai.UnprocessableEntityError, openai.InternalServerError) as exc:
                 # Not every server says 400 for an output format it does not know: llama-cpp-python's
                 # answers 500 ("Input should be 'text' or 'json_object'"), others 422.
                 last_error = exc
-                if ("response_format" in str(exc) or "schema" in str(exc)) and self._step_down(exc):
+                if exc.status_code == 422 and self._learn_refusal(exc, options):
+                    continue
+                if ("response_format" in str(exc) or "schema" in str(exc)) and (after := self._step_down(exc, mode, once)):
+                    once = after if after != self.mode else None
                     continue
                 raise
         raise RuntimeError(f"model did not return a valid {schema.__name__}: {last_error}")
 
-    def _step_down(self, exc: Exception) -> bool:
-        """Use the next simpler output format after the server refused this one (auto only)."""
-        modes = ["json_schema", "json_object_schema", "json_object"]
-        if self.settings.structured_output != "auto" or self.mode == modes[-1]:
-            return False
-        self.mode = modes[modes.index(self.mode) + 1]
-        logger.info("server refused the output format (%s); switching to %s", exc, self.mode)
-        return True
+    def _ignored(self, exc: Exception, schema: type[BaseModel], sent: str, once: str | None) -> str | None:
+        """The format to ask again in after the server took `sent` and did not hold the model to it. A format
+        that is known to work is given up at the second such reply in a row to the same schema (small schemas
+        come out right even then): one garbled reply must not cost a model its format for good. The count is
+        kept in the settings, since `retriever ask` answers one question a start."""
+        if self.format_known and once is None and sent == self.mode and self.settings.structured_output == "auto":
+            name = f"failed {schema.__name__}"
+            if not self.notes.get(name):
+                self._note(**{name: 1})
+                return MODES[MODES.index(sent) + 1]
+        return self._step_down(exc, sent, once, shown=False)
+
+    def _step_down(self, exc: Exception, sent: str, once: str | None, shown: bool = True) -> str | None:
+        """The format to ask again in after the server refused `sent`, or (`shown` False) took it and did not
+        hold the model to it; None when there is no other (auto only). It is used from now on, unless `sent`
+        was for one call. A server that refuses json_schema has no strict one."""
+        if self.settings.structured_output != "auto" or sent == MODES[-1]:
+            return None
+        after = MODES[MODES.index(sent) + 1]
+        if shown and after == "strict":
+            after = "json_object_schema"
+        if once is not None:
+            return after
+        if sent != self.mode:  # another call has changed it since
+            return self.mode
+        logger.info("server refused the output format (%s); switching to %s", exc, after)
+        self.mode = after
+        if self.format_known and (not shown or _about_the_format(exc)):
+            self._keep_format(after)  # what was kept no longer works
+        return after
 
     async def _complete(
-        self, ctx: RunContext, system: str, user: str, schema: type[BaseModel], max_tokens: int, light: bool = False
+        self, ctx: RunContext, system: str, user: str, schema: type[BaseModel], max_tokens: int, light: bool = False,
+        mode: str = "",
     ) -> tuple[str, str | None]:
+        mode = mode or self.mode
         schema_json = schema.model_json_schema()
-        if self.mode == "json_schema":
+        if mode in ("json_schema", "strict"):
+            strict = mode == "strict"
             response_format = {
                 "type": "json_schema",
-                "json_schema": {"name": schema.__name__, "schema": schema_json, "strict": False},
+                "json_schema": {"name": schema.__name__, "schema": strict_schema(schema_json) if strict else schema_json,
+                                "strict": strict},
             }
             system_prompt = system
         else:
             response_format = {"type": "json_object"}
-            if self.mode == "json_object_schema":
+            if mode == "json_object_schema":
                 response_format["schema"] = schema_json  # llama-cpp-python turns this into a grammar
             system_prompt = (
                 f"{system}\n\nReply with one JSON object that matches this JSON Schema:\n{json.dumps(schema_json)}"
@@ -446,7 +805,7 @@ class OpenAICompatibleLLM:
             extra["extra_body"] = {**extra.get("extra_body", {}), **hint}
         # The fixed part, first in every call: the system prompt, and the schema (in the system
         # prompt in the JSON modes, beside the messages in json_schema mode).
-        fixed = system_prompt + ("\n" + json.dumps(schema_json) if self.mode == "json_schema" else "")
+        fixed = system_prompt + ("\n" + json.dumps(schema_json) if mode in ("json_schema", "strict") else "")
 
         started = time.monotonic()
         waited = 0.0
@@ -461,8 +820,7 @@ class OpenAICompatibleLLM:
                 async with ctx.llm_slots:
                     response = await self._live_client().chat.completions.create(
                         model=self.model,
-                        temperature=0,
-                        max_tokens=max_tokens,
+                        **self._options(max_tokens),
                         response_format=response_format,
                         messages=[
                             {"role": "system", "content": system_prompt},

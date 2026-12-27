@@ -112,6 +112,7 @@ class ResearchPipeline:
             ep = self.endpoint
             self.llm = OpenAICompatibleLLM(self.settings, base_url=ep.base_url, model=ep.model, api_key=ep.api_key,
                                            server_name=ep.source)
+            await self.llm.check_format()  # once for each model; read from the settings after that
 
     async def run(self, question: str, conversation: Conversation | None = None) -> Report:
         """Research `question`. With a `conversation` that has turns, it is a follow-up

@@ -156,6 +156,7 @@ def _verified(
         quote=" ".join(doc.text[start:end].split()),
         url=passage.url,
         title=passage.title or doc.title,
+        dated=passage.dated,
         domain=domain_of(passage.url),
         page=page_for_offset(doc, start),
         line=line_for_offset(doc, start),

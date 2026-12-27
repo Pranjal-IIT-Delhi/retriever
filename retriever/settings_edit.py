@@ -81,6 +81,11 @@ def parse_value(name: str, text: str) -> Any:
                 raise SettingError(f"{name}: not a JSON list ({exc.msg})") from None
         else:
             value = [part.strip().strip("\"'") for part in text.split(",") if part.strip().strip("\"'")]
+    elif typing.get_origin(annotation) is dict:
+        try:
+            value = json.loads(text or "{}")
+        except json.JSONDecodeError as exc:
+            raise SettingError(f"{name}: not a JSON object ({exc.msg})") from None
     elif annotation is bool:
         word = text.lower()
         if word not in TRUE_WORDS | FALSE_WORDS:
@@ -113,7 +118,7 @@ def config_text(value: Any) -> str:
     """A value as written in the config file, in the form load_settings reads back."""
     if isinstance(value, bool):
         return "true" if value else "false"
-    if isinstance(value, list):
+    if isinstance(value, list | dict):
         return json.dumps(value)
     text = str(value)
     if text == "":
@@ -125,7 +130,7 @@ def config_text(value: Any) -> str:
 
 def show(name: str, value: Any, reveal: bool = False) -> str:
     """A value for the terminal: lists as JSON, keys hidden but for their last 4 characters."""
-    if isinstance(value, list):
+    if isinstance(value, list | dict):
         return json.dumps(value)
     if isinstance(value, bool):
         return "on" if value else "off"

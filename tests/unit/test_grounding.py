@@ -476,3 +476,14 @@ async def test_a_table_row_is_judged_as_a_sentence_with_its_column_names(ctx, hh
     await check_answer(ctx, draft)
     assert model.pairs[0][0] == ("Question: Who was the 13th Deputy Speaker?\n\n(Deputy Speaker) Order: 13; "
                                  "Deputy Speaker: Mohammad Nawaz Khokhar; Time Duration: 1990–1993.")
+
+
+def test_values_with_units_in_calc_do_not_cost_the_answer(ctx):
+    """gen-009, 2026-12-27: qwen3.8-27b in strict mode put the page's own numbers in every calc."""
+    ctx.claims = {"C1": fact(id="C1", claim="heights", url="https://a.example", quote="Taipei 101 rises 508.2 m (1,667 ft), above the Petronas Towers at 451.9 m (1,483 ft).")}
+    draft = answer(tldr={"text": "Taipei 101 is taller by {result}.", "calc": "508.2 m - 451.9 m", "claims": ["C1"]},
+                   key_points=[{"term": "Height", "text": "It is {result} high.", "calc": "508.2 m (1,667 ft)", "claims": ["C1"]}])
+    failed, judged = grounding.calculate(ctx, draft)
+    assert not failed and "key_points.0" not in judged  # the copied value is judged as a statement
+    assert draft.tldr.text == "Taipei 101 is taller by 56.3 m. (calculated: 508.2 − 451.9 = 56.3 m)"
+    assert draft.key_points[0].text == "It is 508.2 m (1,667 ft) high."
